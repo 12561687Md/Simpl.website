@@ -122,7 +122,10 @@ export default function EfficiencyAudit() {
     if (!started.current) { started.current = true; track("audit_start", {}); }
     setStep(next);
     // Keep the question in view on phones, where the previous screen was longer.
-    top.current?.scrollIntoView({ block: "start", behavior: "auto" });
+    // Only when the card's top has scrolled out of sight, so nothing jumps on a
+    // desktop where the whole card is already on screen.
+    const el = top.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: "auto" });
   }
 
   const taskRow = TASKS.find((t) => t.id === task);
