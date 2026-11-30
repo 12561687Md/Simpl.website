@@ -116,7 +116,7 @@ export const STORIES: Story[] = [
     assumptions: "A two-car building at an estimated $50,000 to $150,000 per car. That is an industry range, not a quote. One win a quarter is a planning figure, not a forecast.",
     facts: [
       {
-        text: `Maryland publishes every registered elevator. In Montgomery County, ${INSPECTION_FACTS.montgomery[1].value} elevators failed their newest inspection and have not passed since (${INSPECTION_FACTS.window.toLowerCase()}).`,
+        text: `Maryland publishes every registered elevator. In Montgomery County, ${INSPECTION_FACTS.montgomery[1].value} elevators failed their newest inspection and have not passed since (${INSPECTION_FACTS.window.replace("Inspections from", "inspections from")}).`,
         real: true,
         sourceLabel: "Maryland Department of Labor inspection records and the state's public elevator list",
         sourceUrl: MD_ELEVATOR_PAGE,
