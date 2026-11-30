@@ -110,6 +110,24 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     await page.waitForTimeout(3600);
     await page.screenshot({ path: `${OUT}/fold-${w}-home-rotated.png` });
   }
+  // The older service pages reveal their content with scripted motion, so a
+  // still, full-page capture shows them half empty. Look at one the way a
+  // visitor does: motion on, at the top, then scrolled.
+  if (w === 1366 || w === 1280) {
+    await page.goto(BASE + "/services/local-seo", { waitUntil: "networkidle" });
+    await page.waitForTimeout(2500);
+    await page.screenshot({ path: `${OUT}/fold-${w}-old-service-top.png` });
+    const heroText = await page.evaluate(() => {
+      const h = document.querySelector("h1");
+      if (!h) return "NO H1";
+      const cs = getComputedStyle(h);
+      return `${h.textContent.trim().slice(0, 40)} | opacity ${cs.opacity} visibility ${cs.visibility}`;
+    });
+    check(`fold ${w}: old service page headline is visible with motion on`, !heroText.includes("opacity 0 ") && !heroText.includes("hidden"), heroText);
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `${OUT}/fold-${w}-old-service-scrolled.png` });
+  }
   await ctx.close();
 }
 
