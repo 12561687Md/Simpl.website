@@ -227,10 +227,10 @@
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 .os-hero { padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 96px); }
-.os-hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.os-hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .os-hero-copy { display: grid; gap: 24px; justify-items: start; }
 .os-hero-copy .os-cta-row { margin-top: 8px; }
-.os-hero .os-h1 { font-size: clamp(36px, 4.3vw, 56px); }
+.os-hero .os-hero-h1 { font-size: clamp(34px, 4.6vw, 60px); max-width: 1060px; margin-bottom: clamp(28px, 4vw, 52px); }
 .os-strip { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .os-strip p { padding: 20px 0; font-size: 16px; color: var(--muted); max-width: none; }
 @media (max-width: 960px) { .os-hero-grid { grid-template-columns: 1fr; } }
@@ -592,4 +592,30 @@ a.os-article-card:hover { border-color: var(--muted); transform: translateY(-2px
 @media (max-width: 640px) {
   .os-video--poster { aspect-ratio: 4 / 3; }
   .os-video-play { left: 12px; bottom: 12px; right: 12px; white-space: normal; text-align: left; justify-content: flex-start; }
+}
+
+/* ── The rotating H1 ───────────────────────────────────────────────────── */
+/* Visually hidden, still read aloud and still in the HTML. */
+.os-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+/* Every phrase sits in the same grid cell, so the box is always as wide as the
+   longest phrase and one line tall. Nothing around it moves when the words swap.
+   Without animation (or under reduced motion) the first phrase simply shows. */
+.os-rot { display: inline-grid; vertical-align: baseline; color: var(--accent); }
+.os-rot > span { grid-area: 1 / 1; white-space: nowrap; padding-bottom: 0.08em; opacity: 0; }
+.os-rot > span:first-child { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Three seconds a phrase. The keyframes assume three phrases: each one owns a
+     third of the loop. Change the percentages if the count ever changes. */
+  .os-rot > span {
+    animation: os-rot calc(var(--n, 3) * 3s) var(--os-ease) infinite;
+    animation-delay: calc(var(--i, 0) * 3s);
+  }
+}
+@keyframes os-rot {
+  0% { opacity: 0; transform: translateY(0.4em); }
+  5%, 30% { opacity: 1; transform: none; }
+  35%, 100% { opacity: 0; transform: translateY(-0.4em); }
 }

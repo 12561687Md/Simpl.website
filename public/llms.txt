@@ -1,6 +1,6 @@
 # Simpl
 
-> Simpl (simpl.pro) is a Business Automation and Intelligence company for B2B service companies in the United States. It builds and runs one private system for each client. The system finds the accounts with a reason to buy now, using public records, and it handles the reports, calls and follow-ups a team does by hand.
+> Simpl: The #1 Business Automation & Intelligence Platform for B2B Businesses. Simpl (simpl.pro) is the automation and intelligence platform B2B businesses in the United States use to grow sales, run efficiently and scale cleanly. It is built and run for each client: one private system per company. The system finds the accounts with a reason to buy now, using public records, and it handles the reports, calls and follow-ups a team does by hand.
 
 Simpl is built for established service companies that sell to buildings and facilities: elevator service and modernization, low-voltage and IT integrators, life-safety and senior living technology suppliers, concrete scanning and utility locating. Simpl builds the system, loads it, and keeps it running. The client's team does not configure anything and does not switch software.
 

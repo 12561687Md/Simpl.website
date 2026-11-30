@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import PreFooterCTA from "./PreFooterCTA";
-import { BRAND, CATEGORY, FOOTER_COMPANY, FOOTER_OFFERS, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
+import { BRAND, CATEGORY, CATEGORY_LINE, FOOTER_COMPANY, FOOTER_OFFERS, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
 
 /**
  * Site footer, rebuilt 2026-11-30.
@@ -28,7 +28,7 @@ export default function Footer({ showLeadForm = true }: { showLeadForm?: boolean
               </Link>
               <span className="os-cat">{CATEGORY}</span>
               <p>
-                One private system for B2B service companies. It finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off your team.
+                {CATEGORY_LINE}. Built and run for you: it finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off your team.
               </p>
               <div className="os-footer-contact">
                 <a href={`mailto:${TEAM_EMAIL}`}><Mail size={16} strokeWidth={1.75} aria-hidden="true" /> {TEAM_EMAIL}</a>

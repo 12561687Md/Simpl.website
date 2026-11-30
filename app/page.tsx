@@ -5,19 +5,21 @@ import Footer from "./components/Footer";
 import FloatingCTA from "./components/FloatingCTA";
 import CallList from "./components/os/CallList";
 import BrandVideo from "./components/os/BrandVideo";
+import HeadlineRotator from "./components/os/HeadlineRotator";
 import ProblemSwitcher, { type Problem } from "./components/os/ProblemSwitcher";
 import { BriefPanel, ContactPanel, CrmPanel, DeadlinePanel, PortfolioPanel, ReportPanel, TicketPanel } from "./components/os/Panels";
 import { FaqList, OneRecordFour, ShortSteps, Statements, StoryCard, SystemsTable } from "./components/os/Sections";
 import { Btn, CtaPair, Head, JsonLd, TextLink } from "./components/os/ui";
-import { BRAND, CATEGORY, CATEGORY_SPOKEN, CTA, OFFERS, ONE_LINE, ORGANIZATION_LD, SITE_URL } from "./lib/os/site";
+import { BRAND, CATEGORY_LINE, CTA, META_DESCRIPTION, OFFERS, ONE_LINE, ORGANIZATION_LD, SITE_URL } from "./lib/os/site";
 import { INSPECTION_FACTS, PUBLIC_RECORDS, RECORDS_CHECKED, usd } from "./lib/os/records";
 import { FAQ_TOP, faqLd } from "./lib/os/faq";
 import { STORIES, storyWho } from "./lib/os/stories";
 import { brandVideoLd } from "./lib/os/video";
 
-const TITLE = `${BRAND} | ${CATEGORY_SPOKEN} for B2B service companies`;
-const DESCRIPTION =
-  "Simpl builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now from public records, and it takes the reports, calls and follow-ups off your team.";
+// The category line is the title tag (Matt, 2026-11-30). It reads from the same
+// constants as the H1, so the claim slot changes both at once.
+const TITLE = CATEGORY_LINE;
+const DESCRIPTION = META_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -69,20 +71,20 @@ export default function HomePage() {
           ]}
         />
 
-        {/* Hero: the promise on the left, a working call list on the right. */}
+        {/* Hero: one H1 across the top (its last words rotate), then the
+            subhead and buttons beside a working call list. */}
         <section className="os-hero">
+          <div className="os-wrap">
+            <HeadlineRotator className="os-hero-h1" />
+          </div>
           <div className="os-wrap os-hero-grid">
             <div className="os-hero-copy">
-              <p className="os-cat os-enter" style={{ "--i": 0 } as React.CSSProperties}>{BRAND}, {CATEGORY}</p>
-              <h1 className="os-h1 os-enter" style={{ "--i": 1 } as React.CSSProperties}>
-                Your next ten contracts are already on the public record.
-              </h1>
-              <p className="os-lead os-enter" style={{ "--i": 2 } as React.CSSProperties}>{ONE_LINE}</p>
-              <div className="os-enter" style={{ "--i": 3 } as React.CSSProperties}>
+              <p className="os-lead os-enter" style={{ "--i": 1 } as React.CSSProperties}>{ONE_LINE}</p>
+              <div className="os-enter" style={{ "--i": 2 } as React.CSSProperties}>
                 <CtaPair />
               </div>
             </div>
-            <div className="os-enter" style={{ "--i": 4 } as React.CSSProperties}>
+            <div className="os-enter" style={{ "--i": 3 } as React.CSSProperties}>
               <CallList
                 records={HERO_ROWS}
                 foot={
@@ -223,7 +225,7 @@ export default function HomePage() {
         <section className="os-section os-section--soft">
           <div className="os-wrap">
             <Head title="What a system looks like at work.">
-              These are sample scopes with illustrative numbers. They show what we build and how we would measure it. They are not client results.
+              These are sample scopes with illustrative numbers. They show what we build and how we would measure it. They are not client results, and every company&apos;s scope and terms are its own.
             </Head>
             <div className="os-stories os-reveal">
               {HOME_STORIES.map((s) => {

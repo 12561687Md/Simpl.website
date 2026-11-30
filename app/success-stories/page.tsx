@@ -38,6 +38,9 @@ export default function SuccessStoriesPage() {
               <p className="os-lead">
                 These are sample scopes with illustrative numbers. They show what we build and how we would measure it. They are not client results.
               </p>
+              <p className="os-body">
+                Every company&apos;s scope and terms are its own. These five are not on the same package: some are one workflow, some are a full system.
+              </p>
               {SHOW_CLIENT_NAMES ? (
                 <p className="os-notice">
                   Company names are showing because this is a local preview. They are switched off everywhere else, and no name goes public without that company&apos;s written okay.
@@ -58,7 +61,7 @@ export default function SuccessStoriesPage() {
                     <h2 className="os-h2">{who.title}</h2>
                     {who.sub ? <p className="os-body">{who.sub}</p> : null}
                     <p className="os-fine">{s.status}</p>
-                    <p className="os-fine"><strong style={{ color: "var(--fg)", fontWeight: 600 }}>Offer:</strong> {s.offer}</p>
+                    <p className="os-fine"><strong style={{ color: "var(--fg)", fontWeight: 600 }}>Built from:</strong> {s.offer}</p>
                   </div>
 
                   <div className="os-case-main">

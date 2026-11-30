@@ -12,16 +12,40 @@
  */
 
 export const BRAND = "Simpl";
+/** The short form, for the header lockup and the small line above page titles. */
 export const CATEGORY = "Business Automation & Intelligence";
-/** In sentences and <title>, the ampersand is written out. */
+/** In running sentences the ampersand is written out. */
 export const CATEGORY_SPOKEN = "Business Automation and Intelligence";
+
+/**
+ * THE CLAIM SLOT. One constant, used in the homepage H1, the title tag and the
+ * meta description. Matt's call on 2026-11-30: "#1" goes in. To change or
+ * remove the claim everywhere, edit this one line (an empty string removes it).
+ */
+export const CLAIM = "#1";
+const claim = CLAIM ? `${CLAIM} ` : "";
+
+/** The category line (Matt, 2026-11-30). Title tag, schema, footer, llms.txt. */
+export const CATEGORY_LINE = `${BRAND}: The ${claim}Business Automation & Intelligence Platform for B2B Businesses`;
+
+/**
+ * The homepage H1. The static part carries the keyword phrase; the last few
+ * words rotate. Every phrase is in the page's HTML, and a screen reader hears
+ * one full sentence (see HeadlineRotator).
+ */
+export const H1_STATIC = `${BRAND}: The ${claim}Automation & Intelligence Platform Businesses Use To`;
+export const H1_PHRASES = ["Grow Sales", "Run Efficiently", "Scale Cleanly"] as const;
 export const SITE_URL = "https://www.simpl.pro";
 export const TEAM_EMAIL = "team@simpl.pro";
 export const TEAM_PHONE_DISPLAY = "(919) 428-9452";
 export const TEAM_PHONE_HREF = "tel:+19194289452";
 
+/** The homepage subhead. "Built and run for you": Simpl is done for you, not self-serve software. */
 export const ONE_LINE =
-  `${BRAND} builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off your team.`;
+  "Built and run for you. One private system that finds the accounts with a reason to buy now, and takes the reports, calls and follow-ups off your team.";
+
+export const META_DESCRIPTION =
+  `${BRAND} is the ${claim}automation and intelligence platform B2B businesses use to grow sales, run efficiently and scale cleanly. Built and run for you: it finds the accounts with a reason to buy now and takes the reports, calls and follow-ups off your team.`;
 
 export const CTA = {
   primary: {
@@ -131,9 +155,8 @@ export const ORGANIZATION_LD = {
   "@type": "Organization",
   name: BRAND,
   url: SITE_URL,
-  slogan: CATEGORY_SPOKEN,
-  description:
-    "Simpl builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now from public records, and it handles the reports, calls and follow-ups a team does by hand.",
+  slogan: CATEGORY_LINE,
+  description: META_DESCRIPTION,
   email: TEAM_EMAIL,
   contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, contactType: "sales" },
   areaServed: { "@type": "Country", name: "United States" },

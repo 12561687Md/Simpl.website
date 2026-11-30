@@ -59,7 +59,9 @@ export default function GrowthPage() {
 
         <section className="os-section os-section--soft">
           <div className="os-wrap">
-            <Head title="What your team sees." />
+            <Head title="Your next ten contracts are already on the public record.">
+              This is what your team sees each morning.
+            </Head>
             <div className="os-split os-split--stick">
               <ul className="os-points os-reveal">
                 {SEES.map((s) => (

@@ -1,0 +1,41 @@
+# Type-check and build in GitHub's cloud.
+#
+# Added 2026-11-30 with the three-offer rebuild. The development PC often has
+# too little free memory to run the TypeScript compiler or a Next build, so this
+# runs them here instead and keeps the result on the commit.
+#
+# It only reads the code. It deploys nothing and needs no secrets.
+name: Check
+
+on:
+  push:
+    branches: [simpl-os-site]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Build
+        if: always()
+        run: npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

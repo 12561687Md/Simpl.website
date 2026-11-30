@@ -7,6 +7,7 @@ import "./os.css";
 import ScrollToTop from "./components/ScrollToTop";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import GoogleTags from "./components/GoogleTags";
+import { CATEGORY_LINE, META_DESCRIPTION } from "./lib/os/site";
 
 // Geist replaced Inter as the site typeface on 2026-11-30 (the three-offer
 // rebuild). The CSS variable keeps its old name on purpose: every existing page
@@ -58,11 +59,10 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Simpl | Business Automation and Intelligence",
+    default: CATEGORY_LINE,
     template: "%s · Simpl",
   },
-  description:
-    "Simpl builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off your team.",
+  description: META_DESCRIPTION,
   /* WWW, AND IT MUST MATCH THE REDIRECT.
    *
    * This was the apex, https://www.simpl.pro, while Vercel 308-redirects the apex

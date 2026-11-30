@@ -35,6 +35,11 @@ export interface Story {
   descriptor: string;
   /** Plain status line: client or not. */
   status: string;
+  /**
+   * What the scope is built from. NOT a package name: these five companies are
+   * not on the same plan. Two have their own long-standing terms and one is a
+   * smaller custom job, so nothing here should read as "they all bought X".
+   */
   offer: string;
   problem: string;
   installed: string[];
@@ -52,7 +57,7 @@ export const STORIES: Story[] = [
     id: "it-integrator",
     descriptor: "A managed IT and network integrator in Maryland",
     status: "A paying Simpl client. The scope below is a sample, and the numbers are modeled.",
-    offer: "Growth, plus the front-desk workflow",
+    offer: "The sales dashboard plus a front-desk workflow, on this company's own terms",
     problem: "Reps worked from memory and old lists. After-hours trouble calls reached whoever picked up.",
     installed: [
       "A call list of senior living, healthcare and multifamily buildings with a public reason to need network work.",
@@ -77,7 +82,7 @@ export const STORIES: Story[] = [
     id: "senior-living-tech",
     descriptor: "A senior living technology provider",
     status: "Not a client. Sample scope only.",
-    offer: "Growth",
+    offer: "The sales dashboard, built for one trade nationwide",
     problem: "Thousands of communities nationwide, a small team, and no way to know which operator is ready this quarter.",
     installed: [
       "A nationwide list of communities with a reason to replace or add life-safety and engagement technology: a new owner, new construction, aging systems, public findings.",
@@ -96,7 +101,7 @@ export const STORIES: Story[] = [
     id: "elevator",
     descriptor: "An independent elevator service and modernization company in the Mid-Atlantic",
     status: "Not a paying client. Sample scope only.",
-    offer: "Growth",
+    offer: "The sales dashboard, for one territory",
     problem: "Modernization reps hear about a failing building after another company has the contract.",
     installed: [
       "Every building in the territory ranked by readiness: failed inspections, lapsed certificates, new owners, contracts ending, funded public projects.",
@@ -130,7 +135,7 @@ export const STORIES: Story[] = [
     id: "concrete-scanning",
     descriptor: "A concrete scanning and utility locating company in Maryland",
     status: "Not a client. Sample scope only.",
-    offer: "Operations, one workflow",
+    offer: "One custom workflow, a smaller job than a full package",
     problem: "Every scan job ends with someone cropping photos, pairing each scan to its picture and writing the report by hand.",
     installed: [
       "The tech uploads the day's photos, scans and notes.",
@@ -150,7 +155,7 @@ export const STORIES: Story[] = [
     id: "partner-network",
     descriptor: "Four companies that sell to the same buildings",
     status: "Fully hypothetical. The partner network is not built yet.",
-    offer: "Enterprise, with the partner network switched on at four companies",
+    offer: "The partner network, switched on at four companies",
     problem: "One new building is four separate sales, and each company finds out on its own, usually late.",
     installed: [
       "The record: an operator files plans for a new 140-unit senior living community.",
