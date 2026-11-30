@@ -42,7 +42,8 @@ export default function Header() {
     };
   }, [open]);
 
-  const current = (href: string) => (pathname === href || pathname.startsWith(href + "/") ? "page" : undefined);
+  const current = (href: string): "page" | undefined =>
+    pathname === href || pathname.startsWith(href + "/") ? "page" : undefined;
 
   return (
     <>
