@@ -142,7 +142,7 @@ export default function MarketSample() {
               <p className="os-fine" aria-live="polite">
                 {rows.length === 0
                   ? "No public-money records in this sample match that county and reason."
-                  : `Showing ${rows.length} of ${PUBLIC_RECORDS.length} public records, ${usd(total)} in elevator work. Tap a row to open its source.`}
+                  : `Showing ${rows.length} of ${PUBLIC_RECORDS.length} public records, ${usd(total)} across them. Tap a row to open its source.`}
               </p>
               {rows.length > 0 ? (
                 <CallList
