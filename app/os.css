@@ -32,7 +32,7 @@
 
 .os-wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
 .os-wrap--narrow { max-width: 860px; }
-.os-section { padding: clamp(72px, 9vw, 128px) 0; }
+.os-section { padding: clamp(64px, 7.5vw, 104px) 0; }
 .os-section--tight { padding: clamp(48px, 6vw, 80px) 0; }
 .os-section--ruled { border-top: 1px solid var(--rule); }
 .os-section--soft { background: linear-gradient(180deg, rgba(255,255,255,0.018), transparent 60%); border-top: 1px solid var(--rule); }
@@ -135,7 +135,7 @@
 }
 .os-mobile {
   position: fixed; inset: var(--os-header-h) 0 0 0; z-index: 49; overflow-y: auto;
-  background: rgba(11,12,13,0.985); border-top: 1px solid var(--rule);
+  background: var(--bg); border-top: 1px solid var(--rule);
   padding: 20px clamp(16px, 4vw, 32px) 40px;
 }
 .os-mobile nav { display: grid; gap: 2px; max-width: 520px; margin: 0 auto; }
@@ -524,7 +524,7 @@ a.os-story:hover { border-color: var(--muted); transform: translateY(-2px); }
 .os-notice--ok { border-color: rgba(52,168,83,0.45); background: var(--ok-soft); }
 
 /* ── Demo ──────────────────────────────────────────────────────────────── */
-.os-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-bottom: 22px; }
+.os-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-bottom: 22px; align-items: start; }
 .os-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .os-chip {
   min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; color: var(--muted);
@@ -578,6 +578,10 @@ a.os-article-card:hover { border-color: var(--muted); transform: translateY(-2px
 .os-video-el { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
 .os-video-play { position: absolute; left: 20px; bottom: 20px; z-index: 2; padding: 8px 24px 8px 8px; }
 .os-video--poster {
+  /* Until the film exists the poster is a banner, not a full 16:9 block: a
+     near-empty screen-high box under the hero reads as a gap. The film itself
+     gets the full 16:9 box above. */
+  aspect-ratio: 3 / 1;
   display: grid; place-items: center; padding: 24px;
   background:
     radial-gradient(90% 120% at 15% 0%, rgba(137,207,240,0.13), transparent 60%),

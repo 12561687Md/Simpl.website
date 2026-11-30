@@ -100,7 +100,7 @@ export default function LeadForm({
     const data = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok || !data.success) {
-      setErrors({ root: data.error || `Could not send that. Try again, or email ${TEAM_EMAIL}.` });
+      setErrors({ root: `${data.error || "Could not send that."} You can also email ${TEAM_EMAIL}.` });
       return;
     }
     track("generate_lead", { source: sourcePage });

@@ -44,7 +44,12 @@ async function shoot(width, height, tag) {
   const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const consoleErrors = [];
-  page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+  // The two Vercel analytics scripts only exist on Vercel. Off Vercel they 404
+  // and the browser logs a generic "Failed to load resource" for each, so 404s
+  // are tracked by URL here and those two are expected.
+  const expected404 = (u) => u.includes("/_vercel/");
+  page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("Failed to load resource")) consoleErrors.push(m.text()); });
+  page.on("response", (r) => { if (r.status() >= 400 && !expected404(r.url())) consoleErrors.push(`${r.status()} ${r.url()}`); });
   page.on("pageerror", (e) => consoleErrors.push("pageerror: " + e.message));
   for (const [name, path] of PAGES) {
     consoleErrors.length = 0;
