@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import LeadForm from "./LeadForm";
+import type { Lead } from "./GetStarted";
 import { parsePicks, type SystemPick } from "../../lib/os/picks";
-import { BRAND } from "../../lib/os/site";
+import { BRAND, TEAM_EMAIL } from "../../lib/os/site";
 import { track } from "../../lib/analytics";
 
 /**
@@ -18,8 +17,9 @@ import { track } from "../../lib/analytics";
  * invents a benchmark, never claims a saving, and never estimates dollars. The
  * "start with" line comes from a fixed rules table, not a model.
  *
- * The first read is shown BEFORE the contact form, so the visitor gets
- * something for their four minutes whether or not they leave an email.
+ * The visitor's name, company and email come from the one form on
+ * /get-started (GetStarted.tsx), so this never asks for them again. The answers
+ * are sent with those details when the visitor presses "Send my answers".
  */
 
 const CALL_METHODS = [
@@ -96,8 +96,11 @@ function Multi({ options, value, onChange, label }: { options: string[]; value: 
   );
 }
 
-export default function EfficiencyAudit() {
+export default function EfficiencyAudit({ lead }: { lead: Lead }) {
   const [step, setStep] = useState(0);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [picks, setPicks] = useState<SystemPick[]>([]);
   const [callMethod, setCallMethod] = useState("");
   const [task, setTask] = useState("");
@@ -154,6 +157,42 @@ export default function EfficiencyAudit() {
     picks.length ? `Picked on the site: ${picks.map((p) => p.problem).join(" | ")}` : "",
     `First read shown on screen: start with "${taskRow?.first || "to be decided on the call"}"; fits ${plan.offer}${plan.also ? `, then ${plan.also}` : ""}.`,
   ].filter(Boolean).join("\n");
+
+  async function send() {
+    setSending(true);
+    setSendError("");
+    let res: Response;
+    try {
+      res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: lead.name,
+          company: lead.company,
+          email: lead.email,
+          industry: lead.industry,
+          wants: lead.wants,
+          message: context.slice(0, 6000),
+          service: "Efficiency audit answers",
+          sourcePage: "/get-started",
+          // The lead already got their confirmation from step 1.
+          followUp: true,
+        }),
+      });
+    } catch {
+      setSending(false);
+      setSendError(`Could not reach us. Check your connection and try again, or email ${TEAM_EMAIL}.`);
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    setSending(false);
+    if (!res.ok || !data.success) {
+      setSendError(`${data.error || "Could not send that."} You can also email ${TEAM_EMAIL}.`);
+      return;
+    }
+    track("audit_complete", { offer: plan.offer });
+    setSent(true);
+  }
 
   const canNext = [callMethod !== "", task !== "", true, true, true, mistake !== ""][step] ?? true;
 
@@ -301,20 +340,24 @@ export default function EfficiencyAudit() {
               </p>
 
               <div style={{ display: "grid", gap: 14, paddingTop: 10, borderTop: "1px solid var(--rule)" }}>
-                <h2 className="os-h3" style={{ marginTop: 14 }}>Where should we send your one-page build plan and quote?</h2>
-                <LeadForm
-                  sourcePage="/audit"
-                  service="Efficiency audit"
-                  submitLabel="Send my build plan"
-                  context={context}
-                  messageLabel="Anything else we should know? (optional)"
-                  successTitle="Sent. Your build plan comes back by the next business day."
-                  successText="A real person reads every audit. The quote follows on a short call."
-                  onSent={() => track("audit_complete", { offer: plan.offer })}
-                />
-                <p className="os-fine">
-                  Rather talk first? <Link href="/book" style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>Book a call</Link>.
-                </p>
+                {sent ? (
+                  <div className="os-notice os-notice--ok" role="status" aria-live="polite" style={{ marginTop: 14 }}>
+                    <strong style={{ display: "block", fontSize: 19, marginBottom: 6 }}>Sent. Your build plan comes back by the next business day.</strong>
+                    It goes to {lead.email}. A real person reads every audit, and the quote follows on a short call.
+                  </div>
+                ) : (
+                  <>
+                    <h2 className="os-h3" style={{ marginTop: 14 }}>Send these answers for your one-page build plan and quote.</h2>
+                    {sendError ? <div className="os-notice" role="alert">{sendError}</div> : null}
+                    <div>
+                      <button type="button" className="os-btn" disabled={sending} onClick={send}>
+                        {sending ? "Sending..." : "Send my answers"}
+                        <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
+                      </button>
+                    </div>
+                    <p className="os-fine">They go to the {BRAND} team with the details you already gave us ({lead.email}). No second form.</p>
+                  </>
+                )}
               </div>
             </div>
           )}

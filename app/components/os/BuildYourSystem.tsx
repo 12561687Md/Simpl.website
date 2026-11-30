@@ -21,7 +21,7 @@ export default function BuildYourSystem() {
   const hasGrowth = chosen.some((p) => p.offer === "Growth");
   const hasOps = chosen.some((p) => p.offer === "Operations");
   const offer = hasGrowth && hasOps ? "Enterprise" : hasGrowth ? "Growth" : hasOps ? "Operations" : null;
-  const href = on.length ? `/audit?picks=${encodeURIComponent(on.join(","))}` : "/audit";
+  const href = on.length ? `/get-started?want=audit&picks=${encodeURIComponent(on.join(","))}` : "/get-started?want=audit";
 
   return (
     <div className="os-picker">

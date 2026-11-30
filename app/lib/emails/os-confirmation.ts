@@ -1,83 +1,99 @@
 import { EMAIL, esc, shell, divider, button } from "../email-brand";
 
 /**
- * The confirmation a lead gets back from the three-offer site's own forms: the
- * efficiency audit, the market sample request, and the book-a-call form.
+ * The confirmation a lead gets back from the one form on /get-started.
  *
- * It reads back what they sent, names the window, and gives one next step. The
- * older confirmation (contact-confirmation.ts) talks about a website scan,
+ * It reads back what they sent and tells them, for each thing they asked for,
+ * exactly what happens next:
+ *   - the demo:  the link is on its way. A person sends every demo link; it is
+ *                never a public page.
+ *   - the call:  the booking link, when one is configured.
+ *   - the audit: the six questions, and what comes back.
+ *
+ * The older confirmation (contact-confirmation.ts) talks about a website scan,
  * which is the parked local-business door and means nothing to these leads.
  *
  * No prices, no client names, no claims about results.
  */
 
-export type OsLeadKind = "audit" | "demo" | "book";
+export type OsLeadKind = "start";
 
 export const OS_SUBJECT: Record<OsLeadKind, string> = {
-  audit: "We have your audit answers",
-  demo: "Your market sample request",
-  book: "We got your message",
-};
-
-const COPY: Record<OsLeadKind, { kicker: string; headline: (first: string) => string; body: string; nextLabel: string; nextHref: string; preheader: (first: string) => string }> = {
-  audit: {
-    kicker: "Audit received",
-    headline: (first) => `Thanks, ${first}. Your answers are in.`,
-    body: "A real person reads every audit. Your one-page build plan comes back by the next business day: your top bottlenecks, the workflow we would build first, and the math from your own answers. The quote follows on a short call.",
-    nextLabel: "See a live sample of your market",
-    nextHref: "https://www.simpl.pro/demo",
-    preheader: (first) => `Thanks ${first}, your build plan comes back by the next business day.`,
-  },
-  demo: {
-    kicker: "Request received",
-    headline: (first) => `Thanks, ${first}. We have your request.`,
-    body: "A real person reads every request. We will reply by the next business day with what the public record shows for the market you asked about, and tell you plainly if we have not built that trade or state yet.",
-    nextLabel: "Get my free efficiency audit",
-    nextHref: "https://www.simpl.pro/audit",
-    preheader: (first) => `Thanks ${first}, we will reply by the next business day.`,
-  },
-  book: {
-    kicker: "Message received",
-    headline: (first) => `Thanks, ${first}. We have got it.`,
-    body: "A real person reads every one of these, and you will hear back by the next business day. If you would rather talk it through, reply to this email.",
-    nextLabel: "Get my free efficiency audit",
-    nextHref: "https://www.simpl.pro/audit",
-    preheader: (first) => `Thanks ${first}, you will hear back by the next business day.`,
-  },
+  start: "You're in. Here is what happens next",
 };
 
 export function osConfirmationEmailHtml(params: {
   kind: OsLeadKind;
   name: string;
   email: string;
-  phone?: string;
   company?: string;
-  message?: string;
+  industry?: string;
+  wants?: string[];
+  bookingUrl?: string | null;
 }) {
-  const { kind, name, email, phone, company, message } = params;
+  const { name, email, company, industry, bookingUrl } = params;
+  const wants = params.wants && params.wants.length ? params.wants : ["demo", "audit", "call"];
   const first = name.trim().split(/\s+/)[0];
-  const c = COPY[kind];
 
-  const row = (label: string, value: string, pre = false) => `
+  const row = (label: string, value: string) => `
     <tr>
       <td style="padding:7px 14px 7px 0;font-family:${EMAIL.SANS};font-size:13px;color:${EMAIL.MUTED};vertical-align:top;">${label}</td>
-      <td style="padding:7px 0;font-family:${EMAIL.SANS};font-size:13px;color:${EMAIL.INK};word-break:break-word;overflow-wrap:anywhere;${pre ? "white-space:pre-wrap;" : ""}">${value}</td>
+      <td style="padding:7px 0;font-family:${EMAIL.SANS};font-size:13px;color:${EMAIL.INK};word-break:break-word;overflow-wrap:anywhere;">${value}</td>
     </tr>`;
 
   const rows = [
     row("Name", esc(name)),
     company ? row("Company", esc(company)) : "",
     row("Email", esc(email)),
-    phone ? row("Phone", esc(phone)) : "",
-    message ? row("You sent", esc(message), true) : "",
+    industry ? row("Industry", esc(industry)) : "",
   ].join("");
 
+  const step = (title: string, body: string) => `
+      <tr>
+        <td style="padding:0 0 18px;font-family:${EMAIL.SANS};vertical-align:top;">
+          <div style="font-size:15px;font-weight:600;color:${EMAIL.INK};line-height:1.45;">${title}</div>
+          <div style="font-size:13.5px;color:${EMAIL.MUTED};line-height:1.6;padding-top:4px;">${body}</div>
+        </td>
+      </tr>`;
+
+  const steps = [
+    wants.includes("demo")
+      ? step("Your demo link is on its way.", "We send every demo link ourselves, by the next business day. It is private to you.")
+      : "",
+    wants.includes("call")
+      ? step(
+          "Your call.",
+          bookingUrl
+            ? "Pick a time that suits you with the button below."
+            : "We will email you two times by the next business day. If you would rather not wait, just reply to this email.",
+        )
+      : "",
+    wants.includes("audit")
+      ? step(
+          "Your efficiency audit.",
+          "Six questions, about four minutes. If you have not answered them yet, you can do it any time. Your one-page build plan and quote follow by the next business day.",
+        )
+      : "",
+  ].join("");
+
+  const cta = wants.includes("call") && bookingUrl ? button(bookingUrl, "Pick a time", true) : "";
+
   const body = `
-            <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:${EMAIL.MUTED};padding-bottom:14px;">${c.kicker}</div>
-            <div style="font-size:23px;font-weight:700;color:${EMAIL.INK};line-height:1.25;">${esc(c.headline(first))}</div>
-            <div style="font-size:15px;color:${EMAIL.MUTED};line-height:1.65;padding-top:12px;">${c.body}</div>
+            <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:${EMAIL.MUTED};padding-bottom:14px;">You're in</div>
+            <div style="font-size:23px;font-weight:700;color:${EMAIL.INK};line-height:1.25;">Thanks, ${esc(first)}. Here is what happens next.</div>
+            <div style="font-size:15px;color:${EMAIL.MUTED};line-height:1.65;padding-top:12px;">
+              A real person reads every one of these. If you would rather just talk it through, reply to this email.
+            </div>
 
             ${divider("26px 0 22px")}
+
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;table-layout:fixed;">
+              ${steps}
+            </table>
+
+            ${cta}
+
+            ${divider("22px 0")}
 
             <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:${EMAIL.MUTED};padding-bottom:10px;">What you sent us</div>
             <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;table-layout:fixed;">
@@ -87,11 +103,7 @@ export function osConfirmationEmailHtml(params: {
             <div style="font-size:12px;color:${EMAIL.MUTED};line-height:1.6;padding-top:12px;">
               Something wrong there? Just reply and tell us.
             </div>
-
-            ${divider("22px 0")}
-
-            ${button(c.nextHref, c.nextLabel, true)}
   `;
 
-  return shell({ preheader: c.preheader(first), body });
+  return shell({ preheader: `Thanks ${first}. Here is what happens next.`, body });
 }

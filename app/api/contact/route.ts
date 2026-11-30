@@ -6,6 +6,7 @@ import { isRateLimited, getClientIp } from "../../../lib/rate-limit";
 import { esc } from "../../lib/email-brand";
 import { confirmationEmailHtml } from "../../lib/emails/contact-confirmation";
 import { osConfirmationEmailHtml, OS_SUBJECT, type OsLeadKind } from "../../lib/emails/os-confirmation";
+import { bookingUrl } from "../../lib/os/booking";
 
 const PHONE_REGEX = /^[+]?[\d\s().-]{7,20}$/;
 
@@ -20,6 +21,13 @@ const contactSchema = z.object({
   service: z.string().max(120).optional(),
   // The lead's company. Folded into `message` for the same reason as `website`.
   company: z.string().max(160, "That company name is too long.").optional(),
+  // The one form on /get-started (2026-11-30): industry, and which of the three
+  // things they asked for. Only these three values are accepted.
+  industry: z.string().max(80, "That industry is too long.").optional(),
+  wants: z.array(z.enum(["demo", "audit", "call"])).max(3).optional(),
+  // True for the optional audit answers sent after step 1. The lead already has
+  // their confirmation email, so a second one is not sent.
+  followUp: z.boolean().optional(),
   // The lead's own site. There is no `website` column on `leads` yet, so this is
   // folded into `message` and surfaced in the notification email rather than
   // risking a blind migration on the one flow that must never break.
@@ -30,11 +38,11 @@ const contactSchema = z.object({
   sourcePage: z.string().max(120).optional(),
 });
 
-const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/audit", "/demo", "/book"]);
+const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/get-started"]);
 
 // The three-offer site's own pages get their own confirmation email. The older
 // one talks about a website scan, which means nothing to these leads.
-const OS_KIND: Record<string, OsLeadKind> = { "/audit": "audit", "/demo": "demo", "/book": "book" };
+const OS_KIND: Record<string, OsLeadKind> = { "/get-started": "start" };
 
 const RATE_LIMIT_MAX = 5;
 const TEAM_INBOX = "team@simpl.pro";
@@ -83,7 +91,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: message }, { status: 400 });
     }
 
-    const { name, email, phone, message, service, website, company, sourcePage } = parsed.data;
+    const { name, email, phone, message, service, website, company, industry, wants, followUp, sourcePage } = parsed.data;
 
     // Only accept source pages we actually ship, so a caller can't write
     // arbitrary strings into our own reporting.
@@ -92,7 +100,13 @@ export async function POST(req: Request) {
 
     // No `website` column on `leads` yet, so keep it with the message instead of
     // dropping it. See the schema comment above.
-    const storedMessage = [company ? `Company: ${company}` : null, website ? `Website: ${website}` : null, message || null]
+    const storedMessage = [
+      company ? `Company: ${company}` : null,
+      industry ? `Industry: ${industry}` : null,
+      wants?.length ? `Asked for: ${wants.join(", ")}` : null,
+      website ? `Website: ${website}` : null,
+      message || null,
+    ]
       .filter(Boolean)
       .join("\n\n") || null;
 
@@ -111,14 +125,14 @@ export async function POST(req: Request) {
       );
     }
 
-    try {
+    if (!followUp) try {
       await resend.emails.send({
         from: "Simpl <team@simpl.pro>",
         to: email,
         subject: osKind ? OS_SUBJECT[osKind] : "We got your message",
         replyTo: TEAM_INBOX,
         html: osKind
-          ? osConfirmationEmailHtml({ kind: osKind, name, email, phone, company, message })
+          ? osConfirmationEmailHtml({ kind: osKind, name, email, company, industry, wants, bookingUrl: bookingUrl() })
           : confirmationEmailHtml({ name, email, phone, service, website, message }),
       });
     } catch (emailError) {
@@ -129,8 +143,8 @@ export async function POST(req: Request) {
       await resend.emails.send({
         from: "Simpl <team@simpl.pro>",
         to: TEAM_INBOX,
-        subject: `New lead${osKind ? ` (${osKind})` : ""}: ${name}${company ? `, ${company}` : ""}${website ? ` (${website})` : ""}`,
-        html: notificationEmailHtml({ name, email, phone, message, service, website, company, sourcePage: fromPage }),
+        subject: `${followUp ? "Audit answers" : "New lead"}${wants?.length ? ` (${wants.join(" + ")})` : ""}: ${name}${company ? `, ${company}` : ""}${website ? ` (${website})` : ""}`,
+        html: notificationEmailHtml({ name, email, phone, message: storedMessage || undefined, service, website, sourcePage: fromPage }),
       });
     } catch (emailError) {
       console.error("contact: failed to send notification email via Resend", emailError);

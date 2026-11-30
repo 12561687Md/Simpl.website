@@ -40,10 +40,9 @@ module.exports = {
   /**
    * 2026-11-30, the three-offer rebuild:
    *
-   *   /audit            is now the efficiency audit and belongs in the sitemap.
-   *                     Its older ?place= scan report is a query string, so it
-   *                     never appears here, and that view is noindexed by the
-   *                     page itself.
+   *   /audit            only serves the older ?place= scan report now. Without
+   *                     that parameter it sends the visitor to /get-started, the
+   *                     one form on the site, so it is not listed.
    *   /success-stories  holds SAMPLE stories with illustrative numbers. It is
    *                     noindexed, so it is not listed.
    *   /scan             the parked local-business scanner. Reachable, off the
@@ -58,6 +57,7 @@ module.exports = {
     "/start",
     "/results",
     "/scan",
+    "/audit",
     "/success-stories",
     "/about",
     "/blog",

@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
       // /start was the old tier page and printed prices. The site shows no
       // prices now, so it goes to the offer that replaced it.
       { source: "/start", destination: "/enterprise", permanent: false },
+      // One form gates the demo, the audit and a call (Matt, 2026-11-30). The
+      // demo is not a public page, so /demo is only ever a way into the form.
+      // /demo/wildgrove is an older, unrelated page and is left alone.
+      { source: "/demo", destination: "/get-started?want=demo", permanent: false },
+      { source: "/book", destination: "/get-started?want=call", permanent: false },
     ];
   },
 };

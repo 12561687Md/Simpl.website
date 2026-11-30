@@ -623,3 +623,23 @@ a.os-article-card:hover { border-color: var(--muted); transform: translateY(-2px
   5%, 30% { opacity: 1; transform: none; }
   35%, 100% { opacity: 0; transform: translateY(-0.4em); }
 }
+
+/* ── The one form (/get-started) and its next steps ─────────────────────── */
+.os-start { display: grid; gap: clamp(24px, 4vw, 40px); }
+.os-start-head { display: grid; gap: 18px; justify-items: start; }
+.os-start-form { padding: clamp(20px, 4vw, 40px); }
+.os-field select { color-scheme: dark; cursor: pointer; }
+.os-wants { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+.os-wants legend { padding: 0; margin-bottom: 10px; }
+.os-wants-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .os-wants-grid { grid-template-columns: 1fr; } }
+.os-next { display: grid; border-top: 1px solid var(--rule-strong); }
+.os-next > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 18px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+.os-next > li > div { display: grid; gap: 12px; justify-items: start; }
+.os-next-n {
+  width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent);
+}
+.os-next p { font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 62ch; }
+.os-next p a { color: var(--accent); text-underline-offset: 4px; }
+@media (max-width: 520px) { .os-next > li { grid-template-columns: 1fr; gap: 12px; } }

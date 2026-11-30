@@ -26,16 +26,15 @@ Simpl is built for established service companies that sell to buildings and faci
 - [Simpl Enterprise](https://www.simpl.pro/enterprise)
 - [How it works](https://www.simpl.pro/how-it-works)
 - [Why Simpl](https://www.simpl.pro/why-simpl)
-- [Free efficiency audit](https://www.simpl.pro/audit)
-- [Live market sample](https://www.simpl.pro/demo): real public records with the source behind every line
+- [Get started](https://www.simpl.pro/get-started): one short form for the free demo, the free efficiency audit, and a call
 - [FAQ](https://www.simpl.pro/faq)
 - [Resources](https://www.simpl.pro/resources)
-- [Book a call](https://www.simpl.pro/book)
 
 ## Facts
 
 - Company: Simpl, simpl.pro, United States
 - Contact: team@simpl.pro
+- The demo is not a public page. A prospect fills in the one form and is sent a private demo link.
 - Pricing is not published. The free audit ends with a one-page plan and a quote. Flat fee, no credits, no lookup caps.
 - Terms: three months, then month to month.
 - Simpl does not sell territory exclusivity. Public records are public. A client's own accounts, notes and lists are private to that client.

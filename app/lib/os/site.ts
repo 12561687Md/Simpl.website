@@ -51,18 +51,21 @@ export const CTA = {
   primary: {
     label: "Get my free efficiency audit",
     short: "Free efficiency audit",
-    under: "6 questions, 4 minutes. You get a one-page build plan and a quote.",
-    href: "/audit",
+    under: "One short form. Then your audit, your private demo link, and a call.",
+    href: "/get-started?want=audit",
   },
   secondary: {
-    label: "See a live sample of your market",
-    short: "See a live sample",
-    under: "Real public records, with the source behind every line.",
-    href: "/demo",
+    // The demo is NOT a public page (Matt, 2026-11-30). This button opens the
+    // one form; the demo link is then sent to the prospect by a person.
+    label: "Get my free demo",
+    short: "Free demo",
+    under: "We email you a private demo link.",
+    href: "/get-started?want=demo",
   },
-  growth: { label: "Show me who to call", href: "/demo" },
-  operations: { label: "Find my lost hours", href: "/audit" },
-  enterprise: { label: "Plan my system", href: "/audit" },
+  growth: { label: "Show me who to call", href: "/get-started?want=demo" },
+  operations: { label: "Find my lost hours", href: "/get-started?want=audit" },
+  enterprise: { label: "Plan my system", href: "/get-started?want=audit" },
+  call: { label: "Book a call", href: "/get-started?want=call" },
 } as const;
 
 export const OFFERS = {
@@ -97,8 +100,8 @@ export const FOOTER_OFFERS = [
   { href: "/growth", label: "Growth" },
   { href: "/operations", label: "Operations" },
   { href: "/enterprise", label: "Enterprise" },
-  { href: "/demo", label: "Live market sample" },
-  { href: "/audit", label: "Free efficiency audit" },
+  { href: "/get-started?want=demo", label: "Free demo" },
+  { href: "/get-started?want=audit", label: "Free efficiency audit" },
 ];
 
 export const FOOTER_COMPANY = [
@@ -107,7 +110,7 @@ export const FOOTER_COMPANY = [
   { href: "/success-stories", label: "Sample stories" },
   { href: "/resources", label: "Resources" },
   { href: "/faq", label: "FAQ" },
-  { href: "/book", label: "Book a call" },
+  { href: "/get-started?want=call", label: "Book a call" },
 ];
 
 /**
