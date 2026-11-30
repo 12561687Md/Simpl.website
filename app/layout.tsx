@@ -1,13 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import "./os.css";
 import ScrollToTop from "./components/ScrollToTop";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import GoogleTags from "./components/GoogleTags";
 
-const inter = Inter({
+// Geist replaced Inter as the site typeface on 2026-11-30 (the three-offer
+// rebuild). The CSS variable keeps its old name on purpose: every existing page
+// and component reads var(--font-inter), so the whole site changes typeface
+// from this one line and nothing else has to be touched.
+const inter = Geist({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
@@ -53,11 +58,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Simpl | Your Digital Presence, Handled",
+    default: "Simpl | Business Automation and Intelligence",
     template: "%s · Simpl",
   },
   description:
-    "Simpl monitors your website, Google Business Profile, SEO, and online presence 24/7. Type your URL and get your free Simpl Score in seconds.",
+    "Simpl builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off your team.",
   /* WWW, AND IT MUST MATCH THE REDIRECT.
    *
    * This was the apex, https://www.simpl.pro, while Vercel 308-redirects the apex
@@ -77,7 +82,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Simpl",
     url: "https://www.simpl.pro",
-    images: [{ url: "/brand/simpl-cover-1200x675.png", width: 1200, height: 675, alt: "Simpl, your digital presence handled" }],
+    images: [{ url: "/brand/simpl-cover-1200x675.png", width: 1200, height: 675, alt: "Simpl, Business Automation and Intelligence" }],
   },
   twitter: {
     card: "summary_large_image",

@@ -17,6 +17,10 @@ export const metadata: Metadata = {
     type: "website",
   },
   alternates: { canonical: "https://www.simpl.pro/scan" },
+  // 2026-11-30: the scanner is the parked local-business door. It stays
+  // reachable, off the navigation and out of the index, until Matt decides
+  // whether it redirects (website brief, open question 5).
+  robots: { index: false, follow: true },
 };
 
 const SURFACES = [

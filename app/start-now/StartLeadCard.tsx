@@ -35,7 +35,7 @@ export default function StartLeadCard() {
       <p style={{ margin: "0 0 18px", fontSize: 14.5, lineHeight: 1.55, color: "var(--muted)", maxWidth: 440 }}>
         Real people read every message and reply the same business day.
       </p>
-      <ContactForm ctaLabel="Fix my business" sourcePage="/start-now" compact />
+      <ContactForm sourcePage="/start-now" compact />
     </motion.div>
   );
 }

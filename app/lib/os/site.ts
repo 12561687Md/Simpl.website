@@ -1,0 +1,163 @@
+/**
+ * One place for every brand string, call to action and navigation entry on the
+ * rebuilt site (2026-11-30, "Simpl, Business Automation & Intelligence").
+ *
+ * BRAND CASING IS AN OPEN DECISION. The 2026-07-20 rule is "Simpl" (it matches
+ * the Google Business Profile name). Matt typed "SIMPL" on 2026-11-30. Until he
+ * decides, every visible brand string reads from BRAND so the change is one
+ * line.
+ *
+ * No prices live anywhere in this file or on the site. Price talk ends in
+ * "your audit ends with a quote".
+ */
+
+export const BRAND = "Simpl";
+export const CATEGORY = "Business Automation & Intelligence";
+/** In sentences and <title>, the ampersand is written out. */
+export const CATEGORY_SPOKEN = "Business Automation and Intelligence";
+export const SITE_URL = "https://www.simpl.pro";
+export const TEAM_EMAIL = "team@simpl.pro";
+export const TEAM_PHONE_DISPLAY = "(919) 428-9452";
+export const TEAM_PHONE_HREF = "tel:+19194289452";
+
+export const ONE_LINE =
+  `${BRAND} builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off your team.`;
+
+export const CTA = {
+  primary: {
+    label: "Get my free efficiency audit",
+    short: "Free efficiency audit",
+    under: "6 questions, 4 minutes. You get a one-page build plan and a quote.",
+    href: "/audit",
+  },
+  secondary: {
+    label: "See a live sample of your market",
+    short: "See a live sample",
+    under: "Real public records, with the source behind every line.",
+    href: "/demo",
+  },
+  growth: { label: "Show me who to call", href: "/demo" },
+  operations: { label: "Find my lost hours", href: "/audit" },
+  enterprise: { label: "Plan my system", href: "/audit" },
+} as const;
+
+export const OFFERS = {
+  growth: {
+    name: `${BRAND} Growth`,
+    promise: "Generate and capture more revenue.",
+    href: "/growth",
+  },
+  operations: {
+    name: `${BRAND} Operations`,
+    promise: "Run your business more efficiently.",
+    href: "/operations",
+  },
+  enterprise: {
+    name: `${BRAND} Enterprise`,
+    /** Proposed line, Matt to confirm (brief, open question 2). */
+    promise: "Run and grow the whole company from one system.",
+    href: "/enterprise",
+  },
+} as const;
+
+export const NAV = [
+  { href: "/growth", label: "Growth" },
+  { href: "/operations", label: "Operations" },
+  { href: "/enterprise", label: "Enterprise" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/success-stories", label: "Stories" },
+  { href: "/resources", label: "Resources" },
+] as const;
+
+export const FOOTER_OFFERS = [
+  { href: "/growth", label: "Growth" },
+  { href: "/operations", label: "Operations" },
+  { href: "/enterprise", label: "Enterprise" },
+  { href: "/demo", label: "Live market sample" },
+  { href: "/audit", label: "Free efficiency audit" },
+];
+
+export const FOOTER_COMPANY = [
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/why-simpl", label: "Why Simpl" },
+  { href: "/success-stories", label: "Sample stories" },
+  { href: "/resources", label: "Resources" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/book", label: "Book a call" },
+];
+
+/**
+ * Client names are behind a switch that defaults OFF, and the names themselves
+ * are NOT in this repository (it is public). They are read from a server-only
+ * variable in .env.local, which is gitignored, so a preview or production build
+ * can never render one. Public use of a company's name needs that company's
+ * written okay.
+ *
+ *   NEXT_PUBLIC_SHOW_CLIENT_NAMES=1
+ *   STORY_CLIENT_NAMES=it-integrator:Name One|elevator:Name Two
+ */
+export const SHOW_CLIENT_NAMES = process.env.NEXT_PUBLIC_SHOW_CLIENT_NAMES === "1";
+
+export function clientName(id: string): string | null {
+  if (!SHOW_CLIENT_NAMES) return null;
+  const raw = process.env.STORY_CLIENT_NAMES || "";
+  for (const pair of raw.split("|")) {
+    const i = pair.indexOf(":");
+    if (i > 0 && pair.slice(0, i).trim() === id) return pair.slice(i + 1).trim() || null;
+  }
+  return null;
+}
+
+/** Serialize JSON-LD safely for an inline script tag. */
+export function jsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function breadcrumb(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.path === "/" ? "" : it.path}`,
+    })),
+  };
+}
+
+export const ORGANIZATION_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: BRAND,
+  url: SITE_URL,
+  slogan: CATEGORY_SPOKEN,
+  description:
+    "Simpl builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now from public records, and it handles the reports, calls and follow-ups a team does by hand.",
+  email: TEAM_EMAIL,
+  contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, contactType: "sales" },
+  areaServed: { "@type": "Country", name: "United States" },
+  knowsAbout: [
+    "Business automation",
+    "Market intelligence from public records",
+    "Sales call lists for B2B service companies",
+    "Field report automation",
+    "After-hours support lines and ticketing",
+  ],
+};
+
+/** A Service node for one offer. Never carries a price. */
+export function serviceLd(offer: { name: string; promise: string; href: string }, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: offer.name,
+    serviceType: CATEGORY_SPOKEN,
+    description,
+    slogan: offer.promise,
+    url: `${SITE_URL}${offer.href}`,
+    provider: { "@type": "Organization", name: BRAND, url: SITE_URL },
+    areaServed: { "@type": "Country", name: "United States" },
+    audience: { "@type": "BusinessAudience", audienceType: "B2B service companies" },
+  };
+}

@@ -37,11 +37,30 @@ module.exports = {
    *                 they were sitting in the sitemap as though they were
    *                 content.
    */
+  /**
+   * 2026-11-30, the three-offer rebuild:
+   *
+   *   /audit            is now the efficiency audit and belongs in the sitemap.
+   *                     Its older ?place= scan report is a query string, so it
+   *                     never appears here, and that view is noindexed by the
+   *                     page itself.
+   *   /success-stories  holds SAMPLE stories with illustrative numbers. It is
+   *                     noindexed, so it is not listed.
+   *   /scan             the parked local-business scanner. Reachable, off the
+   *                     navigation, noindexed by the page, so not listed.
+   *   /services/*       UNCHANGED on purpose. They stay listed until the
+   *                     launch PR redirects them to /growth, so nothing about
+   *                     their indexing changes halfway.
+   *   /about, /blog     redirect to /why-simpl and /resources.
+   */
   exclude: [
     "/api/*",
     "/start",
     "/results",
-    "/audit",
+    "/scan",
+    "/success-stories",
+    "/about",
+    "/blog",
     "/icon.svg",
     "/manifest.webmanifest",
   ],
@@ -53,7 +72,7 @@ module.exports = {
       /* Held back by robots as well as by each page's own meta, so a crawler
          that arrives via a shared link does not spend budget on an unbounded
          set of one-off scan results. */
-      { userAgent: "*", disallow: ["/results", "/audit", "/api/"] },
+      { userAgent: "*", disallow: ["/results", "/api/"] },
     ],
   },
 };

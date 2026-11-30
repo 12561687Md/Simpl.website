@@ -1,49 +1,33 @@
-"use client";
-
-import { usePathname } from "next/navigation";
-import ContactForm from "./ContactForm";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CTA } from "../lib/os/site";
 
 /**
- * The lead form block at the bottom of key pages. Rendered by
- * <Footer showLeadForm> so it appears site-wide without editing every page, and
- * opted out on pages that ARE a form (start-now) or where it doesn't belong
- * (legal).
+ * The closing band, rendered above the footer on every page that does not opt
+ * out. One headline, the one primary button, and the live sample as a text
+ * link. It replaced the embedded contact form and its "Fix my business" label.
  *
- * No reveal animation, and it must sit ABOVE the page-wide starfield. The real
- * cause of the "form disappears at the bottom" bug: <SpaceField> is a fixed,
- * opaque layer at z-index:0. <main> and <footer> are positioned, so they paint
- * over it, but this plain <section> was static and painted UNDER it, invisible.
- * position:relative + zIndex:1 lifts it above the starfield like everything else.
+ * "By the next business day" is a delivery promise: someone has to send that
+ * plan. It matches the reply window the site already commits to. If that ever
+ * stops being true, change the line here, not the reality.
  */
-export default function PreFooterCTA({ sourcePage }: { sourcePage?: string }) {
-  const pathname = usePathname();
-  const src = sourcePage ?? pathname ?? "/";
+export default function PreFooterCTA(_props: { sourcePage?: string }) {
   return (
-    <section style={{ position: "relative", zIndex: 1, borderTop: "1px solid var(--rule)", background: "var(--bg)" }}>
-      <div style={{ maxWidth: 1120, margin: "0 auto", padding: "clamp(64px, 9vw, 112px) 32px" }}>
-        <div
-          style={{
-            borderRadius: 24,
-            border: "1px solid var(--accent-line)",
-            background: "linear-gradient(155deg, rgba(137,207,240,0.12), rgba(137,207,240,0.02) 60%)",
-            boxShadow: "0 40px 100px -50px rgba(137,207,240,0.5), inset 0 1px 0 rgba(255,255,255,0.04)",
-            padding: "clamp(32px, 5vw, 56px)",
-          }}
-        >
-          <div className="grid-prefooter" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "clamp(32px, 5vw, 64px)", alignItems: "start" }}>
-            <div>
-              <div className="mono" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 18 }}>
-                Ready when you are
-              </div>
-              <h2 style={{ margin: "0 0 16px", fontSize: "clamp(26px, 3.4vw, 40px)", lineHeight: 1.12, letterSpacing: "-0.025em", fontWeight: 500 }}>
-                Tell us about your business.<br />
-                <span style={{ color: "var(--muted)" }}>We&apos;ll show you the wins waiting.</span>
-              </h2>
-              <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.6, color: "var(--muted)", maxWidth: 440 }}>
-                Real people read every message and reply the same business day, usually within four hours. No pitch attached to a first reply, just a straight answer on where you stand and what we&apos;d do first.
-              </p>
-            </div>
-            <ContactForm ctaLabel="Fix my business" sourcePage={src} />
+    <section className="os os-close" aria-labelledby="os-close-h">
+      <div className="os-wrap">
+        <div className="os-close-inner os-reveal">
+          <div>
+            <h2 id="os-close-h" className="os-h2">Four minutes now. A build plan by the next business day.</h2>
+            <p className="os-lead">{CTA.primary.under}</p>
+          </div>
+          <div className="os-close-actions">
+            <Link href={CTA.primary.href} className="os-btn">
+              {CTA.primary.label}
+              <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
+            </Link>
+            <Link href={CTA.secondary.href} className="os-textlink">
+              {CTA.secondary.label} <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

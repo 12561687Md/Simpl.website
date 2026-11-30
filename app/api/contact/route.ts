@@ -5,15 +5,21 @@ import { resend } from "../../../lib/resend";
 import { isRateLimited, getClientIp } from "../../../lib/rate-limit";
 import { esc } from "../../lib/email-brand";
 import { confirmationEmailHtml } from "../../lib/emails/contact-confirmation";
+import { osConfirmationEmailHtml, OS_SUBJECT, type OsLeadKind } from "../../lib/emails/os-confirmation";
 
 const PHONE_REGEX = /^[+]?[\d\s().-]{7,20}$/;
 
+// Every free-text field is length-capped on the server (2026-11-30). The audit
+// and the market sample post here too, so the caps are the server's own and do
+// not depend on what any form chooses to send.
 const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Enter a valid email address."),
+  name: z.string().min(2, "Name must be at least 2 characters.").max(120, "That name is too long."),
+  email: z.string().email("Enter a valid email address.").max(200, "That email is too long."),
   phone: z.string().regex(PHONE_REGEX, "Enter a valid phone number.").optional().or(z.literal("")),
-  message: z.string().optional(),
-  service: z.string().optional(),
+  message: z.string().max(6000, "That message is too long.").optional(),
+  service: z.string().max(120).optional(),
+  // The lead's company. Folded into `message` for the same reason as `website`.
+  company: z.string().max(160, "That company name is too long.").optional(),
   // The lead's own site. There is no `website` column on `leads` yet, so this is
   // folded into `message` and surfaced in the notification email rather than
   // risking a blind migration on the one flow that must never break.
@@ -24,13 +30,17 @@ const contactSchema = z.object({
   sourcePage: z.string().max(120).optional(),
 });
 
-const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now"]);
+const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/audit", "/demo", "/book"]);
+
+// The three-offer site's own pages get their own confirmation email. The older
+// one talks about a website scan, which means nothing to these leads.
+const OS_KIND: Record<string, OsLeadKind> = { "/audit": "audit", "/demo": "demo", "/book": "book" };
 
 const RATE_LIMIT_MAX = 5;
 const TEAM_INBOX = "team@simpl.pro";
 
-function notificationEmailHtml(params: { name: string; email: string; phone?: string; message?: string; service?: string; website?: string; sourcePage?: string }) {
-  const { name, email, phone, message, service, website, sourcePage } = params;
+function notificationEmailHtml(params: { name: string; email: string; phone?: string; message?: string; service?: string; website?: string; company?: string; sourcePage?: string }) {
+  const { name, email, phone, message, service, website, company, sourcePage } = params;
   const row = (label: string, value: string, pre = false) =>
     `<tr><td style="padding:4px 12px 4px 0;color:#666;${pre ? "vertical-align:top;" : ""}">${label}</td><td style="padding:4px 0;${pre ? "white-space:pre-wrap;" : ""}">${value}</td></tr>`;
   return `
@@ -41,6 +51,7 @@ function notificationEmailHtml(params: { name: string; email: string; phone?: st
         ${row("Name", esc(name))}
         ${row("Email", esc(email))}
         ${row("Phone", phone ? esc(phone) : "(none)")}
+        ${company ? row("Company", esc(company)) : ""}
         ${website ? row("Website", esc(website)) : ""}
         ${service ? row("Service", esc(service)) : ""}
         ${sourcePage ? row("From page", esc(sourcePage)) : ""}
@@ -72,15 +83,16 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: message }, { status: 400 });
     }
 
-    const { name, email, phone, message, service, website, sourcePage } = parsed.data;
+    const { name, email, phone, message, service, website, company, sourcePage } = parsed.data;
 
     // Only accept source pages we actually ship, so a caller can't write
     // arbitrary strings into our own reporting.
     const fromPage = sourcePage && ALLOWED_SOURCE_PAGES.has(sourcePage) ? sourcePage : "/start";
+    const osKind: OsLeadKind | undefined = OS_KIND[fromPage];
 
     // No `website` column on `leads` yet, so keep it with the message instead of
     // dropping it. See the schema comment above.
-    const storedMessage = [website ? `Website: ${website}` : null, message || null]
+    const storedMessage = [company ? `Company: ${company}` : null, website ? `Website: ${website}` : null, message || null]
       .filter(Boolean)
       .join("\n\n") || null;
 
@@ -103,9 +115,11 @@ export async function POST(req: Request) {
       await resend.emails.send({
         from: "Simpl <team@simpl.pro>",
         to: email,
-        subject: "We got your message",
+        subject: osKind ? OS_SUBJECT[osKind] : "We got your message",
         replyTo: TEAM_INBOX,
-        html: confirmationEmailHtml({ name, email, phone, service, website, message }),
+        html: osKind
+          ? osConfirmationEmailHtml({ kind: osKind, name, email, phone, company, message })
+          : confirmationEmailHtml({ name, email, phone, service, website, message }),
       });
     } catch (emailError) {
       console.error("contact: failed to send confirmation email via Resend", emailError);
@@ -115,8 +129,8 @@ export async function POST(req: Request) {
       await resend.emails.send({
         from: "Simpl <team@simpl.pro>",
         to: TEAM_INBOX,
-        subject: `New lead: ${name}${website ? ` (${website})` : ""}`,
-        html: notificationEmailHtml({ name, email, phone, message, service, website, sourcePage: fromPage }),
+        subject: `New lead${osKind ? ` (${osKind})` : ""}: ${name}${company ? `, ${company}` : ""}${website ? ` (${website})` : ""}`,
+        html: notificationEmailHtml({ name, email, phone, message, service, website, company, sourcePage: fromPage }),
       });
     } catch (emailError) {
       console.error("contact: failed to send notification email via Resend", emailError);

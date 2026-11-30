@@ -14,6 +14,19 @@ const nextConfig: NextConfig = {
       { source: "/discoverability", destination: "/services/local-seo", permanent: true },
       { source: "/reputation", destination: "/services/local-seo", permanent: true },
       { source: "/spend", destination: "/services/paid-ads", permanent: true },
+
+      // 2026-11-30, the three-offer rebuild. "Why Simpl" moved to its own
+      // address, and the blog index became the resources hub. Only the INDEX
+      // redirects: every /blog/[slug] post keeps its address.
+      //
+      // These two are temporary (307) on purpose while the rebuild is on a
+      // branch. Make them permanent in the launch PR, together with the
+      // /services/* redirects to /growth, once Matt confirms the framework.
+      { source: "/about", destination: "/why-simpl", permanent: false },
+      { source: "/blog", destination: "/resources", permanent: false },
+      // /start was the old tier page and printed prices. The site shows no
+      // prices now, so it goes to the offer that replaced it.
+      { source: "/start", destination: "/enterprise", permanent: false },
     ];
   },
 };

@@ -2,177 +2,258 @@ import type { Metadata } from "next";
 import { OG_IMAGE } from "./lib/og";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import HomeHero from "./components/HomeHero";
-import SpaceField from "./components/SpaceField";
 import FloatingCTA from "./components/FloatingCTA";
-import CategoryShowcase from "./components/CategoryShowcase";
-import WhyOwnersHireUs from "./components/WhyOwnersHireUs";
-import TrustStats from "./components/TrustStats";
-import ScanTool from "./components/ScanTool";
-import ScrollReveal from "./components/ScrollReveal";
-import OutcomePillars from "./components/OutcomePillars";
-import ServiceBusinessSEO from "./components/ServiceBusinessSEO";
-import TeamSection from "./components/TeamSection";
+import CallList from "./components/os/CallList";
+import BrandVideo from "./components/os/BrandVideo";
+import ProblemSwitcher, { type Problem } from "./components/os/ProblemSwitcher";
+import { BriefPanel, ContactPanel, CrmPanel, DeadlinePanel, PortfolioPanel, ReportPanel, TicketPanel } from "./components/os/Panels";
+import { FaqList, OneRecordFour, ShortSteps, Statements, StoryCard, SystemsTable } from "./components/os/Sections";
+import { Btn, CtaPair, Head, JsonLd, TextLink } from "./components/os/ui";
+import { BRAND, CATEGORY, CATEGORY_SPOKEN, CTA, OFFERS, ONE_LINE, ORGANIZATION_LD, SITE_URL } from "./lib/os/site";
+import { INSPECTION_FACTS, PUBLIC_RECORDS, RECORDS_CHECKED, usd } from "./lib/os/records";
+import { FAQ_TOP, faqLd } from "./lib/os/faq";
+import { STORIES, storyWho } from "./lib/os/stories";
+import { brandVideoLd } from "./lib/os/video";
+
+const TITLE = `${BRAND} | ${CATEGORY_SPOKEN} for B2B service companies`;
+const DESCRIPTION =
+  "Simpl builds and runs one private system for B2B service companies. It finds the accounts with a reason to buy now from public records, and it takes the reports, calls and follow-ups off your team.";
 
 export const metadata: Metadata = {
-  title: "Simpl | Your Digital Presence, Handled",
-  description:
-    "Simpl monitors your website, Google Business Profile, SEO, and online presence 24/7. Type your URL and get your free Simpl Score in seconds.",
-  openGraph: {
-    images: OG_IMAGE,
-    title: "Simpl | Your Digital Presence, Handled",
-    description:
-      "Find out what's broken with your online presence. Free scan, real results, in seconds.",
-  },
-  alternates: { canonical: "https://www.simpl.pro" },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: { images: OG_IMAGE, title: TITLE, description: DESCRIPTION, url: SITE_URL },
+  alternates: { canonical: SITE_URL },
 };
 
-// The six services shown in the interactive showcase, matched 1:1 to the nav
-// dropdown. Each proves a real service: what it is (hook), why the business
-// needs it / the cost of not having it (detail), and the concrete deliverable
-// as proof it's real work, not a vague retainer (deliverable). Links go to the
-// specific /services page. Keyword-rich for SEO.
-const SERVICES = [
-  {
-    name: "Custom Website",
-    tag: "Sites that convert",
-    hook: "A fast, modern website built to turn visitors into booked jobs.",
-    detail: "An outdated or slow site sends the customers you worked to earn straight to the competitor whose page loads first and looks like they'll answer the phone.",
-    deliverable: "A custom, mobile-fast website with the pages, load speed, and calls-to-action engineered to turn traffic into booked work.",
-    href: "/services/website-build",
-    hrefLabel: "Custom Website",
-  },
-  {
-    name: "Quick Wins & Site Triage",
-    tag: "Fast wins first",
-    hook: "The fast fixes that win you more customers this week.",
-    detail: "Fixing broken forms, expired SSL, dead links, and slow pages turns visitors you already have into calls, the wins most owners are sitting on without knowing it.",
-    deliverable: "A prioritized list of what to fix and a first round of fixes shipped fast, so you start winning back visitors before you spend on anything bigger.",
-    href: "/services/quick-wins",
-    hrefLabel: "Quick Wins",
-  },
-  {
-    name: "Local SEO & AI Search Visibility",
-    tag: "Own local search",
-    hook: "Get found first in Google Maps, local search, and AI answers.",
-    detail: "If you're not in the Google local three-pack and the AI answers customers now trust, you're invisible to the people searching for exactly what you sell, right now.",
-    deliverable: "An optimized Google Business Profile, ranked local service pages, and monthly tracking that shows your real position climbing for the searches that bring calls.",
-    href: "/services/local-seo",
-    hrefLabel: "Local SEO",
-  },
-  {
-    name: "Paid Performance Marketing",
-    tag: "Scale with ads",
-    hook: "Google and Meta ads that bring back more than they cost.",
-    detail: "Boosted posts and guesswork quietly drain your budget. With no real tracking, you can't tell which dollar booked a job and which one just vanished.",
-    deliverable: "Managed Google and Meta campaigns with full conversion tracking and a plain-English report on cost per lead, so every dollar is accountable.",
-    href: "/services/paid-ads",
-    hrefLabel: "Paid Ads",
-  },
-  {
-    name: "Long-Term Organic Growth",
-    tag: "Compounding traffic",
-    hook: "Content and SEO that compound into free traffic every month.",
-    detail: "Lean on ads alone and the leads stop the moment you stop paying. With no organic content, you're renting your traffic instead of owning it.",
-    deliverable: "A content engine built around the questions your customers actually search, plus month-over-month growth in rankings and organic leads you don't pay per click for.",
-    href: "/services/organic-growth",
-    hrefLabel: "Organic Growth",
-  },
-  {
-    name: "Fractional CMO & Strategy",
-    tag: "Senior oversight",
-    hook: "A senior marketing lead steering the whole thing, without the hire.",
-    detail: "Marketing done piecemeal with no strategy means paying for activity instead of results, with no one owning the number that actually matters: booked revenue.",
-    deliverable: "A clear quarterly plan, monthly strategy sessions, and one team accountable for turning your marketing into booked revenue.",
-    href: "/services/strategy",
-    hrefLabel: "Strategy",
-  },
+const pick = (...ids: string[]) => ids.map((id) => PUBLIC_RECORDS.find((r) => r.id === id)!).filter(Boolean);
+
+const HERO_ROWS = pick("miller-senate", "montgomery-cip", "greenbelt");
+const PROBLEM_ROWS = pick("house-of-delegates", "patuxent", "south-baltimore-health");
+
+const PROBLEMS: Problem[] = [
+  { said: "My reps don't know who to call today.", offer: "Growth", answer: "A short list every morning: who to call, why now, and the record behind the reason." },
+  { said: "We can't find the right person at the account.", offer: "Growth", answer: "A name only shows when two independent sources agree. Otherwise you see the company, and we say so." },
+  { said: "Every job turns into a report I write at night.", offer: "Operations", answer: "Photos, scans and notes go in. A numbered report on your letterhead comes out, ready for a person to review." },
+  { said: "After-hours calls go nowhere.", offer: "Operations", answer: "Calls are answered, sorted and turned into a numbered ticket. Urgent ones page your on-call." },
+  { said: "Follow-ups get forgotten. The CRM is always behind.", offer: "Growth", answer: "Accounts, reasons and call notes push into the CRM you already use, with the next task set." },
+  { said: "I ask five people what happened this week.", offer: "Operations", answer: "One email each morning: what happened yesterday, what is open, what needs you." },
+  { said: "Renewals and inspections sneak up on us.", offer: "Operations", answer: "Contracts, inspections and certificates on one calendar, with a warning before each one." },
+  { said: "We serve one of their buildings and never hear about the other eleven.", offer: "Growth", answer: "Win one building and see every other building that owner or manager runs." },
 ];
 
-export default function Home() {
+const WHY = [
+  { title: "We build it and we run it.", text: "You get a working system and a team that keeps it working. Not a login and a help article." },
+  { title: "Proof on every line.", text: "Each reason to call opens the record behind it." },
+  { title: "Plain terms.", text: "Flat fee. Three months, then month to month. No credits, no lookup caps." },
+  { title: "Lean on purpose.", text: "You're not paying for an account manager, a sales team, or an office." },
+];
+
+const HOME_STORIES = ["elevator", "it-integrator", "concrete-scanning"].map((id) => STORIES.find((s) => s.id === id)!);
+
+export default function HomePage() {
+  const failed = INSPECTION_FACTS.montgomery[1];
+  const videoLd = brandVideoLd();
+
   return (
-    <div>
+    <div className="os">
       <Header />
-      {/* Shared page-wide starfield behind every section, so the whole page
-          flows as one space scene. Content sits above it via position/z-index. */}
-      <SpaceField />
-      <main style={{ position: "relative", zIndex: 1 }}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Simpl",
-          "url": "https://www.simpl.pro",
-          "description": "Digital presence platform that scans, scores, and fixes businesses' online presence.",
-          "contactPoint": { "@type": "ContactPoint", "email": "team@simpl.pro", "contactType": "customer service" }
-        }) }} />
+      <main className="os-main">
+        <JsonLd
+          data={[
+            ORGANIZATION_LD,
+            { "@context": "https://schema.org", "@type": "WebSite", name: BRAND, url: SITE_URL, description: DESCRIPTION },
+            faqLd(FAQ_TOP),
+            // Written only once the film exists (app/lib/os/video.ts).
+            ...(videoLd ? [videoLd] : []),
+          ]}
+        />
 
-        {/* Hero + Scan Tool */}
-        <HomeHero />
-        <FloatingCTA label="Free audit" />
-
-        {/* 2nd section: reasons owners hire us, paired with the looping phone. */}
-        <WhyOwnersHireUs />
-
-        {/* Outcome pillars: what the work is actually for (calls / jobs / time). */}
-        <OutcomePillars />
-
-        {/* What we do: the six services, matched 1:1 to the nav dropdown */}
-        <section>
-          <div style={{ maxWidth: 1120, margin: "0 auto", padding: "96px 32px" }}>
-            <ScrollReveal>
-              <div className="mono" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 32 }}>What we do</div>
-              <h2 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 400, maxWidth: 860 }}>
-                One team for your website, local SEO, ads, and the strategy behind them.
-              </h2>
-              <p style={{ marginTop: 20, maxWidth: 660, fontSize: 17, lineHeight: 1.55, color: "var(--muted)" }}>
-                Six services that cover every part of getting found and getting booked online, from a faster website to local SEO, paid ads, and long-term organic growth. Each one ships a real deliverable you can point to, not a vague monthly retainer.
-              </p>
-            </ScrollReveal>
-            <div style={{ marginTop: 40 }}>
-              <CategoryShowcase categories={SERVICES} />
+        {/* Hero: the promise on the left, a working call list on the right. */}
+        <section className="os-hero">
+          <div className="os-wrap os-hero-grid">
+            <div className="os-hero-copy">
+              <p className="os-cat os-enter" style={{ "--i": 0 } as React.CSSProperties}>{BRAND}, {CATEGORY}</p>
+              <h1 className="os-h1 os-enter" style={{ "--i": 1 } as React.CSSProperties}>
+                Your next ten contracts are already on the public record.
+              </h1>
+              <p className="os-lead os-enter" style={{ "--i": 2 } as React.CSSProperties}>{ONE_LINE}</p>
+              <div className="os-enter" style={{ "--i": 3 } as React.CSSProperties}>
+                <CtaPair />
+              </div>
+            </div>
+            <div className="os-enter" style={{ "--i": 4 } as React.CSSProperties}>
+              <CallList
+                records={HERO_ROWS}
+                foot={
+                  <>
+                    Also on the record: {failed.value} Montgomery County elevators {failed.label}. Every row here opens its source. Checked {RECORDS_CHECKED}.
+                  </>
+                }
+              />
             </div>
           </div>
         </section>
 
-        {/* The audit sample used to live here in a browser frame; it now runs
-            inside the phone above. This slot is now the service-business SEO
-            section: keyword-rich, names the niche (service-based businesses +
-            the specific trades) for Google and readers, and interlinks to the
-            industry blog guides and service pages. */}
-        <ServiceBusinessSEO />
+        <div className="os-strip">
+          <div className="os-wrap">
+            <p>Reading public records for elevators, senior living and commercial buildings. Every reason links to its source.</p>
+          </div>
+        </div>
 
-        <hr style={{ border: 0, borderTop: "1px solid var(--rule)", margin: 0 }} />
-
-        {/* Founder + principles, moved into the old "what you get" slot. The
-            tiers (and pricing) now live only on the /start pricing page. */}
-        <TeamSection />
-
-        <hr style={{ border: 0, borderTop: "1px solid var(--rule)", margin: 0 }} />
-
-        {/* Section 4 reserved for testimonials + reviews (goes live once we have
-            real ones; never fabricated). See docs/standards/TRUST_SIGNALS.md. */}
-
-        {/* Trust */}
-        <section style={{ borderBottom: "1px solid var(--rule)" }}>
-          <div style={{ maxWidth: 1120, margin: "0 auto", padding: "96px 32px" }}>
-            <ScrollReveal>
-              <TrustStats />
-            </ScrollReveal>
+        {/* The brand film. A coded poster holds the space until the film exists. */}
+        <section className="os-section--tight" aria-label="Brand film">
+          <div className="os-wrap">
+            <BrandVideo />
           </div>
         </section>
 
-        {/* Closing CTA */}
-        <section style={{ maxWidth: 1120, margin: "0 auto", padding: "80px 32px" }}>
-          <ScrollReveal>
-            <h2 style={{ margin: 0, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 400, maxWidth: 800 }}>
-              You&apos;ve read this far, which means something&apos;s nagging you.<br />
-              <span style={{ color: "var(--muted)" }}>Find out what it is. Thirty seconds.</span>
-            </h2>
-            <div style={{ marginTop: 48 }}>
-              <ScanTool compact />
+        {/* The three offers. */}
+        <section className="os-section">
+          <div className="os-wrap">
+            <Head title="Two things every owner asks for.">
+              More work coming in, and less of the busywork that comes with it. Each one is its own offer. Most companies start with one.
+            </Head>
+            <div className="os-offers">
+              <article className="os-offer os-reveal">
+                <div className="os-offer-copy">
+                  <span className="os-offer-name">{OFFERS.growth.name}</span>
+                  <h3 className="os-h2">{OFFERS.growth.promise}</h3>
+                  <p className="os-body">Every morning your team opens a short list: who to call, why now, who to ask for.</p>
+                </div>
+                <ul className="os-mini" aria-label="Sample call list lines from Maryland public records">
+                  {PROBLEM_ROWS.slice(0, 2).map((r) => (
+                    <li key={r.id}><span>{r.place}</span><span>{usd(r.amount)} funded</span></li>
+                  ))}
+                </ul>
+                <div><TextLink href={OFFERS.growth.href}>{CTA.growth.label}</TextLink></div>
+              </article>
+
+              <article className="os-offer os-reveal">
+                <div className="os-offer-copy">
+                  <span className="os-offer-name">{OFFERS.operations.name}</span>
+                  <h3 className="os-h2">{OFFERS.operations.promise}</h3>
+                  <p className="os-body">The report that eats your evenings, the after-hours calls, the follow-up nobody logged. Handled.</p>
+                </div>
+                <ul className="os-mini" aria-label="Sample of work handled">
+                  <li><span>Field report</span><span>Ready to review</span></li>
+                  <li><span>After-hours call</span><span>Ticket opened</span></li>
+                </ul>
+                <div><TextLink href={OFFERS.operations.href}>{CTA.operations.label}</TextLink></div>
+              </article>
+
+              <article className="os-offer os-offer--wide os-reveal">
+                <div className="os-offer-copy">
+                  <span className="os-offer-name">{OFFERS.enterprise.name}</span>
+                  <h3 className="os-h2">{OFFERS.enterprise.promise}</h3>
+                  <p className="os-body">Both, under your brand, for every branch.</p>
+                  <div style={{ marginTop: 8 }}><TextLink href={OFFERS.enterprise.href}>{CTA.enterprise.label}</TextLink></div>
+                </div>
+                <div className="os-brandchip" aria-label="Your company's name on the portal, powered by Simpl">
+                  <strong>Your company</strong>
+                  <span>Powered by {BRAND}</span>
+                </div>
+              </article>
             </div>
-          </ScrollReveal>
+          </div>
         </section>
+
+        {/* Eight problems, each with the screen that solves it. */}
+        <section className="os-section os-section--soft">
+          <div className="os-wrap">
+            <Head title="The same eight problems, in every company we meet.">
+              Pick the one that sounds like your week. The screen beside it is what your team would see.
+            </Head>
+            <ProblemSwitcher
+              problems={PROBLEMS}
+              panels={[
+                <CallList key="p1" records={PROBLEM_ROWS} foot={<>Real rows from Maryland&apos;s enacted FY2027 capital budget. Checked {RECORDS_CHECKED}.</>} />,
+                <ContactPanel key="p2" />,
+                <ReportPanel key="p3" />,
+                <TicketPanel key="p4" />,
+                <CrmPanel key="p5" />,
+                <BriefPanel key="p6" />,
+                <DeadlinePanel key="p7" />,
+                <PortfolioPanel key="p8" />,
+              ]}
+            />
+            <div className="os-cta-row" style={{ marginTop: 48 }}>
+              <p className="os-body">Take the 4-minute audit and we&apos;ll tell you which of these to fix first.</p>
+              <Btn href={CTA.primary.href}>{CTA.primary.label}</Btn>
+            </div>
+          </div>
+        </section>
+
+        {/* One record, four opportunities. */}
+        <section className="os-section os-section--ruled">
+          <div className="os-wrap">
+            <Head title="One record. Four opportunities.">
+              A senior living operator announces a new community. It is one public record, and four different companies have a reason to call. {BRAND} reads it once and puts it in front of each of them at the right moment.
+            </Head>
+            <OneRecordFour />
+            <p className="os-fine os-reveal" style={{ marginTop: 32, maxWidth: "64ch" }}>
+              Each company&apos;s own accounts and lists stay private. Only public records and referrals a company approves are shared.
+            </p>
+          </div>
+        </section>
+
+        {/* How it works. */}
+        <section className="os-section os-section--soft">
+          <div className="os-wrap">
+            <Head title="How it works." />
+            <ShortSteps />
+            <div style={{ marginTop: 40 }}><TextLink href="/how-it-works">See every step</TextLink></div>
+          </div>
+        </section>
+
+        {/* Systems. */}
+        <section className="os-section os-section--ruled">
+          <div className="os-wrap">
+            <Head title="Works with what you already run.">
+              We connect to your systems. We don&apos;t replace them. If you have no CRM, we set one up inside your system.
+            </Head>
+            <SystemsTable />
+            <p className="os-fine" style={{ marginTop: 20, maxWidth: "70ch" }}>
+              &ldquo;Built during setup&rdquo; means we build that connection for you as part of your setup. It is not a ready-made integration, and these names do not imply a partnership.
+            </p>
+          </div>
+        </section>
+
+        {/* Sample stories. */}
+        <section className="os-section os-section--soft">
+          <div className="os-wrap">
+            <Head title="What a system looks like at work.">
+              These are sample scopes with illustrative numbers. They show what we build and how we would measure it. They are not client results.
+            </Head>
+            <div className="os-stories os-reveal">
+              {HOME_STORIES.map((s) => {
+                const who = storyWho(s);
+                return <StoryCard key={s.id} story={s} who={who.title} />;
+              })}
+            </div>
+            <div style={{ marginTop: 36 }}><TextLink href="/success-stories">Read all five sample stories</TextLink></div>
+          </div>
+        </section>
+
+        {/* Why owners pick Simpl. */}
+        <section className="os-section os-section--ruled">
+          <div className="os-wrap">
+            <Head title={`Why owners pick ${BRAND}.`} />
+            <Statements items={WHY} />
+            <div style={{ marginTop: 36 }}><TextLink href="/why-simpl">More on how we work</TextLink></div>
+          </div>
+        </section>
+
+        {/* FAQ, top five. */}
+        <section className="os-section os-section--soft">
+          <div className="os-wrap os-wrap--narrow">
+            <Head title="Questions owners ask first." />
+            <FaqList items={FAQ_TOP} />
+            <div style={{ marginTop: 36 }}><TextLink href="/faq">All twelve answers</TextLink></div>
+          </div>
+        </section>
+
+        <FloatingCTA />
       </main>
       <Footer />
     </div>

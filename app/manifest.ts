@@ -8,10 +8,10 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Simpl — Your Digital Presence, Handled",
+    name: "Simpl, Business Automation and Intelligence",
     short_name: "Simpl",
     description:
-      "Fix your business's online presence. Your Simpl Score, findings, and one-tap fixes, in one app.",
+      "One private system for B2B service companies: the accounts with a reason to buy now, and the reports, calls and follow-ups handled.",
     start_url: "/",
     scope: "/",
     display: "standalone",
