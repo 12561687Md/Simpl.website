@@ -57,6 +57,7 @@ module.exports = {
     "/start",
     "/results",
     "/scan",
+    "/archive/*",
     "/audit",
     "/about",
     "/blog",

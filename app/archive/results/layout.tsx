@@ -33,7 +33,8 @@ export const metadata: Metadata = {
     "Your website's Simpl Score: what is working, what is costing you customers, and what to fix first.",
   robots: {
     index: false,
-    follow: true, // the links out of it are still worth crawling
+    // ARCHIVED 2026-12-01 with the old scanner (docs/ARCHIVED_SCANNER.md).
+    follow: false,
   },
 };
 

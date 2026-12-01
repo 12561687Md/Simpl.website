@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { OG_IMAGE } from "../lib/og";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import ScanTool from "../components/ScanTool";
-import ScrollReveal, { StaggerReveal, StaggerItem } from "../components/ScrollReveal";
+import { OG_IMAGE } from "../../lib/og";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import ScanTool from "../../components/ScanTool";
+import ScrollReveal, { StaggerReveal, StaggerItem } from "../../components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Free Website Scan | Simpl",
@@ -12,15 +12,15 @@ export const metadata: Metadata = {
     images: OG_IMAGE,
     title: "Free Website Scan | Simpl",
     description: "Type your domain, get your Simpl Score in 30 seconds. No signup, no email required.",
-    url: "https://www.simpl.pro/scan",
+    url: "https://www.simpl.pro/archive/scan",
     siteName: "Simpl",
     type: "website",
   },
-  alternates: { canonical: "https://www.simpl.pro/scan" },
-  // 2026-11-30: the scanner is the parked local-business door. It stays
-  // reachable, off the navigation and out of the index, until Matt decides
-  // whether it redirects (website brief, open question 5).
-  robots: { index: false, follow: true },
+  alternates: { canonical: "https://www.simpl.pro/archive/scan" },
+  // ARCHIVED 2026-12-01 (docs/ARCHIVED_SCANNER.md). The old local-business
+  // scanner, kept working at /archive/scan, linked from nowhere and out of the
+  // index. /scan now opens the new market report at /report.
+  robots: { index: false, follow: false },
 };
 
 const SURFACES = [
@@ -48,7 +48,7 @@ export default function ScanPage() {
           "@type": "WebApplication",
           "name": "Simpl Free Website Scanner",
           "description": "Free tool that scans your website, Google Business Profile, SEO, and digital presence. Get a Simpl Score from 0 to 100 in 30 seconds.",
-          "url": "https://www.simpl.pro/scan",
+          "url": "https://www.simpl.pro/archive/scan",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Any",
           "offers": {
@@ -67,7 +67,7 @@ export default function ScanPage() {
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.simpl.pro" },
-            { "@type": "ListItem", "position": 2, "name": "Free Scan", "item": "https://www.simpl.pro/scan" }
+            { "@type": "ListItem", "position": 2, "name": "Free Scan (archived)", "item": "https://www.simpl.pro/archive/scan" }
           ]
         }) }} />
         <section style={{ maxWidth: 1120, margin: "0 auto", padding: "140px 32px 96px" }}>
