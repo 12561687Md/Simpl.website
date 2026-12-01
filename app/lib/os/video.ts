@@ -3,18 +3,19 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v2.2, 2026-12-01): public/video/brand.mp4, 40 s, 1920x1080,
- * H.264, no audio track, faststart, about 7.3 MB. Silent on purpose; it reads
- * with the sound off. Real footage from Pexels (free license, credits in
- * public/video/CREDITS.txt), graded to the brand, with every number from
- * records.ts (checked November 30, 2026). Frame 0 is the poster
- * (brand-poster.jpg); the last frame is the Simpl end card, so the loop wraps.
- * Source project: Desktop/status-video/launch-film/project-v2 (HyperFrames).
+ * THE FILM IS IN (v3, 2026-12-01): a 65 s launch film, silent on purpose (it
+ * reads with the sound off; a voiceover script exists for a later cut).
+ *   brand.mp4            1920x1080, H.264, no audio, faststart, about 10.6 MB.
+ *   brand-poster.jpg     its first frame (the $18,587,410 hook).
+ *   brand-vertical.mp4   the 9:16 cut, 1080x1920, about 8.2 MB, for phones.
+ *   brand-poster-vertical.jpg
+ * Act 1 is real Pexels footage (credits in public/video/CREDITS.txt) with the
+ * verified numbers from records.ts; Act 2 shows Simpl's own product screens.
+ * Frame 0 is the poster; the last frame is the end card, so the loop wraps.
+ * Source projects: Desktop/status-video/launch-film/project-v3h and -v3v.
  *
- * Not made yet, so set to null: a 9:16 phone cut and a full cut with sound.
- * To add one later, put the file in public/video/ and fill in its field:
- *   brand-vertical.mp4 + brand-poster-vertical.jpg   1080x1920, for phones.
- *   brand-full.mp4 + brand-full.en.vtt               the full cut with sound.
+ * Not made yet, so set to null: a full cut with sound (brand-full.mp4 and its
+ * captions file). Fill in `full` and `captions` when it exists.
  *
  * The VideoObject structured data is only written once `ready` is true, so
  * search engines are never told about a video that does not exist.
@@ -24,18 +25,18 @@ export const BRAND_VIDEO = {
 
   loop: "/video/brand.mp4",
   poster: "/video/brand-poster.jpg",
-  loopVertical: null as string | null,
-  posterVertical: null as string | null,
+  loopVertical: "/video/brand-vertical.mp4" as string | null,
+  posterVertical: "/video/brand-poster-vertical.jpg" as string | null,
   full: null as string | null,
   captions: null as string | null,
 
-  title: `${BRAND}: who to call, why now, and the record behind it`,
+  title: `${BRAND}: know who's buying first`,
   description:
-    "A 40-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects, the state's inspections show 624 Montgomery County elevators that failed and have not passed since, and Simpl turns records like these into who to call, why now, and the record behind it.",
+    "A 65-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and the state's inspections show 624 Montgomery County elevators that failed and have not passed since; then the Simpl system that turns records like these into who to call, why now, and the record behind it.",
   /** ISO date the film was published, for example "2026-12-08". */
   uploadDate: "2026-12-01",
   /** Seconds. The loop, then the full cut. */
-  loopSeconds: 40,
+  loopSeconds: 65,
   fullSeconds: 0,
 };
 

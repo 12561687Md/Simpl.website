@@ -1,35 +1,18 @@
-Simpl homepage launch film v2.2: footage sources
-All clips from Pexels (pexels.com). License as stated on each clip's own page: "Free" (Pexels License, https://www.pexels.com/license/ : free to use, commercial use allowed, attribution not required; do not sell unaltered copies or redistribute on stock platforms; no implied endorsement). Licenses checked on each page on 2026-12-01. Downloaded at 1920x1080 through the Pexels API. Every clip was trimmed, re-graded (dark, cool, baby blue #89CFF0 highlights) and overlaid, so none is used as an unaltered copy.
-Pixabay: not used.
+Simpl launch film v3: sources
+Footage: Pexels only (pexels.com). License as stated on each clip's own page: "Free" (Pexels License, https://www.pexels.com/license/ : commercial use allowed, attribution not required; do not sell unaltered copies or redistribute on stock platforms; no implied endorsement). Checked 2026-12-01. Every clip is trimmed, graded to the brand and overlaid. No paid or AI-generated footage; 0 Higgsfield credits.
 
-Shot 1 (film 0.0-5.6 s), stone colonnade, camera tracking past the columns (v2.1)
-  https://www.pexels.com/video/columns-in-a-building-6534416/
-  Creator: K. Site: Pexels. License: Free. Source time used: 1.0-6.9 s. The page names no location; nothing in the frame is a recognizable landmark.
-  (v2 used https://www.pexels.com/video/nighttime-aerial-view-of-capitol-building-35120907/ by Vitaliy Haiduk here; removed in v2.1 because the dome resembles another state's capitol.)
+Act 1 (0 to 32 s)
+  0.0-5.0   stone colonnade          https://www.pexels.com/video/columns-in-a-building-6534416/                                   K                 src 1.0-6.9 s
+  5.0-11.0  mid-rise towers at night https://www.pexels.com/video/a-city-at-night-with-buildings-and-lights-17499154/            KADO FUETA        src 1.0-7.3 s
+  11.0-13.0 elevator shaft           https://www.pexels.com/video/modern-elevator-shaft-with-purple-neon-lighting-35274695/        Magda Ehlers      src 7.6-9.6 s (also 30.0-31.0, src 10.0-11.0)
+  13.0-15.0 lift shaft looking up    https://www.pexels.com/video/futuristic-tunnel-skyward-view-with-symmetry-32988229/           David Pickup      src 1.0-3.0 s (also 31.0-32.0, src 3.2-4.2)
+  15.0-19.0 floor indicator          https://www.pexels.com/video/an-elevator-going-up-4354919/                                    Ahmet Akpolat     src 0.2-4.2 s
+  19.0-29.0 towers, windows recolored https://www.pexels.com/video/the-city-skyline-at-night-with-lights-on-27635322/            Argenis Matos     src 3.0-13.0 s
+  29.0-30.0 elevator doors opening   https://www.pexels.com/video/elevator-doors-opening-to-underground-garage-34779661/           Stefan            src 2.6-3.6 s
+Act 2 (32 to 65 s)
+  34.8-40.0 looking up between towers https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/      Magda Ehlers      src 2.0-7.2 s
+  59.6-65.0 same clip, later section  (same page)                                                                                  Magda Ehlers      src 9.0-14.4 s
 
-Shot 2 (film 5.5-10.1 s), mid-rise towers at night as atmosphere behind the four page-24 budget lines set as a list
-  https://www.pexels.com/video/a-city-at-night-with-buildings-and-lights-17499154/
-  Creator: KADO FUETA. Site: Pexels. License: Free. Source time used: 2.0-6.9 s.
+Product screens (40 to 59.6 s): Simpl's own product (an elevator-trade portal, Simpl HQ, and the Noovis portal map), captured from local test copies. Client branding, people's names, phone numbers and emails are cropped or painted out. Building names, addresses and inspection facts come from Maryland public records.
 
-Shot 3 (film 10.0-14.6 s), inside an elevator shaft, looking up
-  https://www.pexels.com/video/modern-elevator-shaft-with-purple-neon-lighting-35274695/
-  Creator: Magda Ehlers. Site: Pexels. License: Free. Source time used: 7.0-11.9 s (cropped to the lower left, recolored from purple to blue, lifted in v2.1).
-
-Shot 4 (film 14.5-18.6 s), elevator floor indicator counting up
-  https://www.pexels.com/video/an-elevator-going-up-4354919/
-  Creator: Ahmet Akpolat. Site: Pexels. License: Free. Source time used: 0.0-4.4 s.
-
-Shot 5 (film 18.5-21.7 s), inside an elevator cab, doors opening (v2.2)
-  https://www.pexels.com/video/elevator-doors-opening-to-underground-garage-34779661/
-  Creator: Stefan. Site: Pexels. License: Free. Source time used: 1.2-4.7 s. The page names no location; no people in frame.
-  (v2 and v2.1 used https://www.pexels.com/video/technician-performing-electrical-component-repair-29731535/ by Dan Butler here; removed in v2.2.)
-
-Shot 6 (film 21.6-32.0 s), towers at night; lit windows recolored to show 5,056 / 624 / 353 / 127
-  https://www.pexels.com/video/the-city-skyline-at-night-with-lights-on-27635322/
-  Creator: Argenis Matos. Site: Pexels. License: Free. Source time used: 3.0-13.6 s (before the river skyline section).
-
-Shot 7 (film 31.9-40.0 s), looking up between towers, clouds moving (H1 and end card)
-  https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/
-  Creator: Magda Ehlers. Site: Pexels. License: Free. Source time used: 2.0-11.4 s.
-
-Numbers on screen: all from Simpl.website app/lib/os/records.ts (checked November 30, 2026). The footage illustrates them; none of the buildings shown are the buildings named.
+Numbers in the type: all from Simpl.website app/lib/os/records.ts (checked November 30, 2026).
