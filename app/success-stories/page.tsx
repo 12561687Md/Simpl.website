@@ -65,17 +65,18 @@ export default function SuccessStoryPage() {
         />
 
         <article>
-          <section className="x-phero">
+          <section className="x-phero x-panel">
             <div className="os-wrap x-phero-grid">
               <div className="x-phero-copy">
                 <Crumbs items={crumbs} />
-                <h1 className="os-h1" style={{ fontSize: "clamp(32px, 4.2vw, 54px)" }}>{HEADLINE}.</h1>
+                <span className="x-pill">Success story</span>
+                <h1 className="os-h1">{HEADLINE}.</h1>
                 <p className="x-lede">
                   Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that reads public records every hour and shows their team which buildings to call, why, and when.
                 </p>
                 <p className="os-fine">Published December 1, 2026. Written by the {BRAND} team.</p>
               </div>
-              <Photo k="tradeLowVoltage" className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
+              <Photo k="tradeLowVoltage" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
             </div>
           </section>
 

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CircleAlert } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FloatingCTA from "./components/FloatingCTA";
 import BrandVideo from "./components/os/BrandVideo";
 import HeadlineRotator from "./components/os/HeadlineRotator";
+import Marquee from "./components/os/Marquee";
 import { FaqList } from "./components/os/Sections";
-import { JsonLd, TextLink } from "./components/os/ui";
-import { BgPhoto, Photo, ReportCtas } from "./components/os/x";
-import { BRAND, CATEGORY_LINE, ONE_LINE, OFFERS, SITE_URL, webPageLd } from "./lib/os/site";
+import { Btn, JsonLd, TextLink } from "./components/os/ui";
+import { BgPhoto, Boxes, Photo, ReportCtas, THead } from "./components/os/x";
+import { BRAND, CATEGORY_LINE, CTA, ONE_LINE, OFFERS, POSITIONING, SITE_URL, webPageLd } from "./lib/os/site";
 import { INSPECTION_FACTS, MD_BUDGET_TOTAL, PUBLIC_RECORDS, RECORDS_CHECKED, REASON_LABEL, usd } from "./lib/os/records";
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
 import { STORY, STORY_FACTS } from "./lib/os/casestudy";
@@ -35,11 +36,34 @@ const FAILED = INSPECTION_FACTS.montgomery[1];
 const FORT = rec("fort-detrick");
 const RECORD_ROWS = ["miller-senate", "montgomery-cip", "fort-detrick", "greenbelt"].map(rec);
 
+/** The public sources we read, named as sources (not partners): the template's logo strip, made honest. */
+const SOURCES = ["Maryland Dept. of Labor", "Maryland capital budget", "County capital plans", "USAspending.gov", "CMS facility data", "HUD multifamily", "County permit offices"];
+
 const PAINS = [
   { t: "Your reps call from memory and old lists.", p: "So the first ten seconds of every call are spent guessing why the building should care." },
   { t: "You hear about the failing building after someone else has the contract.", p: "The inspection was public for months. Nobody on your team was reading it." },
   { t: "The report from today's job gets written at nine tonight.", p: "Photos, scans and notes turn into paperwork that eats the evening your best tech should have off." },
   { t: "The after-hours call goes to a voicemail nobody checks until Monday.", p: "And the customer decides what kind of company you are before you ever call back." },
+];
+
+const RULES = [
+  { title: "It names one place", text: "A building or a project, not a region or a market segment." },
+  { title: "It has a date", text: "Your rep can say when it happened: failed in July, funded this fiscal year." },
+  { title: "It opens its record", text: "The public source is linked on the line. No source, no line." },
+  { title: "It is still true", text: "Records are re-read on a schedule, and a reason that expires comes off." },
+];
+
+const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; go: string }[] = [
+  { k: "growthRepCall", offer: OFFERS.growth, title: "Know who to call this morning, and why", text: "A private call list for your sales team: buildings with a dated reason to buy, the record behind each reason, and who to ask for.", go: "Learn more" },
+  { k: "opsFieldTech", offer: OFFERS.operations, title: "Get your evenings and your Mondays back", text: "Field reports, after-hours calls, the morning brief and renewal dates, taken off your people one workflow at a time.", go: "Learn more" },
+  { k: "entMarbleLobby", offer: OFFERS.enterprise, title: "Both, under your own brand, for every branch", text: "One private portal in your colors, a view for the owner and each office, and more of your systems connected.", go: "Learn more" },
+];
+
+const STEPS = [
+  { title: "The audit", text: "Six questions online, then one call. We find where the deals and the hours are, and you get a one-page build plan." },
+  { title: "The build", text: "We read your state's records for your trade and connect the tools you already use. Your team does not switch software." },
+  { title: "Launch", text: "Your people sign in with an emailed code and take a short guided tour of what is there." },
+  { title: "Every week", text: "Something gets better, and you get plain notes on what changed. Once a month we decide together what comes next." },
 ];
 
 const TRADES: { k: ImgKey; name: string; watch: string }[] = [
@@ -50,12 +74,7 @@ const TRADES: { k: ImgKey; name: string; watch: string }[] = [
   { k: "tradeSeniorLiving", name: "Suppliers to senior living", watch: "Federal facility data, new communities and new owners." },
 ];
 
-const STEPS = [
-  { name: "The audit", text: "Six questions online, then one call. We find where the deals and the hours are, and you get a one-page build plan." },
-  { name: "The build", text: "We read your state's records for your trade and connect the tools you already use. Your team does not switch software." },
-  { name: "Launch", text: "Your people sign in with an emailed code and take a short guided tour of what is there." },
-  { name: "Every week", text: "Something gets better, and you get plain notes on what changed. Once a month we decide together what comes next." },
-];
+const MARQUEE = ["Failed inspections", "Funded capital projects", "Federal contract awards", "Permits and filed plans", "Property sales", "Contracts ending", "Phone lines on retirement notice", "New senior living communities"];
 
 export default function HomePage() {
   const videoLd = brandVideoLd();
@@ -64,20 +83,14 @@ export default function HomePage() {
     <div className="os">
       <Header />
       <main className="os-main" style={{ paddingTop: 0 }}>
-        <JsonLd
-          data={[
-            webPageLd("/", TITLE, DESCRIPTION),
-            faqLd(FAQ_TOP, "/"),
-            // Written only once the film exists (app/lib/os/video.ts).
-            ...(videoLd ? [videoLd] : []),
-          ]}
-        />
+        <JsonLd data={[webPageLd("/", TITLE, DESCRIPTION), faqLd(FAQ_TOP, "/"), ...(videoLd ? [videoLd] : [])]} />
 
-        {/* 1. Hero: full-bleed photograph, copy bottom-left (the trades template
-            hero anatomy), one H1, one subhead under 25 words, one button. */}
+        {/* 1. Hero: full-bleed photo under a heavy scrim, a label, the H1, one
+            line, the accent button and its outlined twin (both references). */}
         <section className="x-hero">
           <div className="x-hero-media"><BgPhoto k="heroFacade" priority /></div>
-          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + clamp(64px, 12vh, 140px))" }}>
+          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + clamp(56px, 11vh, 128px))" }}>
+            <span className="x-pill os-enter">{POSITIONING}</span>
             <HeadlineRotator className="os-hero-h1" />
             <p className="x-lede os-enter" style={{ "--i": 1 } as React.CSSProperties}>{ONE_LINE}</p>
             <div className="os-enter" style={{ "--i": 2 } as React.CSSProperties}>
@@ -86,8 +99,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. Proof, straight under the hero: three public numbers, each one
-            opens its record, and the one client we can name. */}
+        {/* 2. Proof band: three numbers split by rules (Shop Positioner), then a
+            strip of the public sources we read (Haydn's logo strip, made honest:
+            these are sources, not partners). */}
         <section className="x-proof" aria-label="Public records behind this page">
           <div className="os-wrap">
             <div className="x-proof-grid">
@@ -107,155 +121,80 @@ export default function HomePage() {
                 <span className="x-proof-src">The federal award <ArrowUpRight size={13} aria-hidden="true" style={{ verticalAlign: "-1px" }} /></span>
               </a>
             </div>
-            <p className="x-trust">
-              <span>Running today for <strong>{STORY.client}</strong>, a Mid-Atlantic network integrator and a client since {STORY.signedLabel}.</span>
-              <Link href="/success-stories">Read the Noovis story</Link>
-              <span style={{ marginLeft: "auto" }}>Records checked {RECORDS_CHECKED}.</span>
-            </p>
+            <div className="x-sources" aria-label="Public sources Simpl reads">
+              {SOURCES.map((s) => <span key={s}>{s}</span>)}
+              <em>Public sources we read. Not partners or clients. Records checked {RECORDS_CHECKED}.</em>
+            </div>
           </div>
         </section>
 
-        {/* 3. The film, near the top. */}
-        <section className="x-sec x-tone-graphite" aria-labelledby="film-h">
-          <div className="os-wrap x-film">
-            <div className="x-film-copy os-reveal">
-              <h2 id="film-h" className="os-h2">See how {BRAND} finds the work and takes the busywork.</h2>
-              <p className="x-lede">One system, built and run for your company. The short film shows the whole idea; the story beside it shows it running for a real client.</p>
-              <TextLink href="/success-stories">How it runs for Noovis</TextLink>
+        {/* 3. About split: photo in an offset accent frame, then the two-tone
+            heading and the pains in two columns (Haydn split + Shop pains). */}
+        <section className="x-sec x-tone-graphite" aria-labelledby="problem-h">
+          <div className="os-wrap">
+            <div className="x-row">
+              <Photo k="recordsFileCabinet" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+              <div className="x-row-copy os-reveal">
+                <span className="x-pill">Why buildings go to someone else</span>
+                <h2 id="problem-h" className="os-h2">Your next contract is already on the <span className="x-hl">public record</span>.</h2>
+                <p>
+                  <strong style={{ color: "var(--fg)" }}>{FAILED.value} elevators</strong> in a single Maryland county failed their newest state inspection and have not passed since. Every one of them is in a public file. <a href={INSPECTION_FACTS.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>See the source</a>. Is anyone on your team reading it?
+                </p>
+                <div className="x-hero-ctas">
+                  <Btn href={CTA.primary.href}>{CTA.primary.label}</Btn>
+                  <Btn href="/growth" variant="ghost" arrow={false}>How Growth reads it</Btn>
+                </div>
+              </div>
             </div>
+            <ul className="x-pains x-pains--two os-reveal" style={{ marginTop: "clamp(40px, 5vw, 64px)" }}>
+              {PAINS.map((x) => (
+                <li key={x.t}>
+                  <Plus size={20} strokeWidth={2} aria-hidden="true" />
+                  <div><strong>{x.t}</strong><p>{x.p}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 4. The film: centered heading over a framed video (Haydn). */}
+        <section className="x-sec x-tone-ink" aria-labelledby="film-h">
+          <div className="os-wrap t-film">
+            <THead id="film-h" center ghost="The film" title={<>See how {BRAND} finds the work and <span className="x-hl">takes the busywork</span>.</>} lede="One system, built and run for your company, in a short film. Then read how it runs for a real client." />
             <BrandVideo />
           </div>
         </section>
 
-        {/* 4. The problem, in the owner's words, beside one number. */}
-        <section className="x-sec x-tone-ink" aria-labelledby="problem-h">
-          <div className="os-wrap x-problem">
-            <div className="os-reveal">
-              <p className="x-bignum" aria-hidden="true">{FAILED.value}</p>
-              <p className="x-bignum-cap">
-                elevators in a single Maryland county failed their newest state inspection and have not passed since. Every one of them is in a public file. <a href={INSPECTION_FACTS.url} target="_blank" rel="noopener noreferrer">See the source</a>.
-              </p>
-              <Photo k="recordsFileCabinet" className="x-problem-photo" sizes="(max-width: 900px) 100vw, 45vw" />
-            </div>
-            <div className="os-reveal">
-              <h2 id="problem-h" className="os-h2" style={{ marginBottom: 28 }}>Your next contract is already on the public record. Is anyone on your team reading it?</h2>
-              <ul className="x-pains">
-                {PAINS.map((x) => (
-                  <li key={x.t}>
-                    <CircleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
-                    <div><strong>{x.t}</strong><p>{x.p}</p></div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. The offers: two big photo cards and a wide Enterprise band. */}
-        <section className="x-sec x-tone-navy" aria-labelledby="offers-h">
-          <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="offers-h" className="os-h2">More work in, less busywork out. Start with either one.</h2>
-              <p className="x-lede">Two offers for B2B service companies. Most start with the one that hurts most, then add the other.</p>
-            </div>
-            <div className="x-offers">
-              <Link href={OFFERS.growth.href} className="x-offer os-reveal">
-                <BgPhoto k="growthRepCall" sizes="(max-width: 860px) 100vw, 50vw" />
-                <div className="x-offer-body">
-                  <span className="x-offer-name">{OFFERS.growth.name}</span>
-                  <h3>Know who to call this morning, and why.</h3>
-                  <p>A private call list for your sales team: buildings with a dated reason to buy, the record behind each reason, and who to ask for.</p>
-                  <ul className="x-offer-list">
-                    <li>Ranked by how ready each account is</li>
-                    <li>A person named only when two sources agree</li>
-                    <li>Notes and next steps land in your CRM</li>
-                  </ul>
-                  <span className="x-offer-go">See Simpl Growth <span aria-hidden="true"><ArrowRight size={18} /></span></span>
-                </div>
-              </Link>
-              <Link href={OFFERS.operations.href} className="x-offer os-reveal">
-                <BgPhoto k="opsFieldTech" sizes="(max-width: 860px) 100vw, 50vw" />
-                <div className="x-offer-body">
-                  <span className="x-offer-name">{OFFERS.operations.name}</span>
-                  <h3>Get your evenings and your Mondays back.</h3>
-                  <p>The repeat work your people do by hand, taken off them one workflow at a time, inside the tools you already use.</p>
-                  <ul className="x-offer-list">
-                    <li>Field reports drafted for a person to approve</li>
-                    <li>After-hours calls turned into numbered tickets</li>
-                    <li>One morning email with what needs you</li>
-                  </ul>
-                  <span className="x-offer-go">See Simpl Operations <span aria-hidden="true"><ArrowRight size={18} /></span></span>
-                </div>
-              </Link>
-            </div>
-            <Link href={OFFERS.enterprise.href} className="x-band os-reveal">
-              <div className="x-band-copy">
-                <span className="x-offer-name">{OFFERS.enterprise.name}</span>
-                <h3>Both, under your own brand, for every branch.</h3>
-                <p>One private portal in your colors for the owner and every office, with more of your systems connected.</p>
-                <span className="os-textlink" style={{ textDecoration: "none" }}>See Simpl Enterprise <ArrowRight size={16} aria-hidden="true" /></span>
-              </div>
-              <div className="x-band-photo"><BgPhoto k="entMarbleLobby" sizes="(max-width: 860px) 100vw, 45vw" /></div>
-            </Link>
-          </div>
-        </section>
-
-        {/* 6. The trades, as a row of portraits (a rail on smaller screens). */}
-        <section className="x-sec x-tone-ink" aria-labelledby="trades-h">
-          <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="trades-h" className="os-h2">Built for the companies that sell to commercial buildings.</h2>
-              <p className="x-lede">Every trade buys on a different signal. We read the records that matter for yours, in your state, and nothing else.</p>
-            </div>
-            <ul className="x-rail os-reveal" aria-label="Trades Simpl builds for">
-              {TRADES.map((t) => (
-                <li key={t.name} className="x-trade">
-                  <BgPhoto k={t.k} sizes="(max-width: 560px) 78vw, (max-width: 1100px) 42vw, 20vw" />
-                  <div className="x-trade-body">
-                    <h3>{t.name}</h3>
-                    <p>{t.watch}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div style={{ marginTop: 28 }}><TextLink href="/growth#records">The records we read, trade by trade</TextLink></div>
-          </div>
-        </section>
-
-        {/* 7. The one real client story. */}
+        {/* 5. Results: the one real client, with verified system counts in
+            place of the template's revenue cards (we have no revenue results). */}
         <section className="x-sec x-tone-steel" aria-labelledby="case-h">
           <div className="os-wrap x-case">
-            <Photo k="tradeLowVoltage" className="x-case-photo" sizes="(max-width: 900px) 100vw, 50vw" caption="Network and low-voltage work: the trade Noovis sells." />
+            <Photo k="tradeLowVoltage" offset className="x-case-photo" sizes="(max-width: 900px) 100vw, 50vw" caption="Network and low-voltage work: the trade Noovis sells." />
             <div className="x-case-copy os-reveal">
-              <p className="x-kicker">Success story</p>
-              <h2 id="case-h" className="os-h2">How Noovis, a Maryland network integrator, works a six-state market with {BRAND}.</h2>
-              <p className="x-lede">A private portal under their own brand that reads public records every hour and tells their team which buildings to call, why, and when.</p>
+              <span className="x-pill">Success story</span>
+              <h2 id="case-h" className="os-h2">How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with {BRAND}.</h2>
+              <p className="x-lede">A private portal under their own brand that reads public records every hour and tells their team which buildings to call, why, and when. A client since {STORY.signedLabel}.</p>
               <div className="x-case-facts">
-                {STORY_FACTS.slice(0, 4).map((f) => (
-                  <div key={f.label}><strong>{f.value}</strong><span>{f.label}</span></div>
-                ))}
+                {STORY_FACTS.map((f) => <div key={f.label}><strong>{f.value}</strong><span>{f.label}</span></div>)}
               </div>
-              <TextLink href="/success-stories">Read the full Noovis story</TextLink>
+              <Btn href="/success-stories" variant="ghost" arrow={false}>Read the Noovis story</Btn>
             </div>
           </div>
         </section>
 
-        {/* 8. The method, named and defined, with real records under it. */}
+        {/* 6. The method, as numbered boxes (both references), with the real
+            records that pass it underneath. */}
         <section className="x-sec x-tone-graphite" aria-labelledby="check-h">
-          <div className="os-wrap x-check">
-            <div className="os-reveal">
-              <h2 id="check-h" className="os-h2" style={{ marginBottom: 16 }}>The {BRAND} Record Check: four rules every reason to call has to pass.</h2>
-              <p className="x-lede" style={{ marginBottom: 32 }}>A reason your rep can say out loud and defend. If a line fails any rule, it does not reach your team.</p>
-              <ol className="x-rules">
-                <li><div><strong>It names one place.</strong><p>A building or a project, not a region or a market segment.</p></div></li>
-                <li><div><strong>It has a date.</strong><p>Your rep can say when it happened: failed in July, funded this fiscal year.</p></div></li>
-                <li><div><strong>It opens its record.</strong><p>The public source is linked on the line. No source, no line.</p></div></li>
-                <li><div><strong>It is still true.</strong><p>Records are re-read on a schedule, and a reason that expires comes off.</p></div></li>
-              </ol>
-            </div>
-            <div className="os-reveal">
-              <h3 className="os-h3" style={{ marginBottom: 18 }}>Four real Maryland records that pass</h3>
-              <ul className="x-records">
+          <div className="os-wrap">
+            <THead id="check-h" ghost="Method" title={<>The {BRAND} Record Check: <span className="x-hl">four rules</span> every reason to call has to pass.</>} lede="A reason your rep can say out loud and defend. If a line fails any rule, it does not reach your team." />
+            <Boxes items={RULES} />
+            <div className="x-check" style={{ marginTop: "clamp(40px, 5vw, 64px)" }}>
+              <div className="os-reveal" style={{ display: "grid", gap: 14, alignContent: "start" }}>
+                <h3 className="os-h3">Four real Maryland records that pass.</h3>
+                <p className="os-fine">Opened and checked {RECORDS_CHECKED}. A signed contract is not an open bid; it shows what this work is worth and who buys it.</p>
+                <TextLink href="/resources/public-records-that-show-a-building-is-about-to-buy">The five records worth reading</TextLink>
+              </div>
+              <ul className="x-records os-reveal">
                 {RECORD_ROWS.map((r) => (
                   <li key={r.id}>
                     <b>{r.place}</b>
@@ -265,38 +204,63 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <p className="os-fine" style={{ marginTop: 16 }}>Opened and checked {RECORDS_CHECKED}. A signed contract is not an open bid; it shows what this work is worth and who buys it.</p>
             </div>
           </div>
         </section>
 
-        {/* 9. How it works, beside a photograph of the audit conversation. */}
+        {/* 7. Services: three cards with photo, title, line and button (both). */}
+        <section className="x-sec x-tone-navy" aria-labelledby="offers-h">
+          <div className="os-wrap">
+            <THead id="offers-h" center title={<>More work in, <span className="x-hl">less busywork</span> out.</>} lede="Three ways to work with us. Most companies start with the one that hurts most, then add the other." />
+            <div className="t-services os-reveal">
+              {SERVICES.map((s) => (
+                <Link key={s.offer.href} href={s.offer.href} className="t-service" aria-label={`${s.offer.name}: ${s.title}`}>
+                  <div className="t-service-photo"><BgPhoto k={s.k} sizes="(max-width: 900px) 100vw, 33vw" /></div>
+                  <div className="t-service-body">
+                    <span className="x-offer-name">{s.offer.name}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                    <span className="t-go">{s.go} <ArrowRight size={14} aria-hidden="true" /></span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Process: four numbered boxes, the first filled (Haydn). */}
         <section className="x-sec x-tone-ink" aria-labelledby="how-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="how-h" className="os-h2">How a {BRAND} system goes from first call to working.</h2>
-            </div>
-            <div className="x-steps-wrap">
-              <Photo k="auditConversation" className="x-steps-photo" sizes="(max-width: 900px) 100vw, 45vw" />
-              <ol className="x-steps os-reveal">
-                {STEPS.map((s, i) => (
-                  <li key={s.name}>
-                    <span className="x-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    <div><h3>{s.name}</h3><p>{s.text}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <THead id="how-h" ghost="Process" title={<>From first call to <span className="x-hl">a working system</span>.</>} />
+            <Boxes items={STEPS} />
             <div style={{ marginTop: 32 }}><TextLink href="/how-it-works">Every step, in detail</TextLink></div>
           </div>
         </section>
 
-        {/* 10. The honesty block (SOP section 9): it has to cost us something. */}
+        {/* 9. Who we work with (Shop Positioner), as a row of trade portraits. */}
+        <section className="x-sec x-tone-graphite" aria-labelledby="trades-h">
+          <div className="os-wrap">
+            <THead id="trades-h" title={<>Built for companies that sell to <span className="x-hl">commercial buildings</span>.</>} lede="Every trade buys on a different signal. We read the records that matter for yours, in your state, and nothing else." />
+            <ul className="x-rail os-reveal" aria-label="Trades Simpl builds for">
+              {TRADES.map((t) => (
+                <li key={t.name} className="x-trade">
+                  <BgPhoto k={t.k} sizes="(max-width: 560px) 78vw, (max-width: 1100px) 42vw, 20vw" />
+                  <div className="x-trade-body"><h3>{t.name}</h3><p>{t.watch}</p></div>
+                </li>
+              ))}
+            </ul>
+            <div style={{ marginTop: 28 }}><TextLink href="/growth#records">The records we read, trade by trade</TextLink></div>
+          </div>
+        </section>
+
+        {/* 10. The one marquee strip (Haydn). */}
+        <div style={{ overflow: "hidden", padding: "12px 0" }}><Marquee items={MARQUEE} /></div>
+
+        {/* 11. In place of reviews (we have none and fake none): the honesty
+            block, which costs us something to say. */}
         <section className="x-sec x-tone-navy" aria-labelledby="honest-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="honest-h" className="os-h2">What happens fast, what takes time, and the promise we will not make.</h2>
-            </div>
+            <THead id="honest-h" title={<>What happens fast, what takes time, and <span className="x-hl">the promise we will not make</span>.</>} />
             <div className="x-honest os-reveal">
               <div><h3>Fast, in the first weeks</h3><p>Your team calls with a dated reason and a linked record, and the first workflow comes off someone&apos;s plate.</p></div>
               <div><h3>Takes months</h3><p>Signed contracts. Building-service deals take months to close. A reason to call gets you in sooner; it does not skip the bid.</p></div>
@@ -305,14 +269,16 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 11. Five questions, the same five the FAQPage schema lists. */}
+        {/* 12. FAQ, split: heading and button left, boxed answers right (Haydn). */}
         <section className="x-sec x-tone-ink" aria-labelledby="faq-h">
-          <div className="os-wrap os-wrap--narrow">
-            <div className="x-head os-reveal">
-              <h2 id="faq-h" className="os-h2">Questions owners ask before the first call.</h2>
+          <div className="os-wrap x-faq-split">
+            <div className="os-reveal">
+              <span className="x-pill">Common questions</span>
+              <h2 id="faq-h" className="os-h2">Questions owners ask <span className="x-hl">before the first call</span>.</h2>
+              <p className="x-lede">Straight answers, first sentence first.</p>
+              <TextLink href="/faq">All {FAQS.length} answers, by topic</TextLink>
             </div>
             <FaqList items={FAQ_TOP} />
-            <div style={{ marginTop: 32 }}><TextLink href="/faq">All {FAQS.length} answers, by topic</TextLink></div>
           </div>
         </section>
 

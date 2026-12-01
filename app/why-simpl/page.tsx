@@ -47,7 +47,8 @@ export default function WhySimplPage() {
           <div className="x-hero-media"><BgPhoto k="closeOfficeNight" priority /></div>
           <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
             <Crumbs items={crumbs} />
-            <h1 className="os-h1" style={{ maxWidth: 940 }}>Why {BRAND}: built for building-service companies that have run the same way for twenty years, and want it to run better.</h1>
+            <span className="x-pill">How we work</span>
+            <h1 className="os-h1" style={{ maxWidth: 980 }}>Why {BRAND}: built for building-service companies that have run the same way for twenty years, and <span className="x-hl">want it to run better</span>.</h1>
             <p className="x-lede">{POSITIONING}. Nobody tells you a building in your territory just failed its inspection. That is why we built {BRAND}.</p>
           </div>
         </section>
@@ -56,7 +57,7 @@ export default function WhySimplPage() {
           <div className="os-wrap x-check">
             <div className="os-reveal" style={{ display: "grid", gap: 20, alignContent: "start" }}>
               <h2 id="why-h" className="os-h2">Six things we hold ourselves to.</h2>
-              <Photo k="auditConversation" className="x-row-photo" sizes="(max-width: 900px) 100vw, 45vw" />
+              <Photo k="auditConversation" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 45vw" />
             </div>
             <ul className="x-steps os-reveal" style={{ alignContent: "start" }}>
               {REASONS.map((r, i) => (
@@ -76,7 +77,7 @@ export default function WhySimplPage() {
               <p>Noovis, a Maryland network integrator, runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
               <TextLink href="/success-stories">Read the Noovis story</TextLink>
             </div>
-            <Photo k="tradeLowVoltage" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+            <Photo k="tradeLowVoltage" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
           </div>
           <div className="os-wrap" style={{ marginTop: 48 }}><ReportCtas /></div>
         </section>

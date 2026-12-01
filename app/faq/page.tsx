@@ -30,22 +30,23 @@ export default function FaqPage() {
         {/* The same list renders the answers and the FAQPage schema. */}
         <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), faqLd(FAQS, PATH), breadcrumb(crumbs)]} />
 
-        <section className="x-phero">
+        <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
-              <h1 className="os-h1">{BRAND} FAQ: straight answers before the first call.</h1>
+              <span className="x-pill">FAQ</span>
+              <h1 className="os-h1">{BRAND} FAQ: <span className="x-hl">straight answers</span> before the first call.</h1>
               <p className="x-lede">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence. Grouped by topic, each with a link to go deeper.</p>
               <nav aria-label="FAQ topics" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
                 {FAQ_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="x-chip">{g.title}</a>)}
               </nav>
             </div>
-            <Photo k="recordsFileCabinet" className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
+            <Photo k="recordsFileCabinet" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 
         <section className="x-sec x-tone-graphite">
-          <div className="os-wrap x-faq-groups">
+          <div className="os-wrap x-faq-groups x-faq-boxed">
             {FAQ_GROUPS.map((g) => (
               <div key={g.id} id={g.id} className="x-faq-group" style={{ scrollMarginTop: 100 }}>
                 <h2>{g.title}</h2>

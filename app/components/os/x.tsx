@@ -19,6 +19,7 @@ export function Photo({
   priority = false,
   grade = true,
   caption,
+  offset = false,
 }: {
   k: ImgKey;
   className?: string;
@@ -26,10 +27,12 @@ export function Photo({
   priority?: boolean;
   grade?: boolean;
   caption?: React.ReactNode;
+  /** An accent block offset behind the photo (the template's split-photo frame). */
+  offset?: boolean;
 }) {
   const img = IMG[k];
   return (
-    <figure className={`x-photo${grade ? " x-photo--grade" : ""} ${className}`}>
+    <figure className={`x-photo${grade ? " x-photo--grade" : ""}${offset ? " x-photo--offset" : ""} ${className}`}>
       <Image
         src={img.src}
         alt={img.alt}
@@ -75,7 +78,8 @@ export function ReportCtas({
     <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
       <div className="x-hero-ctas">
         <Btn href={REPORT.href}>{REPORT.label}</Btn>
-        {secondary ? <TextLink href={secondary.href}>{secondary.label}</TextLink> : null}
+        {/* Both reference sites pair the accent button with an outlined twin. */}
+        {secondary ? <Btn href={secondary.href} variant="ghost" arrow={false}>{secondary.label}</Btn> : null}
       </div>
       {under ? <p className="x-under">{REPORT.under}</p> : null}
     </div>
@@ -132,5 +136,50 @@ export function Next({ links }: { links: { href: string; label: string }[] }) {
         </Link>
       ))}
     </div>
+  );
+}
+
+/**
+ * A section heading in the template's form: an optional small label, the
+ * heading with its key phrase in the accent, an optional outlined ghost word
+ * behind it (decorative, hidden from screen readers), and one line under it.
+ */
+export function THead({
+  id,
+  title,
+  lede,
+  ghost,
+  center = false,
+  as = "h2",
+}: {
+  id?: string;
+  title: React.ReactNode;
+  lede?: React.ReactNode;
+  ghost?: string;
+  center?: boolean;
+  as?: "h1" | "h2";
+}) {
+  const H = as;
+  return (
+    <div className={`x-head os-reveal x-ghosted${center ? " x-head--center" : ""}`} style={ghost ? { paddingTop: "clamp(18px, 3vw, 40px)" } : undefined}>
+      {ghost ? <span className="x-ghost" aria-hidden="true">{ghost}</span> : null}
+      <H id={id} className={as === "h1" ? "os-h1" : "os-h2"}>{title}</H>
+      {lede ? <p className="x-lede">{lede}</p> : null}
+    </div>
+  );
+}
+
+/** Numbered process boxes (both reference sites); the first box is accent-filled. */
+export function Boxes({ items, cols = 4 }: { items: { title: string; text: string }[]; cols?: 3 | 4 | 5 }) {
+  return (
+    <ol className={`t-boxes${cols === 3 ? " t-boxes--3" : cols === 5 ? " t-boxes--5" : ""} os-reveal`}>
+      {items.map((s, i) => (
+        <li key={s.title} className="t-box">
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <span className="t-box-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        </li>
+      ))}
+    </ol>
   );
 }

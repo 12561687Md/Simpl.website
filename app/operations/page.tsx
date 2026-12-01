@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaqList, Pairs } from "../components/os/Sections";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { RelatedArticles } from "../components/os/Related";
 import { CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
@@ -49,11 +49,12 @@ export default function OperationsPage() {
       <main className="os-main">
         <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.operations, ANSWER, "/img/ops-field-tech.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
 
-        <section className="x-phero x-phero--wide">
+        <section className="x-phero x-phero--wide x-panel">
           <div className="os-wrap">
             <div className="x-phero-copy" style={{ maxWidth: 900 }}>
               <Crumbs items={crumbs} />
-              <h1 className="os-h1">Back-office automation for service companies: reports, calls and follow-ups, handled.</h1>
+              <span className="x-pill">The Operations offer</span>
+              <h1 className="os-h1">Back-office automation for service companies: <span className="x-hl">reports, calls and follow-ups, handled</span>.</h1>
               <p className="x-lede">{OFFERS.operations.name} gives your people their evenings back. One workflow at a time, starting with the one that costs you the most hours.</p>
               <ReportCtas secondary={CTA.audit} />
             </div>
@@ -75,13 +76,10 @@ export default function OperationsPage() {
 
         <section className="x-sec x-tone-graphite" aria-labelledby="wf-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="wf-h" className="os-h2">Workflows you can start with, and which ones exist today.</h2>
-              <p className="x-lede">Some are ready to install. Some we build with you during setup. Each one says which.</p>
-            </div>
+            <THead id="wf-h" ghost="Workflows" title={<>Workflows you can start with, and <span className="x-hl">which ones exist today</span>.</>} lede="Some are ready to install. Some we build with you during setup. Each one says which." />
             <div className="x-rows">
               <div className="x-row">
-                <Photo k="buildCrew" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+                <Photo k="buildCrew" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
                 <div className="x-row-copy os-reveal">
                   <span className="x-chip x-chip--live">Ready now</span>
                   <h3>Field reports without the late night.</h3>
@@ -93,7 +91,7 @@ export default function OperationsPage() {
                 </div>
               </div>
               <div className="x-row x-row--flip">
-                <Photo k="opsAfterHours" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+                <Photo k="opsAfterHours" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
                 <div className="x-row-copy os-reveal">
                   <span className="x-chip x-chip--build">Built and tested, in pilot</span>
                   <h3>After hours is when customers decide if you are any good.</h3>
@@ -110,7 +108,7 @@ export default function OperationsPage() {
 
         <section className="x-sec x-tone-navy" aria-labelledby="more-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal"><h2 id="more-h" className="os-h2">Four more pieces of repeat work we take off your team.</h2></div>
+            <THead id="more-h" center title={<>Four more pieces of repeat work <span className="x-hl">we take off your team</span>.</>} />
             <div className="x-mini os-reveal">
               {MORE.map((m) => (
                 <div key={m.title}>
@@ -125,9 +123,7 @@ export default function OperationsPage() {
 
         <section className="x-sec x-tone-ink" aria-labelledby="rules-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="rules-h" className="os-h2">How we choose what to automate first, and what we leave alone.</h2>
-            </div>
+            <THead id="rules-h" ghost="Why us" title={<>How we choose what to automate first, and <span className="x-hl">what we leave alone</span>.</>} />
             <Pairs items={RULES} />
             <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: "14px 28px" }}>
               <TextLink href={CTA.audit.href}>{CTA.audit.label}</TextLink>
@@ -138,8 +134,13 @@ export default function OperationsPage() {
         </section>
 
         <section className="x-sec x-tone-graphite" aria-labelledby="ofaq-h">
-          <div className="os-wrap os-wrap--narrow">
-            <div className="x-head os-reveal"><h2 id="ofaq-h" className="os-h2">Questions about {OFFERS.operations.name}.</h2></div>
+          <div className="os-wrap x-faq-split">
+            <div className="os-reveal">
+              <span className="x-pill">Common questions</span>
+              <h2 id="ofaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.operations.name}</span>.</h2>
+              <p className="x-lede">What owners ask before the audit call.</p>
+              <ReportCtas secondary={null} under={false} />
+            </div>
             <FaqList items={FAQ} />
           </div>
         </section>

@@ -73,11 +73,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
         />
 
         <article>
-          <section className="x-phero" style={{ paddingBottom: 24 }}>
+          <section className="x-phero x-panel" style={{ paddingBottom: 40 }}>
             <div className="os-wrap os-wrap--narrow">
               <div className="x-phero-copy">
                 <Crumbs items={crumbs} />
-                <h1 className="os-h1" style={{ fontSize: "clamp(32px, 4.2vw, 52px)" }}>{a.title}</h1>
+                <span className="x-pill">Blog</span>
+                <h1 className="os-h1">{a.title}</h1>
                 <p className="x-lede">{a.description}</p>
                 <p className="os-fine">Updated {formatDate(a.updated)}. {a.readMinutes} minute read. Written by the {`Simpl`} team.</p>
               </div>

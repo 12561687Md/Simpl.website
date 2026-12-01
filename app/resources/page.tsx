@@ -59,11 +59,12 @@ export default function ResourcesPage() {
           ]}
         />
 
-        <section className="x-phero" style={{ paddingBottom: 32 }}>
+        <section className="x-phero x-panel" style={{ paddingBottom: 40 }}>
           <div className="os-wrap">
             <div className="x-phero-copy" style={{ maxWidth: 860 }}>
               <Crumbs items={crumbs} />
-              <h1 className="os-h1">The {BRAND} blog: public records, sales and the busywork, for building-service owners.</h1>
+              <span className="x-pill">Blog</span>
+              <h1 className="os-h1">The {BRAND} blog: public records, sales and the busywork, <span className="x-hl">for building-service owners</span>.</h1>
               <p className="x-lede">Every number links to the record it came from. Every article says what a record does not show, too.</p>
             </div>
           </div>
@@ -88,7 +89,7 @@ export default function ResourcesPage() {
 
         <section className="x-sec x-tone-graphite" aria-labelledby="soon-h">
           <div className="os-wrap">
-            <div className="x-head"><h2 id="soon-h" className="os-h2">In the works: four articles we are writing next.</h2></div>
+            <div className="x-head"><h2 id="soon-h" className="os-h2">In the works: <span className="x-hl">four articles</span> we are writing next.</h2></div>
             <ul className="x-pairs">
               {COMING.map((c) => (
                 <li key={c.title}>

@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Pairs, SystemsTable } from "../components/os/Sections";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { Boxes, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { BRAND, CTA, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
 
@@ -59,38 +59,29 @@ export default function HowItWorksPage() {
           ]}
         />
 
-        <section className="x-phero">
+        <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
-              <h1 className="os-h1">How {BRAND} works: from a free audit to a system your team uses every day.</h1>
+              <span className="x-pill">How it works</span>
+              <h1 className="os-h1">How {BRAND} works: from a free audit to <span className="x-hl">a system your team uses every day</span>.</h1>
               <p className="x-lede">Five steps. You answer questions and review what we build; we do the rest, and we keep it right after it is live.</p>
               <ReportCtas secondary={CTA.audit} />
             </div>
-            <Photo k="auditConversation" className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
+            <Photo k="auditConversation" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 
         <section className="x-sec x-tone-graphite" aria-labelledby="steps-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal"><h2 id="steps-h" className="os-h2">The five steps, in order.</h2></div>
-            <div className="x-steps-wrap">
-              <Photo k="buildCrew" className="x-steps-photo" sizes="(max-width: 900px) 100vw, 45vw" />
-              <ol className="x-steps os-reveal">
-                {STEPS.map((s, i) => (
-                  <li key={s.name}>
-                    <span className="x-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    <div><h3>{s.name}</h3><p>{s.text}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <THead id="steps-h" ghost="Process" title={<>The five steps, <span className="x-hl">in order</span>.</>} />
+            <Boxes cols={5} items={STEPS.map((s) => ({ title: s.name, text: s.text }))} />
           </div>
         </section>
 
         <section className="x-sec x-tone-navy" aria-labelledby="hood-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal"><h2 id="hood-h" className="os-h2">What runs under the hood of every {BRAND} system.</h2></div>
+            <THead id="hood-h" title={<>What runs <span className="x-hl">under the hood</span> of every {BRAND} system.</>} />
             <Pairs items={HOOD} />
           </div>
         </section>
@@ -107,7 +98,7 @@ export default function HowItWorksPage() {
 
         <section className="x-sec x-tone-graphite" aria-labelledby="sec-h">
           <div className="os-wrap x-row">
-            <Photo k="opsAfterHours" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+            <Photo k="opsAfterHours" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
             <div className="x-row-copy os-reveal">
               <h2 id="sec-h" className="os-h2">Security: your data in its own service and its own database.</h2>
               <p>Never mixed with another company&apos;s. Sign-in is by emailed one-time code, and we never sell your information. The details are in our <Link href="/privacy" style={{ color: "var(--accent)" }}>privacy policy</Link>.</p>

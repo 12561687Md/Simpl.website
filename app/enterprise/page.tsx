@@ -3,7 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaqList, Pairs } from "../components/os/Sections";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { BgPhoto, Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { BgPhoto, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { BRAND, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
@@ -47,12 +47,13 @@ export default function EnterprisePage() {
       <main className="os-main">
         <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.enterprise, ANSWER, "/img/ent-marble-lobby.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
 
-        <section className="x-phero">
+        <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
-            <Photo k="entMarbleLobby" className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
+            <Photo k="entMarbleLobby" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
-              <h1 className="os-h1">One branded sales and operations portal for multi-branch service companies.</h1>
+              <span className="x-pill">The Enterprise offer</span>
+              <h1 className="os-h1">One branded sales and operations portal for <span className="x-hl">multi-branch service companies</span>.</h1>
               <p className="x-lede">{OFFERS.enterprise.name}: {OFFERS.enterprise.promise.toLowerCase()} Your name on the door, every branch inside.</p>
               <ReportCtas secondary={CTA.audit} />
             </div>
@@ -73,7 +74,7 @@ export default function EnterprisePage() {
 
         <section className="x-sec x-tone-graphite" aria-labelledby="diff-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal"><h2 id="diff-h" className="os-h2">What changes when it runs under your own brand.</h2></div>
+            <THead id="diff-h" ghost="Your brand" title={<>What changes when it runs <span className="x-hl">under your own brand</span>.</>} />
             <Pairs items={DIFFERENT} />
             <div style={{ marginTop: 28 }}><TextLink href="/success-stories">See a branded portal running for Noovis</TextLink></div>
           </div>
@@ -83,7 +84,7 @@ export default function EnterprisePage() {
           <div className="os-wrap">
             <div className="x-head os-reveal">
               <span className="x-chip x-chip--build" style={{ width: "fit-content" }}>Built with you, not live yet</span>
-              <h2 id="net-h" className="os-h2">One new building is four separate sales. The partner network times each one.</h2>
+              <h2 id="net-h" className="os-h2">One new building is four separate sales. <span className="x-hl">The partner network times each one</span>.</h2>
               <p className="x-lede">When a public record is a fit for a company you trust, send it across in one click; when it fits you, receive it. Opt-in, company by company, and nothing private is ever shared.</p>
             </div>
             <div className="x-photo x-photo--grade os-reveal" style={{ aspectRatio: "21 / 9", minHeight: 220 }}>
@@ -98,8 +99,13 @@ export default function EnterprisePage() {
         </section>
 
         <section className="x-sec x-tone-ink" aria-labelledby="efaq-h">
-          <div className="os-wrap os-wrap--narrow">
-            <div className="x-head os-reveal"><h2 id="efaq-h" className="os-h2">Questions about {OFFERS.enterprise.name}.</h2></div>
+          <div className="os-wrap x-faq-split">
+            <div className="os-reveal">
+              <span className="x-pill">Common questions</span>
+              <h2 id="efaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.enterprise.name}</span>.</h2>
+              <p className="x-lede">Terms, data and how the branches fit together.</p>
+              <ReportCtas secondary={null} under={false} />
+            </div>
             <FaqList items={FAQ} />
           </div>
         </section>

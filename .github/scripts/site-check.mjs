@@ -208,7 +208,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
 
   await step("home: main button asks for the market report", async () => {
     const b = page.locator(".x-hero .os-btn").first();
-    check("home: main button asks for the market report", (await b.innerText()).includes("Get my market report") && (await b.getAttribute("href")) === "/report");
+    check("home: main button asks for the market report", (await b.textContent()).includes("Get my market report") && (await b.getAttribute("href")) === "/report");
   });
 
   await step("home: the three proof numbers open their public records", async () => {
@@ -217,16 +217,24 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
   });
 
   await step("home: offer cards, trades and hover", async () => {
-    const offers = await page.locator(".x-offer, .x-band").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    check("home: offer cards go to Growth, Operations and Enterprise", offers.join(" ") === "/growth /operations /enterprise", offers.join(" "));
+    const offers = await page.locator(".t-service").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    check("home: service cards go to Growth, Operations and Enterprise", offers.join(" ") === "/growth /operations /enterprise", offers.join(" "));
     const trades = await page.locator(".x-rail .x-trade").count();
     check("home: five trades, each with a photo", trades === 5 && (await page.locator(".x-rail img").count()) === 5, trades);
-    await page.locator(".x-offers").scrollIntoViewIfNeeded();
-    await page.locator(".x-offer").first().hover();
+    await page.locator(".t-services").scrollIntoViewIfNeeded();
+    const card = page.locator(".t-service").first();
+    const before = await card.boundingBox();
+    await card.hover();
     await page.waitForTimeout(700);
-    const shown = await page.locator(".x-offer").first().locator(".x-offer-list").evaluate((el) => getComputedStyle(el).opacity);
-    check("home: hovering an offer card reveals its list", Number(shown) > 0.9, shown);
-    await page.screenshot({ path: `${OUT}/click-home-offer-hover.png` });
+    const after = await card.boundingBox();
+    check("home: hovering a service card lifts it", after.y < before.y, `${before.y} -> ${after.y}`);
+    await page.screenshot({ path: `${OUT}/click-home-service-hover.png` });
+    // The template's devices are present: process boxes with the first filled, ghost words, the marquee with a pause.
+    const filled = await page.locator(".t-boxes > li").first().evaluate((el) => getComputedStyle(el).backgroundColor);
+    check("home: process boxes, first one accent-filled", (await page.locator(".t-boxes > li").count()) >= 8 && filled === "rgb(137, 207, 240)", filled);
+    const mq = page.locator(".x-marquee-btn");
+    await mq.click();
+    check("home: the marquee has a working pause button", (await page.locator(".x-marquee").getAttribute("data-paused")) === "true");
   });
 
   await step("home: no mock software anywhere", async () => {

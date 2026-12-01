@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./os.css";
 import "./os-x.css";
+import "./os-t.css";
 import ScrollToTop from "./components/ScrollToTop";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import GoogleTags from "./components/GoogleTags";
@@ -19,6 +20,16 @@ const inter = Geist({
   weight: ["300", "400", "500", "600"],
   display: "swap",
   variable: "--font-inter",
+});
+
+// The display face (2026-12-01 template pass). Both reference sites set every
+// heading in a wide geometric face, uppercase. Unbounded gives the same
+// engineered feel without borrowing either site's typeface.
+const display = Unbounded({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-display",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -117,7 +128,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`dark ${inter.variable} ${display.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
       <body>
         {/* The one Organization node and the WebSite node, declared once for
             the whole site. Every page's own nodes point at these by @id. */}

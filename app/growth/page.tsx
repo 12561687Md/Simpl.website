@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaqList } from "../components/os/Sections";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { Boxes, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { RelatedArticles } from "../components/os/Related";
 import { BRAND, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { INSPECTION_FACTS, PUBLIC_RECORDS, RECORDS_CHECKED, REASON_LABEL, usd } from "../lib/os/records";
@@ -60,15 +60,16 @@ export default function GrowthPage() {
       <main className="os-main">
         <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.growth, ANSWER, "/img/growth-rep-call.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
 
-        <section className="x-phero">
+        <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
-              <h1 className="os-h1">Sales intelligence for elevator, fire, low-voltage and concrete scanning companies.</h1>
+              <span className="x-pill">The Growth offer</span>
+              <h1 className="os-h1">Sales intelligence for <span className="x-hl">elevator, fire, low-voltage and concrete scanning</span> companies.</h1>
               <p className="x-lede">{OFFERS.growth.name}: know which buildings to call this morning, why now, and who to ask for. Built from public records and run for you.</p>
               <ReportCtas secondary={{ label: "See it running for Noovis", href: "/success-stories" }} />
             </div>
-            <Photo k="growthRepCall" className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
+            <Photo k="growthRepCall" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 
@@ -86,10 +87,7 @@ export default function GrowthPage() {
 
         <section className="x-sec x-tone-navy" aria-labelledby="sees-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="sees-h" className="os-h2">What your sales team sees every morning.</h2>
-              <p className="x-lede">One screen your reps can work through before lunch. Each line is something true they can say in the first ten seconds of a call.</p>
-            </div>
+            <THead id="sees-h" center ghost="Benefits" title={<>What your sales team sees <span className="x-hl">every morning</span>.</>} lede="One screen your reps can work through before lunch. Each line is something true they can say in the first ten seconds of a call." />
             <div className="x-mini os-reveal">
               {SEES.map((s) => (
                 <div key={s.title}><h3>{s.title}</h3><p>{s.text}</p></div>
@@ -101,7 +99,7 @@ export default function GrowthPage() {
         <section className="x-sec x-tone-ink" aria-labelledby="records-h" id="records">
           <div className="os-wrap x-check">
             <div className="os-reveal">
-              <h2 id="records-h" className="os-h2" style={{ marginBottom: 16 }}>The public records we read, trade by trade.</h2>
+              <h2 id="records-h" className="os-h2" style={{ marginBottom: 16 }}>The <span className="x-hl">public records</span> we read, trade by trade.</h2>
               <p className="x-lede" style={{ marginBottom: 28 }}>Every trade buys on a different signal. Your system is built from the records that move your sales, in your state. If we have not built your trade yet, we say so and build it during setup.</p>
               <ul className="x-records">
                 {TRADES.map((t) => (
@@ -110,7 +108,7 @@ export default function GrowthPage() {
               </ul>
             </div>
             <div className="os-reveal" style={{ display: "grid", gap: 20 }}>
-              <Photo k="elevatorHall" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+              <Photo k="elevatorHall" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
               <div className="x-case-facts" aria-label="Montgomery County, Maryland elevators">
                 {INSPECTION_FACTS.montgomery.map((f) => (
                   <div key={f.label}><strong>{f.value}</strong><span>{f.label}</span></div>
@@ -127,9 +125,9 @@ export default function GrowthPage() {
         <section className="x-sec x-tone-graphite" aria-labelledby="crm-h">
           <div className="os-wrap x-rows">
             <div className="x-row">
-              <Photo k="opsReportReview" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+              <Photo k="opsReportReview" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
               <div className="x-row-copy os-reveal">
-                <h2 id="crm-h" className="os-h2">It writes itself into the CRM you already use.</h2>
+                <h2 id="crm-h" className="os-h2">It writes itself into <span className="x-hl">the CRM you already use</span>.</h2>
                 <p>Your team keeps the software it knows. The account, the reason, the call note and the next task arrive without anyone typing them twice. No CRM yet? We set one up inside your system.</p>
                 <ul>
                   <li><Check size={18} aria-hidden="true" />Log a call and set the follow-up in one tap</li>
@@ -142,7 +140,7 @@ export default function GrowthPage() {
             <div className="x-row x-row--flip">
               <Photo k="siteFormwork" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
               <div className="x-row-copy os-reveal">
-                <h2 className="os-h2">Four real records your competitors are not reading.</h2>
+                <h2 className="os-h2">Four real records <span className="x-hl">your competitors are not reading</span>.</h2>
                 <ul className="x-records" style={{ width: "100%" }}>
                   {["house-of-delegates", "revenue-admin", "patuxent", "ub-campus"].map(rec).map((r) => (
                     <li key={r.id}>
@@ -160,13 +158,8 @@ export default function GrowthPage() {
 
         <section className="x-sec x-tone-steel" aria-labelledby="month-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="month-h" className="os-h2">What you get every month with {OFFERS.growth.name}.</h2>
-              <p className="x-lede">Public data is not exclusive, and we do not sell territory lockouts. What stays yours: your accounts, notes and lists, private to your company.</p>
-            </div>
-            <ul className="x-pairs os-reveal">
-              {MONTHLY.map((m) => <li key={m.title}><h3>{m.title}</h3><p>{m.text}</p></li>)}
-            </ul>
+            <THead id="month-h" ghost="Process" title={<>What you get <span className="x-hl">every month</span> with {OFFERS.growth.name}.</>} lede="Public data is not exclusive, and we do not sell territory lockouts. What stays yours: your accounts, notes and lists, private to your company." />
+            <Boxes items={MONTHLY} />
             <p className="os-fine" style={{ marginTop: 28 }}>
               Running today for {STORY.client}, a Maryland network integrator. <a href="/success-stories" style={{ color: "var(--accent)" }}>Read how it works for them</a>. Want the back office handled too? See <a href={OFFERS.operations.href} style={{ color: "var(--accent)" }}>{OFFERS.operations.name}</a>, or both together in <a href={OFFERS.enterprise.href} style={{ color: "var(--accent)" }}>{OFFERS.enterprise.name}</a>.
             </p>
@@ -174,8 +167,13 @@ export default function GrowthPage() {
         </section>
 
         <section className="x-sec x-tone-ink" aria-labelledby="gfaq-h">
-          <div className="os-wrap os-wrap--narrow">
-            <div className="x-head os-reveal"><h2 id="gfaq-h" className="os-h2">Questions about {OFFERS.growth.name}.</h2></div>
+          <div className="os-wrap x-faq-split">
+            <div className="os-reveal">
+              <span className="x-pill">Common questions</span>
+              <h2 id="gfaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.growth.name}</span>.</h2>
+              <p className="x-lede">The ones sales leads ask before the first call.</p>
+              <ReportCtas secondary={null} under={false} />
+            </div>
             <FaqList items={FAQ} />
           </div>
         </section>
