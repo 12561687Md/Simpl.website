@@ -43,8 +43,8 @@ module.exports = {
    *   /audit            only serves the older ?place= scan report now. Without
    *                     that parameter it sends the visitor to /get-started, the
    *                     one form on the site, so it is not listed.
-   *   /success-stories  holds SAMPLE stories with illustrative numbers. It is
-   *                     noindexed, so it is not listed.
+   *   /success-stories  2026-12-01: now the real Noovis case study, indexable
+   *                     and listed (the sample stories are gone).
    *   /scan             the parked local-business scanner. Reachable, off the
    *                     navigation, noindexed by the page, so not listed.
    *   /services/*       UNCHANGED on purpose. They stay listed until the
@@ -58,7 +58,6 @@ module.exports = {
     "/results",
     "/scan",
     "/audit",
-    "/success-stories",
     "/about",
     "/blog",
     "/icon.svg",
@@ -69,6 +68,10 @@ module.exports = {
     additionalSitemaps: [],
     policies: [
       { userAgent: "*", allow: "/" },
+      /* Answer engines are named and allowed on purpose (ai-seo): blocking
+         GPTBot, PerplexityBot, ClaudeBot or Google-Extended would stop them
+         citing the site. */
+      ...["GPTBot", "ChatGPT-User", "OAI-SearchBot", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Bingbot"].map((userAgent) => ({ userAgent, allow: "/" })),
       /* Held back by robots as well as by each page's own meta, so a crawler
          that arrives via a shared link does not spend budget on an unbounded
          set of one-off scan results. */

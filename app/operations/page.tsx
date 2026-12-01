@@ -1,135 +1,156 @@
 import type { Metadata } from "next";
-import { OG_IMAGE } from "../lib/og";
+import { Check } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import BuildYourSystem from "../components/os/BuildYourSystem";
-import { BriefPanel, DeadlinePanel, ReportPanel, TicketPanel } from "../components/os/Panels";
-import { Btn, Head, JsonLd, Tag, TextLink } from "../components/os/ui";
-import { CATEGORY, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd } from "../lib/os/site";
+import { FaqList, Pairs } from "../components/os/Sections";
+import { JsonLd, TextLink } from "../components/os/ui";
+import { Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { RelatedArticles } from "../components/os/Related";
+import { CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
+import { faqLd, faqsById } from "../lib/os/faq";
+import { imgUrl } from "../lib/os/images";
 
+const PATH = "/operations";
+const TITLE = "Back-Office Automation for Service Companies | Simpl";
 const DESCRIPTION =
-  "Pick the work your team does by hand. We build the system that does it, wired into the tools you already use. One workflow at a time, starting with the one that costs you the most hours.";
+  "Simpl Operations takes field reports, after-hours calls, follow-ups and renewal dates off your team, one workflow at a time, inside the tools you already use.";
+const ANSWER =
+  "Simpl Operations is back-office automation for B2B service companies, built and run for you. We take one piece of repeat work your people do by hand, such as field reports, after-hours calls or the owner's weekly numbers, and build the system that does it inside the tools you already use. A person still approves anything a customer sees.";
 
 export const metadata: Metadata = {
-  title: `${OFFERS.operations.name}: run your business more efficiently`,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { images: OG_IMAGE, title: `${OFFERS.operations.name}: run your business more efficiently`, description: DESCRIPTION, url: `${SITE_URL}/operations` },
-  alternates: { canonical: `${SITE_URL}/operations` },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("opsFieldTech"), width: 1600, height: 1067, alt: "A technician inspecting equipment in a plant room" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("opsFieldTech")] },
+  alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
-function State({ ready, note }: { ready: boolean; note?: string }) {
-  return ready ? <Tag tone="ok">{note || "Ready now"}</Tag> : <Tag>Built with you</Tag>;
-}
+const FAQ = faqsById("how-long", "what-does-team-do", "change-crm", "ai", "data-safe", "improvements");
+
+const MORE = [
+  { title: "The morning brief", chip: "Ready now", text: "One email to the owner each morning: what happened yesterday, what is open, and what needs you today. No more asking five people." },
+  { title: "Deadlines and renewals", chip: "Built with you", text: "Contracts, inspections and certificates on one calendar, with a warning before each one comes due." },
+  { title: "Job tracker", chip: "Built with you", text: "From the first call to the invoice, one row per job, so nobody has to ask where a job stands." },
+  { title: "Document vault", chip: "Built with you", text: "Insurance certificates, W-9s and licenses with their expiry dates, and a one-click packet for a new customer." },
+];
+
+const RULES = [
+  { title: "We start with the costliest hours", text: "The audit ranks your bottlenecks by hours and by risk. We build the first workflow, prove it on your real files, then the next." },
+  { title: "We stay out of what is not ours", text: "Not your people's inboxes, not your customers' private data beyond what a workflow needs, and never safety-critical judgment." },
+  { title: "A person signs off", text: "Reports and customer messages are drafted for a person to read, edit and send. Anything unsure is flagged, not guessed." },
+  { title: "You understand every piece", text: "You should not need a technical background to know what each workflow does. If it cannot be explained in a sentence, we have not finished." },
+];
 
 export default function OperationsPage() {
+  const crumbs = [{ name: OFFERS.operations.name, path: PATH }];
   return (
     <div className="os">
       <Header />
       <main className="os-main">
-        <JsonLd data={[serviceLd(OFFERS.operations, DESCRIPTION), breadcrumb([{ name: OFFERS.operations.name, path: "/operations" }])]} />
+        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.operations, ANSWER, "/img/ops-field-tech.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
 
-        <section className="os-pagehero">
-          <div className="os-wrap os-pagehero-grid">
-            <div className="os-pagehero-copy">
-              <p className="os-cat">{OFFERS.operations.name}, {CATEGORY}</p>
-              <h1 className="os-h1">{OFFERS.operations.promise}</h1>
-              <p className="os-lead">{DESCRIPTION}</p>
-              <div className="os-cta-row">
-                <Btn href={CTA.operations.href}>{CTA.operations.label}</Btn>
-                <TextLink href={CTA.secondary.href}>{CTA.secondary.label}</TextLink>
-              </div>
+        <section className="x-phero x-phero--wide">
+          <div className="os-wrap">
+            <div className="x-phero-copy" style={{ maxWidth: 900 }}>
+              <Crumbs items={crumbs} />
+              <h1 className="os-h1">Back-office automation for service companies: reports, calls and follow-ups, handled.</h1>
+              <p className="x-lede">{OFFERS.operations.name} gives your people their evenings back. One workflow at a time, starting with the one that costs you the most hours.</p>
+              <ReportCtas secondary={CTA.audit} />
             </div>
-            <ReportPanel />
+            <Photo k="opsFieldTech" className="x-phero-photo" priority sizes="100vw" />
           </div>
         </section>
 
-        <section className="os-section os-section--soft">
+        <section className="x-sec--tight x-tone-ink">
           <div className="os-wrap">
-            <Head title="Workflows you can start with.">
-              Each one is a piece of work your people do by hand today. Some are ready to install. Some we build with you during setup, and we say which.
-            </Head>
-            <div className="os-workflows">
-              <article className="os-workflow os-workflow--wide os-reveal">
-                <div className="os-workflow-copy">
-                  <State ready note="Ready now, in pilot" />
-                  <h3 className="os-h3">The front desk that never closes.</h3>
-                  <p>After-hours and overflow calls are answered, sorted, and turned into a numbered ticket. Urgent ones page your on-call.</p>
-                </div>
-                <TicketPanel />
-              </article>
-
-              <article className="os-workflow os-reveal">
-                <div className="os-workflow-copy">
-                  <State ready />
-                  <h3 className="os-h3">Field reports.</h3>
-                  <p>Photos, scans and notes go in. A numbered report on your letterhead comes out, with anything unsure flagged for a person to check.</p>
-                </div>
-              </article>
-
-              <article className="os-workflow os-reveal">
-                <div className="os-workflow-copy">
-                  <State ready={false} />
-                  <h3 className="os-h3">Job tracker.</h3>
-                  <p>From the call to the invoice, one row per job. Nobody has to ask where a job stands.</p>
-                </div>
-              </article>
-
-              <article className="os-workflow os-workflow--wide os-reveal">
-                <div className="os-workflow-copy">
-                  <State ready />
-                  <h3 className="os-h3">The morning brief.</h3>
-                  <p>One email to the owner: what happened yesterday, what is open, what needs you.</p>
-                </div>
-                <BriefPanel />
-              </article>
-
-              <article className="os-workflow os-workflow--wide os-reveal">
-                <div className="os-workflow-copy">
-                  <State ready={false} />
-                  <h3 className="os-h3">Deadlines and renewals.</h3>
-                  <p>Contracts, inspections and certificates on one calendar, with a warning before each one.</p>
-                </div>
-                <DeadlinePanel />
-              </article>
-
-              <article className="os-workflow os-reveal" style={{ gridColumn: "1 / -1" }}>
-                <div className="os-workflow-copy">
-                  <State ready={false} />
-                  <h3 className="os-h3">Document vault.</h3>
-                  <p>Insurance certificates, W-9s and licenses, with expiry dates and a one-click packet for a new customer.</p>
-                </div>
-              </article>
+            <div className="x-answer os-reveal">
+              <h2>What is {OFFERS.operations.name}?</h2>
+              <div>
+                <p>{ANSWER}</p>
+                <p>It fits field-service and building-service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.</p>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="os-section os-section--ruled">
+        <section className="x-sec x-tone-graphite" aria-labelledby="wf-h">
           <div className="os-wrap">
-            <Head title="Build your system.">
-              Tap the problems you have. The panel assembles the system that answers them and carries your picks into the audit.
-            </Head>
-            <BuildYourSystem />
+            <div className="x-head os-reveal">
+              <h2 id="wf-h" className="os-h2">Workflows you can start with, and which ones exist today.</h2>
+              <p className="x-lede">Some are ready to install. Some we build with you during setup. Each one says which.</p>
+            </div>
+            <div className="x-rows">
+              <div className="x-row">
+                <Photo k="buildCrew" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+                <div className="x-row-copy os-reveal">
+                  <span className="x-chip x-chip--live">Ready now</span>
+                  <h3>Field reports without the late night.</h3>
+                  <p>The tech uploads the day&apos;s photos, scans and notes. A numbered report on your letterhead comes back as Word and PDF, each photo paired to its location and anything unsure flagged. A person reads it, edits it and sends it.</p>
+                  <ul>
+                    <li><Check size={18} aria-hidden="true" />Tuned on one of your finished jobs first</li>
+                    <li><Check size={18} aria-hidden="true" />Your letterhead, your section order</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="x-row x-row--flip">
+                <Photo k="opsAfterHours" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
+                <div className="x-row-copy os-reveal">
+                  <span className="x-chip x-chip--build">Built and tested, in pilot</span>
+                  <h3>After hours is when customers decide if you are any good.</h3>
+                  <p>After-hours and overflow calls are answered, sorted and turned into a numbered ticket, and urgent ones page your on-call. The caller hears a real answer instead of a voicemail that waits until Monday.</p>
+                  <ul>
+                    <li><Check size={18} aria-hidden="true" />Every call becomes a ticket with a number</li>
+                    <li><Check size={18} aria-hidden="true" />Your on-call rules, your numbers</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="os-section os-section--soft">
+        <section className="x-sec x-tone-navy" aria-labelledby="more-h">
           <div className="os-wrap">
-            <div className="os-split">
-              <div className="os-reveal" style={{ display: "grid", gap: 16, alignContent: "start", justifyItems: "start" }}>
-                <h2 className="os-h2">How we choose what to build.</h2>
-                <p className="os-lead">The audit. We rank your bottlenecks by hours and by risk, and start with one.</p>
-                <Btn href={CTA.operations.href}>{CTA.operations.label}</Btn>
-              </div>
-              <div className="os-callout os-reveal">
-                <h2 className="os-h3">What we don&apos;t touch.</h2>
-                <p>Your people&apos;s inboxes. Your customers&apos; private data beyond what the workflow needs. Safety-critical judgment.</p>
-                <span className="os-fine">A person always signs off on a report before it goes to a customer.</span>
-              </div>
+            <div className="x-head os-reveal"><h2 id="more-h" className="os-h2">Four more pieces of repeat work we take off your team.</h2></div>
+            <div className="x-mini os-reveal">
+              {MORE.map((m) => (
+                <div key={m.title}>
+                  <span className={`x-chip ${m.chip === "Ready now" ? "x-chip--live" : "x-chip--build"}`} style={{ width: "fit-content" }}>{m.chip}</span>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </div>
+              ))}
             </div>
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-ink" aria-labelledby="rules-h">
+          <div className="os-wrap">
+            <div className="x-head os-reveal">
+              <h2 id="rules-h" className="os-h2">How we choose what to automate first, and what we leave alone.</h2>
+            </div>
+            <Pairs items={RULES} />
+            <div style={{ marginTop: 32, display: "flex", flexWrap: "wrap", gap: "14px 28px" }}>
+              <TextLink href={CTA.audit.href}>{CTA.audit.label}</TextLink>
+              <TextLink href={OFFERS.growth.href}>Need more accounts too? See {OFFERS.growth.name}</TextLink>
+              <TextLink href={OFFERS.enterprise.href}>Both, for every branch: {OFFERS.enterprise.name}</TextLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-graphite" aria-labelledby="ofaq-h">
+          <div className="os-wrap os-wrap--narrow">
+            <div className="x-head os-reveal"><h2 id="ofaq-h" className="os-h2">Questions about {OFFERS.operations.name}.</h2></div>
+            <FaqList items={FAQ} />
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-ink">
+          <div className="os-wrap">
+            <RelatedArticles heading="Read before your audit call" slugs={["15-questions-that-show-where-your-week-goes", "your-reps-need-a-reason-to-call"]} />
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer close={{ title: "Which job in your week would you hand off first?", text: "The free efficiency audit finds it in six questions and one call, and ends with a one-page build plan. Or start with your market report." }} />
     </div>
   );
 }

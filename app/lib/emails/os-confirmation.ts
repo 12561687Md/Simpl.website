@@ -58,7 +58,7 @@ export function osConfirmationEmailHtml(params: {
 
   const steps = [
     wants.includes("demo")
-      ? step("Your demo link is on its way.", "We send every demo link ourselves, by the next business day. It is private to you.")
+      ? step("Your market report link is on its way.", "A person on our team sends every report link, by the next business day. It is private to you.")
       : "",
     wants.includes("call")
       ? step(

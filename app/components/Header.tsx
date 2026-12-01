@@ -2,48 +2,60 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import { BRAND, CATEGORY, CTA, NAV } from "../lib/os/site";
+import { BRAND, CATEGORY, NAV, REPORT } from "../lib/os/site";
+import { BLOG_MENU, FAQ_GROUPS } from "../lib/os/menu";
 
 /**
- * Site header, rebuilt 2026-11-30 for the three-offer site.
+ * Site header, 2026-12-01.
  *
- * One line at every width. The wordmark carries the category line under it
- * ("Business Automation & Intelligence"), the six links sit in the middle, and
- * the right side holds exactly one button: the free efficiency audit. The live
- * sample is a text link beside it on wide screens.
+ * Built the way the live site's header works (branch main): hover opens a
+ * menu, a click or tap toggles it, a tap outside or Escape closes it, and each
+ * menu has a list of links with one line under each plus a photo card at the
+ * edge. Restyled for the new design, and made keyboard-proper: each trigger is
+ * a real button with aria-expanded.
  *
- * Always solid. The old header was transparent over a starfield and read
- * window.scrollY on every frame; with the space theme gone there is nothing to
- * show through, so there is no scroll listener at all.
- *
- * Every older page (blog posts, the parked service pages, legal) imports this
- * same component, so they all pick up the new navigation without an edit.
+ * Enterprise is not in the header (Matt, 2026-12-01). It is linked from the
+ * footer and from inside the offer pages.
  */
+type MenuId = "blog" | "faq" | null;
+
 export default function Header() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = React.useState(false);
+  const [menu, setMenu] = React.useState<MenuId>(null);
+  const navRef = React.useRef<HTMLElement>(null);
 
-  // A tapped link changes the route; close the menu when it does.
-  React.useEffect(() => { setOpen(false); }, [pathname]);
+  React.useEffect(() => { setOpen(false); setMenu(null); }, [pathname]);
 
-  // Lock the page behind the open menu, and let Escape close it.
+  // Lock the page behind the open mobile menu.
   React.useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-    };
+    return () => { document.body.style.overflow = prev; };
   }, [open]);
+
+  // Escape closes anything open; a tap outside closes a desktop menu.
+  React.useEffect(() => {
+    if (!open && !menu) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setMenu(null); } };
+    const onDoc = (e: MouseEvent) => {
+      if (menu && navRef.current && !navRef.current.contains(e.target as Node)) setMenu(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onDoc);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("click", onDoc); };
+  }, [open, menu]);
 
   const current = (href: string): "page" | undefined =>
     pathname === href || pathname.startsWith(href + "/") ? "page" : undefined;
+
+  const blogCurrent = pathname.startsWith("/resources");
+  const faqCurrent = pathname === "/faq";
 
   return (
     <>
@@ -54,17 +66,94 @@ export default function Header() {
             <span className="os-lockup-cat">{CATEGORY}</span>
           </Link>
 
-          <nav className="os-nav" aria-label="Main">
+          <nav className="os-nav" aria-label="Main" ref={navRef}>
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} aria-current={current(n.href)}>{n.label}</Link>
             ))}
+
+            {/* Blog */}
+            <div className="x-dd" onMouseEnter={() => setMenu("blog")} onMouseLeave={() => setMenu((m) => (m === "blog" ? null : m))}>
+              <button
+                type="button"
+                className="x-dd-trigger"
+                aria-expanded={menu === "blog"}
+                aria-controls="x-dd-blog"
+                data-current={blogCurrent}
+                onClick={(e) => { e.stopPropagation(); setMenu((m) => (m === "blog" ? null : "blog")); }}
+              >
+                Blog <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
+              </button>
+              {menu === "blog" ? (
+                <div className="x-dd-anchor" id="x-dd-blog" onClick={(e) => e.stopPropagation()}>
+                  <div className="x-dd-panel">
+                    <div className="x-dd-list">
+                      <span className="x-dd-label">Latest articles</span>
+                      {BLOG_MENU.map((b) => (
+                        <Link key={b.href} href={b.href} className="x-dd-link">
+                          <strong>{b.title}</strong>
+                          <span>{b.desc}</span>
+                        </Link>
+                      ))}
+                      <Link href="/resources" className="x-dd-link">
+                        <strong>All articles and resources</strong>
+                      </Link>
+                    </div>
+                    <Link href="/success-stories" className="x-dd-feature">
+                      <Image src="/img/trade-low-voltage.jpg" alt="" width={440} height={550} sizes="220px" />
+                      <span>
+                        How a Mid-Atlantic network integrator works its market with {BRAND}
+                        <small>Read the Noovis story</small>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            {/* FAQ */}
+            <div className="x-dd" onMouseEnter={() => setMenu("faq")} onMouseLeave={() => setMenu((m) => (m === "faq" ? null : m))}>
+              <button
+                type="button"
+                className="x-dd-trigger"
+                aria-expanded={menu === "faq"}
+                aria-controls="x-dd-faq"
+                data-current={faqCurrent}
+                onClick={(e) => { e.stopPropagation(); setMenu((m) => (m === "faq" ? null : "faq")); }}
+              >
+                FAQ <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
+              </button>
+              {menu === "faq" ? (
+                <div className="x-dd-anchor" id="x-dd-faq" onClick={(e) => e.stopPropagation()}>
+                  <div className="x-dd-panel">
+                    <div className="x-dd-list">
+                      <span className="x-dd-label">Answers by topic</span>
+                      {FAQ_GROUPS.map((g) => (
+                        <Link key={g.id} href={`/faq#${g.id}`} className="x-dd-link">
+                          <strong>{g.title}</strong>
+                          <span>{g.desc}</span>
+                        </Link>
+                      ))}
+                      <Link href="/faq" className="x-dd-link">
+                        <strong>Every question on one page</strong>
+                      </Link>
+                    </div>
+                    <Link href={REPORT.href} className="x-dd-feature">
+                      <Image src="/img/records-file-cabinet.jpg" alt="" width={440} height={550} sizes="220px" />
+                      <span>
+                        Still deciding? See your own market first.
+                        <small>{REPORT.label}</small>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              ) : null}
+            </div>
           </nav>
 
           <div className="os-header-right">
-            <Link href={CTA.secondary.href} className="os-textlink os-header-sample">{CTA.secondary.short}</Link>
-            <Link href={CTA.primary.href} className="os-btn os-btn--sm os-btn--plain">
-              <span className="os-header-cta-long">{CTA.primary.label}</span>
-              <span className="os-header-cta-short">Free audit</span>
+            <Link href={REPORT.href} className="os-btn os-btn--sm os-btn--plain x-header-cta">
+              <span className="os-header-cta-long">{REPORT.label}</span>
+              <span className="os-header-cta-short">{REPORT.short}</span>
             </Link>
             <button
               type="button"
@@ -86,15 +175,23 @@ export default function Header() {
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="os-mobile-link" aria-current={current(n.href)}>{n.label}</Link>
             ))}
-            <Link href="/why-simpl" className="os-mobile-link" aria-current={current("/why-simpl")}>Why {BRAND}</Link>
-            <Link href="/faq" className="os-mobile-link" aria-current={current("/faq")}>FAQ</Link>
+            <div className="os-mobile-group">
+              <span>Blog</span>
+              {BLOG_MENU.map((b) => <Link key={b.href} href={b.href}>{b.title}</Link>)}
+              <Link href="/resources">All articles</Link>
+            </div>
+            <div className="os-mobile-group">
+              <span>FAQ</span>
+              {FAQ_GROUPS.map((g) => <Link key={g.id} href={`/faq#${g.id}`}>{g.title}</Link>)}
+            </div>
+            <div className="os-mobile-group">
+              <Link href="/enterprise">{BRAND} Enterprise</Link>
+              <Link href="/why-simpl">Why {BRAND}</Link>
+            </div>
             <div className="os-mobile-cta">
-              <Link href={CTA.primary.href} className="os-btn">
-                {CTA.primary.label}
+              <Link href={REPORT.href} className="os-btn">
+                {REPORT.label}
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
-              </Link>
-              <Link href={CTA.secondary.href} className="os-textlink">
-                {CTA.secondary.label} <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </nav>

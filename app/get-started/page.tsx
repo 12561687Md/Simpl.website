@@ -7,12 +7,12 @@ import { JsonLd } from "../components/os/ui";
 import { BRAND, SITE_URL, breadcrumb } from "../lib/os/site";
 import { bookingUrl } from "../lib/os/booking";
 
-const TITLE = "Get started: free demo, free efficiency audit, or a call";
+const TITLE = "Get Your Free Market Report | Simpl";
 const DESCRIPTION =
-  "One short form. Get your private demo link, the free Simpl Business Efficiency Audit, and a time to talk. A real person replies by the next business day.";
+  "One short form for your free market report, the free Simpl efficiency audit, or a call. A real person replies by the next business day and never shares your details.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   openGraph: { images: OG_IMAGE, title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/get-started` },
   alternates: { canonical: `${SITE_URL}/get-started` },

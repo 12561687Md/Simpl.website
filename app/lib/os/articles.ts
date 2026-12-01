@@ -307,3 +307,18 @@ export const COMING: ComingArticle[] = [
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
 }
+
+/* ── Photo, offer and related reading for each article (2026-12-01) ───── */
+
+import type { ImgKey } from "./images";
+
+export const ARTICLE_META: Record<string, { image: ImgKey; offer: "growth" | "operations"; related: string[] }> = {
+  "public-records-that-show-a-building-is-about-to-buy": { image: "recordsFileCabinet", offer: "growth", related: ["624-failed-elevators-montgomery-county", "your-reps-need-a-reason-to-call"] },
+  "624-failed-elevators-montgomery-county": { image: "elevatorHall", offer: "growth", related: ["public-records-that-show-a-building-is-about-to-buy", "your-reps-need-a-reason-to-call"] },
+  "your-reps-need-a-reason-to-call": { image: "growthRepCall", offer: "growth", related: ["public-records-that-show-a-building-is-about-to-buy", "15-questions-that-show-where-your-week-goes"] },
+  "15-questions-that-show-where-your-week-goes": { image: "opsReportReview", offer: "operations", related: ["your-reps-need-a-reason-to-call", "public-records-that-show-a-building-is-about-to-buy"] },
+};
+
+export function articleMeta(slug: string) {
+  return ARTICLE_META[slug] ?? { image: "recordsFileCabinet" as ImgKey, offer: "growth" as const, related: [] };
+}

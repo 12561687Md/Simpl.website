@@ -52,21 +52,12 @@ export function TextLink({ href, children, external = false }: { href: string; c
   );
 }
 
-/** The standard pair: the audit as the one button, the live sample as a text link. */
+/** The standard pair: the market report as the one button, the audit as a text link. */
 export function CtaPair({ primaryLabel, primaryHref }: { primaryLabel?: string; primaryHref?: string }) {
   return (
     <div className="os-cta-row">
       <Btn href={primaryHref || CTA.primary.href}>{primaryLabel || CTA.primary.label}</Btn>
-      <TextLink href={CTA.secondary.href}>{CTA.secondary.label}</TextLink>
-    </div>
-  );
-}
-
-/** A coded screen: an outer machined shell around the panel itself. */
-export function Shell({ children, className = "", label }: { children: React.ReactNode; className?: string; label?: string }) {
-  return (
-    <div className={`os-shell ${className}`} role={label ? "group" : undefined} aria-label={label}>
-      <div className="os-panel">{children}</div>
+      <TextLink href={CTA.audit.href}>{CTA.audit.label}</TextLink>
     </div>
   );
 }

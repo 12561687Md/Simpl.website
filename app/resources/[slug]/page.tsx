@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { OG_IMAGE } from "../../lib/og";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-import { Btn, JsonLd, TextLink } from "../../components/os/ui";
-import { BRAND, CTA, SITE_URL, breadcrumb } from "../../lib/os/site";
-import { ARTICLES, getArticle } from "../../lib/os/articles";
+import { JsonLd } from "../../components/os/ui";
+import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
+import { RelatedArticles } from "../../components/os/Related";
+import { CTA, OFFERS, ORG_REF, SITE_URL, breadcrumb } from "../../lib/os/site";
+import { ARTICLES, articleMeta, getArticle } from "../../lib/os/articles";
+import { IMG, imgUrl } from "../../lib/os/images";
 
 type Params = Promise<{ slug: string }>;
 
@@ -22,10 +24,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const a = getArticle(slug);
   if (!a) return {};
   const url = `${SITE_URL}/resources/${a.slug}`;
+  const m = articleMeta(a.slug);
   return {
     title: a.title,
     description: a.description,
-    openGraph: { type: "article", images: OG_IMAGE, title: a.title, description: a.description, url, modifiedTime: a.updated },
+    openGraph: { type: "article", title: a.title, description: a.description, url, modifiedTime: a.updated, images: [{ url: imgUrl(m.image), width: IMG[m.image].w, height: IMG[m.image].h, alt: IMG[m.image].alt }] },
+    twitter: { card: "summary_large_image", title: a.title, description: a.description, images: [imgUrl(m.image)] },
     alternates: { canonical: url },
   };
 }
@@ -39,8 +43,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const a = getArticle(slug);
   if (!a) notFound();
   const url = `${SITE_URL}/resources/${a.slug}`;
-  const cta = a.cta === "demo" ? CTA.secondary : CTA.primary;
-  const other = a.cta === "demo" ? CTA.primary : CTA.secondary;
+  const m = articleMeta(a.slug);
+  const offer = OFFERS[m.offer];
+  const crumbs = [{ name: "Blog", path: "/resources" }, { name: a.title, path: `/resources/${a.slug}` }];
 
   return (
     <div className="os">
@@ -51,31 +56,33 @@ export default async function ArticlePage({ params }: { params: Params }) {
             {
               "@context": "https://schema.org",
               "@type": "Article",
+              "@id": `${url}#article`,
               headline: a.title,
               description: a.description,
+              image: [imgUrl(m.image)],
               datePublished: a.updated,
               dateModified: a.updated,
               mainEntityOfPage: url,
-              author: { "@type": "Organization", name: BRAND, url: SITE_URL },
-              publisher: { "@type": "Organization", name: BRAND, url: SITE_URL },
+              author: ORG_REF,
+              publisher: ORG_REF,
+              citation: a.sources.map((s) => s.href),
             },
-            breadcrumb([{ name: "Resources", path: "/resources" }, { name: a.title, path: `/resources/${a.slug}` }]),
+            breadcrumb(crumbs),
           ]}
         />
 
         <article>
-          <section className="os-pagehero os-pagehero--solo" style={{ paddingBottom: 28 }}>
+          <section className="x-phero" style={{ paddingBottom: 24 }}>
             <div className="os-wrap os-wrap--narrow">
-              <div className="os-pagehero-copy">
-                <nav className="os-crumbs" aria-label="Breadcrumb">
-                  <Link href="/resources">Resources</Link>
-                  <span aria-hidden="true">/</span>
-                  <span>{a.readMinutes} minute read</span>
-                </nav>
+              <div className="x-phero-copy">
+                <Crumbs items={crumbs} />
                 <h1 className="os-h1" style={{ fontSize: "clamp(32px, 4.2vw, 52px)" }}>{a.title}</h1>
-                <p className="os-lead">{a.description}</p>
-                <p className="os-fine">Updated {formatDate(a.updated)}</p>
+                <p className="x-lede">{a.description}</p>
+                <p className="os-fine">Updated {formatDate(a.updated)}. {a.readMinutes} minute read. Written by the {`Simpl`} team.</p>
               </div>
+            </div>
+            <div className="os-wrap" style={{ maxWidth: 1060, marginTop: 32 }}>
+              <Photo k={m.image} priority className="x-row-photo" sizes="(max-width: 1060px) 100vw, 1060px" />
             </div>
           </section>
 
@@ -90,28 +97,39 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   <div key={i} style={{ display: "grid", gap: 18 }}>
                     {b.heading ? <h2>{b.heading}</h2> : null}
                     {b.paragraphs?.map((p) => <p key={p}>{p}</p>)}
-                    {b.list ? (
-                      b.ordered ? <ol>{b.list.map((x) => <li key={x}>{x}</li>)}</ol> : <ul>{b.list.map((x) => <li key={x}>{x}</li>)}</ul>
-                    ) : null}
+                    {b.list ? (b.ordered ? <ol>{b.list.map((x) => <li key={x}>{x}</li>)}</ol> : <ul>{b.list.map((x) => <li key={x}>{x}</li>)}</ul>) : null}
                   </div>
                 ))}
+
+                <div className="x-answer" style={{ gridTemplateColumns: "1fr" }}>
+                  <h2 style={{ marginTop: 0 }}>Where {offer.name} fits</h2>
+                  <p>
+                    {m.offer === "growth"
+                      ? "Simpl Growth reads these records for your trade and territory on a schedule and puts the buildings with a dated reason to buy on one short list, each line linked to its record."
+                      : "Simpl Operations takes the repeat work this article describes off your team, one workflow at a time, inside the tools you already use."}{" "}
+                    <Link href={offer.href}>See {offer.name}</Link>, or read <Link href="/success-stories">how it runs for Noovis</Link>.
+                  </p>
+                </div>
 
                 {a.sources.length ? (
                   <div style={{ display: "grid", gap: 12, marginTop: 12, paddingTop: 24, borderTop: "1px solid var(--rule)" }}>
                     <h2 style={{ fontSize: 20, marginTop: 0 }}>Sources</h2>
                     <ul className="os-sources" style={{ listStyle: "none", paddingLeft: 0 }}>
-                      {a.sources.map((s) => (
-                        <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
-                      ))}
+                      {a.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
                     </ul>
                   </div>
                 ) : null}
 
-                <div className="os-cta-row" style={{ marginTop: 20, paddingTop: 28, borderTop: "1px solid var(--rule)" }}>
-                  <Btn href={cta.href}>{cta.label}</Btn>
-                  <TextLink href={other.href}>{other.label}</TextLink>
+                <div style={{ marginTop: 20, paddingTop: 28, borderTop: "1px solid var(--rule)" }}>
+                  <ReportCtas secondary={a.cta === "audit" ? CTA.audit : CTA.howItWorks} />
                 </div>
               </div>
+            </div>
+          </section>
+
+          <section className="x-sec x-tone-graphite">
+            <div className="os-wrap">
+              <RelatedArticles heading="Keep reading" slugs={m.related} />
             </div>
           </section>
         </article>

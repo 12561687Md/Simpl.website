@@ -36,7 +36,9 @@ export const INDUSTRIES = [
 ] as const;
 
 const WANTS = [
-  { id: "demo", label: "The free demo", note: "We email you a private demo link." },
+  // The id stays "demo" so the server and the emails keep working. The visitor
+  // reads it as the market report (Matt, 2026-12-01). ?want=report ticks it.
+  { id: "demo", label: "My free market report", note: "A private link to the accounts in my territory, sent by a person." },
   { id: "audit", label: "The free efficiency audit", note: "Six questions, then a one-page build plan and a quote." },
   { id: "call", label: "A call", note: "Pick a time that suits you." },
 ] as const;
@@ -72,7 +74,8 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
   // call. That one is ticked and the other two are left for the visitor to add.
   useEffect(() => {
     const w = new URLSearchParams(window.location.search).get("want");
-    if (w === "demo" || w === "audit" || w === "call") setWants([w]);
+    if (w === "report" || w === "demo") setWants(["demo"]);
+    else if (w === "audit" || w === "call") setWants([w]);
   }, []);
 
   const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
@@ -139,8 +142,8 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
             <li>
               <span className="os-next-n" aria-hidden="true"><Check size={18} strokeWidth={2} /></span>
               <div>
-                <h2 className="os-h3">Your demo link is on its way.</h2>
-                <p>We send every demo link ourselves, to {lead.email}, by the next business day. It is private to you.</p>
+                <h2 className="os-h3">Your market report link is on its way.</h2>
+                <p>A person on our team sends it to {lead.email} by the next business day. It is private to you.</p>
               </div>
             </li>
           ) : null}
@@ -194,9 +197,9 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
     <div className="os-start">
       <div className="os-start-head">
         <p className="os-cat">{BRAND}, {CATEGORY}</p>
-        <h1 className="os-h1">One short form. Then pick what you want.</h1>
+        <h1 className="os-h1">Get your market report.</h1>
         <p className="os-lead">
-          Your private demo link, the free efficiency audit, and a call. Tick any or all three. A real person replies by the next business day.
+          One short form. Tick what you want: your market report, the free efficiency audit, a call, or all three. A real person replies by the next business day.
         </p>
       </div>
       <div className="os-shell">

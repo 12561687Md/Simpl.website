@@ -1,120 +1,168 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Check } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { JsonLd, Tag } from "../components/os/ui";
-import { BRAND, CATEGORY, SHOW_CLIENT_NAMES, SITE_URL, breadcrumb } from "../lib/os/site";
-import { STORIES, storyWho } from "../lib/os/stories";
+import { JsonLd } from "../components/os/ui";
+import { Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { BRAND, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
+import { STORY, STORY_FACTS, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../lib/os/casestudy";
+import { imgUrl } from "../lib/os/images";
 
 /**
- * SAMPLE STORIES. NOT CLIENT RESULTS.
+ * THE NOOVIS STORY (Matt, 2026-12-01: Noovis is the one client that may be
+ * named). Replaces the five sample stories, which are gone entirely.
  *
- * Every story on this page is a sample scope with illustrative numbers, and the
- * page says so at the top and again on each story. No testimonial, no quote
- * from a real person, no invented outcome presented as measured.
- *
- * The page stays `noindex` for exactly that reason: a sample should never be
- * the thing a search result or an AI answer cites as proof. Flip it to indexable
- * only when these are replaced with real, consented case studies.
+ * Every claim reads from app/lib/os/casestudy.ts, where each one carries the
+ * project file it came from. No quotes, no fees, no customer names, no sales
+ * results (none are documented), and no before-and-after (no baseline was
+ * captured). The page is indexable now that it is real.
  */
+
+const PATH = "/success-stories";
+const TITLE = "Noovis Case Study: Public-Record Sales Intelligence | Simpl";
+const HEADLINE = "How Noovis, a Maryland network integrator, works a six-state market with a private Simpl system";
+const DESCRIPTION =
+  "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: the records it reads, what the team uses daily, and how it is checked.";
+
 export const metadata: Metadata = {
-  title: "Sample stories",
-  description: "Sample scopes with illustrative numbers: what a Simpl system looks like at work for five kinds of B2B service company. Not client results.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: `${SITE_URL}/success-stories` },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("tradeLowVoltage"), width: 1200, height: 1500, alt: "A technician working inside a network equipment rack" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("tradeLowVoltage")] },
+  alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
-export default function SuccessStoriesPage() {
+export default function SuccessStoryPage() {
+  const crumbs = [{ name: "Success story: Noovis", path: PATH }];
   return (
     <div className="os">
       <Header />
       <main className="os-main">
-        <JsonLd data={breadcrumb([{ name: "Sample stories", path: "/success-stories" }])} />
+        <JsonLd
+          data={[
+            webPageLd(PATH, TITLE, DESCRIPTION),
+            breadcrumb(crumbs),
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              "@id": `${SITE_URL}${PATH}#article`,
+              articleSection: "Case study",
+              headline: HEADLINE,
+              description: DESCRIPTION,
+              image: [imgUrl("tradeLowVoltage")],
+              datePublished: "2026-12-01",
+              dateModified: STORY.updated,
+              mainEntityOfPage: `${SITE_URL}${PATH}`,
+              author: ORG_REF,
+              publisher: ORG_REF,
+              about: [
+                { "@type": "Organization", name: "Noovis, LLC", url: "https://noovis.com", address: { "@type": "PostalAddress", addressLocality: "Hanover", addressRegion: "MD", addressCountry: "US" } },
+                { "@type": "Service", name: OFFERS.growth.name, url: `${SITE_URL}${OFFERS.growth.href}` },
+              ],
+            },
+          ]}
+        />
 
-        <section className="os-pagehero os-pagehero--solo">
-          <div className="os-wrap">
-            <div className="os-pagehero-copy">
-              <p className="os-cat">{BRAND}, {CATEGORY}</p>
-              <h1 className="os-h1">What a {BRAND} system looks like at work.</h1>
-              <p className="os-lead">
-                These are sample scopes with illustrative numbers. They show what we build and how we would measure it. They are not client results.
-              </p>
-              <p className="os-body">
-                Every company&apos;s scope and terms are its own. These five are not on the same package: some are one workflow, some are a full system.
-              </p>
-              {SHOW_CLIENT_NAMES ? (
-                <p className="os-notice">
-                  Company names are showing because this is a local preview. They are switched off everywhere else, and no name goes public without that company&apos;s written okay.
+        <article>
+          <section className="x-phero">
+            <div className="os-wrap x-phero-grid">
+              <div className="x-phero-copy">
+                <Crumbs items={crumbs} />
+                <h1 className="os-h1" style={{ fontSize: "clamp(32px, 4.2vw, 54px)" }}>{HEADLINE}.</h1>
+                <p className="x-lede">
+                  Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that reads public records every hour and shows their team which buildings to call, why, and when.
                 </p>
-              ) : null}
+                <p className="os-fine">Published December 1, 2026. Written by the {BRAND} team.</p>
+              </div>
+              <Photo k="tradeLowVoltage" className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section style={{ paddingBottom: "clamp(56px, 8vw, 104px)" }}>
-          <div className="os-wrap">
-            {STORIES.map((s) => {
-              const who = storyWho(s);
-              return (
-                <article key={s.id} id={s.id} className="os-case os-reveal" style={{ scrollMarginTop: 96 }}>
-                  <div className="os-case-side">
-                    <span><Tag tone="warn">Sample scope, illustrative numbers</Tag></span>
-                    <h2 className="os-h2">{who.title}</h2>
-                    {who.sub ? <p className="os-body">{who.sub}</p> : null}
-                    <p className="os-fine">{s.status}</p>
-                    <p className="os-fine"><strong style={{ color: "var(--fg)", fontWeight: 600 }}>Built from:</strong> {s.offer}</p>
+          {/* The 30-second version (principle: summarize for a skim). */}
+          <section className="x-sec--tight x-tone-ink">
+            <div className="os-wrap">
+              <div className="x-answer os-reveal">
+                <h2>The short version</h2>
+                <div>
+                  <p>
+                    <strong>The setting:</strong> sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. <strong>What we built:</strong> a branded portal that reads federal, state and county records every hour, scores every account, and links each reason to its source. <strong>Where it stands:</strong> live for the Noovis team, improved every week.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="x-sec x-tone-graphite">
+            <div className="os-wrap x-story">
+              <aside className="x-story-side os-reveal" aria-label="At a glance">
+                <dl>
+                  <div><dt>Client</dt><dd>Noovis, LLC</dd></div>
+                  <div><dt>What they do</dt><dd>{STORY.who}</dd></div>
+                  <div><dt>Territory</dt><dd>{STORY.territory}</dd></div>
+                  <div><dt>Client since</dt><dd>{STORY.signedLabel}</dd></div>
+                  <div><dt>Built on</dt><dd><Link href={OFFERS.growth.href}>{OFFERS.growth.name}</Link>, under the client&apos;s own brand</dd></div>
+                  <div><dt>Releases</dt><dd>{STORY.cadence}</dd></div>
+                </dl>
+              </aside>
+
+              <div className="x-story-body">
+                <section aria-labelledby="s-challenge">
+                  <h2 id="s-challenge">The setting: a long sales cycle and a wide map.</h2>
+                  <p>Noovis is {STORY.who.charAt(0).toLowerCase() + STORY.who.slice(1)} It sells {STORY.sells.charAt(0).toLowerCase() + STORY.sells.slice(1)}</p>
+                  <p>It wins work {STORY.howTheySell.charAt(0).toLowerCase() + STORY.howTheySell.slice(1)} Its territory is {STORY.territory.charAt(0).toLowerCase() + STORY.territory.slice(1)} That is thousands of buildings, and a sales team that can only call a few of them each day. The question was the one every building-service company has: which ones, and why now?</p>
+                </section>
+
+                <section aria-labelledby="s-built">
+                  <h2 id="s-built">What we built: one private portal that reads the public record.</h2>
+                  <p>{STORY.where} It reads these public sources, matches them to one account per organization, scores each account by market, and links every claim to the record it came from:</p>
+                  <ul>
+                    {STORY_SOURCES.map((s) => <li key={s}><Check size={16} aria-hidden="true" /><span>{s}</span></li>)}
+                  </ul>
+                  <p>Every hour, on the hour, it re-reads those sources, pulls new permits and filings, re-scores everything and posts what changed. A building that files a permit in the morning can be on the team&apos;s screen that afternoon.</p>
+                </section>
+
+                <div className="x-case-facts os-reveal" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
+                  {STORY_FACTS.map((f) => <div key={f.label}><strong>{f.value}</strong><span>{f.label}</span></div>)}
+                </div>
+                <p className="os-fine" style={{ marginTop: -24 }}>These are counts of public records in the system and checks we ran on it. They describe the system, not Noovis&apos; sales.</p>
+
+                <section aria-labelledby="s-uses">
+                  <h2 id="s-uses">What the Noovis team uses every day.</h2>
+                  <div className="x-mini">
+                    {STORY_LIVE.map((x) => <div key={x.title}><h3>{x.title}</h3><p>{x.text}</p></div>)}
                   </div>
+                </section>
 
-                  <div className="os-case-main">
-                    {s.facts?.length ? (
-                      <div className="os-case-block">
-                        <h3>Real, from the record</h3>
-                        <ul>
-                          {s.facts.map((f) => (
-                            <li key={f.text}>
-                              {f.text}
-                              {f.sourceUrl ? (
-                                <>
-                                  {" "}
-                                  <a href={f.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>
-                                    {f.sourceLabel}
-                                  </a>
-                                  .
-                                </>
-                              ) : null}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-
-                    <div className="os-case-block">
-                      <h3>The problem</h3>
-                      <p>{s.problem}</p>
+                <section aria-labelledby="s-how">
+                  <h2 id="s-how">How the work runs, week to week.</h2>
+                  {STORY_HOW.map((x) => (
+                    <div key={x.title} style={{ display: "grid", gap: 6 }}>
+                      <h3>{x.title}</h3>
+                      <p>{x.text}</p>
                     </div>
+                  ))}
+                </section>
 
-                    <div className="os-case-block">
-                      <h3>What we would install</h3>
-                      <ul>{s.installed.map((x) => <li key={x}>{x}</li>)}</ul>
-                    </div>
+                <section aria-labelledby="s-next">
+                  <h2 id="s-next">What is not live yet, said plainly.</h2>
+                  <ul>
+                    {STORY_NOT_YET.map((s) => <li key={s}><Check size={16} aria-hidden="true" /><span>{s}</span></li>)}
+                  </ul>
+                  <p>We do not publish sales results for Noovis here. Their deals are theirs, and building-service sales take months to close. What this page describes is the system they use and how it is kept honest.</p>
+                </section>
 
-                    <div className="os-case-block">
-                      <h3>Timeline</h3>
-                      <ul>{s.timeline.map((x) => <li key={x}>{x}</li>)}</ul>
-                    </div>
-
-                    <div className="os-case-result">
-                      <h3 className="os-fine" style={{ fontWeight: 600 }}>Modeled result</h3>
-                      <p>{s.result}</p>
-                      <p className="os-fine"><strong style={{ color: "var(--fg)", fontWeight: 600 }}>Assumptions:</strong> {s.assumptions}</p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+                <section aria-labelledby="s-you">
+                  <h2 id="s-you">What the same system would read for your trade.</h2>
+                  <p>The engine is built per trade and per state. For an elevator company in Maryland it reads the state&apos;s inspection files and capital budgets; for a concrete scanning company it reads permits and filed plans. <Link href={`${OFFERS.growth.href}#records`}>See the records we read, trade by trade</Link>, or ask for your own market report.</p>
+                  <ReportCtas secondary={{ label: "How it works", href: "/how-it-works" }} />
+                </section>
+              </div>
+            </div>
+          </section>
+        </article>
       </main>
-      <Footer />
+      <Footer close={{ title: "What would your market look like on the same screen?", text: "Your market report shows the buildings in your territory with a dated reason to call. A person sends the link by the next business day." }} />
     </div>
   );
 }

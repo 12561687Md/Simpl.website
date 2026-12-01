@@ -1,29 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OG_IMAGE } from "../lib/og";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { Head, JsonLd, Tag } from "../components/os/ui";
-import { BRAND, CATEGORY, SITE_URL, breadcrumb } from "../lib/os/site";
-import { ARTICLES, COMING } from "../lib/os/articles";
+import { JsonLd, Tag } from "../components/os/ui";
+import { BgPhoto, Crumbs } from "../components/os/x";
+import { RelatedArticles } from "../components/os/Related";
+import { BRAND, ORG_REF, SITE_URL, breadcrumb } from "../lib/os/site";
+import { ARTICLES, COMING, articleMeta } from "../lib/os/articles";
 import { BLOG_POSTS } from "../lib/blog";
+import { imgUrl } from "../lib/os/images";
 
+const PATH = "/resources";
+const TITLE = "Simpl Blog: Public Records and Sales for Building Services";
 const DESCRIPTION =
-  "Articles for owners of B2B service companies: the public records worth reading, what a state's inspection list really shows, and the fifteen questions that show where a team's week goes.";
+  "Articles for owners of commercial building-service companies: which public records show a building is about to buy, what state inspection lists show, and where a team's week goes.";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { images: OG_IMAGE, title: `${BRAND} resources`, description: DESCRIPTION, url: `${SITE_URL}/resources` },
-  alternates: { canonical: `${SITE_URL}/resources` },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("recordsFileCabinet"), width: 1600, height: 1065, alt: "An open filing cabinet drawer" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("recordsFileCabinet")] },
+  alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
 /**
- * The resources hub. /blog redirects here. The older local-business guides keep
- * their /blog/[slug] addresses and stay linked from the bottom of this page, so
- * none of them is orphaned and nothing 404s.
+ * The resources hub (the header calls it Blog). /blog redirects here. The older
+ * local-business guides keep their /blog/[slug] addresses and stay linked at the
+ * bottom, so none is orphaned and nothing 404s.
  */
 export default function ResourcesPage() {
+  const crumbs = [{ name: "Blog", path: PATH }];
+  const [lead, ...rest] = ARTICLES;
   return (
     <div className="os">
       <Header />
@@ -33,68 +40,76 @@ export default function ResourcesPage() {
             {
               "@context": "https://schema.org",
               "@type": "Blog",
-              name: `${BRAND} resources`,
-              url: `${SITE_URL}/resources`,
+              "@id": `${SITE_URL}${PATH}#blog`,
+              name: `${BRAND} blog`,
+              url: `${SITE_URL}${PATH}`,
+              description: DESCRIPTION,
+              publisher: ORG_REF,
               blogPost: ARTICLES.map((a) => ({
                 "@type": "BlogPosting",
                 headline: a.title,
                 url: `${SITE_URL}/resources/${a.slug}`,
+                image: imgUrl(articleMeta(a.slug).image),
                 datePublished: a.updated,
                 dateModified: a.updated,
+                author: ORG_REF,
               })),
             },
-            breadcrumb([{ name: "Resources", path: "/resources" }]),
+            breadcrumb(crumbs),
           ]}
         />
 
-        <section className="os-pagehero os-pagehero--solo">
+        <section className="x-phero" style={{ paddingBottom: 32 }}>
           <div className="os-wrap">
-            <div className="os-pagehero-copy">
-              <p className="os-cat">{BRAND}, {CATEGORY}</p>
-              <h1 className="os-h1">Worth reading before the first call.</h1>
-              <p className="os-lead">Written for owners of B2B service companies. Every number links to the record it came from.</p>
+            <div className="x-phero-copy" style={{ maxWidth: 860 }}>
+              <Crumbs items={crumbs} />
+              <h1 className="os-h1">The {BRAND} blog: public records, sales and the busywork, for building-service owners.</h1>
+              <p className="x-lede">Every number links to the record it came from. Every article says what a record does not show, too.</p>
             </div>
           </div>
         </section>
 
-        <section style={{ paddingBottom: "clamp(56px, 7vw, 96px)" }}>
+        <section className="x-sec--tight x-tone-ink" style={{ paddingTop: 0 }}>
           <div className="os-wrap">
-            <div className="os-articles">
-              {ARTICLES.map((a) => (
-                <Link key={a.slug} href={`/resources/${a.slug}`} className="os-article-card os-reveal">
-                  <span className="os-fine">{a.readMinutes} minute read</span>
-                  <h2 className="os-h3">{a.title}</h2>
-                  <p>{a.description}</p>
-                </Link>
-              ))}
+            <Link href={`/resources/${lead.slug}`} className="x-band" style={{ marginTop: 0 }}>
+              <div className="x-band-copy">
+                <span className="x-card-meta">{lead.readMinutes} minute read</span>
+                <h2 className="os-h2" style={{ fontSize: "clamp(26px, 2.8vw, 38px)" }}>{lead.title}</h2>
+                <p>{lead.description}</p>
+                <span className="os-textlink" style={{ textDecoration: "none" }}>Read the article</span>
+              </div>
+              <div className="x-band-photo" style={{ minHeight: 320 }}><BgPhoto k={articleMeta(lead.slug).image} sizes="(max-width: 860px) 100vw, 45vw" /></div>
+            </Link>
+            <div style={{ marginTop: 40 }}>
+              <RelatedArticles heading="More articles" slugs={rest.map((a) => a.slug)} three />
             </div>
           </div>
         </section>
 
-        <section className="os-section os-section--soft">
+        <section className="x-sec x-tone-graphite" aria-labelledby="soon-h">
           <div className="os-wrap">
-            <Head title="In the works." />
-            <div className="os-articles">
+            <div className="x-head"><h2 id="soon-h" className="os-h2">In the works: four articles we are writing next.</h2></div>
+            <ul className="x-pairs">
               {COMING.map((c) => (
-                <div key={c.title} className="os-article-card os-article-card--soon os-reveal">
+                <li key={c.title}>
                   <span><Tag>Not published yet</Tag></span>
-                  <h3 className="os-h3">{c.title}</h3>
+                  <h3>{c.title}</h3>
                   <p>{c.angle}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
+            <p className="os-fine" style={{ marginTop: 24 }}>Want to see it running instead? <Link href="/success-stories" style={{ color: "var(--accent)" }}>Read the Noovis story</Link>.</p>
           </div>
         </section>
 
-        <section className="os-section os-section--ruled">
+        <section className="x-sec x-tone-ink" aria-labelledby="old-h">
           <div className="os-wrap">
-            <Head title="Guides for local businesses.">
-              Earlier guides on local search, reviews and websites for single-location businesses. They are still here and still accurate.
-            </Head>
+            <div className="x-head">
+              <h2 id="old-h" className="os-h3">Earlier guides for local businesses.</h2>
+              <p className="os-fine">Guides on local search, reviews and websites for single-location businesses. They are still here and still accurate.</p>
+            </div>
             <div className="os-oldlist">
-              {BLOG_POSTS.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`}>{p.title}</Link>
-              ))}
+              {BLOG_POSTS.map((p) => <Link key={p.slug} href={`/blog/${p.slug}`}>{p.title}</Link>)}
             </div>
           </div>
         </section>

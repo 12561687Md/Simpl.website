@@ -4,10 +4,11 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./os.css";
+import "./os-x.css";
 import ScrollToTop from "./components/ScrollToTop";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import GoogleTags from "./components/GoogleTags";
-import { CATEGORY_LINE, META_DESCRIPTION } from "./lib/os/site";
+import { CATEGORY_LINE, META_DESCRIPTION, ORGANIZATION_LD, WEBSITE_LD, jsonLd } from "./lib/os/site";
 
 // Geist replaced Inter as the site typeface on 2026-11-30 (the three-offer
 // rebuild). The CSS variable keeps its old name on purpose: every existing page
@@ -63,6 +64,9 @@ export const metadata: Metadata = {
     template: "%s · Simpl",
   },
   description: META_DESCRIPTION,
+  // Large image previews and full snippets: the pattern both reference sites
+  // use (haydn.pro sends max-image-preview:large on every page).
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   /* WWW, AND IT MUST MATCH THE REDIRECT.
    *
    * This was the apex, https://www.simpl.pro, while Vercel 308-redirects the apex
@@ -115,6 +119,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
       <body>
+        {/* The one Organization node and the WebSite node, declared once for
+            the whole site. Every page's own nodes point at these by @id. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([ORGANIZATION_LD, WEBSITE_LD]) }} />
         <GoogleTags />
         <ServiceWorkerRegister />
         <ScrollToTop />

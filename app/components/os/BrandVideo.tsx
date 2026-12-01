@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
-import { SimplWordmark } from "@/components/ui/simpl-brand";
+import Image from "next/image";
+import Link from "next/link";
 import { BRAND_VIDEO, clock } from "../../lib/os/video";
-import { CATEGORY, OFFERS } from "../../lib/os/site";
+import { IMG } from "../../lib/os/images";
 
 /**
  * The brand film on the homepage.
@@ -74,32 +75,29 @@ export default function BrandVideo() {
     ? `Watch the film with sound${v.fullSeconds ? ` (${clock(v.fullSeconds)})` : ""}`
     : "Play the film";
 
+  // Until the film exists: a real photograph in the same 16:9 frame and an
+  // honest line about where the film is, with somewhere useful to go instead.
+  // No fake play button. Nothing on the page moves when the film arrives.
   if (!v.ready) {
+    const still = IMG.elevatorHall;
     return (
-      <div className="os-shell os-reveal">
-        <div className="os-video os-video--poster" ref={box} role="img" aria-label={`${OFFERS.growth.promise} ${OFFERS.operations.promise}`}>
-          <div className="os-video-coded">
-            <SimplWordmark size={54} />
-            <span className="os-cat">{CATEGORY}</span>
-            <p>
-              {OFFERS.growth.promise}
-              <br />
-              {OFFERS.operations.promise}
-            </p>
-          </div>
-          {process.env.NODE_ENV !== "production" ? (
-            <span className="os-video-devnote">
-              Brand film slot. Add public/video/brand.mp4, then set ready to true in app/lib/os/video.ts. This note only shows on localhost.
-            </span>
-          ) : null}
-        </div>
+      <div className="x-film-frame os-reveal" ref={box}>
+        <Image src={still.src} alt={still.alt} width={still.w} height={still.h} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" />
+        <p className="x-film-note">
+          The film is in the edit. Until it lands, <Link href="/success-stories" style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>the Noovis story</Link> shows the same system at work.
+        </p>
+        {process.env.NODE_ENV !== "production" ? (
+          <span className="os-video-devnote">
+            Brand film slot. Add public/video/brand.mp4, then set ready to true in app/lib/os/video.ts. This note only shows on localhost.
+          </span>
+        ) : null}
       </div>
     );
   }
 
   return (
-    <div className="os-shell os-reveal">
-      <div className={`os-video${vertical ? " os-video--vertical" : ""}`} ref={box}>
+    <div className="os-reveal">
+      <div className={`os-video x-film-frame${vertical ? " os-video--vertical" : ""}`} ref={box}>
         {mode === "full" ? (
           <video
             key="full"
