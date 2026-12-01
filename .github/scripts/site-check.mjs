@@ -211,9 +211,20 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
     check("home: main button asks for the market report", (await b.textContent()).includes("Get my market report") && (await b.getAttribute("href")) === "/report");
   });
 
-  await step("home: the three proof numbers open their public records", async () => {
-    const hrefs = await page.locator(".x-proof-grid a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    check("home: the three proof numbers open their public records", hrefs.length === 3 && hrefs.every((h) => h.startsWith("https://")), hrefs.join(" "));
+  await step("home: public-record numbers are gone, our own work is in their place", async () => {
+    // The film keeps its own numbers (not ours to change); read everything else.
+    const body = await page.evaluate(() => [...document.querySelectorAll("main > section:not(#film), main > div")].map((e) => e.textContent).join(" "));
+    const banned = ["$18,587,410", "$8,477,414.05", "Not partners", "Records checked", "records checked", "Montgomery County elevators"];
+    const found = banned.filter((w) => body.includes(w));
+    check("home: the old record proof band and source strip are gone", found.length === 0 && (await page.locator(".x-proof, .x-sources, .x-bignum").count()) === 0, found.join(" | "));
+    const results = await page.locator(".t-results-num").allTextContents();
+    check("home: the results band shows our work (17,509 / 55,000+ / 352 of 352)", results.join(" ") === "17,509 55,000+ 352 of 352", results.join(" "));
+    check("home: hero has a moving background with a still poster", (await page.locator(".x-hero-still").count()) === 1 && (await page.locator(".x-hero-video").count()) <= 1);
+    const order = await page.evaluate(() => [...document.querySelectorAll("main > section, main > div")].map((e) => e.id || e.className).join(" | "));
+    const filmAt = await page.evaluate(() => [...document.querySelectorAll("main > section")].findIndex((s) => s.id === "film"));
+    check("home: the film is the third or fourth section, right after the services", filmAt >= 0 && filmAt <= 3, `${filmAt}: ${order.slice(0, 200)}`);
+    check("home: Built on strip shows seven tool marks", (await page.locator(".t-built li img").count()) === 7);
+    check("home: no testimonials or review stars render while switched off", (await page.locator(".t-quotes, .t-google").count()) === 0);
   });
 
   await step("home: offer cards, trades and hover", async () => {
@@ -231,7 +242,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
     await page.screenshot({ path: `${OUT}/click-home-service-hover.png` });
     // The template's devices are present: process boxes with the first filled, ghost words, the marquee with a pause.
     const filled = await page.locator(".t-boxes > li").first().evaluate((el) => getComputedStyle(el).backgroundColor);
-    check("home: process boxes, first one accent-filled", (await page.locator(".t-boxes > li").count()) >= 8 && filled === "rgb(137, 207, 240)", filled);
+    check("home: process boxes, first one accent-filled", (await page.locator(".t-boxes > li").count()) >= 4 && filled === "rgb(137, 207, 240)", filled);
     const mq = page.locator(".x-marquee-btn");
     await mq.click();
     check("home: the marquee has a working pause button", (await page.locator(".x-marquee").getAttribute("data-paused")) === "true");

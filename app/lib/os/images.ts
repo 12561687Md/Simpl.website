@@ -9,7 +9,7 @@
 export const IMG = {
   heroFacade: { src: "/img/hero-facade.jpg", w: 1997, h: 1123, alt: "The glass face of a commercial office tower at dusk, hundreds of windows in a repeating grid" },
   closeOfficeNight: { src: "/img/close-office-night.jpg", w: 2000, h: 1125, alt: "An office building at night with rows of lit windows" },
-  growthRepCall: { src: "/img/growth-rep-call.jpg", w: 1600, h: 900, alt: "A salesman on a phone call at his desk, laptop open, in a dim office" },
+  growthRepCall: { src: "/img/tower-daylight.jpg", w: 1600, h: 900, alt: "Looking up the glass face of an office tower against a pale blue sky" },
   opsFieldTech: { src: "/img/ops-field-tech.jpg", w: 1600, h: 1067, alt: "A technician kneeling to inspect stainless steel equipment in a large plant room" },
   entMarbleLobby: { src: "/img/ent-marble-lobby.jpg", w: 1600, h: 1200, alt: "A marble elevator lobby in a commercial building, elevator doors on both sides" },
   recordsFileCabinet: { src: "/img/records-file-cabinet.jpg", w: 1600, h: 1065, alt: "An open drawer of a steel filing cabinet packed with index cards" },
@@ -19,11 +19,16 @@ export const IMG = {
   tradeConcrete: { src: "/img/trade-concrete.jpg", w: 1200, h: 1500, alt: "A worker in a hard hat cutting concrete block with an angle grinder" },
   tradeSeniorLiving: { src: "/img/trade-senior-living.jpg", w: 1200, h: 1500, alt: "A tall residential building with rows of balconies" },
   siteFormwork: { src: "/img/site-formwork.jpg", w: 2000, h: 857, alt: "A building site with formwork, scaffolding and a tower crane under a cloudy sky" },
-  opsReportReview: { src: "/img/ops-report-review.jpg", w: 1600, h: 900, alt: "A man in glasses reading a page on a clipboard at his desk" },
-  auditConversation: { src: "/img/audit-conversation.jpg", w: 1600, h: 900, alt: "Two men in suits talking across a table with a laptop and coffee" },
+  opsReportReview: { src: "/img/skyline-dusk.jpg", w: 1600, h: 900, alt: "A city skyline at dusk under a pink and violet sky" },
+  auditConversation: { src: "/img/desk-lamp.jpg", w: 1600, h: 900, alt: "A desk with a laptop, notebooks and a coffee pot under a warm lamp" },
   opsAfterHours: { src: "/img/ops-after-hours.jpg", w: 1600, h: 900, alt: "One person working late at a desk lamp in an otherwise dark office" },
   elevatorHall: { src: "/img/elevator-hall.jpg", w: 1600, h: 1200, alt: "A quiet elevator hall with stone walls and a wood ceiling" },
   buildCrew: { src: "/img/build-crew.jpg", w: 1600, h: 1067, alt: "A construction crew in hard hats placing concrete beside a new building" },
+  accentGlass: { src: "/img/accent-glass-corner.jpg", w: 1400, h: 1050, alt: "The corner of a glass building against a teal sky" },
+  /* Real screens of the Simpl system built for Noovis (the one client that may
+     be named). Cropped so no person, prospect or client site shows. */
+  workMapLayers: { src: "/img/work-noovis-map-layers.jpg", w: 1366, h: 596, alt: "The map screen of the Noovis portal Simpl built: ZIP-code bubbles over Baltimore with layers for security, water damage, power outages, phone lines, Wi-Fi complaints, permits and contracts" },
+  workSixState: { src: "/img/work-noovis-six-state.jpg", w: 1536, h: 700, alt: "The Noovis portal map zoomed out to its six-state market, from Pennsylvania to Virginia, with each new reason to call as a green dot" },
 } as const;
 
 export type ImgKey = keyof typeof IMG;

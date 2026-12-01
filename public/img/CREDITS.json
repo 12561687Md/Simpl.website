@@ -1,20 +1,86 @@
 {
   "_note": "Every photo here is from Unsplash under the Unsplash License (free, commercial use, no attribution required). Each page was opened and its license checked on 2026-11-30. None of these are Simpl client work, none show a client, and none depict a dashboard, report or result. Credit is given here as a courtesy.",
-  "hero-facade.jpg": { "photographer": "Enes Gundogdu", "source": "https://unsplash.com/photos/modern-office-building-with-many-windows-UCEPI-2-46Y" },
-  "close-office-night.jpg": { "photographer": "Buddy AN", "source": "https://unsplash.com/photos/modern-office-building-with-illuminated-windows-at-night-lD8YO2V9PO0" },
-  "growth-rep-call.jpg": { "photographer": "Vitaly Gariev", "source": "https://unsplash.com/photos/man-talking-on-the-phone-at-a-desk-jJCmXQajQWI" },
-  "ops-field-tech.jpg": { "photographer": "TECNIC Bioprocess Solutions", "source": "https://unsplash.com/photos/a-worker-repairs-machinery-in-a-factory-setting-UWU_i03dNq4" },
-  "ent-marble-lobby.jpg": { "photographer": "Aalo Lens", "source": "https://unsplash.com/photos/modern-elevator-lobby-with-marble-and-glass-accents-713E0LsFGz0" },
-  "records-file-cabinet.jpg": { "photographer": "Maksym Kaharlytskyi", "source": "https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg" },
-  "trade-elevator-lobby.jpg": { "photographer": "Aalo Lens", "source": "https://unsplash.com/photos/modern-lobby-with-reception-desk-and-elevators-tUcVQwXsNck" },
-  "trade-low-voltage.jpg": { "photographer": "Valentin Lacoste", "source": "https://unsplash.com/photos/technician-working-on-server-equipment-with-tools-ufT32_VFS-I" },
-  "trade-life-safety.jpg": { "photographer": "Yahir Espinosa", "source": "https://unsplash.com/photos/a-fire-hydrant-in-the-middle-of-a-concrete-ceiling-RQvroM7VtOo" },
-  "trade-concrete.jpg": { "photographer": "Glenov Brankovic", "source": "https://unsplash.com/photos/a-man-using-a-grinder-on-a-piece-of-concrete-t9eQm2y1tn8" },
-  "trade-senior-living.jpg": { "photographer": "Sebastian Schuster", "source": "https://unsplash.com/photos/modern-apartment-building-exterior-with-balconies-and-windows-3fPZoXU1zH4" },
-  "site-formwork.jpg": { "photographer": "Jan Huber", "source": "https://unsplash.com/photos/a-construction-site-with-a-crane-in-the-background-kO8f82u73Es" },
-  "ops-report-review.jpg": { "photographer": "Vitaly Gariev", "source": "https://unsplash.com/photos/man-in-glasses-reviewing-documents-at-desk-xQydhL4LmlA" },
-  "audit-conversation.jpg": { "photographer": "Vitaly Gariev", "source": "https://unsplash.com/photos/two-men-sitting-at-a-table-having-a-conversation-f4TM45jATYU" },
-  "ops-after-hours.jpg": { "photographer": "Vitaly Gariev", "source": "https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ" },
-  "elevator-hall.jpg": { "photographer": "Aalo Lens", "source": "https://unsplash.com/photos/modern-hotel-lobby-with-elevators-and-wood-accents-1PXsFfTbEcI" },
-  "build-crew.jpg": { "photographer": "Melyna Cote", "source": "https://unsplash.com/photos/a-group-of-construction-workers-working-on-a-building-NxwMP5V57Zg" }
+  "hero-facade.jpg": {
+    "photographer": "Enes Gundogdu",
+    "source": "https://unsplash.com/photos/modern-office-building-with-many-windows-UCEPI-2-46Y"
+  },
+  "close-office-night.jpg": {
+    "photographer": "Buddy AN",
+    "source": "https://unsplash.com/photos/modern-office-building-with-illuminated-windows-at-night-lD8YO2V9PO0"
+  },
+  "ops-field-tech.jpg": {
+    "photographer": "TECNIC Bioprocess Solutions",
+    "source": "https://unsplash.com/photos/a-worker-repairs-machinery-in-a-factory-setting-UWU_i03dNq4"
+  },
+  "ent-marble-lobby.jpg": {
+    "photographer": "Aalo Lens",
+    "source": "https://unsplash.com/photos/modern-elevator-lobby-with-marble-and-glass-accents-713E0LsFGz0"
+  },
+  "records-file-cabinet.jpg": {
+    "photographer": "Maksym Kaharlytskyi",
+    "source": "https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg"
+  },
+  "trade-elevator-lobby.jpg": {
+    "photographer": "Aalo Lens",
+    "source": "https://unsplash.com/photos/modern-lobby-with-reception-desk-and-elevators-tUcVQwXsNck"
+  },
+  "trade-low-voltage.jpg": {
+    "photographer": "Valentin Lacoste",
+    "source": "https://unsplash.com/photos/technician-working-on-server-equipment-with-tools-ufT32_VFS-I"
+  },
+  "trade-life-safety.jpg": {
+    "photographer": "Yahir Espinosa",
+    "source": "https://unsplash.com/photos/a-fire-hydrant-in-the-middle-of-a-concrete-ceiling-RQvroM7VtOo"
+  },
+  "trade-concrete.jpg": {
+    "photographer": "Glenov Brankovic",
+    "source": "https://unsplash.com/photos/a-man-using-a-grinder-on-a-piece-of-concrete-t9eQm2y1tn8"
+  },
+  "trade-senior-living.jpg": {
+    "photographer": "Sebastian Schuster",
+    "source": "https://unsplash.com/photos/modern-apartment-building-exterior-with-balconies-and-windows-3fPZoXU1zH4"
+  },
+  "site-formwork.jpg": {
+    "photographer": "Jan Huber",
+    "source": "https://unsplash.com/photos/a-construction-site-with-a-crane-in-the-background-kO8f82u73Es"
+  },
+  "ops-after-hours.jpg": {
+    "photographer": "Vitaly Gariev",
+    "source": "https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ"
+  },
+  "elevator-hall.jpg": {
+    "photographer": "Aalo Lens",
+    "source": "https://unsplash.com/photos/modern-hotel-lobby-with-elevators-and-wood-accents-1PXsFfTbEcI"
+  },
+  "build-crew.jpg": {
+    "photographer": "Melyna Cote",
+    "source": "https://unsplash.com/photos/a-group-of-construction-workers-working-on-a-building-NxwMP5V57Zg"
+  },
+  "accent-glass-corner.jpg": {
+    "photographer": "Behnam Norouzi",
+    "source": "https://unsplash.com/photos/modern-glass-building-corner-against-clear-blue-sky-r-ADfzns0TA"
+  },
+  "work-noovis-map-layers.jpg": {
+    "source": "A screenshot of the Noovis portal that Simpl built (map screen), taken 2026-11. Cropped above the weekly-update popup. No person, prospect or client site is visible.",
+    "license": "Simpl's own software"
+  },
+  "work-noovis-six-state.jpg": {
+    "source": "A screenshot of the Noovis portal that Simpl built (six-state map). Cropped at the bottom. No person, prospect or client site is visible.",
+    "license": "Simpl's own software"
+  },
+  "tower-daylight.jpg": {
+    "photographer": "Rafael Garcin",
+    "source": "https://unsplash.com/photos/modern-skyscraper-with-glass-facade-against-sky-Lp3L3ZP_y3g",
+    "replaced": "2026-12-01: was a close-up of a man on a phone"
+  },
+  "desk-lamp.jpg": {
+    "photographer": "Lau Clrd",
+    "source": "https://unsplash.com/photos/laptop-notebook-and-coffee-on-a-desk-srrvlsaB2P4",
+    "replaced": "2026-12-01: was two men at a table"
+  },
+  "skyline-dusk.jpg": {
+    "photographer": "Calvin Ma",
+    "source": "https://unsplash.com/photos/a-view-of-a-city-skyline-at-dusk-Vq1lxH5TeQ0",
+    "replaced": "2026-12-01: was a man reading a clipboard"
+  }
 }

@@ -7,7 +7,8 @@ import { JsonLd, TextLink } from "../components/os/ui";
 import { Boxes, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { RelatedArticles } from "../components/os/Related";
 import { BRAND, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
-import { INSPECTION_FACTS, PUBLIC_RECORDS, RECORDS_CHECKED, REASON_LABEL, usd } from "../lib/os/records";
+import { PUBLIC_RECORDS } from "../lib/os/records";
+import { Screen } from "../components/os/Proof";
 import { faqLd, faqsById } from "../lib/os/faq";
 import { STORY } from "../lib/os/casestudy";
 import { imgUrl } from "../lib/os/images";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
-const rec = (id: string) => PUBLIC_RECORDS.find((r) => r.id === id)!;
+const EXAMPLE = PUBLIC_RECORDS.find((r) => r.id === "miller-senate")!;
 const FAQ = faqsById("what-is-market-intelligence", "lead-list-vs-simpl", "where-does-data-come-from", "right-contact", "how-current", "competitor-same-data");
 
 const SEES = [
@@ -58,7 +59,7 @@ export default function GrowthPage() {
     <div className="os">
       <Header />
       <main className="os-main">
-        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.growth, ANSWER, "/img/growth-rep-call.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
+        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.growth, ANSWER, "/img/tower-daylight.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
 
         <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
@@ -79,7 +80,7 @@ export default function GrowthPage() {
               <h2>What is {OFFERS.growth.name}?</h2>
               <div>
                 <p>{ANSWER}</p>
-                <p>It is built for owners and sales leads at B2B service companies who are tired of calling from memory and old lists. Updated {RECORDS_CHECKED}.</p>
+                <p>It is built for owners and sales leads at B2B service companies who are tired of calling from memory and old lists.</p>
               </div>
             </div>
           </div>
@@ -108,16 +109,14 @@ export default function GrowthPage() {
               </ul>
             </div>
             <div className="os-reveal" style={{ display: "grid", gap: 20 }}>
-              <Photo k="elevatorHall" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
-              <div className="x-case-facts" aria-label="Montgomery County, Maryland elevators">
-                {INSPECTION_FACTS.montgomery.map((f) => (
-                  <div key={f.label}><strong>{f.value}</strong><span>{f.label}</span></div>
-                ))}
+              <Screen k="workSixState" url="noovis.simpl.pro / the market" caption="One client's market in the system we built: every new reason to call across six states." />
+              {/* The one example of a dated reason (Matt, 2026-12-01: one at most,
+                  framed as an example of the work, not as site proof). */}
+              <div className="t-example">
+                <span className="x-pill">An example of a dated reason</span>
+                <p><strong>{EXAMPLE.place}.</strong> {EXAMPLE.reason}</p>
+                <a href={EXAMPLE.url} target="_blank" rel="noopener noreferrer">{EXAMPLE.sourceName}, {EXAMPLE.sourceWhere} <ArrowUpRight size={13} aria-hidden="true" /></a>
               </div>
-              <p className="os-fine">
-                Montgomery County, Maryland. {INSPECTION_FACTS.window}. Source: {INSPECTION_FACTS.source}{" "}
-                <a href={INSPECTION_FACTS.url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent)" }}>{INSPECTION_FACTS.urlLabel} <ArrowUpRight size={13} aria-hidden="true" /></a>
-              </p>
             </div>
           </div>
         </section>
@@ -135,22 +134,6 @@ export default function GrowthPage() {
                   <li><Check size={18} aria-hidden="true" />Every call kept in the account&apos;s history</li>
                 </ul>
                 <TextLink href="/how-it-works">How setup works</TextLink>
-              </div>
-            </div>
-            <div className="x-row x-row--flip">
-              <Photo k="siteFormwork" className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
-              <div className="x-row-copy os-reveal">
-                <h2 className="os-h2">Four real records <span className="x-hl">your competitors are not reading</span>.</h2>
-                <ul className="x-records" style={{ width: "100%" }}>
-                  {["house-of-delegates", "revenue-admin", "patuxent", "ub-campus"].map(rec).map((r) => (
-                    <li key={r.id}>
-                      <b>{r.place}</b>
-                      <em>{usd(r.amount)}</em>
-                      <span>{REASON_LABEL[r.kind]}. {r.note || r.reason}</span>
-                      <a href={r.url} target="_blank" rel="noopener noreferrer">{r.sourceName}, {r.sourceWhere}</a>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>

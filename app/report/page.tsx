@@ -9,8 +9,6 @@ import { Photo } from "../components/os/x";
 import { BRAND, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, type Faq } from "../lib/os/faq";
 import { bookingUrl } from "../lib/os/booking";
-import { CATALOG_CHECKED } from "../lib/os/report-catalog";
-import { RECORDS_CHECKED } from "../lib/os/records";
 import { imgUrl } from "../lib/os/images";
 import "../report.css";
 
@@ -116,7 +114,7 @@ export default function ReportPage() {
           <div className="os-reveal">
             <h2 id="rp-honest-h" className="os-h2">Every line comes from somewhere you can check.</h2>
             <p className="x-lede">
-              Agency pages in the report were opened {CATALOG_CHECKED}; the Maryland counts were recounted {RECORDS_CHECKED}. Your website is read when you ask, and every positioning finding quotes your own page. If we cannot tell, the report says so.
+              Your website is read when you ask, every positioning finding quotes your own page, and every public record links to its source. If we cannot tell, the report says so.
             </p>
             <ul className="rp-rules">
               <li><strong>No estimates.</strong> No scores, ranks, competitors, traffic or revenue guesses.</li>

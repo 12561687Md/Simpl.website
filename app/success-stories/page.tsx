@@ -70,13 +70,30 @@ export default function SuccessStoryPage() {
               <div className="x-phero-copy">
                 <Crumbs items={crumbs} />
                 <span className="x-pill">Success story</span>
-                <h1 className="os-h1">{HEADLINE}.</h1>
+                <h1 className="os-h1">How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with a private {BRAND} system.</h1>
                 <p className="x-lede">
                   Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that reads public records every hour and shows their team which buildings to call, why, and when.
                 </p>
                 <p className="os-fine">Published December 1, 2026. Written by the {BRAND} team.</p>
               </div>
               <Photo k="tradeLowVoltage" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
+            </div>
+          </section>
+
+          {/* Results first, the way the references' case studies open: the
+              biggest documented numbers, each one a count from the system we
+              built or a check we ran on it (sources in casestudy.ts). */}
+          <section className="t-results" aria-label="The Noovis system in numbers">
+            <div className="os-wrap">
+              <ul className="t-results-grid t-results-grid--4">
+                {STORY_FACTS.map((f) => (
+                  <li key={f.label}>
+                    <span className="t-results-num">{f.value}</span>
+                    <span className="t-results-label">{f.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="t-results-by">Counts from the system we built and run for Noovis, and checks we ran on it. They describe the work, not Noovis&apos; sales.</p>
             </div>
           </section>
 
@@ -123,10 +140,7 @@ export default function SuccessStoryPage() {
                   <p>Every hour, on the hour, it re-reads those sources, pulls new permits and filings, re-scores everything and posts what changed. A building that files a permit in the morning can be on the team&apos;s screen that afternoon.</p>
                 </section>
 
-                <div className="x-case-facts os-reveal" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
-                  {STORY_FACTS.map((f) => <div key={f.label}><strong>{f.value}</strong><span>{f.label}</span></div>)}
-                </div>
-                <p className="os-fine" style={{ marginTop: -24 }}>These are counts of public records in the system and checks we ran on it. They describe the system, not Noovis&apos; sales.</p>
+
 
                 <section aria-labelledby="s-uses">
                   <h2 id="s-uses">What the Noovis team uses every day.</h2>
