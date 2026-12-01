@@ -3,12 +3,13 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (2026-12-01): public/video/brand.mp4, 40 s, 1920x1080, H.264,
- * no audio track, faststart, about 5.2 MB. It is silent on purpose and reads
- * with the sound off. Its first frame is the poster (brand-poster.jpg) and the
- * last frame is the Simpl end card, so the loop wraps cleanly. Every number in
- * it comes from records.ts (checked November 30, 2026). Source project:
- * Desktop/status-video/launch-film/ (HyperFrames).
+ * THE FILM IS IN (v2, 2026-12-01): public/video/brand.mp4, 40 s, 1920x1080,
+ * H.264, no audio track, faststart, about 7.2 MB. Silent on purpose; it reads
+ * with the sound off. Real footage from Pexels (free license, credits in
+ * public/video/CREDITS.txt), graded to the brand, with every number from
+ * records.ts (checked November 30, 2026). Frame 0 is the poster
+ * (brand-poster.jpg); the last frame is the Simpl end card, so the loop wraps.
+ * Source project: Desktop/status-video/launch-film/project-v2 (HyperFrames).
  *
  * Not made yet, so set to null: a 9:16 phone cut and a full cut with sound.
  * To add one later, put the file in public/video/ and fill in its field:
@@ -19,7 +20,7 @@ import { BRAND, SITE_URL } from "./site";
  * search engines are never told about a video that does not exist.
  */
 export const BRAND_VIDEO = {
-  ready: false,
+  ready: true,
 
   loop: "/video/brand.mp4",
   poster: "/video/brand-poster.jpg",
@@ -30,7 +31,7 @@ export const BRAND_VIDEO = {
 
   title: `${BRAND}: who to call, why now, and the record behind it`,
   description:
-    "A 40-second film on how Simpl reads public records, like the $18,587,410 Maryland's FY2027 budget funds across 8 elevator projects and the state's own elevator inspection counts, and turns them into a daily call list with the record behind every reason.",
+    "A 40-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects, the state's inspections show 624 Montgomery County elevators that failed and have not passed since, and Simpl turns records like these into who to call, why now, and the record behind it.",
   /** ISO date the film was published, for example "2026-12-08". */
   uploadDate: "2026-12-01",
   /** Seconds. The loop, then the full cut. */
