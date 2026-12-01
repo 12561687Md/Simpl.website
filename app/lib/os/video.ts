@@ -3,7 +3,7 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v3, 2026-12-01): a 65 s launch film, silent on purpose (it
+ * THE FILM IS IN (v3.1, 2026-12-01): a 65 s launch film, silent on purpose (it
  * reads with the sound off; a voiceover script exists for a later cut).
  *   brand.mp4            1920x1080, H.264, no audio, faststart, about 10.6 MB.
  *   brand-poster.jpg     its first frame (the $18,587,410 hook).

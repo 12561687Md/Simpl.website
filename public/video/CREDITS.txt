@@ -1,4 +1,4 @@
-Simpl launch film v3: sources
+Simpl launch film v3.1: sources
 Footage: Pexels only (pexels.com). License as stated on each clip's own page: "Free" (Pexels License, https://www.pexels.com/license/ : commercial use allowed, attribution not required; do not sell unaltered copies or redistribute on stock platforms; no implied endorsement). Checked 2026-12-01. Every clip is trimmed, graded to the brand and overlaid. No paid or AI-generated footage; 0 Higgsfield credits.
 
 Act 1 (0 to 32 s)
@@ -13,6 +13,6 @@ Act 2 (32 to 65 s)
   34.8-40.0 looking up between towers https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/      Magda Ehlers      src 2.0-7.2 s
   59.6-65.0 same clip, later section  (same page)                                                                                  Magda Ehlers      src 9.0-14.4 s
 
-Product screens (40 to 59.6 s): Simpl's own product (an elevator-trade portal, Simpl HQ, and the Noovis portal map), captured from local test copies. Client branding, people's names, phone numbers and emails are cropped or painted out. Building names, addresses and inspection facts come from Maryland public records.
+Product screens (40 to 59.6 s): Simpl's own product (an elevator-trade client portal and the Noovis portal map), captured from local test copies. Client branding, people's names, phone numbers and emails are cropped or painted out. Building names, addresses and inspection facts come from Maryland public records.
 
 Numbers in the type: all from Simpl.website app/lib/os/records.ts (checked November 30, 2026).
