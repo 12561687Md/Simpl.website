@@ -96,7 +96,7 @@ function Multi({ options, value, onChange, label }: { options: string[]; value: 
   );
 }
 
-export default function EfficiencyAudit({ lead }: { lead: Lead }) {
+export default function EfficiencyAudit({ lead, sourcePage = "/get-started" }: { lead: Lead; sourcePage?: "/get-started" | "/report" }) {
   const [step, setStep] = useState(0);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -174,7 +174,7 @@ export default function EfficiencyAudit({ lead }: { lead: Lead }) {
           wants: lead.wants,
           message: context.slice(0, 6000),
           service: "Efficiency audit answers",
-          sourcePage: "/get-started",
+          sourcePage,
           // The lead already got their confirmation from step 1.
           followUp: true,
         }),

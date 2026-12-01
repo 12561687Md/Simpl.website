@@ -7,6 +7,8 @@ import { esc } from "../../lib/email-brand";
 import { confirmationEmailHtml } from "../../lib/emails/contact-confirmation";
 import { osConfirmationEmailHtml, OS_SUBJECT, type OsLeadKind } from "../../lib/emails/os-confirmation";
 import { bookingUrl } from "../../lib/os/booking";
+import { RELATION_IDS, RELATIONS, STATE_CODES, TRADE_IDS, TRADES, stateName } from "../../lib/os/report-catalog";
+import { issueReportToken, normalizeWebsite } from "../../lib/report/token";
 
 const PHONE_REGEX = /^[+]?[\d\s().-]{7,20}$/;
 
@@ -36,13 +38,21 @@ const contactSchema = z.object({
   // Which page the lead came from. Was hardcoded to "/start", which became wrong
   // the moment a second page carried the form.
   sourcePage: z.string().max(120).optional(),
+  // The free market report (/report, 2026-12-01). Role is free text; the rest
+  // are fixed lists, so nothing else can be written into the lead.
+  role: z.string().max(120, "That role is too long.").optional(),
+  relation: z.enum(RELATION_IDS).optional(),
+  trade: z.enum(TRADE_IDS).optional(),
+  state: z.string().max(2).optional(),
+  // Honeypot. A hidden field people never see; anything in it is a bot.
+  hp: z.string().max(200).optional(),
 });
 
-const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/get-started"]);
+const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/get-started", "/report"]);
 
 // The three-offer site's own pages get their own confirmation email. The older
 // one talks about a website scan, which means nothing to these leads.
-const OS_KIND: Record<string, OsLeadKind> = { "/get-started": "start" };
+const OS_KIND: Record<string, OsLeadKind> = { "/get-started": "start", "/report": "report" };
 
 const RATE_LIMIT_MAX = 5;
 const TEAM_INBOX = "team@simpl.pro";
@@ -66,7 +76,7 @@ function notificationEmailHtml(params: { name: string; email: string; phone?: st
         ${row("Message", message ? esc(message) : "(none)", true)}
       </tbody>
     </table>
-    ${website ? `<p style="margin-top:16px;font-size:14px;"><a href="https://www.simpl.pro/scan?url=${encodeURIComponent(website)}">Scan ${esc(website)} before you reply</a></p>` : ""}
+    ${website ? `<p style="margin-top:16px;font-size:14px;"><a href="https://www.simpl.pro/archive/scan?url=${encodeURIComponent(website)}">Scan ${esc(website)} before you reply</a></p>` : ""}
   </div>`;
 }
 
@@ -91,17 +101,44 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: message }, { status: 400 });
     }
 
-    const { name, email, phone, message, service, website, company, industry, wants, followUp, sourcePage } = parsed.data;
+    const { name, email, phone, message, service, company, industry, wants, followUp, sourcePage, role, relation, trade, state, hp } = parsed.data;
+    let { website } = parsed.data;
+
+    // A filled honeypot gets the same answer a person gets, and nothing is saved
+    // or sent. No token, so no report is built for it either.
+    if (hp && hp.trim()) return NextResponse.json({ success: true });
 
     // Only accept source pages we actually ship, so a caller can't write
     // arbitrary strings into our own reporting.
     const fromPage = sourcePage && ALLOWED_SOURCE_PAGES.has(sourcePage) ? sourcePage : "/start";
     const osKind: OsLeadKind | undefined = OS_KIND[fromPage];
 
+    // The market report needs every field, checked here and not only in the form.
+    const isReport = fromPage === "/report" && !followUp;
+    let reportHost: string | null = null;
+    if (isReport) {
+      const site = normalizeWebsite(website || "");
+      const missing =
+        !company || company.trim().length < 2 ? "Tell us your company." :
+        !phone ? "Enter a valid phone number." :
+        !site ? "Enter your company's website, like yourcompany.com." :
+        !role || role.trim().length < 2 ? "Tell us your role." :
+        !relation ? "Pick how you connect to the company." :
+        !trade ? "Pick your trade." :
+        !state || !STATE_CODES.includes(state) ? "Pick your state." : null;
+      if (missing) return NextResponse.json({ success: false, error: missing }, { status: 400 });
+      reportHost = site!.host;
+      website = site!.url;
+    }
+
     // No `website` column on `leads` yet, so keep it with the message instead of
     // dropping it. See the schema comment above.
     const storedMessage = [
       company ? `Company: ${company}` : null,
+      role ? `Role: ${role}` : null,
+      relation ? `Relation: ${RELATIONS.find((r) => r.id === relation)?.label ?? relation}` : null,
+      trade ? `Trade: ${TRADES.find((t) => t.id === trade)?.label ?? trade}` : null,
+      state ? `State: ${stateName(state)}` : null,
       industry ? `Industry: ${industry}` : null,
       wants?.length ? `Asked for: ${wants.join(", ")}` : null,
       website ? `Website: ${website}` : null,
@@ -110,12 +147,18 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("\n\n") || null;
 
+    // Localhost has no database. Outside production only, the send is skipped
+    // so the report can be reviewed; a real build always saves or fails.
+    const devNoDb = process.env.NODE_ENV !== "production" && !process.env.DATABASE_URL;
+    const reportToken = reportHost ? issueReportToken(reportHost) : null;
+    if (devNoDb) return NextResponse.json({ success: true, stored: false, ...(reportToken ? { reportToken } : {}) });
+
     try {
       const pool = getPool();
       await pool.query(
         `INSERT INTO leads (name, email, phone, message, source, source_page)
          VALUES ($1, $2, $3, $4, $5, $6)`,
-        [name, email, phone || null, storedMessage, "contact_form", fromPage]
+        [name, email, phone || null, storedMessage, isReport ? "report_form" : "contact_form", fromPage]
       );
     } catch (dbError) {
       console.error("contact: failed to insert lead", dbError);
@@ -132,7 +175,7 @@ export async function POST(req: Request) {
         subject: osKind ? OS_SUBJECT[osKind] : "We got your message",
         replyTo: TEAM_INBOX,
         html: osKind
-          ? osConfirmationEmailHtml({ kind: osKind, name, email, company, industry, wants, bookingUrl: bookingUrl() })
+          ? osConfirmationEmailHtml({ kind: osKind, name, email, company, industry: industry || (trade ? TRADES.find((t) => t.id === trade)?.label : undefined), wants, bookingUrl: bookingUrl() })
           : confirmationEmailHtml({ name, email, phone, service, website, message }),
       });
     } catch (emailError) {
@@ -143,14 +186,14 @@ export async function POST(req: Request) {
       await resend.emails.send({
         from: "Simpl <team@simpl.pro>",
         to: TEAM_INBOX,
-        subject: `${followUp ? "Audit answers" : "New lead"}${wants?.length ? ` (${wants.join(" + ")})` : ""}: ${name}${company ? `, ${company}` : ""}${website ? ` (${website})` : ""}`,
+        subject: `${followUp ? "Audit answers" : isReport ? "New report lead" : "New lead"}${wants?.length ? ` (${wants.join(" + ")})` : ""}: ${name}${company ? `, ${company}` : ""}${website ? ` (${website})` : ""}`,
         html: notificationEmailHtml({ name, email, phone, message: storedMessage || undefined, service, website, sourcePage: fromPage }),
       });
     } catch (emailError) {
       console.error("contact: failed to send notification email via Resend", emailError);
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, ...(reportToken ? { reportToken } : {}) });
   } catch (error) {
     console.error("contact: unexpected error", error);
     return NextResponse.json({ success: false, error: "Something went wrong." }, { status: 500 });

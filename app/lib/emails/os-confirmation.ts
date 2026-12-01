@@ -16,10 +16,11 @@ import { EMAIL, esc, shell, divider, button } from "../email-brand";
  * No prices, no client names, no claims about results.
  */
 
-export type OsLeadKind = "start";
+export type OsLeadKind = "start" | "report";
 
 export const OS_SUBJECT: Record<OsLeadKind, string> = {
   start: "You're in. Here is what happens next",
+  report: "Your Simpl market report, and a live walkthrough",
 };
 
 export function osConfirmationEmailHtml(params: {
@@ -32,7 +33,9 @@ export function osConfirmationEmailHtml(params: {
   bookingUrl?: string | null;
 }) {
   const { name, email, company, industry, bookingUrl } = params;
-  const wants = params.wants && params.wants.length ? params.wants : ["demo", "audit", "call"];
+  // The market report opens on screen the moment the form is sent (2026-12-01),
+  // so its email only offers the live walkthrough.
+  const wants = params.kind === "report" ? ["report"] : params.wants && params.wants.length ? params.wants : ["demo", "audit", "call"];
   const first = name.trim().split(/\s+/)[0];
 
   const row = (label: string, value: string) => `
@@ -45,7 +48,7 @@ export function osConfirmationEmailHtml(params: {
     row("Name", esc(name)),
     company ? row("Company", esc(company)) : "",
     row("Email", esc(email)),
-    industry ? row("Industry", esc(industry)) : "",
+    industry ? row(params.kind === "report" ? "Trade" : "Industry", esc(industry)) : "",
   ].join("");
 
   const step = (title: string, body: string) => `
@@ -57,8 +60,20 @@ export function osConfirmationEmailHtml(params: {
       </tr>`;
 
   const steps = [
+    wants.includes("report")
+      ? step(
+          "Your report opened on your screen.",
+          "It was built from public records and a read of your website at the moment you asked. We do not keep a copy, so print it or save it as a PDF from the page if you want one.",
+        ) +
+        step(
+          "See your own company's working demo, live.",
+          bookingUrl
+            ? "Pick a time below. We walk through your market, your demo and a full business, sales, marketing and positioning audit with you."
+            : "We will email you two times by the next business day for a live walkthrough of your market, your demo and a full business, sales, marketing and positioning audit. If you would rather not wait, just reply to this email.",
+        )
+      : "",
     wants.includes("demo")
-      ? step("Your market report link is on its way.", "A person on our team sends every report link, by the next business day. It is private to you.")
+      ? step("Your private demo link is on its way.", "A person on our team builds it and sends the link, by the next business day. It is private to you.")
       : "",
     wants.includes("call")
       ? step(
@@ -76,7 +91,7 @@ export function osConfirmationEmailHtml(params: {
       : "",
   ].join("");
 
-  const cta = wants.includes("call") && bookingUrl ? button(bookingUrl, "Pick a time", true) : "";
+  const cta = (wants.includes("call") || wants.includes("report")) && bookingUrl ? button(bookingUrl, "Pick a time", true) : "";
 
   const body = `
             <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:${EMAIL.MUTED};padding-bottom:14px;">You're in</div>
