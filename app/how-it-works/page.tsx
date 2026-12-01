@@ -11,7 +11,7 @@ import { imgUrl } from "../lib/os/images";
 const PATH = "/how-it-works";
 const TITLE = "How Simpl Works: From Free Audit to a Working System";
 const DESCRIPTION =
-  "How Simpl works in five steps: a free audit, a build around the tools you already use, a short launch, a release every week, and a monthly review. You never configure software.";
+  "How Simpl works in five steps: a free audit, a build around the tools you already use, a short launch, a release every week, and a monthly review.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

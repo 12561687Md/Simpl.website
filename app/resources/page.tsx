@@ -13,7 +13,7 @@ import { imgUrl } from "../lib/os/images";
 const PATH = "/resources";
 const TITLE = "Simpl Blog: Public Records and Sales for Building Services";
 const DESCRIPTION =
-  "Articles for owners of commercial building-service companies: which public records show a building is about to buy, what state inspection lists show, and where a team's week goes.";
+  "Articles for owners of building-service companies: the public records that show a building is about to buy, state inspection lists, and where a team's week goes.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -23,7 +23,7 @@ const PATH = "/success-stories";
 const TITLE = "Noovis Case Study: Public-Record Sales Intelligence | Simpl";
 const HEADLINE = "How Noovis, a Maryland network integrator, works a six-state market with a private Simpl system";
 const DESCRIPTION =
-  "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: the records it reads, what the team uses daily, and how it is checked.";
+  "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: the records it reads and what the team uses.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -109,8 +109,8 @@ export default function SuccessStoryPage() {
               <div className="x-story-body">
                 <section aria-labelledby="s-challenge">
                   <h2 id="s-challenge">The setting: a long sales cycle and a wide map.</h2>
-                  <p>Noovis is {STORY.who.charAt(0).toLowerCase() + STORY.who.slice(1)} It sells {STORY.sells.charAt(0).toLowerCase() + STORY.sells.slice(1)}</p>
-                  <p>It wins work {STORY.howTheySell.charAt(0).toLowerCase() + STORY.howTheySell.slice(1)} Its territory is {STORY.territory.charAt(0).toLowerCase() + STORY.territory.slice(1)} That is thousands of buildings, and a sales team that can only call a few of them each day. The question was the one every building-service company has: which ones, and why now?</p>
+                  <p><strong>Who they are.</strong> {STORY.who} <strong>What they sell.</strong> {STORY.sells}</p>
+                  <p><strong>How they sell.</strong> {STORY.howTheySell} <strong>Where.</strong> {STORY.territory} That is thousands of buildings, and a sales team that can only call a few of them each day. The question was the one every building-service company has: which ones, and why now?</p>
                 </section>
 
                 <section aria-labelledby="s-built">

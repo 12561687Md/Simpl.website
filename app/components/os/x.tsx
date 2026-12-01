@@ -29,7 +29,7 @@ export function Photo({
 }) {
   const img = IMG[k];
   return (
-    <figure className={`x-photo${grade ? " x-photo--grade" : ""} ${className}`} style={{ margin: 0 }}>
+    <figure className={`x-photo${grade ? " x-photo--grade" : ""} ${className}`}>
       <Image
         src={img.src}
         alt={img.alt}

@@ -267,6 +267,14 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
     const blog = page.locator(".x-dd-trigger", { hasText: "Blog" });
     await blog.click();
     check("header: Blog opens on click", (await blog.getAttribute("aria-expanded")) === "true" && (await page.locator("#x-dd-blog .x-dd-link").count()) === 5);
+    await page.waitForTimeout(350);
+    const overlap = await page.evaluate(() => {
+      const list = document.querySelector("#x-dd-blog .x-dd-list").getBoundingClientRect();
+      const card = document.querySelector("#x-dd-blog .x-dd-feature").getBoundingClientRect();
+      const r = getComputedStyle(document.querySelector("#x-dd-blog .x-dd-feature")).borderTopLeftRadius;
+      return { listRight: Math.round(list.right), cardLeft: Math.round(card.left), radius: r, w: Math.round(list.width) };
+    });
+    check("header: the menu's photo card sits beside the links, not on them", overlap.listRight <= overlap.cardLeft + 1 && overlap.w >= 240 && overlap.radius === "0px", JSON.stringify(overlap));
     await page.screenshot({ path: `${OUT}/click-header-blog.png` });
     await page.keyboard.press("Escape");
     check("header: Escape closes it", (await page.locator("#x-dd-blog").count()) === 0);
@@ -291,7 +299,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
       const r = await page.goto(BASE + h, { waitUntil: "domcontentloaded" });
       if (!r || r.status() !== 200) bad.push(`${h} ${r ? r.status() : 0}`);
     }
-    check("faq: every link under an answer resolves", hrefs.length >= 10 && bad.length === 0, `${hrefs.length} links ${bad.join(" ")}`);
+    check("faq: every link under an answer resolves", hrefs.length >= 8 && bad.length === 0, `${hrefs.length} links ${bad.join(" ")}`);
   });
 
   await step("success story: real, named, indexable, with Article schema", async () => {

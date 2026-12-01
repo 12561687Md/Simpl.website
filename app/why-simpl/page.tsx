@@ -9,7 +9,7 @@ import { imgUrl } from "../lib/os/images";
 const PATH = "/why-simpl";
 const TITLE = "Why Simpl: Built and Run for Building Service Companies";
 const DESCRIPTION =
-  "Why owners pick Simpl: we build the system and run it, every reason to call opens its record, the terms are plain, and you are not paying for an account manager or an office.";
+  "Why owners pick Simpl: we build and run the system, every reason to call opens its record, the terms are plain, and you are not paying for an office.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -28,6 +28,16 @@ export default function Header() {
   const [open, setOpen] = React.useState(false);
   const [menu, setMenu] = React.useState<MenuId>(null);
   const navRef = React.useRef<HTMLElement>(null);
+  // Hover opens a menu and a click toggles it. A click that lands right after
+  // the hover opened it must not close it again (the live site's menus had
+  // that bug: move the mouse onto "Blog", click, and the menu vanishes).
+  const openedAt = React.useRef(0);
+  const hoverOpen = (id: Exclude<MenuId, null>) => { openedAt.current = Date.now(); setMenu(id); };
+  const clickToggle = (id: Exclude<MenuId, null>) => {
+    if (menu === id && Date.now() - openedAt.current > 400) { setMenu(null); return; }
+    if (menu !== id) openedAt.current = Date.now();
+    setMenu(id);
+  };
 
   React.useEffect(() => { setOpen(false); setMenu(null); }, [pathname]);
 
@@ -72,14 +82,14 @@ export default function Header() {
             ))}
 
             {/* Blog */}
-            <div className="x-dd" onMouseEnter={() => setMenu("blog")} onMouseLeave={() => setMenu((m) => (m === "blog" ? null : m))}>
+            <div className="x-dd" onMouseEnter={() => hoverOpen("blog")} onMouseLeave={() => setMenu((m) => (m === "blog" ? null : m))}>
               <button
                 type="button"
                 className="x-dd-trigger"
                 aria-expanded={menu === "blog"}
                 aria-controls="x-dd-blog"
                 data-current={blogCurrent}
-                onClick={(e) => { e.stopPropagation(); setMenu((m) => (m === "blog" ? null : "blog")); }}
+                onClick={(e) => { e.stopPropagation(); clickToggle("blog"); }}
               >
                 Blog <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
               </button>
@@ -111,14 +121,14 @@ export default function Header() {
             </div>
 
             {/* FAQ */}
-            <div className="x-dd" onMouseEnter={() => setMenu("faq")} onMouseLeave={() => setMenu((m) => (m === "faq" ? null : m))}>
+            <div className="x-dd" onMouseEnter={() => hoverOpen("faq")} onMouseLeave={() => setMenu((m) => (m === "faq" ? null : m))}>
               <button
                 type="button"
                 className="x-dd-trigger"
                 aria-expanded={menu === "faq"}
                 aria-controls="x-dd-faq"
                 data-current={faqCurrent}
-                onClick={(e) => { e.stopPropagation(); setMenu((m) => (m === "faq" ? null : "faq")); }}
+                onClick={(e) => { e.stopPropagation(); clickToggle("faq"); }}
               >
                 FAQ <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
               </button>

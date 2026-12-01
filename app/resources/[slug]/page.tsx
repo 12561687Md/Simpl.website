@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const url = `${SITE_URL}/resources/${a.slug}`;
   const m = articleMeta(a.slug);
   return {
-    title: a.title,
+    // Long titles drop the brand suffix so the whole title fits in a result.
+    title: { absolute: a.title.length > 58 ? a.title : `${a.title} | Simpl` },
     description: a.description,
     openGraph: { type: "article", title: a.title, description: a.description, url, modifiedTime: a.updated, images: [{ url: imgUrl(m.image), width: IMG[m.image].w, height: IMG[m.image].h, alt: IMG[m.image].alt }] },
     twitter: { card: "summary_large_image", title: a.title, description: a.description, images: [imgUrl(m.image)] },

@@ -15,7 +15,7 @@ import { imgUrl } from "../lib/os/images";
 const PATH = "/growth";
 const TITLE = "Public-Record Sales Leads for Building Services | Simpl";
 const DESCRIPTION =
-  "Simpl Growth gives elevator, fire, low-voltage and concrete scanning sales teams a daily call list of buildings with a dated, public reason to buy, and the record behind it.";
+  "Simpl Growth gives elevator, fire, low-voltage and concrete scanning sales teams a daily list of buildings with a dated, public reason to buy, and its record.";
 const ANSWER =
   "Simpl Growth is a private call list for the sales team of a commercial building-service company. Every night it reads the public records for your trade and territory, such as inspections, budgets, contracts and permits. Every morning it shows which buildings to call, the dated reason, the record behind it, and who to ask for.";
 
