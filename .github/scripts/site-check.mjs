@@ -1,14 +1,16 @@
-// Opens every page of the built site in a real browser, in GitHub's cloud:
-// full-page screenshots at desktop and phone widths, a click-through of every
-// control, and a few hard checks (one H1, no sideways scroll, valid JSON-LD).
+// Opens every page of the built site in a real browser: full-page screenshots
+// at desktop and phone widths, hard checks at the laptop and tablet widths, a
+// click-through of every control, and SEO checks (one H1, valid JSON-LD,
+// title and description lengths, canonical, og:image, alt text).
 //
-// Run by .github/workflows/check.yml after `next build` and `next start`.
+// Run by .github/workflows/check.yml after `next build` and `next start`, and
+// locally under the shared browser lock.
 // Output: ./site-check/ (screenshots) and ./site-check/report.json.
 import { chromium } from "playwright";
 import fs from "node:fs";
 
 const BASE = process.env.BASE_URL || "http://localhost:3000";
-const OUT = "site-check";
+const OUT = process.env.OUT_DIR || "site-check";
 fs.mkdirSync(OUT, { recursive: true });
 
 const PAGES = [
@@ -21,13 +23,17 @@ const PAGES = [
   ["success-stories", "/success-stories"],
   ["resources", "/resources"],
   ["article", "/resources/624-failed-elevators-montgomery-county"],
+  ["article-records", "/resources/public-records-that-show-a-building-is-about-to-buy"],
+  ["article-reps", "/resources/your-reps-need-a-reason-to-call"],
+  ["article-15q", "/resources/15-questions-that-show-where-your-week-goes"],
   ["faq", "/faq"],
   ["get-started", "/get-started"],
   ["old-blog-post", "/blog/how-to-rank-higher-on-google-maps"],
   ["old-service", "/services/local-seo"],
   ["old-privacy", "/privacy"],
 ];
-const NEW = new Set(["home", "growth", "operations", "enterprise", "how-it-works", "why-simpl", "success-stories", "resources", "article", "faq", "get-started"]);
+const NEW = new Set(["home", "growth", "operations", "enterprise", "how-it-works", "why-simpl", "success-stories", "resources", "article", "article-records", "article-reps", "article-15q", "faq", "get-started"]);
+const BANNED = ["SIMPL ", "Discord", "Sentrics", "Action Elevator", "Stone Creek"];
 
 const report = { pages: [], checks: [] };
 const flat = (s) => String(s).replace(/\s+/g, " ").trim();
@@ -36,15 +42,61 @@ const check = (name, ok, detail = "") => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail !== "" ? "  | " + flat(detail).slice(0, 220) : ""}`);
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--mute-audio"] });
+
+/** Runs inside the page: sideways scroll, things poking past their column, and SEO facts. */
+function inspect(banned) {
+  const de = document.documentElement;
+  const wide = [];
+  for (const el of document.querySelectorAll("body *")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > window.innerWidth + 1 && getComputedStyle(el).position !== "fixed") {
+      // Scroll rails clip their own overflow on purpose.
+      if (el.closest(".x-rail")) continue;
+      wide.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} right=${Math.round(r.right)}`);
+      if (wide.length >= 5) break;
+    }
+  }
+  // Nothing pokes past its box: text and controls stay inside their .os-wrap column.
+  const poke = [];
+  for (const el of document.querySelectorAll("main h1, main h2, main h3, main p, main li, main a, main button, footer a")) {
+    const wrap = el.closest(".os-wrap");
+    if (!wrap || el.closest(".x-rail")) continue;
+    const r = el.getBoundingClientRect();
+    const w = wrap.getBoundingClientRect();
+    if (r.width > 0 && (r.right > w.right + 1 || r.left < w.left - 1)) {
+      poke.push(`${el.tagName.toLowerCase()} "${(el.textContent || "").trim().slice(0, 30)}" ${Math.round(r.left)}-${Math.round(r.right)} vs ${Math.round(w.left)}-${Math.round(w.right)}`);
+      if (poke.length >= 4) break;
+    }
+  }
+  const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => {
+    try { JSON.parse(s.textContent || ""); return true; } catch { return false; }
+  });
+  const meta = (sel) => document.querySelector(sel)?.getAttribute("content") || "";
+  const body = document.body.innerText;
+  return {
+    h1: [...document.querySelectorAll("h1")].map((h) => h.textContent.replace(/\s+/g, " ").trim()),
+    title: document.title,
+    scrollW: de.scrollWidth,
+    innerW: window.innerWidth,
+    wide,
+    poke,
+    ldOk: ld.every(Boolean),
+    ldCount: ld.length,
+    desc: meta('meta[name="description"]'),
+    canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") || "",
+    ogImage: meta('meta[property="og:image"]'),
+    noAlt: [...document.querySelectorAll("main img")].filter((i) => !i.hasAttribute("alt")).length,
+    dashes: (body.match(/[—–]/g) || []).length,
+    banned: banned.filter((w) => body.includes(w)),
+  };
+}
 
 async function shoot(width, height, tag) {
   const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   const consoleErrors = [];
-  // The two Vercel analytics scripts only exist on Vercel. Off Vercel they 404
-  // and the browser logs a generic "Failed to load resource" for each, so 404s
-  // are tracked by URL here and those two are expected.
+  // The two Vercel analytics scripts only exist on Vercel. Off Vercel they 404.
   const expected404 = (u) => u.includes("/_vercel/");
   page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("Failed to load resource")) consoleErrors.push(m.text()); });
   page.on("response", (r) => { if (r.status() >= 400 && !expected404(r.url())) consoleErrors.push(`${r.status()} ${r.url()}`); });
@@ -52,30 +104,13 @@ async function shoot(width, height, tag) {
   for (const [name, path] of PAGES) {
     consoleErrors.length = 0;
     const res = await page.goto(BASE + path, { waitUntil: "networkidle" });
-    await page.waitForTimeout(400);
-    const info = await page.evaluate(() => {
-      const de = document.documentElement;
-      const wide = [];
-      for (const el of document.querySelectorAll("body *")) {
-        const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.right > window.innerWidth + 1 && getComputedStyle(el).position !== "fixed") {
-          wide.push(`${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} right=${Math.round(r.right)}`);
-          if (wide.length >= 5) break;
-        }
-      }
-      const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => {
-        try { JSON.parse(s.textContent || ""); return true; } catch { return false; }
-      });
-      return {
-        h1: [...document.querySelectorAll("h1")].map((h) => h.textContent.replace(/\s+/g, " ").trim()),
-        title: document.title,
-        scrollW: de.scrollWidth,
-        innerW: window.innerWidth,
-        wide,
-        ldOk: ld.every(Boolean),
-        ldCount: ld.length,
-      };
+    // Lazy images load as they come into view: walk the page once first.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      window.scrollTo(0, 0);
     });
+    await page.waitForTimeout(500);
+    const info = await page.evaluate(inspect, BANNED);
     await page.screenshot({ path: `${OUT}/${tag}-${name}.png`, fullPage: true });
     report.pages.push({ tag, name, path, status: res ? res.status() : 0, ...info, consoleErrors: [...consoleErrors] });
     check(`${tag} ${name}: status 200`, res && res.status() === 200, res ? res.status() : "no response");
@@ -84,6 +119,16 @@ async function shoot(width, height, tag) {
       check(`${tag} ${name}: exactly one h1`, info.h1.length === 1, info.h1.join(" || "));
       check(`${tag} ${name}: JSON-LD parses`, info.ldOk, info.ldCount);
       check(`${tag} ${name}: no console errors`, consoleErrors.length === 0, consoleErrors.join(" | "));
+      check(`${tag} ${name}: nothing pokes past its box`, info.poke.length === 0, info.poke.join("; "));
+      check(`${tag} ${name}: no em or en dashes, no banned names`, info.dashes === 0 && info.banned.length === 0, `${info.dashes} ${info.banned.join(",")}`);
+      if (tag === "desktop") {
+        // The homepage title is Matt's category line (77 characters, his call).
+        const tl = info.title.length;
+        check(`seo ${name}: title length`, name === "home" || (tl >= 25 && tl <= 72), `${tl}: ${info.title}`);
+        check(`seo ${name}: description 70 to 170 characters`, info.desc.length >= 70 && info.desc.length <= 170, `${info.desc.length}`);
+        check(`seo ${name}: canonical and og:image`, info.canonical.startsWith("https://www.simpl.pro") && !!info.ogImage, `${info.canonical} | ${info.ogImage}`);
+        check(`seo ${name}: every image has alt`, info.noAlt === 0, info.noAlt);
+      }
     }
   }
   await ctx.close();
@@ -92,8 +137,21 @@ async function shoot(width, height, tag) {
 await shoot(1366, 900, "desktop");
 await shoot(390, 844, "phone");
 
-// Above-the-fold shots of the homepage at other widths, with motion ON.
-for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 1080]]) {
+// Laptop and tablet widths: the same hard checks on every new page, no screenshots.
+for (const [w, h] of [[768, 1024], [1280, 800], [1440, 900], [1536, 864]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  for (const [name, path] of PAGES) {
+    if (!NEW.has(name)) continue;
+    await page.goto(BASE + path, { waitUntil: "networkidle" });
+    const r = await page.evaluate(inspect, BANNED);
+    check(`w${w} ${name}: no sideways scroll, nothing past its box`, r.scrollW <= r.innerW + 1 && r.poke.length === 0, `${r.scrollW}/${r.innerW} ${r.wide.join("; ")} ${r.poke.join("; ")}`);
+  }
+  await ctx.close();
+}
+
+// Above-the-fold shots of the homepage at every width, with motion ON.
+for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 900], [1536, 864], [1920, 1080]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h } });
   const page = await ctx.newPage();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -104,17 +162,21 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     return el ? { scrollW: el.scrollWidth, clientW: el.clientWidth, height: Math.round(el.getBoundingClientRect().height) } : null;
   });
   check(`fold ${w}: header fits on one line`, header && header.scrollW <= header.clientW + 1 && header.height <= 80, JSON.stringify(header));
+  const cta = await page.evaluate(() => {
+    const b = document.querySelector(".x-hero .os-btn");
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { bottom: Math.round(r.bottom), vh: window.innerHeight, h: Math.round(r.height) };
+  });
+  check(`fold ${w}: the report button is on the first screen and on one line`, cta && cta.bottom <= cta.vh && cta.h <= 64, JSON.stringify(cta));
   if (w === 1280) {
     await page.waitForTimeout(3600);
     await page.screenshot({ path: `${OUT}/fold-${w}-home-rotated.png` });
   }
-  // The older service pages reveal their content with scripted motion, so a
-  // still, full-page capture shows them half empty. Look at one the way a
-  // visitor does: motion on, at the top, then scrolled.
-  if (w === 1366 || w === 1280) {
+  // The older service pages reveal their content with scripted motion.
+  if (w === 1366) {
     await page.goto(BASE + "/services/local-seo", { waitUntil: "networkidle" });
     await page.waitForTimeout(2500);
-    await page.screenshot({ path: `${OUT}/fold-${w}-old-service-top.png` });
     const heroText = await page.evaluate(() => {
       const h = document.querySelector("h1");
       if (!h) return "NO H1";
@@ -122,9 +184,6 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
       return `${h.textContent.trim().slice(0, 40)} | opacity ${cs.opacity} visibility ${cs.visibility}`;
     });
     check(`fold ${w}: old service page headline is visible with motion on`, !heroText.includes("opacity 0 ") && !heroText.includes("hidden"), heroText);
-    await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: `${OUT}/fold-${w}-old-service-scrolled.png` });
   }
   await ctx.close();
 }
@@ -145,23 +204,33 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     check("home h1 holds all three phrases", ["Grow Sales", "Run Efficiently", "Scale Cleanly", "#1", "Platform"].every((p) => t.includes(p)), t);
   });
 
-  await step("home: call list row opens its source", async () => {
-    await page.locator(".os-hero .os-row-btn").nth(1).click();
-    const link = page.locator(".os-hero .os-row-detail a");
-    const href = await link.getAttribute("href");
-    check("home: call list row opens its source", (await link.count()) === 1 && href.startsWith("https://"), href);
+  await step("home: main button asks for the market report", async () => {
+    const b = page.locator(".x-hero .os-btn").first();
+    check("home: main button asks for the market report", (await b.innerText()).includes("Get my market report") && (await b.getAttribute("href")) === "/get-started?want=report");
   });
 
-  await step("home: problem 4 shows the ticket screen", async () => {
-    await page.locator(".os-switch-list button").nth(3).click();
-    await page.waitForTimeout(300);
-    const txt = await page.locator(".os-switch-stage").innerText();
-    check("home: problem 4 shows the ticket screen", txt.includes("Ticket 2087"), txt.slice(0, 80));
-    await page.locator(".os-switch-stage").scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${OUT}/click-home-problem4.png` });
-    await page.locator(".os-switch-list button").nth(3).press("ArrowDown");
-    const txt2 = await page.locator(".os-switch-stage").innerText();
-    check("home: arrow key moves to problem 5", txt2.includes("Sent to your CRM"), txt2.slice(0, 80));
+  await step("home: the three proof numbers open their public records", async () => {
+    const hrefs = await page.locator(".x-proof-grid a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    check("home: the three proof numbers open their public records", hrefs.length === 3 && hrefs.every((h) => h.startsWith("https://")), hrefs.join(" "));
+  });
+
+  await step("home: offer cards, trades and hover", async () => {
+    const offers = await page.locator(".x-offer, .x-band").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    check("home: offer cards go to Growth, Operations and Enterprise", offers.join(" ") === "/growth /operations /enterprise", offers.join(" "));
+    const trades = await page.locator(".x-rail .x-trade").count();
+    check("home: five trades, each with a photo", trades === 5 && (await page.locator(".x-rail img").count()) === 5, trades);
+    await page.locator(".x-offers").scrollIntoViewIfNeeded();
+    await page.locator(".x-offer").first().hover();
+    await page.waitForTimeout(700);
+    const shown = await page.locator(".x-offer").first().locator(".x-offer-list").evaluate((el) => getComputedStyle(el).opacity);
+    check("home: hovering an offer card reveals its list", Number(shown) > 0.9, shown);
+    await page.screenshot({ path: `${OUT}/click-home-offer-hover.png` });
+  });
+
+  await step("home: no mock software anywhere", async () => {
+    const mock = await page.locator(".os-shell, .os-panel, .os-row-btn, .os-switch, .os-picker").count();
+    const body = await page.locator("main").innerText();
+    check("home: no mock software anywhere", mock === 0 && !/Ticket \d{4}|Report #|Today's call list/.test(body), mock);
   });
 
   await step("home: faq opens", async () => {
@@ -170,15 +239,15 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     check("home: faq opens", await d.evaluate((el) => el.open));
   });
 
-  await step("home: floating audit button appears after scrolling", async () => {
+  await step("home: floating report button appears after scrolling", async () => {
     await page.evaluate(() => window.scrollTo(0, 2400));
     await page.waitForTimeout(600);
     const f = page.locator(".os-float");
-    check("home: floating audit button appears after scrolling", (await f.count()) === 1 && (await f.getAttribute("href")) === "/get-started?want=audit");
+    check("home: floating report button appears after scrolling", (await f.count()) === 1 && (await f.getAttribute("href")) === "/get-started?want=report");
   });
 
   await step("nav links go where they say", async () => {
-    const want = { Growth: "/growth", Operations: "/operations", Enterprise: "/enterprise", "How it works": "/how-it-works", Stories: "/success-stories", Resources: "/resources" };
+    const want = { Growth: "/growth", Operations: "/operations", "How it works": "/how-it-works", "Success story": "/success-stories" };
     let ok = true;
     const seen = [];
     for (const [label, href] of Object.entries(want)) {
@@ -190,6 +259,62 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
       if (at !== href) ok = false;
     }
     check("nav links go where they say", ok, seen.join(" "));
+    check("Enterprise is not in the header", (await page.locator(".os-nav a", { hasText: "Enterprise" }).count()) === 0);
+  });
+
+  await step("header: Blog and FAQ menus", async () => {
+    await page.goto(BASE + "/growth", { waitUntil: "networkidle" });
+    const blog = page.locator(".x-dd-trigger", { hasText: "Blog" });
+    await blog.click();
+    check("header: Blog opens on click", (await blog.getAttribute("aria-expanded")) === "true" && (await page.locator("#x-dd-blog .x-dd-link").count()) === 5);
+    await page.screenshot({ path: `${OUT}/click-header-blog.png` });
+    await page.keyboard.press("Escape");
+    check("header: Escape closes it", (await page.locator("#x-dd-blog").count()) === 0);
+    await page.locator(".x-dd-trigger", { hasText: "FAQ" }).hover();
+    await page.waitForTimeout(250);
+    check("header: FAQ opens on hover", (await page.locator("#x-dd-faq .x-dd-link").count()) === 5);
+    await page.screenshot({ path: `${OUT}/click-header-faq.png` });
+    await page.locator("#x-dd-faq .x-dd-link").nth(1).click();
+    await page.waitForURL("**/faq#data-and-proof");
+    check("header: a FAQ topic opens its group", (await page.locator("#data-and-proof details").count()) >= 4, page.url());
+    await page.locator(".x-dd-trigger", { hasText: "Blog" }).click();
+    await page.locator("#x-dd-blog .x-dd-link").first().click();
+    await page.waitForURL("**/resources/**");
+    check("header: a Blog link opens the article", (await page.locator("h1").count()) === 1, page.url());
+  });
+
+  await step("faq: links under answers resolve", async () => {
+    await page.goto(BASE + "/faq", { waitUntil: "networkidle" });
+    const hrefs = [...new Set(await page.locator(".x-faq-links a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))];
+    const bad = [];
+    for (const h of hrefs) {
+      const r = await page.goto(BASE + h, { waitUntil: "domcontentloaded" });
+      if (!r || r.status() !== 200) bad.push(`${h} ${r ? r.status() : 0}`);
+    }
+    check("faq: every link under an answer resolves", hrefs.length >= 10 && bad.length === 0, `${hrefs.length} links ${bad.join(" ")}`);
+  });
+
+  await step("success story: real, named, indexable, with Article schema", async () => {
+    await page.goto(BASE + "/success-stories", { waitUntil: "networkidle" });
+    const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
+    const ld = await page.locator('script[type="application/ld+json"]').evaluateAll((ss) => ss.map((s) => s.textContent).join(" "));
+    const body = await page.locator("main").innerText();
+    check("success story: names Noovis, is indexable, has Article schema, no sample label", body.includes("Noovis") && !String(robots).includes("noindex") && ld.includes('"Article"') && !body.includes("Sample scope"), String(robots));
+  });
+
+  await step("every internal link on the new pages answers", async () => {
+    const seen = new Set();
+    for (const [name, p] of PAGES) {
+      if (!NEW.has(name)) continue;
+      await page.goto(BASE + p, { waitUntil: "domcontentloaded" });
+      for (const h of await page.locator("a[href^='/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")))) seen.add(h.split("#")[0]);
+    }
+    const bad = [];
+    for (const h of seen) {
+      const r = await page.request.get(BASE + h, { maxRedirects: 5 });
+      if (r.status() >= 400) bad.push(`${h} ${r.status()}`);
+    }
+    check("every internal link on the new pages answers", bad.length === 0, `${seen.size} links ${bad.join(" ")}`);
   });
 
   await step("redirects", async () => {
@@ -202,15 +327,10 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     check("redirects", got.join(" ") === pairs.map(([a, b]) => `${a}->${b}`).join(" "), got.join(" "));
   });
 
-  await step("operations: picker", async () => {
+  await step("operations: honest status chips", async () => {
     await page.goto(BASE + "/operations", { waitUntil: "networkidle" });
-    await page.locator(".os-picker .os-pick").nth(0).click();
-    await page.locator(".os-picker .os-pick").nth(2).click();
-    const out = await page.locator(".os-picker-out").innerText();
-    const href = await page.locator(".os-picker-out a.os-btn").getAttribute("href");
-    check("operations: picker assembles a system and hands picks to the audit", out.includes("2 pieces") && out.includes("Enterprise") && href.startsWith("/get-started?want=audit&picks=who-to-call%2Creports"), `${href} | ${out.slice(0, 140)}`);
-    await page.locator(".os-picker").scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${OUT}/click-operations-picker.png` });
+    const chips = await page.locator(".x-chip").allInnerTexts();
+    check("operations: every workflow says whether it exists today", chips.length >= 6 && chips.some((c) => c.includes("Built with you")) && chips.some((c) => c.includes("Ready now")), chips.join(" | "));
   });
 
   await step("the old demo, audit and book addresses all open the one form", async () => {
@@ -222,7 +342,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     }
     check(
       "the old demo, audit and book addresses all open the one form",
-      got.join(" ") === "/demo->/get-started?want=demo /book->/get-started?want=call /audit->/get-started?want=audit",
+      got.join(" ") === "/demo->/get-started?want=report /book->/get-started?want=call /audit->/get-started?want=audit",
       got.join(" "),
     );
     const legacy = await page.goto(BASE + "/audit?place=test", { waitUntil: "domcontentloaded" });
@@ -231,7 +351,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
 
   await step("no public page links to or embeds the demo", async () => {
     const bad = [];
-    for (const p of ["/", "/growth", "/operations", "/enterprise", "/how-it-works", "/why-simpl", "/resources", "/faq", "/get-started"]) {
+    for (const p of ["/", "/growth", "/operations", "/enterprise", "/how-it-works", "/why-simpl", "/success-stories", "/resources", "/faq", "/get-started"]) {
       await page.goto(BASE + p, { waitUntil: "domcontentloaded" });
       const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
       for (const h of hrefs) if (h === "/demo" || h === "/book" || h === "/audit") bad.push(`${p} -> ${h}`);
@@ -241,9 +361,9 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
   });
 
   await step("the one form", async () => {
-    await page.goto(BASE + "/get-started?want=demo&picks=reports,bogus", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/get-started?want=report&picks=reports,bogus", { waitUntil: "networkidle" });
     const pressed = await page.locator(".os-wants-grid .os-pick[aria-pressed='true']").count();
-    check("form: a button that asked for the demo ticks only the demo", pressed === 1 && (await page.locator(".os-wants-grid .os-pick[aria-pressed='true']").innerText()).includes("demo"), pressed);
+    check("form: the report button ticks only the market report", pressed === 1 && (await page.locator(".os-wants-grid .os-pick[aria-pressed='true']").innerText()).includes("market report"), pressed);
     await page.screenshot({ path: `${OUT}/click-form-step1.png`, fullPage: true });
 
     await page.locator('main button[type="submit"]').click();
@@ -258,14 +378,14 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     await page.locator('main button[type="submit"]').click();
     check("form: a bad email is caught before sending", flat(await page.locator(".os-error").first().innerText()).includes("valid work email"));
 
-    // A TEST send against the real endpoint. This environment has no database,
-    // so the honest error is the expected result, and no lead is created.
+    // A TEST send against the real endpoint. Without a database the honest
+    // error is the expected result, and no lead is created.
     await form.locator('input[type="email"]').fill("site-check-test@example.com");
     await page.getByRole("button", { name: "The free efficiency audit" }).click();
     await page.locator('main button[type="submit"]').click();
     await page.waitForSelector(".os-start-form .os-notice", { timeout: 20000 });
     const notice = flat(await page.locator(".os-start-form .os-notice").innerText());
-    check("form: a failed send says so plainly and offers the team email (expected here: no database)", notice.includes("team@simpl.pro") && !notice.includes("Localhost only"), notice);
+    check("form: a failed send says so plainly and offers the team email (expected here: no database)", notice.includes("team@simpl.pro"), notice);
     await page.screenshot({ path: `${OUT}/click-form-send-failed.png`, fullPage: true });
 
     // The same send with the endpoint answering "saved", to see the next steps.
@@ -280,8 +400,8 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     await page.waitForSelector(".os-next", { timeout: 20000 });
     const next = flat(await page.locator(".os-start").innerText());
     check(
-      "next steps: thanks by first name, demo link on its way, the audit questions offered",
-      next.includes("Thanks, Site.") && next.includes("Your demo link is on its way") && next.includes("six questions") && !next.includes("Book your call"),
+      "next steps: thanks by first name, report link on its way, the audit questions offered",
+      next.includes("Thanks, Site.") && next.includes("Your market report link is on its way") && next.includes("six questions") && !next.includes("Book your call"),
       next.slice(0, 260),
     );
     check("form: what was sent is what was typed", lastBody && lastBody.company === "TEST, not a lead" && lastBody.industry === "Elevator service and modernization" && lastBody.wants.join(",") === "demo,audit" && lastBody.sourcePage === "/get-started", JSON.stringify(lastBody));
@@ -317,7 +437,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     await page.waitForSelector(".os-audit-card .os-notice--ok", { timeout: 20000 });
     check(
       "audit: answers go out with the step 1 details and are marked as a follow-up",
-      posts === 2 && lastBody.followUp === true && lastBody.email === "site-check-test@example.com" && String(lastBody.message).includes("20 hours a week") && String(lastBody.message).includes("Every job turns into a report"),
+      posts === 2 && lastBody.followUp === true && lastBody.email === "site-check-test@example.com" && String(lastBody.message).includes("20 hours a week"),
       JSON.stringify(lastBody).slice(0, 300),
     );
     await page.screenshot({ path: `${OUT}/click-audit-sent.png`, fullPage: true });
@@ -335,7 +455,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     await page.locator('main button[type="submit"]').click();
     await page.waitForSelector(".os-next", { timeout: 20000 });
     const t = flat(await page.locator(".os-next").innerText());
-    check("next steps: a call request shows how the call gets booked", t.includes("Book your call") && (t.includes("Pick a time") || t.includes("We will email you two times")) && !t.includes("demo link"), t.slice(0, 220));
+    check("next steps: a call request shows how the call gets booked", t.includes("Book your call") && (t.includes("Pick a time") || t.includes("We will email you two times")) && !t.includes("report link"), t.slice(0, 220));
     await page.screenshot({ path: `${OUT}/click-form-call.png`, fullPage: true });
     await page.unroute("**/api/contact");
   });
@@ -352,7 +472,8 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1536, 864], [1920, 
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     await page.locator(".os-menu-btn").click();
     const links = await page.locator(".os-mobile .os-mobile-link").count();
-    check("phone: menu opens with every link", links === 8, links);
+    const groups = await page.locator(".os-mobile .os-mobile-group a").count();
+    check("phone: menu opens with every link", links === 4 && groups === 11, `${links} + ${groups}`);
     await page.screenshot({ path: `${OUT}/click-phone-menu.png` });
     await page.locator(".os-mobile .os-mobile-link", { hasText: "Operations" }).click();
     await page.waitForURL("**/operations");
