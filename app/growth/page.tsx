@@ -11,7 +11,7 @@ import { PUBLIC_RECORDS } from "../lib/os/records";
 import { Screen } from "../components/os/Proof";
 import { faqLd, faqsById } from "../lib/os/faq";
 import { STORY } from "../lib/os/casestudy";
-import { imgUrl } from "../lib/os/images";
+import { imgUrl, screensLd, type ImgKey } from "../lib/os/images";
 
 const PATH = "/growth";
 const TITLE = "Public-Record Sales Leads for Building Services | Simpl";
@@ -38,6 +38,16 @@ const SEES = [
   { title: "The whole portfolio", text: "Win one building and see every other building that owner or manager runs in your territory." },
 ];
 
+/** The product screens on this page. The same list feeds the structured data. */
+const SHOT_LEAD: { k: ImgKey; name: string; caption: string }[] = [
+  { k: "shotCall", name: "The call list", caption: "Buildings ranked by the strongest reason to call. The reason is written out, with its date, beside each one." },
+];
+const SHOTS: { k: ImgKey; name: string; caption: string }[] = [
+  { k: "shotRecord", name: "The record", caption: "One elevator, every inspection, straight from the state's list." },
+  { k: "shotDue", name: "Coming due", caption: "Annual inspections in the next 90 days, week by week, with the best time to call." },
+  { k: "shotContracts", name: "Contracts and bids", caption: "Public contracts by end date, and the bids that are open now." },
+];
+
 const TRADES = [
   { name: "Elevator service and modernization", reads: "State inspection results and certificates, state and county capital budgets, federal contract awards, ownership changes." },
   { name: "IT, network and low voltage", reads: "Commercial and electrical permits, E-Rate filings, phone exchanges on a carrier's retirement notice, contracts ending." },
@@ -59,7 +69,7 @@ export default function GrowthPage() {
     <div className="os">
       <Header />
       <main className="os-main">
-        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.growth, ANSWER, "/img/tower-daylight.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
+        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.growth, ANSWER, "/img/tower-daylight.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH), ...screensLd([...SHOT_LEAD, ...SHOTS])]} />
 
         <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
@@ -94,6 +104,14 @@ export default function GrowthPage() {
                 <div key={s.title}><h3>{s.title}</h3><p>{s.text}</p></div>
               ))}
             </div>
+            {/* The screens themselves: real captures, not drawings. */}
+            <div style={{ marginTop: "clamp(28px, 4vw, 48px)" }}>
+              {SHOT_LEAD.map((x) => <Screen key={x.k} k={x.k} lead title={x.name} caption={x.caption} sizes="(max-width: 640px) 230vw, (max-width: 1240px) 94vw, 1120px" />)}
+              <div className="t-shots t-shots--3">
+                {SHOTS.map((x) => <Screen key={x.k} k={x.k} zoom title={x.name} caption={x.caption} sizes="(max-width: 640px) 210vw, (max-width: 900px) 135vw, 560px" />)}
+              </div>
+              <p className="os-fine" style={{ marginTop: 18 }}>Captures of the elevator system we built on Maryland&apos;s public inspection records. Contact details are cropped out; building names and inspection facts are public state records.</p>
+            </div>
           </div>
         </section>
 
@@ -109,7 +127,7 @@ export default function GrowthPage() {
               </ul>
             </div>
             <div className="os-reveal" style={{ display: "grid", gap: 20 }}>
-              <Screen k="workSixState" url="noovis.simpl.pro / the market" caption="One client's market in the system we built: every new reason to call across six states." />
+              <Screen k="workSixState" title="One client's market" sizes="(max-width: 900px) 100vw, 46vw" caption="In the system we built for them: every new reason to call across six states." />
               {/* The one example of a dated reason (Matt, 2026-12-01: one at most,
                   framed as an example of the work, not as site proof). */}
               <div className="t-example">

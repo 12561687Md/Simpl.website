@@ -6,7 +6,8 @@ import { JsonLd, TextLink } from "../components/os/ui";
 import { BgPhoto, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { BRAND, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
-import { imgUrl } from "../lib/os/images";
+import { imgUrl, screensLd, type ImgKey } from "../lib/os/images";
+import { Screen } from "../components/os/Proof";
 
 const PATH = "/enterprise";
 const TITLE = "Branded Portal for Multi-Branch Service Firms | Simpl";
@@ -32,6 +33,12 @@ const DIFFERENT = [
   { title: "A monthly review", text: "The numbers on one page: accounts worked, conversations, tickets closed and hours returned, and what we build next." },
 ];
 
+/** The product screens on this page. The same list feeds the structured data. */
+const SHOTS: { k: ImgKey; name: string; caption: string }[] = [
+  { k: "shotHome", name: "Your name in the corner", caption: `A system we built, shown under a sample company name. Yours carries your name and colors, with "Powered by ${BRAND}" underneath.` },
+  { k: "shotMap", name: "Every branch on one board", caption: "Buildings with a reason to call, drawn by branch, so each office sees its own territory." },
+];
+
 const STAGES = [
   { at: "At permit", who: "Concrete scanning", what: "A scan job before the first core is drilled." },
   { at: "At structure", who: "Elevator", what: "The install bid, and the service contract after it." },
@@ -45,7 +52,7 @@ export default function EnterprisePage() {
     <div className="os">
       <Header />
       <main className="os-main">
-        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.enterprise, ANSWER, "/img/ent-marble-lobby.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH)]} />
+        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.enterprise, ANSWER, "/img/ent-marble-lobby.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH), ...screensLd(SHOTS)]} />
 
         <section className="x-phero x-panel">
           <div className="os-wrap x-phero-grid">
@@ -76,6 +83,10 @@ export default function EnterprisePage() {
           <div className="os-wrap">
             <THead id="diff-h" ghost="Your brand" title={<>What changes when it runs <span className="x-hl">under your own brand</span>.</>} />
             <Pairs items={DIFFERENT} />
+            {/* What "under your brand" looks like: real captures under a sample name. */}
+            <div className="t-shots t-shots--2" style={{ marginTop: "clamp(28px, 4vw, 48px)" }}>
+              {SHOTS.map((x) => <Screen key={x.k} k={x.k} zoom title={x.name} caption={x.caption} sizes="(max-width: 640px) 210vw, (max-width: 900px) 135vw, 840px" />)}
+            </div>
             <div style={{ marginTop: 28 }}><TextLink href="/success-stories">See a branded portal running for Noovis</TextLink></div>
           </div>
         </section>

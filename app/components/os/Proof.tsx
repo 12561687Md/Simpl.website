@@ -66,17 +66,38 @@ export function BuiltOn() {
   );
 }
 
-/** A real product screen in a browser frame. */
-export function Screen({ k, url, caption }: { k: ImgKey; url: string; caption: string }) {
+/**
+ * A real product screen. The capture is the content: no drawn browser bar, no
+ * invented address. The frame is a rounded, lit edge with depth, and it holds
+ * its shape before the image loads (explicit width and height, or a fixed
+ * aspect-ratio box when zoomed), so nothing on the page moves.
+ *
+ *   lead  the wide hero frame of a section.
+ *   zoom  for smaller frames: show the top-left of the capture larger, so its
+ *         words can be read, and fade the cut edges out.
+ */
+export function Screen({
+  k,
+  title,
+  caption,
+  lead = false,
+  zoom = false,
+  sizes = "(max-width: 900px) 100vw, 60vw",
+}: {
+  k: ImgKey;
+  title?: string;
+  caption: string;
+  lead?: boolean;
+  zoom?: boolean;
+  sizes?: string;
+}) {
   const img = IMG[k];
   return (
-    <figure className="t-screen os-reveal">
-      <div className="t-screen-bar" aria-hidden="true">
-        <span /><span /><span />
-        <em>{url}</em>
+    <figure className={`t-screen os-reveal${lead ? " t-screen--lead" : ""}${zoom ? " t-screen--zoom" : ""}`}>
+      <div className="t-screen-view">
+        <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes={sizes} loading="lazy" />
       </div>
-      <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" style={{ width: "100%", height: "auto", display: "block" }} />
-      <figcaption>{caption}</figcaption>
+      <figcaption>{title ? <strong>{title}</strong> : null}<span>{caption}</span></figcaption>
     </figure>
   );
 }

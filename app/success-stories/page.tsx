@@ -5,6 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd } from "../components/os/ui";
 import { Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { Screen } from "../components/os/Proof";
 import { BRAND, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../lib/os/casestudy";
 import { imgUrl } from "../lib/os/images";
@@ -50,7 +51,7 @@ export default function SuccessStoryPage() {
               articleSection: "Case study",
               headline: HEADLINE,
               description: DESCRIPTION,
-              image: [imgUrl("tradeLowVoltage")],
+              image: [imgUrl("tradeLowVoltage"), imgUrl("workMapLayers")],
               datePublished: "2026-12-01",
               dateModified: STORY.updated,
               mainEntityOfPage: `${SITE_URL}${PATH}`,
@@ -138,6 +139,7 @@ export default function SuccessStoryPage() {
                     {STORY_SOURCES.map((s) => <li key={s}><Check size={16} aria-hidden="true" /><span>{s}</span></li>)}
                   </ul>
                   <p>Every hour, on the hour, it re-reads those sources, pulls new permits and filings, re-scores everything and posts what changed. A building that files a permit in the morning can be on the team&apos;s screen that afternoon.</p>
+                  <Screen k="workMapLayers" title="The map" sizes="(max-width: 900px) 100vw, 60vw" caption="A real capture of the portal: each bubble is a ZIP code, with layers for security, water damage, outages, phone lines, Wi-Fi complaints, permits and contracts." />
                 </section>
 
 

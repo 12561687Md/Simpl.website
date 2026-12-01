@@ -29,9 +29,36 @@ export const IMG = {
      be named). Cropped so no person, prospect or client site shows. */
   workMapLayers: { src: "/img/work-noovis-map-layers.jpg", w: 1366, h: 596, alt: "The map screen of the Noovis portal Simpl built: ZIP-code bubbles over Baltimore with layers for security, water damage, power outages, phone lines, Wi-Fi complaints, permits and contracts" },
   workSixState: { src: "/img/work-noovis-six-state.jpg", w: 1536, h: 700, alt: "The Noovis portal map zoomed out to its six-state market, from Pennsylvania to Virginia, with each new reason to call as a green dot" },
+  /* Real captures of the elevator system Simpl built on Maryland's public
+     inspection records (the same privacy-checked frames the launch film uses,
+     cropped to the screen itself). Looked at one by one on 2026-12-01: no
+     client name, no person, no phone or email column, no prices. Building
+     names and inspection facts are public state records. */
+  shotHome: { src: "/img/product/home.webp", w: 1475, h: 830, alt: "The home screen of a Simpl portal under the sample name Your Company: the best building to call now, this week's work, a chart of inspections coming due and counts by branch" },
+  shotCall: { src: "/img/product/call.webp", w: 1475, h: 830, alt: "The call list screen: 946 buildings ranked with the strongest reason first, with filters for branch, county and reason, and the reason to call written beside the first building" },
+  shotRecord: { src: "/img/product/record.webp", w: 1484, h: 820, alt: "One elevator's state record: four inspections in 2026, all four failed, the certificate expiry date, and the registration details from the state's active elevator list" },
+  shotMap: { src: "/img/product/map.webp", w: 1477, h: 820, alt: "The territory board: 946 buildings with a reason to call and 2,099 elevators, drawn on a map of Maryland in clusters by branch" },
+  shotDue: { src: "/img/product/due.webp", w: 1476, h: 816, alt: "The inspection calendar: 489 buildings due for the annual inspection in the next 90 days, listed week by week with the best time to call" },
+  shotContracts: { src: "/img/product/contracts.webp", w: 1364, h: 820, alt: "The contracts screen: 43 public elevator contracts ending in the next 12 months and two open bids from the State of Maryland and Baltimore City, each with its due date" },
 } as const;
 
 export type ImgKey = keyof typeof IMG;
+
+/** ImageObject entries for the product screens a page shows, so the page's
+ *  structured data names the same captures the visitor sees. */
+export function screensLd(shots: { k: ImgKey; name: string; caption: string }[]) {
+  return shots.map((s) => ({
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    name: s.name,
+    caption: s.caption,
+    description: IMG[s.k].alt,
+    contentUrl: `https://www.simpl.pro${IMG[s.k].src}`,
+    width: IMG[s.k].w,
+    height: IMG[s.k].h,
+    creator: { "@type": "Organization", name: "Simpl", url: "https://www.simpl.pro" },
+  }));
+}
 
 /** Absolute URL for schema and Open Graph. */
 export function imgUrl(k: ImgKey): string {

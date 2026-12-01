@@ -16,7 +16,7 @@ import { BRAND, CATEGORY_LINE, CTA, ONE_LINE, OFFERS, POSITIONING, SITE_URL, web
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
 import { STORY, STORY_FACTS } from "./lib/os/casestudy";
 import { BRAND_VIDEO, brandVideoLd, clock } from "./lib/os/video";
-import { imgUrl, type ImgKey } from "./lib/os/images";
+import { imgUrl, screensLd, type ImgKey } from "./lib/os/images";
 
 // The category line is the title tag (Matt, 2026-11-30). It reads from the same
 // constants as the H1, so the claim slot changes both at once.
@@ -66,6 +66,15 @@ const TRADES: { k: ImgKey; name: string; watch: string }[] = [
   { k: "tradeElevator", name: "Elevator service and modernization", watch: "Inspections, funded modernizations and contracts ending." },
 ];
 
+/** The product screens on this page. The same list feeds the structured data. */
+const WORK_LEAD: { k: ImgKey; name: string; caption: string }[] = [
+  { k: "shotHome", name: "The home screen, under your name", caption: "The elevator system we built on Maryland's public inspection records, shown under a sample company name: the best call right now, this week's work and what is coming due." },
+];
+const WORK_SHOTS: { k: ImgKey; name: string; caption: string }[] = [
+  { k: "shotCall", name: "The call list", caption: "Buildings ranked by the strongest reason to call, with the reason written out beside each one." },
+  { k: "shotRecord", name: "The record behind the reason", caption: "Every reason opens the state's own record: each inspection, its result and the certificate date." },
+];
+
 const MARQUEE = ["Sales call lists", "Field reports", "After-hours lines", "Morning briefs", "Renewal calendars", "CRM follow-ups", "Branded portals", "Weekly releases"];
 
 export default function HomePage() {
@@ -76,7 +85,7 @@ export default function HomePage() {
     <div className="os">
       <Header />
       <main className="os-main" style={{ paddingTop: 0 }}>
-        <JsonLd data={[webPageLd("/", TITLE, DESCRIPTION), faqLd(FAQ_TOP, "/"), ...(videoLd ? [videoLd] : [])]} />
+        <JsonLd data={[webPageLd("/", TITLE, DESCRIPTION), faqLd(FAQ_TOP, "/"), ...(videoLd ? [videoLd] : []), ...screensLd([...WORK_LEAD, ...WORK_SHOTS])]} />
 
         {/* 1. Hero: a moving background (looping towers under a scrim, a still
             for reduced motion), a label, the H1, one line, two buttons. */}
@@ -87,7 +96,7 @@ export default function HomePage() {
             <HeadlineRotator className="os-hero-h1" />
             <p className="x-lede os-enter" style={{ "--i": 1 } as React.CSSProperties}>{ONE_LINE}</p>
             <div className="os-enter" style={{ "--i": 2 } as React.CSSProperties}>
-              <ReportCtas secondary={{ label: "Watch the film", href: "#film" }} />
+              <ReportCtas secondary={{ label: "Watch the film", href: "#film-player" }} />
             </div>
           </div>
         </section>
@@ -127,14 +136,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 5. Our work: real screens of a system we built and run, then the tools under it. */}
+        {/* 5. Our work: real captures of the product (the same privacy-checked
+            frames the film uses), then the portal that is live for a client,
+            then the tools under it. No drawn UI, no browser bar. */}
         <section className="x-sec t-tone-lift" aria-labelledby="work-h">
           <div className="os-wrap">
-            <THead id="work-h" ghost="Our work" title={<>Real screens from <span className="x-hl">a system we built and run</span>.</>} lede={`This is the private portal ${BRAND} built for ${STORY.client}, a Mid-Atlantic network integrator. It is live for their team today.`} />
+            <THead id="work-h" ghost="Our work" title={<>Real screens from <span className="x-hl">the systems we build and run</span>.</>} lede="No mockups and no drawn dashboards. Every frame here is a capture of the product itself, with contact details cropped out." />
+            {WORK_LEAD.map((s) => <Screen key={s.k} k={s.k} lead title={s.name} caption={s.caption} sizes="(max-width: 640px) 230vw, (max-width: 1240px) 94vw, 1120px" />)}
+            <div className="t-shots t-shots--2">
+              {WORK_SHOTS.map((s) => <Screen key={s.k} k={s.k} zoom title={s.name} caption={s.caption} sizes="(max-width: 640px) 210vw, (max-width: 900px) 135vw, 840px" />)}
+            </div>
+
+            <h3 className="t-work-sub">Live for a client today: the private portal {BRAND} built for {STORY.client}.</h3>
+            <p className="t-work-note">{STORY.client} is a Mid-Atlantic network integrator. Their team signs in to this every morning.</p>
             <div className="t-work">
-              <Screen k="workMapLayers" url="noovis.simpl.pro / the map" caption="The map: every new reason to call, by ZIP code, with layers for security, water damage, outages, phone lines, Wi-Fi complaints, permits and contracts." />
+              <Screen k="workMapLayers" title="The map" caption="Every new reason to call, by ZIP code, with layers for security, water damage, outages, phone lines, Wi-Fi complaints, permits and contracts." />
               <div className="t-work-side">
-                <Screen k="workSixState" url="noovis.simpl.pro / the market" caption="The whole six-state market at once, from Pennsylvania to Virginia." />
+                <Screen k="workSixState" title="The market" sizes="(max-width: 900px) 100vw, 40vw" caption="The whole six-state market at once, from Pennsylvania to Virginia." />
                 <ul className="t-work-facts os-reveal">
                   {STORY_FACTS.slice(0, 2).map((f) => <li key={f.label}><strong>{f.value}</strong><span>{f.label}</span></li>)}
                 </ul>

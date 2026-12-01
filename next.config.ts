@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Photos and product screens are served as AVIF where the browser takes it,
+  // WebP otherwise, resized to the slot by next/image.
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       // Renamed 2026-07-19 to match the "Start Now" CTA it's linked from.

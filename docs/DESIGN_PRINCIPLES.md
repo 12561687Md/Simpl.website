@@ -148,7 +148,7 @@ Principles pulled from transcripts of 9 videos by recognized practitioners (watc
 | Principle | Applied where |
 |---|---|
 | Social proof above the fold (1.1) | Homepage proof strip straight under the hero: three linked public records plus the one named client, Noovis. |
-| Real people, not abstractions (1.2) | Real photography of people at work in every major section; no illustrations or mock screens. |
+| Real people, not abstractions (1.2) | Real photography of people at work in every major section; no illustrations. Where the product is shown, it is a real capture in a plain rounded frame (no drawn browser bar, no invented UI). |
 | Testimonials as visible outcomes with before/after numbers (1.3) | NOT APPLIED: there are no testimonials and no documented before-and-after (no day-0 baseline for Noovis). The case study shows verified system counts instead. |
 | Handshake promises, bold promise plus plain context (1.4) | Plain promises with the condition said: 'a person sends the link by the next business day', 'three months, then month to month'. |
 | Write like a salesperson, cut cliché sentences (1.5) | Problem block in the owner's words ('the report gets written at nine tonight'); copy pass removed generic lines. |
@@ -162,7 +162,7 @@ Principles pulled from transcripts of 9 videos by recognized practitioners (watc
 | Plant the flag: name the audience in the headline (3.1) | Offer H1s name the audience: 'Sales intelligence for elevator, fire, low-voltage and concrete scanning companies'. |
 | Booking paths by buyer stage (3.2) | The one form lets the visitor pick report, audit or call. |
 | Explain what the call covers before booking (3.3) | Form and email say what each choice leads to: report link by a person, six audit questions, a booking step. |
-| Show the service outcome with a plain walkthrough video (3.4) | Film slot near the top of the homepage (reads video.ts); a real photo and an honest line until the film exists. |
+| Show the service outcome with a plain walkthrough video (3.4) | The 65 s film is the fourth homepage section (video.ts): poster first, silent loop, the play control and a text version under the frame, the 9:16 cut on phones. Real product captures follow in the Our work band and on Growth and Enterprise. |
 | Publish a pricing range (3.5) | NOT APPLIED: hard rule, no prices on any page. The FAQ explains how pricing works and that the audit ends in a flat quote. |
 | Mid-funnel tool such as an ROI calculator (3.6) | The market report constant is ready for the coming lead magnet (one line to re-point); the six-question audit gives a first read from the visitor's own numbers. |
 | Specific money pages per high-intent query (4.1) | One page per offer (Growth, Operations, Enterprise) with keyword titles; trades section per vertical on Growth. |
@@ -189,7 +189,7 @@ Principles pulled from transcripts of 9 videos by recognized practitioners (watc
 | Outcome-led case study title (8.1) | Case study title leads with what the client does with Simpl, not just the name. |
 | Challenge, work, result summary (8.2) | 'The short version' block: setting, what we built, where it stands. |
 | Client as hero, Simpl as guide (8.3) | Noovis and its team are the subject; Simpl's part is described as the system built for them. |
-| Process visuals in the case study (8.4) | Process shown as the weekly release round and the live feature list; no mock screens. |
+| Process visuals in the case study (8.4) | Process shown as the weekly release round and the live feature list, plus one real capture of the portal's map; no mock screens. |
 | Capabilities deck from case studies (8.5) | NOT DONE. |
 | Remove AI design tells (9.1) | No purple gradients, no emoji, no colored left borders, Geist not Inter, no eyebrow over every heading. |
 | At least one memorable, ownable choice (9.2) | The oversized record number (624) beside the problem block: one ownable moment. |
