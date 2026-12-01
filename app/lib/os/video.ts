@@ -19,7 +19,7 @@ import { BRAND, SITE_URL } from "./site";
  * search engines are never told about a video that does not exist.
  */
 export const BRAND_VIDEO = {
-  ready: true,
+  ready: false,
 
   loop: "/video/brand.mp4",
   poster: "/video/brand-poster.jpg",
