@@ -261,7 +261,8 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
   });
 
   await step("home: floating report button appears after scrolling", async () => {
-    await page.evaluate(() => window.scrollTo(0, 2400));
+    // Past the film: the button steps aside while the film is on screen.
+    await page.evaluate(() => document.querySelector("#how-h").scrollIntoView({ block: "start" }));
     await page.waitForTimeout(600);
     const f = page.locator(".os-float");
     check("home: floating report button appears after scrolling", (await f.count()) === 1 && (await f.getAttribute("href")) === "/report");

@@ -33,6 +33,25 @@ export const BRAND_VIDEO = {
   title: `${BRAND}: know who's buying first`,
   description:
     "A 65-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and the state's inspections show 624 Montgomery County elevators that failed and have not passed since; then the Simpl system that turns records like these into who to call, why now, and the record behind it.",
+  /** What is in the poster frame, for anyone who cannot see it. */
+  posterAlt:
+    "The film's opening frame: a city street seen between stone columns, with the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects",
+  /**
+   * The film's on-screen lines, in order. It has no sound and no spoken words,
+   * so this is the whole message: shown under the film as its text version
+   * and written into the VideoObject. Keep it in step with the cut.
+   */
+  transcript: [
+    "Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects. All funded this fiscal year.",
+    "A funded need, with a date on it.",
+    "$8,477,414.05: Fort Detrick, Building 8100. Contract signed July 30, 2026 to modernize elevators 1 through 12.",
+    "5,056 elevators are on the state's active list in Montgomery County. 624 failed their newest inspection and have not passed since. 353 properties hold those 624 elevators. 127 of them failed on two or more days this year.",
+    "Who to call. Why now. The record behind it.",
+    "Simpl: the #1 automation and intelligence platform businesses use to grow sales, run efficiently and scale cleanly.",
+    "Seven screens of the product: your call list, the record behind it, every building mapped, coming due, sealed by the state, what changed this week, contracts and open bids.",
+    "Live now for a client team. Your company, powered by Simpl.",
+    "Know who's buying first.",
+  ],
   /** ISO date the film was published, for example "2026-12-08". */
   uploadDate: "2026-12-01",
   /** Seconds. The loop, then the full cut. */
@@ -60,6 +79,7 @@ export function brandVideoLd() {
     uploadDate: v.uploadDate,
     contentUrl: `${SITE_URL}${main}`,
     ...(seconds > 0 ? { duration: iso8601(seconds) } : {}),
+    transcript: v.transcript.join(" "),
     publisher: { "@type": "Organization", name: BRAND, url: SITE_URL },
   };
 }
