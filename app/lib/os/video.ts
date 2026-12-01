@@ -3,44 +3,38 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS NOT MADE YET. Until it is, `ready` stays false and the homepage
- * shows a coded poster in the same box, so nothing is broken and nothing jumps
- * when the real file arrives.
+ * THE FILM IS IN (2026-12-01): public/video/brand.mp4, 40 s, 1920x1080, H.264,
+ * no audio track, faststart, about 5.2 MB. It is silent on purpose and reads
+ * with the sound off. Its first frame is the poster (brand-poster.jpg) and the
+ * last frame is the Simpl end card, so the loop wraps cleanly. Every number in
+ * it comes from records.ts (checked November 30, 2026). Source project:
+ * Desktop/status-video/launch-film/ (HyperFrames).
  *
- * TO SWITCH IT ON (one change, after the files are in place):
- *   1. Put the files in public/video/ with exactly these names:
- *        brand.mp4            the hero loop. 16:9, 1920x1080, H.264, no audio
- *                             track, 15 to 25 seconds, cut so the last frame
- *                             meets the first. Aim for under 6 MB.
- *        brand-poster.jpg     1920x1080, the loop's first frame.
- *      Optional, set the matching field below to null if you skip one:
- *        brand-vertical.mp4   the same loop cut 9:16, 1080x1920, for phones.
- *        brand-poster-vertical.jpg   1080x1920.
- *        brand-full.mp4       the full cut with sound, 16:9, 45 to 60 seconds.
- *        brand-full.en.vtt    captions for the full cut (WebVTT).
- *   2. Fill in `uploadDate` and the two durations below.
- *   3. Set `ready` to true.
+ * Not made yet, so set to null: a 9:16 phone cut and a full cut with sound.
+ * To add one later, put the file in public/video/ and fill in its field:
+ *   brand-vertical.mp4 + brand-poster-vertical.jpg   1080x1920, for phones.
+ *   brand-full.mp4 + brand-full.en.vtt               the full cut with sound.
  *
  * The VideoObject structured data is only written once `ready` is true, so
  * search engines are never told about a video that does not exist.
  */
 export const BRAND_VIDEO = {
-  ready: false,
+  ready: true,
 
   loop: "/video/brand.mp4",
   poster: "/video/brand-poster.jpg",
-  loopVertical: "/video/brand-vertical.mp4" as string | null,
-  posterVertical: "/video/brand-poster-vertical.jpg" as string | null,
-  full: "/video/brand-full.mp4" as string | null,
-  captions: "/video/brand-full.en.vtt" as string | null,
+  loopVertical: null as string | null,
+  posterVertical: null as string | null,
+  full: null as string | null,
+  captions: null as string | null,
 
-  title: `${BRAND}: one system that finds the work and takes the busywork`,
+  title: `${BRAND}: who to call, why now, and the record behind it`,
   description:
-    "A short film on what a Simpl system does for a B2B service company: it finds the accounts with a reason to buy now, and it takes the reports, calls and follow-ups off the team.",
+    "A 40-second film on how Simpl reads public records, like the $18,587,410 Maryland's FY2027 budget funds across 8 elevator projects and the state's own elevator inspection counts, and turns them into a daily call list with the record behind every reason.",
   /** ISO date the film was published, for example "2026-12-08". */
-  uploadDate: "",
+  uploadDate: "2026-12-01",
   /** Seconds. The loop, then the full cut. */
-  loopSeconds: 0,
+  loopSeconds: 40,
   fullSeconds: 0,
 };
 
