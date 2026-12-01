@@ -13,8 +13,8 @@ import Footer from "../components/Footer";
  * constants the page renders (description, effective date).
  */
 
-const EFFECTIVE = "November 27, 2026";
-const EFFECTIVE_ISO = "2026-11-27";
+const EFFECTIVE = "December 1, 2026";
+const EFFECTIVE_ISO = "2026-12-01";
 const DESCRIPTION =
   "What Simpl collects on its website, client portals, support phone line and business research, who helps us handle it, how long we keep it, and your choices. We never sell your data.";
 const EMAIL = "team@simpl.pro";
@@ -197,7 +197,7 @@ export default function PrivacyPage() {
           <div style={sectionBlock}>
             <p style={paragraph}>
               Simpl (&quot;Simpl,&quot; &quot;we,&quot; &quot;us&quot;)
-              runs the website at simpl.pro, the free website scan, private
+              runs the website at simpl.pro, the free market report, private
               client portals, and the research and support services we provide
               to our business clients. This policy explains what we collect, why
               we collect it, who helps us handle it, how long we keep it, and the
@@ -212,13 +212,13 @@ export default function PrivacyPage() {
           <Section title="1. Who this policy covers">
             <ul style={list}>
               <Item label="Website visitors.">
-                People who visit simpl.pro, run the free scan, or fill out one of
-                our forms (section 2).
+                People who visit simpl.pro, ask for the free market report, or
+                fill out one of our forms (section 2).
               </Item>
               <Item label="Client portal users.">
                 People who sign in to a Simpl client portal, such as
-                noovis.simpl.pro, sentrics.simpl.pro, action.simpl.pro or our own
-                internal portal, hq.simpl.pro (section 3).
+                noovis.simpl.pro and other client portals on simpl.pro
+                subdomains, or our own internal portal, hq.simpl.pro (section 3).
               </Item>
               <Item label="Phone line callers.">
                 People who call a support phone line we answer for one of our
@@ -237,9 +237,20 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="2. Website and free scan">
+          <Section title="2. Website, free market report and scans">
             <h3 style={{ ...subHeading, marginTop: 0 }}>What you give us</h3>
             <ul style={list}>
+              <Item label="The free market report.">
+                <span id="report" />
+                To open your report we ask for your name, work email, phone
+                number, company name and website, your role, how you connect to
+                the company, your trade and your state. These go to the Simpl
+                team as a lead so we can follow up about your report, with a
+                confirmation email to you. We never sell or share them. The report
+                itself is built in your browser and is not stored by us. If you
+                answer the optional six sales questions and press send, those
+                answers are added to your lead.
+              </Item>
               <Item label="Businesses and URLs you scan.">
                 When you use the free scan, you enter a business name or website
                 address. No account is needed.
@@ -287,7 +298,10 @@ export default function PrivacyPage() {
             <h3 style={subHeading}>What our scans read</h3>
             <p style={paragraph}>
               Scans read only public information: a website&apos;s public pages,
-              its headers and metadata, and public business listings. We never
+              its headers and metadata, and public business listings. For a
+              market report we also read the homepage, robots.txt, sitemap and
+              llms.txt of the website you give us, once, and keep short quotes
+              from it only on your screen. We never
               access password-protected areas, admin panels or databases of the
               sites we scan. We do not use advertising cookies or third-party ad
               trackers.
@@ -466,9 +480,9 @@ export default function PrivacyPage() {
               <Item label="Google Maps Platform and Mapbox.">
                 Business listing data for scans, and maps inside the portals.
               </Item>
-              <Item label="Discord.">
-                Our internal team chat, where we receive ticket and request
-                alerts. Health details are kept out of it.
+              <Item label="Our team chat service.">
+                Where our team receives ticket and request alerts. Health details
+                are kept out of it.
               </Item>
             </ul>
             <p style={paragraph}>
@@ -481,6 +495,10 @@ export default function PrivacyPage() {
           <Section title="9. How long we keep information">
             <ul style={list}>
               <Item label="Scan results.">Kept to show scan history, unless you ask us to delete them.</Item>
+              <Item label="Market reports.">
+                Not kept. The report exists only on your screen; the lead details
+                you gave to open it are kept as form submissions, below.
+              </Item>
               <Item label="Form submissions and leads.">
                 Kept as long as needed to answer you and for our business
                 records, unless you ask us to delete them.
