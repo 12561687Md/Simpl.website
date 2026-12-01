@@ -30,7 +30,13 @@ const nextConfig: NextConfig = {
       // One form gates the demo, the audit and a call (Matt, 2026-11-30). The
       // demo is not a public page, so /demo is only ever a way into the form.
       // /demo/wildgrove is an older, unrelated page and is left alone.
-      { source: "/demo", destination: "/get-started?want=report", permanent: false },
+      // 2026-12-01: the free market report is the instant demo, so /demo opens it.
+      { source: "/demo", destination: "/report", permanent: false },
+      // The old local-business scanner is archived under /archive (see
+      // docs/ARCHIVED_SCANNER.md). Its public addresses open the new report.
+      // /audit?place=... still serves the older scan report, untouched.
+      { source: "/scan", destination: "/report", permanent: false },
+      { source: "/results", destination: "/report", permanent: false },
       { source: "/book", destination: "/get-started?want=call", permanent: false },
     ];
   },

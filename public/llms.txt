@@ -35,7 +35,8 @@ Every reason to call must pass four rules before it reaches a client's team: it 
 - [Blog and resources](https://www.simpl.pro/resources)
 - [The public records that show a building is about to buy](https://www.simpl.pro/resources/public-records-that-show-a-building-is-about-to-buy)
 - [624 failed elevators in one county](https://www.simpl.pro/resources/624-failed-elevators-montgomery-county)
-- [Get your market report](https://www.simpl.pro/get-started?want=report): one short form for the free market report, the free efficiency audit, or a call
+- [Free market report](https://www.simpl.pro/report): one short form, then the report opens on screen: the public records in your trade and state that show a building is ready to buy, a read of your website and Google listing, a positioning audit of your homepage, and three first moves
+- [Get started](https://www.simpl.pro/get-started): one short form for the free efficiency audit or a call
 
 ## Facts
 

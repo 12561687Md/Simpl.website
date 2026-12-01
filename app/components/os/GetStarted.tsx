@@ -35,14 +35,14 @@ export const INDUSTRIES = [
   "Something else",
 ] as const;
 
+// The market report moved to its own instant page, /report (2026-12-01), so it
+// is no longer one of the choices here. The server still accepts "demo" for
+// any older caller.
 const WANTS = [
-  // The id stays "demo" so the server and the emails keep working. The visitor
-  // reads it as the market report (Matt, 2026-12-01). ?want=report ticks it.
-  { id: "demo", label: "My free market report", note: "A private link to the accounts in my territory, sent by a person." },
   { id: "audit", label: "The free efficiency audit", note: "Six questions, then a one-page build plan and a quote." },
   { id: "call", label: "A call", note: "Pick a time that suits you." },
 ] as const;
-type WantId = (typeof WANTS)[number]["id"];
+type WantId = (typeof WANTS)[number]["id"] | "demo";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Tell us your name.").max(120, "That name is too long."),
@@ -64,7 +64,7 @@ export interface Lead {
 export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }) {
   const uid = useId();
   const [values, setValues] = useState<Values>({ name: "", company: "", email: "", industry: "" });
-  const [wants, setWants] = useState<WantId[]>(["demo", "audit", "call"]);
+  const [wants, setWants] = useState<WantId[]>(["audit", "call"]);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [lead, setLead] = useState<Lead | null>(null);
@@ -74,8 +74,7 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
   // call. That one is ticked and the other two are left for the visitor to add.
   useEffect(() => {
     const w = new URLSearchParams(window.location.search).get("want");
-    if (w === "report" || w === "demo") setWants(["demo"]);
-    else if (w === "audit" || w === "call") setWants([w]);
+    if (w === "audit" || w === "call") setWants([w]);
   }, []);
 
   const set = (k: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
@@ -142,7 +141,7 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
             <li>
               <span className="os-next-n" aria-hidden="true"><Check size={18} strokeWidth={2} /></span>
               <div>
-                <h2 className="os-h3">Your market report link is on its way.</h2>
+                <h2 className="os-h3">Your private demo link is on its way.</h2>
                 <p>A person on our team sends it to {lead.email} by the next business day. It is private to you.</p>
               </div>
             </li>
@@ -197,9 +196,9 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
     <div className="os-start">
       <div className="os-start-head">
         <p className="os-cat">{BRAND}, {CATEGORY}</p>
-        <h1 className="os-h1">Get your market report.</h1>
+        <h1 className="os-h1">Get your free efficiency audit, or a call.</h1>
         <p className="os-lead">
-          One short form. Tick what you want: your market report, the free efficiency audit, a call, or all three. A real person replies by the next business day.
+          One short form. Tick what you want: the free efficiency audit, a call, or both. A real person replies by the next business day.
         </p>
       </div>
       <div className="os-shell">
@@ -271,7 +270,7 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
               </button>
             </div>
-            <p className="os-fine">One form for everything. {BRAND} replies by the next business day and never sells or shares your details.</p>
+            <p className="os-fine">One form for the audit and a call. {BRAND} replies by the next business day and never sells or shares your details.</p>
           </form>
         </div>
       </div>

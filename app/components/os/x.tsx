@@ -101,7 +101,7 @@ export function Crumbs({ items }: { items: { name: string; path: string }[] }) {
  *  next question before it closes (open loop), then answers it with the button. */
 export function CloseBand({
   title = "Which buildings in your territory have a reason to call you this month?",
-  text = "Your market report answers that with names, dates and the record behind each one. Ask for it now; a person sends the link by the next business day.",
+  text = "Your free market report shows which public records in your state flag a building as ready to buy, and what your website tells that buyer. It opens the moment you ask.",
   k = "closeOfficeNight",
 }: {
   title?: string;

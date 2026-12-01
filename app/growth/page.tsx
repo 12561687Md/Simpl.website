@@ -186,7 +186,7 @@ export default function GrowthPage() {
           </div>
         </section>
       </main>
-      <Footer close={{ title: `Which buildings in your territory would ${BRAND} put on Monday's list?`, text: "Your market report answers with names, dates and the record behind each. A person sends the link by the next business day." }} />
+      <Footer close={{ title: `Which buildings in your territory would ${BRAND} put on Monday's list?`, text: "Your free market report shows the public records for your trade and state, and opens on screen the moment you ask." }} />
     </div>
   );
 }

@@ -49,19 +49,17 @@ export const META_DESCRIPTION =
 
 /**
  * THE REPORT. Matt, 2026-12-01: the main call to action is "get your report
- * now". A free market report (the niche lead magnet and instant demo) is being
- * built as a separate job. Until it ships, every report button goes to the one
- * form, which asks for it.
+ * now". The free market report (the niche lead magnet and instant demo) lives
+ * at /report: one short form, then the full report opens on the page at once.
  *
- * TO RE-POINT EVERY REPORT BUTTON ON THE SITE, CHANGE `href` HERE. That is the
- * only line that has to move when the report page goes live.
+ * TO RE-POINT EVERY REPORT BUTTON ON THE SITE, CHANGE `href` HERE.
  */
 export const REPORT = {
   label: "Get my market report",
   short: "Get my report",
   /** What happens after the click, said next to the button (principle: say what happens next). */
-  under: "One short form. A person sends your report link by the next business day.",
-  href: "/get-started?want=report",
+  under: "One short form. Your report opens on screen the moment you send it.",
+  href: "/report",
 } as const;
 
 export const CTA = {

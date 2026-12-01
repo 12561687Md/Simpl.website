@@ -162,7 +162,7 @@ export default function SuccessStoryPage() {
           </section>
         </article>
       </main>
-      <Footer close={{ title: "What would your market look like on the same screen?", text: "Your market report shows the buildings in your territory with a dated reason to call. A person sends the link by the next business day." }} />
+      <Footer close={{ title: "What would your market look like on the same screen?", text: "Your free market report shows the public records that flag buildings in your state, and what your website tells them. It opens the moment you ask." }} />
     </div>
   );
 }
