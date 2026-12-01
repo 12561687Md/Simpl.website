@@ -3,8 +3,8 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v2.1, 2026-12-01): public/video/brand.mp4, 40 s, 1920x1080,
- * H.264, no audio track, faststart, about 7.6 MB. Silent on purpose; it reads
+ * THE FILM IS IN (v2.2, 2026-12-01): public/video/brand.mp4, 40 s, 1920x1080,
+ * H.264, no audio track, faststart, about 7.3 MB. Silent on purpose; it reads
  * with the sound off. Real footage from Pexels (free license, credits in
  * public/video/CREDITS.txt), graded to the brand, with every number from
  * records.ts (checked November 30, 2026). Frame 0 is the poster
