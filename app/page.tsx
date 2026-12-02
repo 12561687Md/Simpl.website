@@ -103,7 +103,8 @@ export default function Home() {
           "name": "Simpl",
           "url": "https://www.simpl.pro",
           "description": "Digital presence platform that scans, scores, and fixes businesses' online presence.",
-          "contactPoint": { "@type": "ContactPoint", "email": "team@simpl.pro", "contactType": "customer service" }
+          "contactPoint": { "@type": "ContactPoint", "email": "team@simpl.pro", "contactType": "customer service" },
+          "address": { "@type": "PostalAddress", "postOfficeBoxNumber": "186", "addressLocality": "Wrightsville Beach", "addressRegion": "NC", "postalCode": "28480", "addressCountry": "US" }
         }) }} />
 
         {/* Hero + Scan Tool */}
