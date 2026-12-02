@@ -104,7 +104,8 @@ export default function Home() {
           "url": "https://www.simpl.pro",
           "description": "Digital presence platform that scans, scores, and fixes businesses' online presence.",
           "contactPoint": { "@type": "ContactPoint", "email": "team@simpl.pro", "contactType": "customer service" },
-          "address": { "@type": "PostalAddress", "postOfficeBoxNumber": "186", "addressLocality": "Wrightsville Beach", "addressRegion": "NC", "postalCode": "28480", "addressCountry": "US" }
+          "address": { "@type": "PostalAddress", "postOfficeBoxNumber": "186", "addressLocality": "Wrightsville Beach", "addressRegion": "NC", "postalCode": "28480", "addressCountry": "US" },
+          "areaServed": [{ "@type": "AdministrativeArea", "name": "North Carolina" }, { "@type": "AdministrativeArea", "name": "South Carolina" }, { "@type": "AdministrativeArea", "name": "Virginia" }, { "@type": "AdministrativeArea", "name": "Maryland" }, { "@type": "AdministrativeArea", "name": "District of Columbia" }, { "@type": "AdministrativeArea", "name": "Delaware" }, { "@type": "AdministrativeArea", "name": "Pennsylvania" }, { "@type": "AdministrativeArea", "name": "New Jersey" }, { "@type": "AdministrativeArea", "name": "New York" }, { "@type": "AdministrativeArea", "name": "Connecticut" }, { "@type": "AdministrativeArea", "name": "Rhode Island" }, { "@type": "AdministrativeArea", "name": "Massachusetts" }, { "@type": "AdministrativeArea", "name": "Vermont" }, { "@type": "AdministrativeArea", "name": "New Hampshire" }, { "@type": "AdministrativeArea", "name": "Maine" }, { "@type": "AdministrativeArea", "name": "West Virginia" }, { "@type": "AdministrativeArea", "name": "Georgia" }, { "@type": "AdministrativeArea", "name": "Florida" }, { "@type": "Country", "name": "United States" }]
         }) }} />
 
         {/* Hero + Scan Tool */}
