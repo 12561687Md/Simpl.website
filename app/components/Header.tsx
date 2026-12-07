@@ -86,7 +86,7 @@ export default function Header() {
       <header className={`os-header${solid || open || menu ? " is-solid" : ""}`}>
         <div className="os-header-inner">
           <Link href="/" className="os-lockup" aria-label={`${BRAND}, ${CATEGORY}. Home`}>
-            <SimplWordmark size={40} />
+            <SimplWordmark size={56} />
           </Link>
 
           <nav className="os-nav" aria-label="Main" ref={navRef}>

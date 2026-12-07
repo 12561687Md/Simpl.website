@@ -179,14 +179,14 @@ export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; 
  * Proof: true counts from the systems we built and run. The client is not
  * named outside its success story (Matt, 2026-12-07).
  *   17,509 / 55,000+ / 352 of 352: lib/os/casestudy.ts STORY_FACTS.
- *   85,342 elevators, 48,089 buildings, MD NJ VA IA: elevator engine stats, 2026-12-07.
+ *   123,862 elevators across NJ OH MD IA VA: elevator store, 2026-12-07 (Ohio added).
  *   29,133 communities (16+ beds only) and 615,814 citations: senior living engine, 2026-11-29 snapshot.
  */
 export const PROOF = [
   { value: "17,509", label: "accounts scored and ranked for one client's sales team" },
   { value: "55,000+", label: "building permits tracked for that team" },
   { value: "352 of 352", label: "facts on their top 50 accounts matched the government record" },
-  { value: "85,342", label: "elevators in 48,089 buildings across Maryland, New Jersey, Virginia and Iowa" },
+  { value: "123,862", label: "elevators across New Jersey, Ohio, Maryland, Iowa and Virginia" },
   { value: "29,133", label: "senior living communities with 16 or more beds, nationwide" },
   { value: "615,814", label: "federal inspection citations read and matched to those communities" },
 ] as const;

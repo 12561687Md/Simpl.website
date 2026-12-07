@@ -65,7 +65,7 @@ const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title:
 /**
  * The numbers behind the systems we run. True counts only (Matt, 2026-12-07).
  *  - Client figures: app/lib/os/casestudy.ts (STORY_FACTS), client not named here.
- *  - Elevators: our national elevator database (`national.py stats`, 2026-12-07).
+ *  - Elevators: our national elevator store (2026-12-07, Ohio added: 123,862 across five states).
  *  - Senior living: our senior living engine, snapshot of 2026-11-29; only
  *    communities with 16 or more beds are counted.
  */
@@ -73,13 +73,14 @@ const STATS = [
   { value: "17,509", label: "accounts scored and ranked for one client's sales team" },
   { value: "55,000+", label: "building permits tracked for that team, re-read every hour" },
   { value: "352 of 352", label: "facts on their top 50 accounts matched the live government record" },
-  { value: "85,342", label: "elevators in 48,089 buildings across four states, in our elevator database" },
+  { value: "123,862", label: "elevators across five states, in our elevator database" },
   { value: "29,133", label: "senior living communities with 16 or more beds, in our senior living engine" },
   { value: "615,814", label: "federal inspection citations read into that engine" },
 ] as const;
 
 const ELEVATOR_STATES = [
   { st: "New Jersey", n: "43,298" },
+  { st: "Ohio", n: "38,520" },
   { st: "Maryland", n: "26,249" },
   { st: "Iowa", n: "15,056" },
   { st: "Virginia", n: "739" },

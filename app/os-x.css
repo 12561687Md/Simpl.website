@@ -399,7 +399,7 @@
   border-bottom-color: var(--rule);
 }
 .os-lockup { justify-content: center; }
-.os-lockup svg { height: 40px; width: auto; }
+.os-lockup svg { height: 56px; width: auto; }
 .x-dd-anchor--wide { right: auto; left: -20px; width: 760px; }
 .x-dd-panel--services { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 210px; }
 .x-dd-panel--services .x-dd-list { padding: 14px 8px; }
@@ -412,7 +412,10 @@
   .x-dd-panel--services { transform-origin: top left; }
 }
 @media (max-width: 1179px) {
-  .os-lockup svg { height: 34px; }
+  .os-lockup svg { height: 44px; }
+}
+@media (max-width: 560px) {
+  .os-lockup svg { height: 38px; }
 }
 
 /* ── LEAD FORM above the footer, every page (2026-12-07) ─────────────── */
