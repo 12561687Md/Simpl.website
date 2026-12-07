@@ -33,7 +33,7 @@
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(70% 70% at 0% 35%, rgba(4, 7, 12, 0.75), transparent 72%),
-    linear-gradient(180deg, rgba(4, 7, 12, 0.5) 0%, transparent 16%, transparent 82%, rgba(4, 7, 12, 0.75) 96%, #04070C 100%);
+    linear-gradient(180deg, rgba(4, 7, 12, 0.8) 0%, rgba(4, 7, 12, 0.45) 9%, transparent 19%, transparent 82%, rgba(4, 7, 12, 0.75) 96%, #04070C 100%);
 }
 
 .h-in {
@@ -69,9 +69,9 @@
 /* Tablet and phone: the picture fills the top; header, line, buttons. */
 @media (max-width: 900px) {
   .h-hero { min-height: auto; display: block; padding-bottom: 36px; }
-  .h-far { width: 100%; height: min(100svh, 900px); bottom: auto; }
+  .h-far { width: 100%; height: 100%; bottom: auto; }
   .h-stage { inset: 0; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); }
-  .h-shade { background: linear-gradient(180deg, rgba(4, 7, 12, 0.82) 0%, rgba(4, 7, 12, 0.62) 40%, rgba(4, 7, 12, 0.3) 64%, transparent 80%); }
+  .h-shade { background: linear-gradient(180deg, rgba(4, 7, 12, 0.86) 0%, rgba(4, 7, 12, 0.72) 38%, rgba(4, 7, 12, 0.6) 62%, rgba(4, 7, 12, 0.45) 82%, rgba(4, 7, 12, 0.2) 100%); }
   .h-in { padding-top: calc(var(--os-header-h) + 28px); padding-bottom: 0; gap: 18px; }
   .h-h1 { font-size: clamp(38px, 10.5vw, 64px); max-width: 16ch; }
   .h-lede { text-shadow: 0 1px 14px #000; }

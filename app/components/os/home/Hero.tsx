@@ -14,8 +14,9 @@ import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
  * follow-through. Two plain buttons. No record card.
  *
  * The picture is one moving loop of upscale, modern commercial buildings
- * (round 4, 2026-12-07): a bright glass lobby, glass office towers, a modern
- * elevator cab, a data room and a bright senior living lounge. No box on top
+ * (round 4b, 2026-12-07): glass office towers against the sky, a white glass
+ * atrium, a modern steel elevator cab, a data room and professionals in a
+ * lobby with glass elevators. No signage, campus or residential shots. No box on top
  * of it (Matt removed the "Built for" list).
  *
  * Speed: the poster is a preloaded still and is the largest paint. The video is

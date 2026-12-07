@@ -1,11 +1,11 @@
-Homepage hero loop (round 4, 2026-12-07): sources
+Homepage hero loop (round 4b, 2026-12-07): sources
 Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07. Trimmed, cropped to 4:5, color graded, no audio. No paid or generated footage. No credit is shown on the site (Matt, 2026-12-07); the sources are kept here.
 
 hero-t-*  (the homepage, 15.4 s loop of modern commercial buildings, 0.4 s crossfades)
-  0.0-3.4    Bright glass lobby            Pexels video 38469386   Media Hopper Studio   src from 2.0 s
-  3.0-6.4    Glass office towers, sky      Pexels video 8477689    Sergey Meshkov        src from 10.0 s
-  6.0-9.4    Modern elevator cab           Pexels video 8453075    cottonbro studio      src from 16.0 s
-  9.0-12.4   Server room                   Pexels video 7140931    MrColo                src from 2.0 s, cropped right to drop a brand label, hue -6
-  12.0-15.4  Senior living, dining table   Pexels video 5798404    Vlada Karpovich       src from 1.0 s
+  0.0-3.4    Glass office towers, sky       https://www.pexels.com/video/low-angle-shot-of-a-building-8477677/   Sergey Meshkov   src from 2.0 s (poster frame)
+  3.0-6.4    White glass atrium             https://www.pexels.com/video/person-walking-on-a-white-corridor-5971048/   cottonbro studio   src from 4.0 s, darkened slightly
+  6.0-9.4    Modern steel elevator cab      Pexels video 8453075   cottonbro studio   src from 16.0 s
+  9.0-12.4   Server room                    Pexels video 7140931   MrColo   src from 2.0 s, cropped right to drop a brand label, hue -6
+  12.0-15.4  Lobby with glass elevators     https://www.pexels.com/video/two-standing-women-having-a-discussion-with-the-moving-elevators-as-backdrop-3044827/   fauxels   src from 4.0 s, darkened slightly
 
-Encodes: H.264 (libx264 crf 32, faststart) and VP9 WebM (crf 50). 960x1200 desktop and 720x900 phone, each file under 800 KB. Posters are frame 0 of each loop (WebP).
+Encodes: H.264 (libx264 crf 32, faststart) and VP9 WebM (crf 50). 960x1200 desktop and 720x900 phone, each file under 1 MB. Posters are frame 0 of each loop (WebP, under 100 KB).
