@@ -180,6 +180,55 @@ export const PUBLIC_RECORDS: PublicRecord[] = [
 /** The one record the homepage hero stands on and the walk-through follows (2026-12-07). */
 export const HERO_RECORD: PublicRecord = PUBLIC_RECORDS.find((r) => r.id === "miller-senate")!;
 
+/**
+ * Hero option B (2026-12-07): the same state budget, other trades. Read off the
+ * rendered pages of the FY2027 Capital Budget as Enacted on 2026-12-07 (row and
+ * amount checked against the page image, not only the extracted text). Kept
+ * OUT of PUBLIC_RECORDS so the elevator totals above do not change.
+ */
+export interface HeroScene {
+  id: string;
+  /** The trade this subject stands for, shown above the card. */
+  trade: string;
+  record: PublicRecord;
+  /** The one-line reason under the amount. */
+  why: string;
+  /** Where the scene starts in the hero-b loop, in seconds. */
+  at: number;
+}
+
+export const OTHER_BUDGET_RECORDS: PublicRecord[] = [
+  {
+    id: "la-plata-hs",
+    place: "La Plata High School",
+    county: "Charles",
+    kind: "funded",
+    reason: "The state budget funds construction of an addition and renovation here this fiscal year.",
+    amount: 8904536,
+    sourceName: "Maryland FY2027 Capital Budget as Enacted, Public School Construction Program",
+    sourceWhere: "page 18",
+    url: `${MD_BUDGET}#page=18`,
+  },
+  {
+    id: "montevue",
+    place: "New Montevue Senior Living Facility",
+    county: "Frederick",
+    kind: "funded",
+    reason: "The state budget funds a new senior living facility here this fiscal year.",
+    amount: 3000000,
+    sourceName: "Maryland FY2027 Capital Budget as Enacted, Governor Initiatives",
+    sourceWhere: "page 27",
+    url: `${MD_BUDGET}#page=27`,
+  },
+];
+
+/** The three subjects of hero option B, in loop order. */
+export const HERO_SCENES: HeroScene[] = [
+  { id: "elevator", trade: "Elevators", record: HERO_RECORD, why: "Elevator modernization, funded this fiscal year.", at: 0 },
+  { id: "construction", trade: "Construction", record: OTHER_BUDGET_RECORDS[0], why: "A school addition and renovation, construction funded this fiscal year.", at: 4.8 },
+  { id: "senior", trade: "Senior living", record: OTHER_BUDGET_RECORDS[1], why: "A new senior living facility, funded this fiscal year.", at: 9.4 },
+];
+
 /** The eight state budget lines, the figure quoted across the site. */
 export const MD_BUDGET_LINES = PUBLIC_RECORDS.filter((r) => r.kind === "funded");
 export const MD_BUDGET_TOTAL = MD_BUDGET_LINES.reduce((s, r) => s + r.amount, 0); // 18,587,410

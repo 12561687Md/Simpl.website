@@ -63,6 +63,7 @@ module.exports = {
     "/blog",
     "/icon.svg",
     "/manifest.webmanifest",
+    "/hero-b", // hero option B for review, noindex (2026-12-07)
   ],
 
   robotsTxtOptions: {
