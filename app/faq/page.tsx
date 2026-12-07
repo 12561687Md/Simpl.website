@@ -11,7 +11,7 @@ import { imgUrl } from "../lib/os/images";
 const PATH = "/faq";
 const TITLE = "Simpl FAQ: Public-Record Sales Intelligence, Answered";
 const DESCRIPTION =
-  "Straight answers about Simpl: what it does, where the data comes from and how it is checked, setup and your CRM, contract terms, cost, data security and AI.";
+  "Straight answers about Simpl: what it does, where the data comes from and how it is checked, setup and your CRM, contract terms, support, cost and data security.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -34,11 +34,10 @@ export default function FaqPage() {
           <div className="os-wrap x-phero-grid">
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
-              <span className="x-pill">FAQ</span>
               <h1 className="os-h1">{BRAND} FAQ: <span className="x-hl">straight answers</span> before the first call.</h1>
-              <p className="x-lede">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence. Grouped by topic, each with a link to go deeper.</p>
-              <nav aria-label="FAQ topics" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-                {FAQ_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="x-chip">{g.title}</a>)}
+              <p className="x-lede">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence, grouped by topic. Still stuck? Email team@simpl.pro or call (919) 428-9452.</p>
+              <nav aria-label="FAQ topics" style={{ display: "flex", flexWrap: "wrap", gap: "10px 22px" }}>
+                {FAQ_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="os-textlink">{g.title}</a>)}
               </nav>
             </div>
             <Photo k="recordsFileCabinet" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
@@ -55,7 +54,7 @@ export default function FaqPage() {
             ))}
           </div>
           <div className="os-wrap" style={{ marginTop: 56 }}>
-            <p className="os-lead" style={{ marginBottom: 20 }}>Still have a question? Ask it on a call, or start with your own market.</p>
+            <p className="os-lead" style={{ marginBottom: 20 }}>Still have a question? Ask our team on a 30 minute call.</p>
             <ReportCtas />
           </div>
         </section>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { IMG, type ImgKey } from "../../lib/os/images";
+import { COUNTS } from "../../lib/os/counts";
 import { GOOGLE_REVIEWS, SHOW_TESTIMONIALS, TESTIMONIALS } from "../../lib/os/proof";
 
 /**
@@ -11,11 +12,7 @@ import { GOOGLE_REVIEWS, SHOW_TESTIMONIALS, TESTIMONIALS } from "../../lib/os/pr
 
 /** The results band in the template's stat slot: what Simpl has built and runs.
  *  Every number is from app/lib/os/casestudy.ts, where each carries its source. */
-export const RESULTS = [
-  { value: "17,509", label: "accounts scored, ranked and re-checked for one client's sales team" },
-  { value: "55,000+", label: "permits tracked for that team, with sources re-read every hour" },
-  { value: "352 of 352", label: "facts on their top 50 accounts matched the live government record" },
-] as const;
+export const RESULTS = COUNTS.slice(0, 3);
 
 export function ResultsBand() {
   return (
@@ -29,9 +26,6 @@ export function ResultsBand() {
             </li>
           ))}
         </ul>
-        <p className="t-results-by">
-          Built and run for one client&apos;s sales team. <Link href="/success-stories">Read the success story</Link>.
-        </p>
       </div>
     </section>
   );

@@ -1,3 +1,6 @@
+import { B2B_ARTICLES_1 } from "./articles-b2b-1";
+import { B2B_ARTICLES_2 } from "./articles-b2b-2";
+import { B2B_ARTICLES_3 } from "./articles-b2b-3";
 import { INSPECTION_FACTS, MD_BUDGET_TOTAL, MD_ELEVATOR_PAGE, RECORDS_CHECKED, usd } from "./records";
 
 /**
@@ -31,6 +34,8 @@ export interface Article {
   blocks: ArticleBlock[];
   sources: { label: string; href: string }[];
   cta: "audit" | "demo";
+  /** Optional questions and answers shown at the end, with FAQPage schema (2026-12-07). */
+  faq?: { q: string; a: string }[];
 }
 
 export interface ComingArticle {
@@ -44,7 +49,7 @@ const USA_URL = "https://www.usaspending.gov/award/CONT_AWD_W9127826FA231_9700_W
 
 const M = INSPECTION_FACTS.montgomery;
 
-export const ARTICLES: Article[] = [
+const FIRST_ARTICLES: Article[] = [
   {
     slug: "public-records-that-show-a-building-is-about-to-buy",
     title: "The public records that tell you a building is about to buy",
@@ -297,6 +302,9 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+/** Every article: the first four, then the round 4 trade guides (2026-12-07). */
+export const ARTICLES: Article[] = [...FIRST_ARTICLES, ...B2B_ARTICLES_1, ...B2B_ARTICLES_2, ...B2B_ARTICLES_3];
+
 export const COMING: ComingArticle[] = [
   { title: "How elevator modernization deals are really won", angle: "The sales cycle: who decides, and when the window opens." },
   { title: "The report that eats your evenings: field paperwork in 20 minutes", angle: "The field-report workflow for scanning, inspection and service crews." },
@@ -317,6 +325,23 @@ export const ARTICLE_META: Record<string, { image: ImgKey; offer: "growth" | "op
   "624-failed-elevators-montgomery-county": { image: "elevatorHall", offer: "growth", related: ["public-records-that-show-a-building-is-about-to-buy", "your-reps-need-a-reason-to-call"] },
   "your-reps-need-a-reason-to-call": { image: "growthRepCall", offer: "growth", related: ["public-records-that-show-a-building-is-about-to-buy", "15-questions-that-show-where-your-week-goes"] },
   "15-questions-that-show-where-your-week-goes": { image: "opsReportReview", offer: "operations", related: ["your-reps-need-a-reason-to-call", "public-records-that-show-a-building-is-about-to-buy"] },
+  "elevator-modernization-leads-from-public-records": { image: "tradeElevator", offer: "growth", related: ["elevator-inspection-certificate-expiry-sales-signal", "capital-budgets-cip-leads-building-services"] },
+  "elevator-inspection-certificate-expiry-sales-signal": { image: "elevatorHall", offer: "growth", related: ["elevator-modernization-leads-from-public-records", "624-failed-elevators-montgomery-county"] },
+  "fire-alarm-sprinkler-inspection-records-sales-signals": { image: "tradeFire", offer: "growth", related: ["nfpa-72-nfpa-25-inspection-cycles-fire-contractors", "property-owner-portfolios-account-expansion"] },
+  "nfpa-72-nfpa-25-inspection-cycles-fire-contractors": { image: "tradeLifeSafety", offer: "operations", related: ["fire-alarm-sprinkler-inspection-records-sales-signals", "service-contract-renewal-calendar"] },
+  "senior-living-supplier-sales-cms-care-compare": { image: "tradeSeniorCommunity", offer: "growth", related: ["property-owner-portfolios-account-expansion", "what-a-market-intelligence-partner-does"] },
+  "property-owner-portfolios-account-expansion": { image: "heroFacade", offer: "growth", related: ["public-records-call-list-vs-bought-lead-list", "what-a-market-intelligence-partner-does"] },
+  "low-voltage-structured-cabling-leads-from-permits": { image: "tradeNetwork", offer: "growth", related: ["e-rate-form-470-leads-network-integrators", "copper-pots-line-retirement-sales-reason"] },
+  "e-rate-form-470-leads-network-integrators": { image: "tradeLowVoltage", offer: "growth", related: ["low-voltage-structured-cabling-leads-from-permits", "copper-pots-line-retirement-sales-reason"] },
+  "copper-pots-line-retirement-sales-reason": { image: "accentGlass", offer: "growth", related: ["low-voltage-structured-cabling-leads-from-permits", "elevator-inspection-certificate-expiry-sales-signal"] },
+  "usaspending-sam-gov-federal-contracts-building-services": { image: "entMarbleLobby", offer: "growth", related: ["capital-budgets-cip-leads-building-services", "elevator-modernization-leads-from-public-records"] },
+  "capital-budgets-cip-leads-building-services": { image: "recordsFileCabinet", offer: "growth", related: ["usaspending-sam-gov-federal-contracts-building-services", "public-records-that-show-a-building-is-about-to-buy"] },
+  "gpr-concrete-scanning-leads-permits-filed-plans": { image: "tradeConcretePour", offer: "growth", related: ["low-voltage-structured-cabling-leads-from-permits", "public-records-call-list-vs-bought-lead-list"] },
+  "service-contract-renewal-calendar": { image: "teamTable", offer: "operations", related: ["nfpa-72-nfpa-25-inspection-cycles-fire-contractors", "15-questions-that-show-where-your-week-goes"] },
+  "answer-engines-geo-aeo-building-service-companies": { image: "closeOfficeNight", offer: "growth", related: ["local-seo-commercial-building-service-companies", "what-a-market-intelligence-partner-does"] },
+  "local-seo-commercial-building-service-companies": { image: "growthRepCall", offer: "growth", related: ["answer-engines-geo-aeo-building-service-companies", "public-records-call-list-vs-bought-lead-list"] },
+  "public-records-call-list-vs-bought-lead-list": { image: "buildCrew", offer: "growth", related: ["your-reps-need-a-reason-to-call", "what-a-market-intelligence-partner-does"] },
+  "what-a-market-intelligence-partner-does": { image: "siteFormwork", offer: "growth", related: ["public-records-call-list-vs-bought-lead-list", "public-records-that-show-a-building-is-about-to-buy"] },
 };
 
 export function articleMeta(slug: string) {

@@ -32,10 +32,14 @@ export const BLOG_MENU = [
 ] as const;
 
 export const FAQ_GROUPS = [
-  { id: "what-simpl-does", title: "What Simpl does", desc: "The offers, who they are for, and what you get." },
-  { id: "data-and-proof", title: "Data and proof", desc: "Where the information comes from and how it is checked." },
-  { id: "working-with-simpl", title: "Working with Simpl", desc: "Setup, timing, your tools and your team." },
-  { id: "terms-and-security", title: "Terms, cost and security", desc: "Contracts, quotes, data and AI." },
+  { id: "what-simpl-does", title: "About Simpl", desc: "Who we are, what we do and who it is for." },
+  { id: "working-with-simpl", title: "How we work", desc: "The audit, the build, launch and every week after." },
+  { id: "data-and-proof", title: "Data and sources", desc: "Where the information comes from and how it is checked." },
+  { id: "growth", title: "Simpl Growth", desc: "Market intelligence, buying signals and call lists." },
+  { id: "operations", title: "Simpl Operations", desc: "Reports, support lines, briefs and renewals." },
+  { id: "enterprise", title: "Simpl Enterprise", desc: "One system under your brand for every branch." },
+  { id: "contracts-and-support", title: "Contracts and support", desc: "Terms, quotes and how we help when something breaks." },
+  { id: "terms-and-security", title: "Security and data handling", desc: "Who sees your data and how it is kept private." },
 ] as const;
 
 export type FaqGroupId = (typeof FAQ_GROUPS)[number]["id"];

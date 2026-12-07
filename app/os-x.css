@@ -308,9 +308,9 @@
 .x-row-copy ul { display: grid; gap: 10px; }
 .x-row-copy li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 16.5px; line-height: 1.5; }
 .x-row-copy li svg { color: var(--accent); margin-top: 3px; }
-.x-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; border: 1px solid var(--x-line-strong); color: var(--muted); }
-.x-chip--live { border-color: rgba(52,168,83,0.45); color: #7ED69A; background: rgba(52,168,83,0.08); }
-.x-chip--build { border-color: var(--accent-line); color: var(--accent); background: var(--accent-soft); }
+.x-chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; padding: 0; border: 0; border-radius: 0; background: none; font-weight: 600; color: var(--muted); }
+.x-chip--live { color: #7ED69A; }
+.x-chip--build { color: var(--accent); }
 @media (max-width: 900px) { .x-row { grid-template-columns: 1fr; } .x-row--flip > :first-child { order: 0; } }
 
 /* Compact workflow grid for the rest (mixed sizes, never three equal cards). */

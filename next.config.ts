@@ -4,15 +4,6 @@ const nextConfig: NextConfig = {
   // Photos and product screens are served as AVIF where the browser takes it,
   // WebP otherwise, resized to the slot by next/image.
   images: { formats: ["image/avif", "image/webp"] },
-  // Hero options for review (2026-12-07): /?hero=a shows the elevator-only option. A rewrite,
-  // not a redirect, so the address stays /?hero=a and both pages stay static.
-  async rewrites() {
-    return {
-      beforeFiles: [
-        { source: "/", has: [{ type: "query", key: "hero", value: "a" }], destination: "/hero-a" },
-      ],
-    };
-  },
   async redirects() {
     return [
       // Renamed 2026-07-19 to match the "Start Now" CTA it's linked from.

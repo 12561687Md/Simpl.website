@@ -1,19 +1,16 @@
 /* ── OFFER AND MODULE PAGES (round 3, 2026-12-07) ──────────────────────── */
 
 .o-pill {
-  display: inline-flex; align-items: center; width: fit-content; min-height: 30px; padding: 4px 14px; border-radius: 999px;
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent); background: rgba(137, 207, 240, 0.12); border: 1px solid var(--accent-line);
+  display: inline-block; width: fit-content; font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent);
 }
-.o-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.o-pills { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .o-status {
-  display: inline-flex; align-items: center; width: fit-content; min-height: 28px; padding: 3px 12px; border-radius: 999px;
-  font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
-  border: 1px solid var(--rule-strong); color: var(--fg); background: rgba(255, 255, 255, 0.06);
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.4; padding: 0; border: 0; border-radius: 0; background: none; font-weight: 600; color: var(--fg);
 }
-.o-status--live { color: #0B1A12; background: #7FE0A8; border-color: #7FE0A8; }
-.o-status--pilot { color: #1C1406; background: #F2C46B; border-color: #F2C46B; }
-.o-status--build { color: var(--accent); background: rgba(137, 207, 240, 0.1); border-color: var(--accent-line); }
+.o-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.o-status--live { color: #7FE0A8; }
+.o-status--pilot { color: #F2C46B; }
+.o-status--build { color: var(--accent); }
 
 .o-h1 {
   margin: 0; font-family: var(--font-hero), var(--font-display), system-ui, sans-serif;

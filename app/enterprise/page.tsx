@@ -58,7 +58,7 @@ export default function EnterprisePage() {
 
         <OfferHero
           bg="entMarbleLobby"
-          card="tradeElevatorAtrium"
+          card="tradeElevator"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.enterprise.name}
           title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}

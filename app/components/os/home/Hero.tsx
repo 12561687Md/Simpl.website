@@ -13,11 +13,10 @@ import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
  * we see who is about to buy before anyone else does, then we run the
  * follow-through. Two plain buttons. No record card.
  *
- * The picture is one moving loop through the trades we serve (network and
- * low voltage, fire and life safety, elevators, construction and concrete,
- * senior living). The trade list beside it lights up in step with the picture,
- * and a tap jumps the picture to that trade. /?hero=a shows the elevator-only
- * loop instead (next.config.ts rewrite).
+ * The picture is one moving loop of upscale, modern commercial buildings
+ * (round 4, 2026-12-07): a bright glass lobby, glass office towers, a modern
+ * elevator cab, a data room and a bright senior living lounge. No box on top
+ * of it (Matt removed the "Built for" list).
  *
  * Speed: the poster is a preloaded still and is the largest paint. The video is
  * attached after load, never with reduced motion or Save-Data (those visitors
@@ -26,33 +25,14 @@ import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
  * Footage: Pexels (Pexels License). Sources in public/video/hero/CREDITS.txt.
  */
 
-type Variant = "trades" | "a";
+type Variant = "trades";
 
 const MEDIA: Record<Variant, { poster: [string, string]; desk: string; phone: string; w: number; h: number }> = {
   trades: { poster: ["/video/hero/hero-t-poster-720.webp", "/video/hero/hero-t-poster-960.webp"], desk: "/video/hero/hero-t-960", phone: "/video/hero/hero-t-720", w: 960, h: 1200 },
-  a: { poster: ["/video/hero/hero-a-poster-720.webp", "/video/hero/hero-a-poster-1080.webp"], desk: "/video/hero/hero-a-1080", phone: "/video/hero/hero-a-720", w: 1080, h: 1350 },
 };
 const POSTER_SIZES = "(max-width: 900px) 100vw, 60vw";
 
-/** The trades in the loop, in order, with where each starts (seconds). */
-export const HERO_TRADES = [
-  { id: "network", name: "Network and low voltage", at: 0 },
-  { id: "fire", name: "Fire and life safety", at: 3.2 },
-  { id: "elevator", name: "Elevator service", at: 6.2 },
-  { id: "construction", name: "Construction and concrete", at: 9.2 },
-  { id: "senior", name: "Senior living suppliers", at: 12.2 },
-] as const;
-const LOOP_END = 15.4;
-
-function tradeAt(t: number): number {
-  let i = 0;
-  HERO_TRADES.forEach((s, k) => { if (t >= s.at) i = k; });
-  return i;
-}
-
-type Ctl = { seek: (t: number) => void } | null;
-
-function Stage({ variant, onTime, ctl }: { variant: Variant; onTime?: (t: number) => void; ctl?: React.MutableRefObject<Ctl> }) {
+function Stage({ variant }: { variant: Variant }) {
   const m = MEDIA[variant];
   const box = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
@@ -85,28 +65,6 @@ function Stage({ variant, onTime, ctl }: { variant: Variant; onTime?: (t: number
     io.observe(el);
     return () => io.disconnect();
   }, [src]);
-
-  useEffect(() => {
-    const v = vid.current;
-    if (!src || !v || !onTime) return;
-    let raf = 0;
-    const tick = () => { onTime(v.currentTime); raf = requestAnimationFrame(tick); };
-    const start = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-    const stop = () => cancelAnimationFrame(raf);
-    v.addEventListener("playing", start);
-    v.addEventListener("pause", stop);
-    return () => { stop(); v.removeEventListener("playing", start); v.removeEventListener("pause", stop); };
-  }, [src, onTime]);
-
-  useEffect(() => {
-    if (!ctl) return;
-    ctl.current = {
-      seek: (t: number) => {
-        const v = vid.current;
-        if (v && v.readyState > 0) { v.currentTime = t + 0.05; v.play().catch(() => {}); }
-      },
-    };
-  }, [ctl, src]);
 
   return (
     <div ref={box} className={`h-stage${playing ? " is-playing" : ""}`} aria-hidden="true">
@@ -148,18 +106,6 @@ function Stage({ variant, onTime, ctl }: { variant: Variant; onTime?: (t: number
 export default function Hero({ variant = "trades" }: { variant?: Variant }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const [trade, setTrade] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const ctl = useRef<Ctl>(null);
-  const last = useRef({ i: 0, p: 0 });
-  const onTime = useRef((t: number) => {
-    const i = tradeAt(t);
-    const start = HERO_TRADES[i].at;
-    const end = i + 1 < HERO_TRADES.length ? HERO_TRADES[i + 1].at : LOOP_END;
-    const p = Math.min(1, Math.max(0, (t - start) / (end - start)));
-    if (i !== last.current.i) { last.current.i = i; setTrade(i); }
-    if (Math.abs(p - last.current.p) > 0.02) { last.current.p = p; setProgress(p); }
-  });
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const farY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "12%"]);
@@ -175,19 +121,10 @@ export default function Hero({ variant = "trades" }: { variant?: Variant }) {
     px.set((e.clientX - r.left) / r.width - 0.5);
   }
 
-  function pick(i: number) {
-    last.current = { i, p: 0 };
-    setTrade(i);
-    setProgress(0);
-    ctl.current?.seek(HERO_TRADES[i].at);
-  }
-
-  const trades = variant === "trades";
-
   return (
     <section ref={ref} className={`h-hero h-hero--${variant}`} onPointerMove={onMove} aria-labelledby="hero-h">
       <motion.div className="h-far" style={{ y: farY, x: farX }}>
-        <Stage variant={variant} onTime={trades ? onTime.current : undefined} ctl={trades ? ctl : undefined} />
+        <Stage variant={variant} />
       </motion.div>
       <div className="h-shade" aria-hidden="true" />
 
@@ -203,23 +140,6 @@ export default function Hero({ variant = "trades" }: { variant?: Variant }) {
           <Btn href="#services" variant="ghost" arrow={false}>View our services</Btn>
         </div>
       </motion.div>
-
-      {trades ? (
-        <div className="h-trades" role="group" aria-label="Trades we build for">
-          <span className="h-trades-label">Built for</span>
-          <ul>
-            {HERO_TRADES.map((t, i) => (
-              <li key={t.id}>
-                <button type="button" className={`h-trade${i === trade ? " is-on" : ""}`} aria-pressed={i === trade} onClick={() => pick(i)}>
-                  <span className="h-trade-n">0{i + 1}</span>
-                  <span className="h-trade-name">{t.name}</span>
-                  <span className="h-trade-bar" aria-hidden="true"><span style={{ transform: `scaleX(${i === trade ? progress : 0})` }} /></span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </section>
   );
 }

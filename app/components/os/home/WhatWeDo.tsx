@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     n: "01", short: "Map", title: "We map your market",
     text: "We read the public records for your trade and your state, and map every building that could buy from you.",
-    k: "tradeElevatorAtrium", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"], from: { x: -40, y: 0 },
+    k: "entMarbleLobby", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"], from: { x: -40, y: 0 },
   },
   {
     n: "02", short: "Spot", title: "We spot who is about to buy",

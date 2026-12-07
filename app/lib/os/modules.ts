@@ -46,7 +46,7 @@ export const STATUS_LABEL: Record<ModuleStatus, string> = {
 export const MODULES: Module[] = [
   /* ── GROWTH ─────────────────────────────────────────────────────────── */
   {
-    slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", k: "tradeElevatorAtrium",
+    slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", k: "tradeElevator",
     name: "Market intelligence",
     promise: "Every building in your territory that could buy from you, in one place.",
     answer: "Market intelligence is a private map and list of every building in your territory that fits the work you sell, built from public records for your trade and your state. We build it, keep it current and run it for you.",

@@ -9,7 +9,6 @@ export const TOOLS = [
   { file: "python", name: "Python" },
   { file: "googleads", name: "Google Ads" },
   { file: "highlevel", name: "HighLevel", wordmark: true },
-  { file: "shopify", name: "Shopify" },
   { file: "googlemaps", name: "Google Maps" },
   { file: "googleanalytics", name: "Google Analytics" },
 ] as const;

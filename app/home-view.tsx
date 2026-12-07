@@ -17,8 +17,9 @@ import { BgPhoto, THead } from "./components/os/x";
 import { BRAND, CATEGORY_LINE, CONSULT, OFFERS, SITE_URL, webPageLd } from "./lib/os/site";
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
 import { brandVideoLd } from "./lib/os/video";
-import { imgUrl, type ImgKey } from "./lib/os/images";
+import { IMG, imgUrl, type ImgKey } from "./lib/os/images";
 import { modulesFor, moduleHref } from "./lib/os/modules";
+import { COUNTS, ELEVATOR_STATES } from "./lib/os/counts";
 
 // The category line is the title tag (Matt, 2026-11-30). It reads from the same
 // constants as the H1, so the claim slot changes both at once.
@@ -29,8 +30,8 @@ const DESCRIPTION =
 export const HOME_METADATA: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("tradeElevatorAtrium"), width: 1200, height: 1500, alt: "A glass elevator shaft rising through the atrium of a modern building" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("tradeElevatorAtrium")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("tradeElevator"), width: 1080, height: 1350, alt: IMG.tradeElevator.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("tradeElevator")] },
   alternates: { canonical: SITE_URL },
 };
 
@@ -38,7 +39,7 @@ export const HOME_METADATA: Metadata = {
 const TRADES: { k: ImgKey; name: string; watch: string }[] = [
   { k: "tradeNetwork", name: "IT, network and low voltage", watch: "Permits, contract renewals and phone lines on a retirement notice." },
   { k: "tradeFire", name: "Fire and life safety", watch: "New construction, ownership changes and inspection findings." },
-  { k: "tradeElevatorAtrium", name: "Elevator service and modernization", watch: "Inspections, funded modernizations and contracts ending." },
+  { k: "tradeElevator", name: "Elevator service and modernization", watch: "Inspections, funded modernizations and contracts ending." },
   { k: "tradeConcretePour", name: "Construction and concrete", watch: "Filed plans and permits, before the first core is drilled." },
   { k: "tradeSeniorCommunity", name: "Suppliers to senior living", watch: "Federal facility data, new communities and new owners." },
 ];
@@ -62,34 +63,10 @@ const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title:
   },
 ];
 
-/**
- * The numbers behind the systems we run. True counts only (Matt, 2026-12-07).
- *  - Client figures: app/lib/os/casestudy.ts (STORY_FACTS), client not named here.
- *  - Elevators: our national elevator store (2026-12-07, Ohio added: 123,862 across five states).
- *  - Senior living: our senior living engine, snapshot of 2026-11-29; only
- *    communities with 16 or more beds are counted.
- */
-const STATS = [
-  { value: "17,509", label: "accounts scored and ranked for one client's sales team" },
-  { value: "55,000+", label: "building permits tracked for that team, re-read every hour" },
-  { value: "352 of 352", label: "facts on their top 50 accounts matched the live government record" },
-  { value: "123,862", label: "elevators across five states, in our elevator database" },
-  { value: "29,133", label: "senior living communities with 16 or more beds, in our senior living engine" },
-  { value: "615,814", label: "federal inspection citations read into that engine" },
-] as const;
-
-const ELEVATOR_STATES = [
-  { st: "New Jersey", n: "43,298" },
-  { st: "Ohio", n: "38,520" },
-  { st: "Maryland", n: "26,249" },
-  { st: "Iowa", n: "15,056" },
-  { st: "Virginia", n: "739" },
-] as const;
-
 const MARQUEE = ["Sales call lists", "Field reports", "24/7 support lines", "Morning briefs", "Renewal calendars", "CRM follow-ups", "Branded portals", "Weekly releases"];
 
-/** The homepage body. app/page.tsx renders the trades hero; app/hero-a/page.tsx (reached as /?hero=a) renders the elevator-only hero. */
-export default function HomeView({ hero = "trades" }: { hero?: "trades" | "a" }) {
+/** The homepage body (app/page.tsx). */
+export default function HomeView() {
   const videoLd = brandVideoLd();
   const servicesLd = {
     "@context": "https://schema.org",
@@ -111,8 +88,11 @@ export default function HomeView({ hero = "trades" }: { hero?: "trades" | "a" })
           ...(videoLd ? [videoLd] : []),
         ]} />
 
-        {/* 1. Hero: the trades we serve, moving. */}
-        <Hero variant={hero} />
+        {/* 1. Hero: modern commercial buildings, moving. */}
+        <Hero />
+
+        {/* 1b. The tools we build on, in their own colors, right under the hero. */}
+        <LogoMarquee />
 
         {/* 2. Who we build for, right after the hero. */}
         <section className="x-sec h-trades-sec" aria-labelledby="trades-h">
@@ -164,7 +144,7 @@ export default function HomeView({ hero = "trades" }: { hero?: "trades" | "a" })
               <h2 id="stats-h" className="os-h2">The systems we run, <span className="x-hl">by the numbers</span>.</h2>
             </div>
             <ul className="h-stats-grid">
-              {STATS.map((s, i) => (
+              {COUNTS.map((s, i) => (
                 <li key={s.value} className="os-reveal" style={{ ["--i" as string]: i }}>
                   <span className="h-stats-num">{s.value}</span>
                   <span className="h-stats-label">{s.label}</span>
@@ -189,9 +169,6 @@ export default function HomeView({ hero = "trades" }: { hero?: "trades" | "a" })
             <BrandVideo />
           </div>
         </section>
-
-        {/* 7. The tools we build on, in their own colors. */}
-        <LogoMarquee />
 
         {/* 8. Success stories teaser (no client named on the homepage). */}
         <section className="x-sec h-story-sec" aria-labelledby="story-h">

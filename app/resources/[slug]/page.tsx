@@ -68,6 +68,14 @@ export default async function ArticlePage({ params }: { params: Params }) {
               publisher: ORG_REF,
             },
             breadcrumb(crumbs),
+            ...(a.faq?.length
+              ? [{
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  "@id": `${url}#faq`,
+                  mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+                }]
+              : []),
           ]}
         />
 
@@ -101,6 +109,18 @@ export default async function ArticlePage({ params }: { params: Params }) {
                     {b.list ? (b.ordered ? <ol>{b.list.map((x) => <li key={x}>{x}</li>)}</ol> : <ul>{b.list.map((x) => <li key={x}>{x}</li>)}</ul>) : null}
                   </div>
                 ))}
+
+                {a.faq?.length ? (
+                  <div style={{ display: "grid", gap: 18 }}>
+                    <h2>Common questions</h2>
+                    {a.faq.map((f) => (
+                      <div key={f.q} style={{ display: "grid", gap: 6 }}>
+                        <h3 style={{ fontSize: 19, fontWeight: 600, lineHeight: 1.35 }}>{f.q}</h3>
+                        <p>{f.a}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
 
                 <div className="x-answer" style={{ gridTemplateColumns: "1fr" }}>
                   <h2 style={{ marginTop: 0 }}>Where {offer.name} fits</h2>

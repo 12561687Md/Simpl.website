@@ -1,14 +1,11 @@
-Homepage hero loops (2026-12-07): sources
+Homepage hero loop (round 4, 2026-12-07): sources
 Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07. Trimmed, cropped to 4:5, color graded, no audio. No paid or generated footage. No credit is shown on the site (Matt, 2026-12-07); the sources are kept here.
 
-hero-t-*  (the homepage, 15.4 s loop through the trades, 0.4 s crossfades)
-  0.0-3.4    Network cables            https://www.pexels.com/video/blue-colored-cables-1085656/   Dima Krivoy   src 4.0-7.4 s
-  3.2-6.6    Fire safety valve         Pexels 34775769 (industrial red valve, fire safety system)   Val A   src 3.0-6.4 s, walls cooled
-  6.2-9.6    Elevator lobby, art deco  https://www.pexels.com/video/elegant-art-deco-elevator-lobby-interior-37410329/   Airam Dato-on   src 7.0-10.4 s, hue turned to blue
-  9.2-12.6   School addition (aerial)  https://www.pexels.com/video/an-aerial-view-of-a-building-under-construction-20731375/   Eric Skaggs   src 6.0-9.4 s
-  12.2-15.4  Senior living campus      https://www.pexels.com/video/hotel-among-trees-12197783/   Joseph Eulo   src 12.0-15.4 s, sky graded blue
+hero-t-*  (the homepage, 15.4 s loop of modern commercial buildings, 0.4 s crossfades)
+  0.0-3.4    Bright glass lobby            Pexels video 38469386   Media Hopper Studio   src from 2.0 s
+  3.0-6.4    Glass office towers, sky      Pexels video 8477689    Sergey Meshkov        src from 10.0 s
+  6.0-9.4    Modern elevator cab           Pexels video 8453075    cottonbro studio      src from 16.0 s
+  9.0-12.4   Server room                   Pexels video 7140931    MrColo                src from 2.0 s, cropped right to drop a brand label, hue -6
+  12.0-15.4  Senior living, dining table   Pexels video 5798404    Vlada Karpovich       src from 1.0 s
 
-hero-a-*  (/?hero=a, 14.4 s loop: the doors close, then open again)
-  Elevator lobby, art deco   https://www.pexels.com/video/elegant-art-deco-elevator-lobby-interior-37410329/   Airam Dato-on   src 6.0-13.2 s, played forward then reversed. Hue turned from copper to blue.
-
-Encodes: H.264 (libx264, faststart) and VP9 WebM. Trades loop 960x1200 desktop and 720x900 phone; option A 1080x1350 and 720x900. Each file under 1.5 MB. Posters are frame 0 of each loop.
+Encodes: H.264 (libx264 crf 32, faststart) and VP9 WebM (crf 50). 960x1200 desktop and 720x900 phone, each file under 800 KB. Posters are frame 0 of each loop (WebP).
