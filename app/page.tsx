@@ -5,18 +5,21 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FloatingCTA from "./components/FloatingCTA";
 import BrandVideo from "./components/os/BrandVideo";
-import HeadlineRotator from "./components/os/HeadlineRotator";
-import HeroVideo from "./components/os/HeroVideo";
+import Hero from "./components/os/home/Hero";
+import FollowRecord from "./components/os/home/FollowRecord";
+import Smooth from "./components/os/home/Smooth";
+import "./home.css";
 import Marquee from "./components/os/Marquee";
 import { BuiltOn, ResultsBand, Screen, Testimonials } from "./components/os/Proof";
 import { FaqList } from "./components/os/Sections";
 import { Btn, JsonLd, TextLink } from "./components/os/ui";
-import { BgPhoto, Boxes, Photo, ReportCtas, THead } from "./components/os/x";
-import { BRAND, CATEGORY_LINE, CTA, ONE_LINE, OFFERS, POSITIONING, SITE_URL, webPageLd } from "./lib/os/site";
+import { BgPhoto, Boxes, Photo, THead } from "./components/os/x";
+import { BRAND, CATEGORY_LINE, CTA, OFFERS, SITE_URL, webPageLd } from "./lib/os/site";
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
-import { STORY, STORY_FACTS } from "./lib/os/casestudy";
+import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOME } from "./lib/os/casestudy";
 import { BRAND_VIDEO, brandVideoLd, clock } from "./lib/os/video";
 import { imgUrl, screensLd, type ImgKey } from "./lib/os/images";
+import { HERO_RECORD } from "./lib/os/records";
 
 // The category line is the title tag (Matt, 2026-11-30). It reads from the same
 // constants as the H1, so the claim slot changes both at once.
@@ -27,8 +30,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("heroFacade"), width: 1997, height: 1123, alt: "A commercial office tower at dusk" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("heroFacade")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("heroElevator"), width: 2400, height: 1350, alt: "An elevator standing open in a dark lobby" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("heroElevator")] },
   alternates: { canonical: SITE_URL },
 };
 
@@ -77,32 +80,36 @@ const WORK_SHOTS: { k: ImgKey; name: string; caption: string }[] = [
 
 const MARQUEE = ["Sales call lists", "Field reports", "After-hours lines", "Morning briefs", "Renewal calendars", "CRM follow-ups", "Branded portals", "Weekly releases"];
 
+/** The client named on this page, and the case study it links to. Same facts as the visible section. */
+const NOOVIS_LD = { "@type": "Organization", name: "Noovis, LLC", url: "https://noovis.com", address: { "@type": "PostalAddress", addressLocality: "Hanover", addressRegion: "MD", addressCountry: "US" } };
+const storyLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${SITE_URL}/success-stories#article`,
+  articleSection: "Case study",
+  headline: STORY_HEADLINE,
+  url: `${SITE_URL}/success-stories`,
+  abstract: `${STORY_HOME.who} ${STORY_HOME.uses} ${STORY_HOME.from} ${STORY_HOME.linked}`,
+  about: [NOOVIS_LD, { "@type": "Service", name: OFFERS.growth.name, url: `${SITE_URL}${OFFERS.growth.href}` }],
+  author: { "@id": `${SITE_URL}/#organization` },
+  publisher: { "@id": `${SITE_URL}/#organization` },
+};
+
 export default function HomePage() {
   const videoLd = brandVideoLd();
   const filmLength = BRAND_VIDEO.ready && BRAND_VIDEO.fullSeconds ? clock(BRAND_VIDEO.fullSeconds) : BRAND_VIDEO.ready && BRAND_VIDEO.loopSeconds ? clock(BRAND_VIDEO.loopSeconds) : null;
 
   return (
     <div className="os">
+      <Smooth />
       <Header />
       <main className="os-main" style={{ paddingTop: 0 }}>
-        <JsonLd data={[webPageLd("/", TITLE, DESCRIPTION), faqLd(FAQ_TOP, "/"), ...(videoLd ? [videoLd] : []), ...screensLd([...WORK_LEAD, ...WORK_SHOTS])]} />
+        <JsonLd data={[{ ...webPageLd("/", TITLE, DESCRIPTION), mentions: [NOOVIS_LD], citation: [{ "@type": "CreativeWork", name: HERO_RECORD.sourceName, url: HERO_RECORD.url, about: `${HERO_RECORD.place}: ${HERO_RECORD.reason}` }], significantLink: `${SITE_URL}/success-stories` }, storyLd, faqLd(FAQ_TOP, "/"), ...(videoLd ? [videoLd] : []), ...screensLd([...WORK_LEAD, ...WORK_SHOTS])]} />
 
-        {/* 1. Hero: a moving background (looping towers under a scrim, a still
-            for reduced motion), a label, the H1, one line, two buttons. */}
-        <section className="x-hero t-hero">
-          <div className="x-hero-media"><HeroVideo poster="/media/hero-loop-poster.jpg" src="/media/hero-loop.mp4" /></div>
-          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + clamp(56px, 11vh, 128px))" }}>
-            <span className="x-pill os-enter">{POSITIONING}</span>
-            <HeadlineRotator className="os-hero-h1" />
-            <p className="x-lede os-enter" style={{ "--i": 1 } as React.CSSProperties}>{ONE_LINE}</p>
-            <div className="os-enter" style={{ "--i": 2 } as React.CSSProperties}>
-              <ReportCtas secondary={{ label: "Watch the film", href: "#film-player" }} />
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Proof band, in the template's stat slot: what we have built and run. */}
-        <ResultsBand />
+        {/* 1. Hero (Matt's nine rules, 2026-12-07): one real subject on a real
+            floor, one light, three depths, a huge plain header and one real
+            record with its source. See components/os/home/Hero.tsx. */}
+        <Hero />
 
         {/* 3. Services first: what Simpl does for you, in plain words. */}
         <section className="x-sec t-tone-lift" aria-labelledby="offers-h">
@@ -125,7 +132,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 4. The film, early and impossible to miss. */}
+        {/* 3b. Make it move (rule 9): the hero's record, followed to a call. */}
+        <FollowRecord />
+
+        {/* Proof band: what we have built and run. */}
+        <ResultsBand />
+
+        {/* 4. The film. */}
         <section id="film" className="x-sec t-tone-blue" aria-labelledby="film-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
           <div className="os-wrap t-film">
             <div className="x-head x-head--center os-reveal">
@@ -171,14 +184,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. The Noovis story. */}
-        <section className="x-sec t-tone-lift" aria-labelledby="case-h">
+        {/* 7. The Noovis story (Matt approved naming Noovis, 2026-12-07).
+            Every line reads from lib/os/casestudy.ts, each with its source. */}
+        <section id="noovis" className="x-sec t-tone-lift" aria-labelledby="case-h">
           <div className="os-wrap x-case">
             <Photo k="tradeLowVoltage" offset className="x-case-photo t-par" sizes="(max-width: 900px) 100vw, 50vw" caption="Network and low-voltage work: the trade Noovis sells." />
             <div className="x-case-copy os-reveal">
-              <span className="x-pill">Success story</span>
-              <h2 id="case-h" className="os-h2">How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with {BRAND}.</h2>
-              <p className="x-lede">A private portal under their own brand that tells their team which buildings to call, why, and when. A client since {STORY.signedLabel}, with a release every week.</p>
+              <span className="x-pill">Client story</span>
+              <h2 id="case-h" className="os-h2"><span className="x-hl">Noovis</span> knows which buildings and practices to call, and why.</h2>
+              <p className="x-lede">{STORY_HOME.who} {STORY_HOME.uses}</p>
+              <p className="n-body">{STORY_HOME.from} {STORY_HOME.linked}</p>
+              <ul className="n-facts">
+                <li><strong>{STORY_FACTS[3].value}</strong><span>{STORY_FACTS[3].label}</span></li>
+                <li><strong>Every week</strong><span>a new release of their portal, since {STORY.signedLabel}</span></li>
+              </ul>
               <Btn href="/success-stories">Read the Noovis story</Btn>
             </div>
           </div>

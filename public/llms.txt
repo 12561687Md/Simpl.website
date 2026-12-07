@@ -40,7 +40,7 @@ Every reason to call must pass four rules before it reaches a client's team: it 
 
 ## Facts
 
-- Company: Simpl, simpl.pro, based in Raleigh, NC, serving the United States. Contact: team@simpl.pro
+- Company: Simpl, simpl.pro, serving the United States. Contact: team@simpl.pro
 - Pricing is not published. The free audit ends with a one-page plan and a flat quote. No per-seat credits, no lookup caps.
 - Terms: three months, then month to month. A one-year prepay is available.
 - Simpl does not sell territory exclusivity. Public records are public. A client's own accounts, notes and lists are private to that client and never sold.

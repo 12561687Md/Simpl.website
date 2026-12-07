@@ -7,6 +7,8 @@
  * or a result. Alt text describes the photograph, never a claim about Simpl.
  */
 export const IMG = {
+  /* The homepage hero (2026-12-07): Adhitya Sibikumar on Unsplash, graded cool, two wall notices painted out. */
+  heroElevator: { src: "/img/hero-elevator.webp", w: 2400, h: 1350, alt: "An elevator standing open in a dark lobby, its lit car spilling light onto a terrazzo floor" },
   heroFacade: { src: "/img/hero-facade.jpg", w: 1997, h: 1123, alt: "The glass face of a commercial office tower at dusk, hundreds of windows in a repeating grid" },
   closeOfficeNight: { src: "/img/close-office-night.jpg", w: 2000, h: 1125, alt: "An office building at night with rows of lit windows" },
   growthRepCall: { src: "/img/tower-daylight.jpg", w: 1600, h: 900, alt: "Looking up the glass face of an office tower against a pale blue sky" },

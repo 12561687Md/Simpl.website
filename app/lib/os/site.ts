@@ -156,7 +156,6 @@ export const ORGANIZATION_LD = {
   email: TEAM_EMAIL,
   telephone: "+1-919-428-9452",
   contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, telephone: "+1-919-428-9452", contactType: "sales", areaServed: "US" },
-  address: { "@type": "PostalAddress", addressLocality: "Raleigh", addressRegion: "NC", addressCountry: "US" },
   areaServed: { "@type": "Country", name: "United States" },
   knowsAbout: [
     "Market intelligence from public records",

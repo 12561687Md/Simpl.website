@@ -177,6 +177,9 @@ export const PUBLIC_RECORDS: PublicRecord[] = [
   },
 ];
 
+/** The one record the homepage hero stands on and the walk-through follows (2026-12-07). */
+export const HERO_RECORD: PublicRecord = PUBLIC_RECORDS.find((r) => r.id === "miller-senate")!;
+
 /** The eight state budget lines, the figure quoted across the site. */
 export const MD_BUDGET_LINES = PUBLIC_RECORDS.filter((r) => r.kind === "funded");
 export const MD_BUDGET_TOTAL = MD_BUDGET_LINES.reduce((s, r) => s + r.amount, 0); // 18,587,410

@@ -37,7 +37,7 @@ export default function Footer({
               <div className="os-footer-contact">
                 <a href={`mailto:${TEAM_EMAIL}`}><Mail size={16} strokeWidth={1.75} aria-hidden="true" /> {TEAM_EMAIL}</a>
                 <a href={TEAM_PHONE_HREF}><Phone size={16} strokeWidth={1.75} aria-hidden="true" /> {TEAM_PHONE_DISPLAY}</a>
-                <span><MapPin size={16} strokeWidth={1.75} aria-hidden="true" /> <address style={{ fontStyle: "normal" }}>Raleigh, NC. Serving the US.</address></span>
+                <span><MapPin size={16} strokeWidth={1.75} aria-hidden="true" /> <span>Serving companies across the US.</span></span>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
+import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded, Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -30,6 +30,16 @@ const display = Unbounded({
   weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-display",
+});
+
+// The homepage hero face (2026-12-07, Matt's nine hero rules: "pick a font
+// with character"). Bricolage Grotesque has ink traps and a width axis, so the
+// one huge header can run condensed and heavy. Self-hosted by next/font.
+const hero = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz", "wdth"],
+  variable: "--font-hero",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -128,7 +138,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${display.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`dark ${inter.variable} ${display.variable} ${hero.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
       <body>
         {/* The one Organization node and the WebSite node, declared once for
             the whole site. Every page's own nodes point at these by @id. */}

@@ -34,7 +34,25 @@ export const STORY = {
   where: "A private portal under Noovis' own brand, on its own address.",
   /** clients/noovis/CALL_2026-10-20_ERIC.md:14 and RELEASE_NEXT.md release log */
   cadence: "A release every week, with plain notes on what changed.",
-  updated: "2026-12-01",
+  updated: "2026-12-07",
+} as const;
+
+/** The case study's headline, shared by /success-stories and the homepage schema. */
+export const STORY_HEADLINE = "How Noovis, a Maryland network integrator, works a six-state market with a private Simpl system";
+
+/**
+ * The short homepage story (Matt approved naming Noovis on the homepage,
+ * 2026-12-07). Each line carries its source.
+ */
+export const STORY_HOME = {
+  /** BRIEF.md:4-6, 14-17 */
+  who: "Noovis is a fiber, network and low-voltage integrator based in Hanover, Maryland.",
+  /** BRIEF.md:70-72; CALL_OVERVIEW.md:157; ARCHITECTURE.md:182 */
+  uses: "Since August 2026 their team has used a private Simpl portal, under their own brand, to decide which buildings and practices to call next across a six-state market.",
+  /** NOOVIS_PLAYBOOK.md:65-74 (sources), :96 (a federal inspection citation); RELEASE_NEXT.md row 129 (CMS citations on the call list); OUTAGES_SOURCES.md:38 (buildings and practices kept as separate lists) */
+  from: "It is built from public records: federal inspection citations, state licensing, permits from ten county offices, property sales and more.",
+  /** CALL_SHEET.md:185; CALL_ERIC_2026-11-18.md:56 */
+  linked: "Every finding opens the record it came from, so a rep can check it before the call.",
 } as const;
 
 /** Counts of public records in the system, and checks we ran. Each with its source. */

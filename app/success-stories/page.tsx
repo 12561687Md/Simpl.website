@@ -7,7 +7,7 @@ import { JsonLd } from "../components/os/ui";
 import { Crumbs, Photo, ReportCtas } from "../components/os/x";
 import { Screen } from "../components/os/Proof";
 import { BRAND, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
-import { STORY, STORY_FACTS, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../lib/os/casestudy";
+import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../lib/os/casestudy";
 import { imgUrl } from "../lib/os/images";
 
 /**
@@ -22,7 +22,7 @@ import { imgUrl } from "../lib/os/images";
 
 const PATH = "/success-stories";
 const TITLE = "Noovis Case Study: Public-Record Sales Intelligence | Simpl";
-const HEADLINE = "How Noovis, a Maryland network integrator, works a six-state market with a private Simpl system";
+const HEADLINE = STORY_HEADLINE;
 const DESCRIPTION =
   "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: the records it reads and what the team uses.";
 
