@@ -30,7 +30,7 @@ export function ResultsBand() {
           ))}
         </ul>
         <p className="t-results-by">
-          Built and run for <Link href="/success-stories">Noovis</Link>, a Mid-Atlantic network integrator.
+          Built and run for one client&apos;s sales team. <Link href="/success-stories">Read the success story</Link>.
         </p>
       </div>
     </section>
@@ -113,9 +113,9 @@ export function Testimonials() {
         <div className="x-head x-head--center os-reveal">
           <h2 id="quotes-h" className="os-h2">What clients <span className="x-hl">say</span>.</h2>
           {google ? (
-            <a className="t-google" href={google.profileUrl} target="_blank" rel="noopener noreferrer">
+            <p className="t-google">
               <Star size={16} aria-hidden="true" /> {google.rating} out of 5 across {google.count} Google reviews (checked {google.checked})
-            </a>
+            </p>
           ) : null}
         </div>
         <ul className="t-quotes">
@@ -123,7 +123,6 @@ export function Testimonials() {
             <li key={q.name + q.date}>
               <blockquote>&ldquo;{q.text}&rdquo;</blockquote>
               <p><strong>{q.name}</strong>, {q.role}, {q.company}</p>
-              {q.sourceUrl ? <a href={q.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a> : null}
             </li>
           ))}
         </ul>

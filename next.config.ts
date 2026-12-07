@@ -4,12 +4,12 @@ const nextConfig: NextConfig = {
   // Photos and product screens are served as AVIF where the browser takes it,
   // WebP otherwise, resized to the slot by next/image.
   images: { formats: ["image/avif", "image/webp"] },
-  // Hero options for review (2026-12-07): /?hero=b shows option B. A rewrite,
-  // not a redirect, so the address stays /?hero=b and both pages stay static.
+  // Hero options for review (2026-12-07): /?hero=a shows the elevator-only option. A rewrite,
+  // not a redirect, so the address stays /?hero=a and both pages stay static.
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/", has: [{ type: "query", key: "hero", value: "b" }], destination: "/hero-b" },
+        { source: "/", has: [{ type: "query", key: "hero", value: "a" }], destination: "/hero-a" },
       ],
     };
   },
@@ -35,7 +35,8 @@ const nextConfig: NextConfig = {
       // branch. Make them permanent in the launch PR, together with the
       // /services/* redirects to /growth, once Matt confirms the framework.
       { source: "/about", destination: "/why-simpl", permanent: false },
-      { source: "/blog", destination: "/resources", permanent: false },
+      // Round 3 (2026-12-07): /blog is the index again and lists every post.
+      { source: "/resources", destination: "/blog", permanent: false },
       // /start was the old tier page and printed prices. The site shows no
       // prices now, so it goes to the offer that replaced it.
       { source: "/start", destination: "/enterprise", permanent: false },

@@ -2,48 +2,43 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaqList, Pairs } from "../components/os/Sections";
-import { JsonLd, TextLink } from "../components/os/ui";
-import { BgPhoto, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
-import { BRAND, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
+import { Btn, JsonLd, TextLink } from "../components/os/ui";
+import { Crumbs } from "../components/os/x";
+import { Arrive, ModuleGrid, OfferHero, StatBand, Steps } from "../components/os/Offer";
+import { BRAND, CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
-import { imgUrl, screensLd, type ImgKey } from "../lib/os/images";
-import { Screen } from "../components/os/Proof";
+import { imgUrl } from "../lib/os/images";
+import { MODULES, moduleHref } from "../lib/os/modules";
+import "../offer.css";
 
 const PATH = "/enterprise";
-const TITLE = "Branded Portal for Multi-Branch Service Firms | Simpl";
+const TITLE = "Simpl Enterprise: One Branded System for the Whole Company | Simpl";
 const DESCRIPTION =
   "Simpl Enterprise puts Growth and Operations in one private portal under your own brand, with a view for the owner and every branch, and more of your systems connected.";
 const ANSWER =
-  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one private portal under your company's own brand. The owner sees the whole company and each branch sees its own accounts, tickets and reports. More of your systems are connected, and a monthly review puts accounts worked and hours returned on one page.";
+  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one private portal under your company's own brand, so you can run and grow the whole company from one system. The owner sees the whole company and each branch sees its own accounts, tickets and reports.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("entMarbleLobby"), width: 1600, height: 1200, alt: "A marble elevator lobby" }] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("entMarbleLobby"), width: 1600, height: 1200, alt: "A marble elevator lobby in a commercial building, elevator doors on both sides" }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("entMarbleLobby")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
-const FAQ = faqsById("growth-vs-operations", "data-safe", "competitor-same-data", "terms", "cost");
+const FAQ = faqsById("growth-vs-operations", "data-safe", "competitor-same-data", "terms");
 
 const DIFFERENT = [
-  { title: "Your name on it", text: `A private portal in your colors, at your own address, with "Powered by ${BRAND}" underneath. Printed briefs carry your logo and your section order.` },
+  { title: "Your name on it", text: `A private portal in your colors, at your own address, with "Powered by ${BRAND}" underneath. Printed briefs carry your logo.` },
   { title: "Every branch", text: "One view for the owner and a view for each office, so a branch manager sees their own accounts and their own tickets." },
-  { title: "More of your systems connected", text: "Your CRM, your field-service tool, your ticketing and your phones, working from the same record." },
-  { title: "A monthly review", text: "The numbers on one page: accounts worked, conversations, tickets closed and hours returned, and what we build next." },
+  { title: "More of your systems connected", text: "Your CRM, your field service tool, your ticketing and your phones, working from the same record." },
+  { title: "A monthly review", text: "Accounts worked, tickets closed and hours returned on one page, and what we build next." },
 ];
 
-/** The product screens on this page. The same list feeds the structured data. */
-const SHOTS: { k: ImgKey; name: string; caption: string }[] = [
-  { k: "shotHome", name: "Your name in the corner", caption: `A system we built, shown under a sample company name. Yours carries your name and colors, with "Powered by ${BRAND}" underneath.` },
-  { k: "shotMap", name: "Every branch on one board", caption: "Buildings with a reason to call, drawn by branch, so each office sees its own territory." },
-];
-
-const STAGES = [
-  { at: "At permit", who: "Concrete scanning", what: "A scan job before the first core is drilled." },
-  { at: "At structure", who: "Elevator", what: "The install bid, and the service contract after it." },
-  { at: "At fit-out", who: "Network and low voltage", what: "Cabling, Wi-Fi and access control, floor by floor." },
-  { at: "Before opening", who: "Life safety", what: "The systems that run once residents move in." },
+const STEPS = [
+  { title: "The consultation", text: "One call with the owner. We map your branches, your sales and your service desk." },
+  { title: "Start where it pays", text: "We build the Growth or Operations piece that pays back fastest first, under your brand." },
+  { title: "Grow into one system", text: "Each month another piece joins the same portal, until the whole company runs from one place." },
 ];
 
 export default function EnterprisePage() {
@@ -51,77 +46,87 @@ export default function EnterprisePage() {
   return (
     <div className="os">
       <Header />
-      <main className="os-main">
-        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), serviceLd(OFFERS.enterprise, ANSWER, "/img/ent-marble-lobby.jpg"), breadcrumb(crumbs), faqLd(FAQ, PATH), ...screensLd(SHOTS)]} />
+      <main className="os-main" style={{ paddingTop: 0 }}>
+        <JsonLd
+          data={[
+            webPageLd(PATH, TITLE, DESCRIPTION),
+            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/ent-marble-lobby.jpg"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })) } },
+            breadcrumb(crumbs),
+            faqLd(FAQ, PATH),
+          ]}
+        />
 
-        <section className="x-phero x-panel">
-          <div className="os-wrap x-phero-grid">
-            <Photo k="entMarbleLobby" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
-            <div className="x-phero-copy">
-              <Crumbs items={crumbs} />
-              <span className="x-pill">The Enterprise offer</span>
-              <h1 className="os-h1">One branded sales and operations portal for <span className="x-hl">multi-branch service companies</span>.</h1>
-              <p className="x-lede">{OFFERS.enterprise.name}: {OFFERS.enterprise.promise.toLowerCase()} Your name on the door, every branch inside.</p>
-              <ReportCtas secondary={CTA.audit} />
-            </div>
-          </div>
-        </section>
+        <OfferHero
+          bg="entMarbleLobby"
+          card="tradeElevatorAtrium"
+          crumbs={<Crumbs items={crumbs} />}
+          pill={OFFERS.enterprise.name}
+          title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}
+          lede="Growth and Operations in one private portal under your own brand. Your name on the door, every branch inside."
+          ghost={{ label: "See what is inside", href: "#modules" }}
+        />
 
-        <section className="x-sec--tight x-tone-ink">
+        <section className="o-sec">
           <div className="os-wrap">
-            <div className="x-answer os-reveal">
-              <h2>What is {OFFERS.enterprise.name}?</h2>
-              <div>
-                <p>{ANSWER}</p>
-                <p>It is for companies with several offices or brands, a sales team and a service desk. Not there yet? Start with <a href={OFFERS.growth.href} style={{ color: "var(--accent)" }}>{OFFERS.growth.name}</a> or <a href={OFFERS.operations.href} style={{ color: "var(--accent)" }}>{OFFERS.operations.name}</a> and grow into it.</p>
+            <Arrive from="scale">
+              <div className="x-answer">
+                <h2>What is {OFFERS.enterprise.name}?</h2>
+                <div>
+                  <p>{ANSWER}</p>
+                  <p>It is for companies with several offices or brands, a sales team and a service desk. Not there yet? Start with <a href={OFFERS.growth.href} style={{ color: "var(--accent)" }}>{OFFERS.growth.name}</a> or <a href={OFFERS.operations.href} style={{ color: "var(--accent)" }}>{OFFERS.operations.name}</a> and grow into it.</p>
+                </div>
               </div>
-            </div>
+            </Arrive>
           </div>
         </section>
 
-        <section className="x-sec x-tone-graphite" aria-labelledby="diff-h">
+        <section className="o-sec o-sec--deep" aria-labelledby="diff-h">
           <div className="os-wrap">
-            <THead id="diff-h" ghost="Your brand" title={<>What changes when it runs <span className="x-hl">under your own brand</span>.</>} />
+            <Arrive from="left" className="o-head">
+              <h2 id="diff-h" className="os-h2">What changes when it runs <span className="x-hl">under your own brand</span>.</h2>
+            </Arrive>
             <Pairs items={DIFFERENT} />
-            {/* What "under your brand" looks like: real captures under a sample name. */}
-            <div className="t-shots t-shots--2" style={{ marginTop: "clamp(28px, 4vw, 48px)" }}>
-              {SHOTS.map((x) => <Screen key={x.k} k={x.k} zoom title={x.name} caption={x.caption} sizes="(max-width: 640px) 210vw, (max-width: 900px) 135vw, 840px" />)}
-            </div>
-            <div style={{ marginTop: 28 }}><TextLink href="/success-stories">See a branded portal running for Noovis</TextLink></div>
           </div>
         </section>
 
-        <section className="x-sec x-tone-navy" aria-labelledby="net-h" style={{ overflow: "hidden" }}>
+        <section id="modules" className="o-sec" aria-labelledby="mods-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <span className="x-chip x-chip--build" style={{ width: "fit-content" }}>Built with you, not live yet</span>
-              <h2 id="net-h" className="os-h2">One new building is four separate sales. <span className="x-hl">The partner network times each one</span>.</h2>
-              <p className="x-lede">When a public record is a fit for a company you trust, send it across in one click; when it fits you, receive it. Opt-in, company by company, and nothing private is ever shared.</p>
-            </div>
-            <div className="x-photo x-photo--grade os-reveal" style={{ aspectRatio: "21 / 9", minHeight: 220 }}>
-              <BgPhoto k="siteFormwork" sizes="100vw" />
-            </div>
-            <ol className="x-pairs os-reveal" style={{ marginTop: 28 }}>
-              {STAGES.map((s) => (
-                <li key={s.who}><h3><span className="x-accent">{s.at}.</span> {s.who}</h3><p>{s.what}</p></li>
-              ))}
-            </ol>
+            <Arrive from="right" className="o-head">
+              <h2 id="mods-h" className="os-h2">Everything in Growth and Operations, <span className="x-hl">in one portal</span>.</h2>
+              <p>Each piece says plainly whether it runs for clients today or is something we build for you.</p>
+            </Arrive>
+            <ModuleGrid modules={MODULES} showOffer />
           </div>
         </section>
 
-        <section className="x-sec x-tone-ink" aria-labelledby="efaq-h">
+        <StatBand title={<>Real counts from the systems <span className="x-hl">we build and run</span>.</>} />
+
+        <section className="o-sec" aria-labelledby="how-h">
+          <div className="os-wrap">
+            <Arrive from="left" className="o-head">
+              <h2 id="how-h" className="os-h2">How the whole company <span className="x-hl">moves onto one system</span>.</h2>
+            </Arrive>
+            <Steps items={STEPS} />
+            <div className="o-next">
+              <TextLink href={OFFERS.growth.href}>{OFFERS.growth.name}</TextLink>
+              <TextLink href={OFFERS.operations.href}>{OFFERS.operations.name}</TextLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="o-sec o-sec--deep" aria-labelledby="efaq-h">
           <div className="os-wrap x-faq-split">
-            <div className="os-reveal">
-              <span className="x-pill">Common questions</span>
+            <div>
+              <span className="o-pill">Common questions</span>
               <h2 id="efaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.enterprise.name}</span>.</h2>
               <p className="x-lede">Terms, data and how the branches fit together.</p>
-              <ReportCtas secondary={null} under={false} />
+              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
             </div>
             <FaqList items={FAQ} />
           </div>
         </section>
       </main>
-      <Footer close={{ title: "What would one view of every branch show you first?", text: "Start with your market report, or the free efficiency audit, which ends in a one-page plan for the whole company." }} />
+      <Footer />
     </div>
   );
 }

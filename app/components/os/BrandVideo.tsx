@@ -75,7 +75,6 @@ export default function BrandVideo() {
   const loopSrc = vertical && v.loopVertical ? v.loopVertical : v.loop;
   // The cut with sound when it exists; until then the same cut the box is
   // shaped for (the phone cut on a phone, never the wide one cropped).
-  const fullSrc = v.full || loopSrc;
   const fullLabel = v.full
     ? `Watch the film with sound${v.fullSeconds ? ` (${clock(v.fullSeconds)})` : ""}`
     : "Play the film";
@@ -89,7 +88,7 @@ export default function BrandVideo() {
       <div className="x-film-frame os-reveal" ref={box}>
         <Image src={still.src} alt={still.alt} width={still.w} height={still.h} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" />
         <p className="x-film-note">
-          The film is in the edit. Until it lands, <Link href="/success-stories" style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>the Noovis story</Link> shows the same system at work.
+          The film is in the edit. Until it lands, <Link href="/success-stories" style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>our success stories</Link> show the same system at work.
         </p>
         {process.env.NODE_ENV !== "production" ? (
           <span className="os-video-devnote">
@@ -105,30 +104,14 @@ export default function BrandVideo() {
       {/* The box takes its phone shape from CSS, not from script, so it is the
           right shape on the first paint and nothing below it moves. */}
       <div id="film-player" data-no-float className={`os-video x-film-frame${hasVertical ? " os-video--phone-cut" : ""}${mode === "full" ? " os-video--playing" : ""}`} ref={box}>
-        {mode === "full" ? (
-          <video
-            key="full"
-            className="os-video-el"
-            src={fullSrc}
-            poster={poster}
-            controls
-            autoPlay
-            muted={!v.full}
-            playsInline
-            preload="metadata"
-            aria-label={v.title}
-          >
-            {v.captions ? <track kind="captions" src={v.captions} srcLang="en" label="English" default /> : null}
-            Your browser cannot play this film. What it says is written out under it.
-          </video>
-        ) : (
+        {(
           <>
             <picture>
               {hasVertical ? <source media="(max-width: 640px)" srcSet={v.posterVertical!} /> : null}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="os-video-el" src={v.poster} alt={v.posterAlt} loading="lazy" decoding="async" />
             </picture>
-            {mode === "ambient" ? (
+            {mode !== "poster" ? (
               <video
                 key="ambient"
                 ref={ambient}
@@ -143,13 +126,14 @@ export default function BrandVideo() {
                 tabIndex={-1}
                 onPlaying={() => setMoving(true)}
                 onPause={() => setMoving(false)}
+                onClick={(e) => { const el = e.currentTarget; if (el.paused) el.play().catch(() => {}); else el.pause(); }}
               />
             ) : null}
             {/* A big play button only while nothing is moving (reduced motion,
                 Save-Data, or autoplay refused). Once the loop runs, the button
                 lives under the frame so it never covers the film's own words. */}
             {!moving ? (
-              <button type="button" className="os-btn os-video-play" onClick={() => setMode("full")}>
+              <button type="button" className="os-btn os-video-play" onClick={() => { setMode("full"); window.setTimeout(() => ambient.current?.play().catch(() => {}), 50); }}>
                 <span className="os-btn-arrow" aria-hidden="true"><Play size={16} strokeWidth={1.75} /></span>
                 {fullLabel}
               </button>
@@ -157,24 +141,12 @@ export default function BrandVideo() {
           </>
         )}
       </div>
-      <div className="os-video-bar">
-        {mode !== "full" && moving ? (
-          <button type="button" className="os-btn os-btn--sm os-video-restart" onClick={() => setMode("full")}>
-            <span className="os-btn-arrow" aria-hidden="true"><Play size={14} strokeWidth={1.75} /></span>
-            {v.full ? fullLabel : "Play with controls"}
-          </button>
-        ) : null}
-        <span className="os-video-meta">{v.full ? "" : `${clock(v.loopSeconds)}, no sound needed`}</span>
-      </div>
-      {/* The film has no sound and no spoken words, so its on-screen lines are
-          the whole message. They are written out here for anyone who cannot
-          play it, has motion switched off, or uses a screen reader. */}
-      <details className="os-video-text">
-        <summary>Read what the film says</summary>
-        <ol>
-          {v.transcript.map((line) => <li key={line}>{line}</li>)}
-        </ol>
-      </details>
+      {/* Round 3 (Matt, 2026-12-07): no caption, no player chrome, no
+          scrubber or timestamp. The film has no spoken words, so its on-screen
+          lines are kept for screen readers only. */}
+      <ol className="sr-only">
+        {v.transcript.map((line) => <li key={line}>{line}</li>)}
+      </ol>
     </div>
   );
 }

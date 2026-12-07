@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import PreFooterCTA from "./PreFooterCTA";
+import LeadForm from "./os/LeadForm";
 import { BRAND, FOOTER_COMPANY, FOOTER_LEARN, FOOTER_OFFERS, POSITIONING, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
 
 /**
  * Site footer, 2026-12-01.
  *
- * `showLeadForm` (default true) renders the photographic closing band above the
- * footer. The prop keeps its old name because every older page already passes
- * it. `close` lets a page ask its own closing question.
+ * `showLeadForm` (default true) renders the lead form above the footer (Matt,
+ * 2026-12-07: a form before the footer on every page). Only /get-started and
+ * /report turn it off, because they are forms already. `close` is kept so older
+ * pages still compile; the form does not use it.
  *
  * Enterprise lives here and inside the offer pages, not in the header.
  */
 export default function Footer({
   showLeadForm = true,
-  close,
+  close: _close,
 }: {
   showLeadForm?: boolean;
   sourcePage?: string;
@@ -23,7 +24,7 @@ export default function Footer({
 }) {
   return (
     <>
-      {showLeadForm && <PreFooterCTA title={close?.title} text={close?.text} />}
+      {showLeadForm && <LeadForm />}
       <footer className="os os-footer">
         <div className="os-wrap">
           <div className="os-footer-grid x-footer-grid">
@@ -32,7 +33,7 @@ export default function Footer({
                 <SimplWordmark size={32} />
               </Link>
               <p>
-                {POSITIONING}. We find the buildings with a dated reason to buy from you, and take the reports, calls and follow-ups off your team.
+                {POSITIONING}. We find the buildings about to buy before your competitors do, and run the follow-through for you.
               </p>
               <div className="os-footer-contact">
                 <a href={`mailto:${TEAM_EMAIL}`}><Mail size={16} strokeWidth={1.75} aria-hidden="true" /> {TEAM_EMAIL}</a>

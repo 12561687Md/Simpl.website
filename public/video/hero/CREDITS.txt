@@ -1,19 +1,14 @@
 Homepage hero loops (2026-12-07): sources
-Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07. Trimmed, cropped to 4:5, color graded, no audio. No paid or generated footage.
+Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07. Trimmed, cropped to 4:5, color graded, no audio. No paid or generated footage. No credit is shown on the site (Matt, 2026-12-07); the sources are kept here.
 
-Stock footage. None of these clips shows a building named in a hero record.
+hero-t-*  (the homepage, 15.4 s loop through the trades, 0.4 s crossfades)
+  0.0-3.4    Network cables            https://www.pexels.com/video/blue-colored-cables-1085656/   Dima Krivoy   src 4.0-7.4 s
+  3.2-6.6    Fire safety valve         Pexels 34775769 (industrial red valve, fire safety system)   Val A   src 3.0-6.4 s, walls cooled
+  6.2-9.6    Elevator lobby, art deco  https://www.pexels.com/video/elegant-art-deco-elevator-lobby-interior-37410329/   Airam Dato-on   src 7.0-10.4 s, hue turned to blue
+  9.2-12.6   School addition (aerial)  https://www.pexels.com/video/an-aerial-view-of-a-building-under-construction-20731375/   Eric Skaggs   src 6.0-9.4 s
+  12.2-15.4  Senior living campus      https://www.pexels.com/video/hotel-among-trees-12197783/   Joseph Eulo   src 12.0-15.4 s, sky graded blue
 
-hero-a-*  (option A, 14.4 s loop: the doors close, then open again)
+hero-a-*  (/?hero=a, 14.4 s loop: the doors close, then open again)
   Elevator lobby, art deco   https://www.pexels.com/video/elegant-art-deco-elevator-lobby-interior-37410329/   Airam Dato-on   src 6.0-13.2 s, played forward then reversed. Hue turned from copper to blue.
 
-hero-b-*  (option B, 14.2 s loop, three scenes, 0.4 s crossfades)
-  0.0-4.8   Elevator lobby, art deco      https://www.pexels.com/video/elegant-art-deco-elevator-lobby-interior-37410329/   Airam Dato-on   src 7.0-12.0 s
-  4.8-9.4   School addition under construction (aerial)  https://www.pexels.com/video/an-aerial-view-of-a-building-under-construction-20731375/   Eric Skaggs   src 5.5-10.5 s
-  9.4-14.2  Stone building on a lawn (aerial)  https://www.pexels.com/video/hotel-among-trees-12197783/   Joseph Eulo   src 11.0-16.0 s
-
-Encodes: H.264 (libx264 crf 30-32, faststart) and VP9 WebM, desktop 1080x1350 (A) / 960x1200 (B), phone 720x900. Posters are frame 0 of each loop.
-
-Records on the cards: Maryland FY2027 Capital Budget as Enacted (dbm.maryland.gov), read off the rendered pages on 2026-12-07:
-  page 24  DGS: Miller Senate Building - Elevators Modernization (C)            $5,500,000
-  page 18  Public School Construction Program: La Plata High School Addition and Renovation (C), Charles   $8,904,536
-  page 27  Governor Initiatives: New Montevue Senior Living Facility (APCE), Frederick   $3,000,000
+Encodes: H.264 (libx264, faststart) and VP9 WebM. Trades loop 960x1200 desktop and 720x900 phone; option A 1080x1350 and 720x900. Each file under 1.5 MB. Posters are frame 0 of each loop.

@@ -87,5 +87,35 @@
     "photographer": "Calvin Ma",
     "source": "https://unsplash.com/photos/a-view-of-a-city-skyline-at-dusk-Vq1lxH5TeQ0",
     "replaced": "2026-12-01: was a man reading a clipboard"
+  },
+  "trade-network.webp": {
+    "photographer": "Brett Sayles",
+    "source": "https://www.pexels.com/photo/cables-connected-to-fiber-optic-switch-in-building-4497197/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-fire.webp": {
+    "photographer": "Marianna Zuzanna",
+    "source": "https://www.pexels.com/photo/water-protection-fluorescent-pros-poland-overall-double-welding-technique-increased-seams-strength-high-resistance-to-mechanical-damage-16442683/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-elevator-atrium.webp": {
+    "photographer": "Kinga Longa",
+    "source": "https://www.pexels.com/photo/building-interior-empty-of-people-1652542/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-concrete-pour.webp": {
+    "photographer": "Ümit Tektaş",
+    "source": "https://www.pexels.com/photo/construction-worker-pouring-concrete-on-job-site-36847988/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-senior-community.webp": {
+    "photographer": "Alena Darmel",
+    "source": "https://www.pexels.com/photo/group-of-elderly-couple-drinking-wine-together-8153737/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "team-table.webp": {
+    "photographer": "Pavel Danilyuk",
+    "source": "https://www.pexels.com/photo/three-people-working-in-the-office-7654168/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
   }
 }

@@ -62,9 +62,17 @@ export const REPORT = {
   href: "/report",
 } as const;
 
+/** The main action everywhere (Matt, 2026-12-07): a plain consultation, not the report. */
+export const CONSULT = {
+  label: "Book a consultation",
+  short: "Book a call",
+  under: "A 30 minute call with our team. No slides, no pressure.",
+  href: "/get-started?want=call",
+} as const;
+
 export const CTA = {
   /** Kept as `primary` so older imports still read the main action. */
-  primary: REPORT,
+  primary: CONSULT,
   audit: {
     label: "Get my free efficiency audit",
     short: "Free efficiency audit",
@@ -97,35 +105,41 @@ export const OFFERS = {
 } as const;
 
 /**
- * Header (Matt, 2026-12-01): Enterprise is out of the header; it is linked
- * from the footer and from inside pages. Blog and FAQ are dropdowns, built the
- * way the live site's Services and Resources menus work.
+ * Header (Matt, 2026-12-07, round 3): a Services menu (the three offers and
+ * their modules) and a Resources menu (Blog, FAQ, Success Stories, How it
+ * works), the way the live simpl.pro header is built.
  */
+export const RESOURCES_MENU = [
+  { href: "/blog", label: "Blog", desc: "Plain articles on finding work and running lean." },
+  { href: "/faq", label: "FAQ", desc: "Straight answers, first sentence first." },
+  { href: "/success-stories", label: "Success Stories", desc: "What we built for a client, and what it changed." },
+  { href: "/how-it-works", label: "How it works", desc: "From the first call to a working system." },
+] as const;
+
+/** Kept for older imports: the plain links that used to sit in the header. */
 export const NAV = [
   { href: "/growth", label: "Growth" },
   { href: "/operations", label: "Operations" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/success-stories", label: "Success story" },
+  { href: "/enterprise", label: "Enterprise" },
 ] as const;
 
 export const FOOTER_OFFERS = [
   { href: "/growth", label: "Simpl Growth" },
   { href: "/operations", label: "Simpl Operations" },
   { href: "/enterprise", label: "Simpl Enterprise" },
-  { href: REPORT.href, label: "Free market report" },
   { href: CTA.audit.href, label: "Free efficiency audit" },
 ];
 
 export const FOOTER_LEARN = [
-  { href: "/success-stories", label: "Noovis success story" },
-  { href: "/resources", label: "Blog and resources" },
+  { href: "/blog", label: "Blog" },
+  { href: "/success-stories", label: "Success stories" },
   { href: "/faq", label: "FAQ" },
+  { href: "/how-it-works", label: "How it works" },
 ];
 
 export const FOOTER_COMPANY = [
-  { href: "/how-it-works", label: "How it works" },
   { href: "/why-simpl", label: "Why Simpl" },
-  { href: CTA.call.href, label: "Book a call" },
+  { href: CONSULT.href, label: CONSULT.label },
 ];
 
 /* ── Structured data ─────────────────────────────────────────────────────

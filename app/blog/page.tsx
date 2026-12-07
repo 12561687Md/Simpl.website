@@ -1,51 +1,114 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { JsonLd } from "../components/os/ui";
+import { Crumbs } from "../components/os/x";
+import { BRAND, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { BLOG_POSTS } from "../lib/blog";
-import BlogHub from "./BlogHub";
+import { ARTICLES, articleMeta } from "../lib/os/articles";
+import { IMG } from "../lib/os/images";
+import "../blog.css";
+
+const PATH = "/blog";
+const TITLE = "Simpl Blog: Sales, Public Records and Running Lean";
+const DESCRIPTION =
+  "Every Simpl article in one place: finding buildings about to buy, the records behind them, follow-up that runs itself, and winning more work online.";
 
 export const metadata: Metadata = {
-  title: "Simpl Blog | Answers for local businesses growing online",
-  description:
-    "Plain-English answers to the questions local service businesses actually ask about ranking on Google, getting reviews, AI search, and winning online.",
-  alternates: { canonical: "https://www.simpl.pro/blog" },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: `${SITE_URL}${IMG.recordsFileCabinet.src}`, width: IMG.recordsFileCabinet.w, height: IMG.recordsFileCabinet.h, alt: IMG.recordsFileCabinet.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
+type Card = { href: string; title: string; description: string; image: string; alt: string; w: number; h: number; date: string; tag: string; minutes: number };
+
+/** Every live post, newest first: the building-services articles and the guides. */
+function allCards(): Card[] {
+  const articles: Card[] = ARTICLES.map((a) => {
+    const img = IMG[articleMeta(a.slug).image];
+    return { href: `/resources/${a.slug}`, title: a.title, description: a.description, image: img.src, alt: img.alt, w: img.w, h: img.h, date: a.updated, tag: articleMeta(a.slug).offer === "growth" ? "Sales" : "Operations", minutes: a.readMinutes };
+  });
+  const posts: Card[] = BLOG_POSTS.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, description: p.description, image: p.image, alt: p.imageAlt, w: 1600, h: 900, date: p.updated, tag: p.category, minutes: p.readMinutes }));
+  return [...articles, ...posts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 export default function BlogIndex() {
+  const cards = allCards();
+  const crumbs = [{ name: "Blog", path: PATH }];
+  const [lead, ...rest] = cards;
   return (
-    <div>
+    <div className="os">
       <Header />
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "Blog",
-                name: "Simpl Blog",
-                url: "https://www.simpl.pro/blog",
-                blogPost: BLOG_POSTS.map((p) => ({
-                  "@type": "BlogPosting",
-                  headline: p.title,
-                  url: `https://www.simpl.pro/blog/${p.slug}`,
-                  image: `https://www.simpl.pro${p.image}`,
-                  datePublished: p.updated,
-                  dateModified: p.updated,
-                })),
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "BreadcrumbList",
-                itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.simpl.pro" },
-                  { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.simpl.pro/blog" },
-                ],
-              },
-            ]),
-          }}
+      <main className="os-main">
+        <JsonLd
+          data={[
+            webPageLd(PATH, TITLE, DESCRIPTION, "CollectionPage"),
+            {
+              "@context": "https://schema.org",
+              "@type": "Blog",
+              "@id": `${SITE_URL}${PATH}#blog`,
+              name: `${BRAND} blog`,
+              url: `${SITE_URL}${PATH}`,
+              description: DESCRIPTION,
+              publisher: ORG_REF,
+              blogPost: cards.map((c) => ({ "@type": "BlogPosting", headline: c.title, url: `${SITE_URL}${c.href}`, image: `${SITE_URL}${c.image}`, datePublished: c.date, dateModified: c.date, author: ORG_REF })),
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: `${BRAND} blog posts`,
+              numberOfItems: cards.length,
+              itemListElement: cards.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${c.href}`, name: c.title })),
+            },
+            breadcrumb(crumbs),
+          ]}
         />
-        <BlogHub posts={BLOG_POSTS} />
+
+        <section className="x-phero x-panel b-hero">
+          <div className="os-wrap">
+            <div className="x-phero-copy" style={{ maxWidth: 860 }}>
+              <Crumbs items={crumbs} />
+              <span className="x-pill">Blog</span>
+              <h1 className="os-h1">The {BRAND} blog: <span className="x-hl">win more work and run leaner</span>.</h1>
+              <p className="x-lede">{cards.length} plain articles from our team on finding buildings about to buy, follow-up that runs itself, and getting found online.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="x-sec--tight x-tone-ink b-list" aria-label="All articles">
+          <div className="os-wrap">
+            <Link href={lead.href} className="b-lead">
+              <div className="b-lead-photo"><Image src={lead.image} alt={lead.alt} width={lead.w} height={lead.h} sizes="(max-width: 900px) 100vw, 55vw" priority /></div>
+              <div className="b-lead-body">
+                <span className="b-meta"><span className="b-tag">{lead.tag}</span>{fmt(lead.date)} · {lead.minutes} min read</span>
+                <h2>{lead.title}</h2>
+                <p>{lead.description}</p>
+                <span className="b-go">Read the article</span>
+              </div>
+            </Link>
+
+            <ul className="b-grid">
+              {rest.map((c) => (
+                <li key={c.href}>
+                  <Link href={c.href} className="b-card">
+                    <div className="b-card-photo"><Image src={c.image} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" loading="lazy" /></div>
+                    <div className="b-card-body">
+                      <span className="b-meta"><span className="b-tag">{c.tag}</span>{fmt(c.date)}</span>
+                      <h3>{c.title}</h3>
+                      <p>{c.description}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

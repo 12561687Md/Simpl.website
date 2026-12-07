@@ -76,15 +76,15 @@ export const FAQS: Faq[] = [
     id: "where-does-data-come-from",
     group: "data-and-proof",
     q: "Where does the information come from?",
-    a: "It comes from public records and the systems you connect. Typical sources are state inspection files, state and county budgets and capital plans, federal contract awards on USAspending.gov, property sales, permits, and federal facility data such as CMS for senior care. Every reason to call links to the record it came from, so anyone on your team can check it.",
+    a: "It comes from public records and the systems you connect. Typical sources are state inspection files, state and county budgets and capital plans, federal contract awards on USAspending.gov, property sales, permits, and federal facility data such as CMS for senior care. Every reason to call carries the record it came from, so anyone on your team can check it.",
     links: [{ href: "/growth", label: "What Simpl Growth reads" }],
   },
   {
     id: "is-any-of-it-made-up",
     group: "data-and-proof",
     q: "Is any of the information estimated or made up?",
-    a: "No. A reason only shows when a public record says it, and the record is linked on the line. Estimates never appear as facts, and a fact that can no longer be found comes off the list. For our first client we re-checked 352 facts on the top 50 accounts against the live government records and found zero mismatches.",
-    links: [{ href: "/success-stories", label: "Read the Noovis story" }],
+    a: "No. A reason only shows when a public record says it, and our team keeps the record behind every line. Estimates never appear as facts, and a fact that can no longer be found comes off the list. For our first client we re-checked 352 facts on the top 50 accounts against the live government records and found zero mismatches.",
+    links: [{ href: "/success-stories", label: "Read our success stories" }],
   },
   {
     id: "how-current",

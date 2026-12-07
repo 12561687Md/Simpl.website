@@ -9,7 +9,7 @@ import { imgUrl } from "../lib/os/images";
 const PATH = "/why-simpl";
 const TITLE = "Why Simpl: Built and Run for Building Service Companies";
 const DESCRIPTION =
-  "Why owners pick Simpl: we build and run the system, every reason to call opens its record, the terms are plain, and you are not paying for an office.";
+  "Why owners pick Simpl: we build and run the system, every reason to call is backed by a record, the terms are plain, and you are not paying for an office.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const REASONS = [
   { title: "We do the work.", text: "Most software hands you a login and a help article. We build the system, load it with your market, and keep it right every week." },
   { title: "You should understand every line without a records degree.", text: "Each reason to call is one plain sentence with a date and a link. If we cannot explain it simply, it does not go on your list." },
-  { title: "Nothing you have to take on faith.", text: "Every reason opens its public record, and the full scoring guide is yours to read. If we cannot prove it, it does not show." },
+  { title: "Nothing you have to take on faith.", text: "Every reason is backed by a public record, and the full scoring guide is yours to read. If we cannot prove it, it does not show." },
   { title: "If we are not making you money, we should not be taking yours.", text: "Three months, then month to month. No credits, no lookup caps, no territory games, and no long contract holding you in." },
   { title: "Lean on purpose.", text: "You are not paying for an account manager, a sales team, or an office. You work directly with the people who build your system." },
   { title: "We never sell your information.", text: "Your accounts, notes and lists are private to your company. Only public records and referrals you approve are ever shared." },
@@ -73,9 +73,9 @@ export default function WhySimplPage() {
         <section className="x-sec x-tone-navy" aria-labelledby="proof-h">
           <div className="os-wrap x-row">
             <div className="x-row-copy os-reveal">
-              <h2 id="proof-h" className="os-h2">Proof, not promises: one real client, named with permission.</h2>
-              <p>Noovis, a Maryland network integrator, runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
-              <TextLink href="/success-stories">Read the Noovis story</TextLink>
+              <h2 id="proof-h" className="os-h2">Proof, not promises: a system running for a real client.</h2>
+              <p>A Mid-Atlantic network integrator runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
+              <TextLink href="/success-stories">Read the success story</TextLink>
             </div>
             <Photo k="tradeLowVoltage" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
           </div>

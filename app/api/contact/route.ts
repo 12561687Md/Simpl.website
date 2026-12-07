@@ -48,11 +48,12 @@ const contactSchema = z.object({
   hp: z.string().max(200).optional(),
 });
 
-const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/get-started", "/report"]);
+// "/contact" is the lead form above the footer on every page (2026-12-07).
+const ALLOWED_SOURCE_PAGES = new Set(["/start", "/start-now", "/get-started", "/report", "/contact"]);
 
 // The three-offer site's own pages get their own confirmation email. The older
 // one talks about a website scan, which means nothing to these leads.
-const OS_KIND: Record<string, OsLeadKind> = { "/get-started": "start", "/report": "report" };
+const OS_KIND: Record<string, OsLeadKind> = { "/get-started": "start", "/report": "report", "/contact": "start" };
 
 const RATE_LIMIT_MAX = 5;
 const TEAM_INBOX = "team@simpl.pro";

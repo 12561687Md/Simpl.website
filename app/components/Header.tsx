@@ -6,11 +6,13 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import { BRAND, CATEGORY, NAV, REPORT } from "../lib/os/site";
-import { BLOG_MENU, FAQ_GROUPS } from "../lib/os/menu";
+import { BRAND, CATEGORY, CONSULT, OFFERS, RESOURCES_MENU } from "../lib/os/site";
+import { modulesFor, moduleHref } from "../lib/os/modules";
 
 /**
- * Site header, 2026-12-01.
+ * Site header, 2026-12-01; round 3, 2026-12-07: clear over the hero and solid
+ * once the page scrolls, a bigger logo, and two menus (Services and
+ * Resources) the way the live simpl.pro header is built.
  *
  * Built the way the live site's header works (branch main): hover opens a
  * menu, a click or tap toggles it, a tap outside or Escape closes it, and each
@@ -18,10 +20,13 @@ import { BLOG_MENU, FAQ_GROUPS } from "../lib/os/menu";
  * edge. Restyled for the new design, and made keyboard-proper: each trigger is
  * a real button with aria-expanded.
  *
- * Enterprise is not in the header (Matt, 2026-12-01). It is linked from the
- * footer and from inside the offer pages.
  */
-type MenuId = "blog" | "faq" | null;
+type MenuId = "services" | "resources" | null;
+
+const SERVICE_COLS = [
+  { offer: OFFERS.growth, mods: modulesFor("growth") },
+  { offer: OFFERS.operations, mods: modulesFor("operations") },
+] as const;
 
 export default function Header() {
   const pathname = usePathname() || "/";
@@ -40,6 +45,15 @@ export default function Header() {
   };
 
   React.useEffect(() => { setOpen(false); setMenu(null); }, [pathname]);
+
+  // Clear at the top of the page, solid once it scrolls.
+  const [solid, setSolid] = React.useState(false);
+  React.useEffect(() => {
+    const on = () => setSolid(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
   // Lock the page behind the open mobile menu.
   React.useEffect(() => {
@@ -64,55 +78,86 @@ export default function Header() {
   const current = (href: string): "page" | undefined =>
     pathname === href || pathname.startsWith(href + "/") ? "page" : undefined;
 
-  const blogCurrent = pathname.startsWith("/resources");
-  const faqCurrent = pathname === "/faq";
+  const servicesCurrent = ["/growth", "/operations", "/enterprise"].some((h) => current(h));
+  const resourcesCurrent = RESOURCES_MENU.some((r) => current(r.href)) || pathname.startsWith("/resources");
 
   return (
     <>
-      <header className="os-header">
+      <header className={`os-header${solid || open || menu ? " is-solid" : ""}`}>
         <div className="os-header-inner">
           <Link href="/" className="os-lockup" aria-label={`${BRAND}, ${CATEGORY}. Home`}>
-            <SimplWordmark size={30} />
-            <span className="os-lockup-cat">{CATEGORY}</span>
+            <SimplWordmark size={40} />
           </Link>
 
           <nav className="os-nav" aria-label="Main" ref={navRef}>
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} aria-current={current(n.href)}>{n.label}</Link>
-            ))}
-
-            {/* Blog */}
-            <div className="x-dd" onMouseEnter={() => hoverOpen("blog")} onMouseLeave={() => setMenu((m) => (m === "blog" ? null : m))}>
+            {/* Services */}
+            <div className="x-dd" onMouseEnter={() => hoverOpen("services")} onMouseLeave={() => setMenu((m) => (m === "services" ? null : m))}>
               <button
                 type="button"
                 className="x-dd-trigger"
-                aria-expanded={menu === "blog"}
-                aria-controls="x-dd-blog"
-                data-current={blogCurrent}
-                onClick={(e) => { e.stopPropagation(); clickToggle("blog"); }}
+                aria-expanded={menu === "services"}
+                aria-controls="x-dd-services"
+                data-current={servicesCurrent}
+                onClick={(e) => { e.stopPropagation(); clickToggle("services"); }}
               >
-                Blog <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
+                Services <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
               </button>
-              {menu === "blog" ? (
-                <div className="x-dd-anchor" id="x-dd-blog" onClick={(e) => e.stopPropagation()}>
+              {menu === "services" ? (
+                <div className="x-dd-anchor x-dd-anchor--wide" id="x-dd-services" onClick={(e) => e.stopPropagation()}>
+                  <div className="x-dd-panel x-dd-panel--services">
+                    {SERVICE_COLS.map((c) => (
+                      <div key={c.offer.href} className="x-dd-list">
+                        <Link href={c.offer.href} className="x-dd-link x-dd-offer">
+                          <strong>{c.offer.name}</strong>
+                          <span>{c.offer.promise}</span>
+                        </Link>
+                        {c.mods.map((m) => (
+                          <Link key={m.slug} href={moduleHref(m)} className="x-dd-link x-dd-mod">
+                            <strong>{m.name}</strong>
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                    <Link href={OFFERS.enterprise.href} className="x-dd-feature">
+                      <Image src="/img/trade-elevator-atrium.webp" alt="" width={440} height={550} sizes="220px" />
+                      <span>
+                        {OFFERS.enterprise.name}
+                        <small>{OFFERS.enterprise.promise}</small>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Resources */}
+            <div className="x-dd" onMouseEnter={() => hoverOpen("resources")} onMouseLeave={() => setMenu((m) => (m === "resources" ? null : m))}>
+              <button
+                type="button"
+                className="x-dd-trigger"
+                aria-expanded={menu === "resources"}
+                aria-controls="x-dd-resources"
+                data-current={resourcesCurrent}
+                onClick={(e) => { e.stopPropagation(); clickToggle("resources"); }}
+              >
+                Resources <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
+              </button>
+              {menu === "resources" ? (
+                <div className="x-dd-anchor" id="x-dd-resources" onClick={(e) => e.stopPropagation()}>
                   <div className="x-dd-panel">
                     <div className="x-dd-list">
-                      <span className="x-dd-label">Latest articles</span>
-                      {BLOG_MENU.map((b) => (
-                        <Link key={b.href} href={b.href} className="x-dd-link">
-                          <strong>{b.title}</strong>
-                          <span>{b.desc}</span>
+                      {RESOURCES_MENU.map((r) => (
+                        <Link key={r.href} href={r.href} className="x-dd-link">
+                          <strong>{r.label}</strong>
+                          <span>{r.desc}</span>
                         </Link>
                       ))}
-                      <Link href="/resources" className="x-dd-link">
-                        <strong>All articles and resources</strong>
-                      </Link>
                     </div>
                     <Link href="/success-stories" className="x-dd-feature">
-                      <Image src="/img/trade-low-voltage.jpg" alt="" width={440} height={550} sizes="220px" />
+                      <Image src="/img/trade-network.webp" alt="" width={440} height={550} sizes="220px" />
                       <span>
-                        How a Mid-Atlantic network integrator works its market with {BRAND}
-                        <small>Read the Noovis story</small>
+                        How a network integrator finds its next accounts
+                        <small>Read the success story</small>
                       </span>
                     </Link>
                   </div>
@@ -120,50 +165,13 @@ export default function Header() {
               ) : null}
             </div>
 
-            {/* FAQ */}
-            <div className="x-dd" onMouseEnter={() => hoverOpen("faq")} onMouseLeave={() => setMenu((m) => (m === "faq" ? null : m))}>
-              <button
-                type="button"
-                className="x-dd-trigger"
-                aria-expanded={menu === "faq"}
-                aria-controls="x-dd-faq"
-                data-current={faqCurrent}
-                onClick={(e) => { e.stopPropagation(); clickToggle("faq"); }}
-              >
-                FAQ <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
-              </button>
-              {menu === "faq" ? (
-                <div className="x-dd-anchor" id="x-dd-faq" onClick={(e) => e.stopPropagation()}>
-                  <div className="x-dd-panel">
-                    <div className="x-dd-list">
-                      <span className="x-dd-label">Answers by topic</span>
-                      {FAQ_GROUPS.map((g) => (
-                        <Link key={g.id} href={`/faq#${g.id}`} className="x-dd-link">
-                          <strong>{g.title}</strong>
-                          <span>{g.desc}</span>
-                        </Link>
-                      ))}
-                      <Link href="/faq" className="x-dd-link">
-                        <strong>Every question on one page</strong>
-                      </Link>
-                    </div>
-                    <Link href={REPORT.href} className="x-dd-feature">
-                      <Image src="/img/records-file-cabinet.jpg" alt="" width={440} height={550} sizes="220px" />
-                      <span>
-                        Still deciding? See your own market first.
-                        <small>{REPORT.label}</small>
-                      </span>
-                    </Link>
-                  </div>
-                </div>
-              ) : null}
-            </div>
+            <Link href="/why-simpl" aria-current={current("/why-simpl")}>Why {BRAND}</Link>
           </nav>
 
           <div className="os-header-right">
-            <Link href={REPORT.href} className="os-btn os-btn--sm os-btn--plain x-header-cta">
-              <span className="os-header-cta-long">{REPORT.label}</span>
-              <span className="os-header-cta-short">{REPORT.short}</span>
+            <Link href={CONSULT.href} className="os-btn os-btn--sm os-btn--plain x-header-cta">
+              <span className="os-header-cta-long">{CONSULT.label}</span>
+              <span className="os-header-cta-short">{CONSULT.short}</span>
             </Link>
             <button
               type="button"
@@ -182,25 +190,19 @@ export default function Header() {
       {open && (
         <div className="os-mobile" id="os-mobile-menu">
           <nav aria-label="Main, mobile">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="os-mobile-link" aria-current={current(n.href)}>{n.label}</Link>
+            {[OFFERS.growth, OFFERS.operations, OFFERS.enterprise].map((o) => (
+              <Link key={o.href} href={o.href} className="os-mobile-link" aria-current={current(o.href)}>{o.name}</Link>
             ))}
             <div className="os-mobile-group">
-              <span>Blog</span>
-              {BLOG_MENU.map((b) => <Link key={b.href} href={b.href}>{b.title}</Link>)}
-              <Link href="/resources">All articles</Link>
+              <span>Resources</span>
+              {RESOURCES_MENU.map((r) => <Link key={r.href} href={r.href}>{r.label}</Link>)}
             </div>
             <div className="os-mobile-group">
-              <span>FAQ</span>
-              {FAQ_GROUPS.map((g) => <Link key={g.id} href={`/faq#${g.id}`}>{g.title}</Link>)}
-            </div>
-            <div className="os-mobile-group">
-              <Link href="/enterprise">{BRAND} Enterprise</Link>
               <Link href="/why-simpl">Why {BRAND}</Link>
             </div>
             <div className="os-mobile-cta">
-              <Link href={REPORT.href} className="os-btn">
-                {REPORT.label}
+              <Link href={CONSULT.href} className="os-btn">
+                {CONSULT.label}
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
               </Link>
             </div>

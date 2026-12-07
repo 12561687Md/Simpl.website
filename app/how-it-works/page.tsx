@@ -34,7 +34,7 @@ const HOOD = [
   { title: "Public records, read on a schedule", text: "Inspections, permits, property sales, public contracts and budgets, re-read from hourly to monthly depending on the source." },
   { title: "Software we wrote for your trade", text: "Not a general tool with your logo on it. The scoring, the reasons and the reports are built for how your trade buys." },
   { title: "AI where it reads and drafts faster", text: "It reads long records and writes first drafts. It does not make the call, and nothing reaches your screen without a source." },
-  { title: "A person on everything that leaves", text: "Anything that goes to your customer is checked by a person first. Every fact links to the record it came from." },
+  { title: "A person on everything that leaves", text: "Anything that goes to your customer is checked by a person first. Every fact carries the record it came from." },
 ];
 
 export default function HowItWorksPage() {

@@ -171,7 +171,7 @@ export default function SuccessStoryPage() {
 
                 <section aria-labelledby="s-you">
                   <h2 id="s-you">What the same system would read for your trade.</h2>
-                  <p>The engine is built per trade and per state. For an elevator company in Maryland it reads the state&apos;s inspection files and capital budgets; for a concrete scanning company it reads permits and filed plans. <Link href={`${OFFERS.growth.href}#records`}>See the records we read, trade by trade</Link>, or ask for your own market report.</p>
+                  <p>The engine is built per trade and per state. For an elevator company in Maryland it reads the state&apos;s inspection files and capital budgets; for a concrete scanning company it reads permits and filed plans. <Link href={`${OFFERS.growth.href}#records`}>See the records we read, trade by trade</Link>, or book a consultation.</p>
                   <ReportCtas secondary={{ label: "How it works", href: "/how-it-works" }} />
                 </section>
               </div>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Btn, TextLink } from "./ui";
-import { CTA, REPORT } from "../../lib/os/site";
+import { CONSULT } from "../../lib/os/site";
 import { IMG, type ImgKey } from "../../lib/os/images";
 
 /**
@@ -66,9 +66,12 @@ export function BgPhoto({ k, priority = false, sizes = "100vw" }: { k: ImgKey; p
   );
 }
 
-/** The report button plus one secondary text link, with what happens next. */
+/** The consultation button plus one secondary button, with what happens next.
+ *  (Round 3, 2026-12-07: the market report is no longer promoted.) */
+export const SERVICES_LINK = { label: "View our services", href: "/growth" } as const;
+
 export function ReportCtas({
-  secondary = CTA.howItWorks,
+  secondary = SERVICES_LINK,
   under = true,
 }: {
   secondary?: { label: string; href: string } | null;
@@ -77,11 +80,11 @@ export function ReportCtas({
   return (
     <div style={{ display: "grid", gap: 12, justifyItems: "start" }}>
       <div className="x-hero-ctas">
-        <Btn href={REPORT.href}>{REPORT.label}</Btn>
+        <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
         {/* Both reference sites pair the accent button with an outlined twin. */}
         {secondary ? <Btn href={secondary.href} variant="ghost" arrow={false}>{secondary.label}</Btn> : null}
       </div>
-      {under ? <p className="x-under">{REPORT.under}</p> : null}
+      {under ? <p className="x-under">{CONSULT.under}</p> : null}
     </div>
   );
 }
@@ -101,11 +104,11 @@ export function Crumbs({ items }: { items: { name: string; path: string }[] }) {
   );
 }
 
-/** The closing band: a photograph, one question, the report button. Raises the
- *  next question before it closes (open loop), then answers it with the button. */
+/** The closing band: a photograph, one question, the consultation button. Raises
+ *  the next question before it closes (open loop), then answers it with the button. */
 export function CloseBand({
   title = "Which buildings in your territory have a reason to call you this month?",
-  text = "Your free market report shows which public records in your state flag a building as ready to buy, and what your website tells that buyer. It opens the moment you ask.",
+  text = "On one 30 minute call our team shows you which buildings in your market are about to buy, and what we would take off your team first.",
   k = "closeOfficeNight",
 }: {
   title?: string;
@@ -119,7 +122,7 @@ export function CloseBand({
         <div className="x-close-in os-reveal">
           <h2 id="x-close-h" className="os-h2">{title}</h2>
           <p className="x-lede">{text}</p>
-          <ReportCtas secondary={CTA.audit} under={false} />
+          <ReportCtas under={false} />
         </div>
       </div>
     </section>

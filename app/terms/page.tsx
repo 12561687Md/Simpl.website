@@ -236,8 +236,7 @@ export default function TermsPage() {
           <div style={sectionBlock} id="portals">
             <h2 style={sectionHeading}>4. Client Portals</h2>
             <p style={paragraph}>
-              Simpl runs private, sign-in-only portals for its clients, such as
-              noovis.simpl.pro and other client portals on simpl.pro
+              Simpl runs private, sign-in-only portals for its clients, on simpl.pro
               subdomains, and Simpl&apos;s own internal portal, hq.simpl.pro. This section applies to anyone who
               signs in to one of them.
             </p>
@@ -601,7 +600,7 @@ export default function TermsPage() {
           </div>
         </section>
       </main>
-      <Footer showLeadForm={false} />
+      <Footer />
     </div>
   );
 }

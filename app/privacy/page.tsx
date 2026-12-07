@@ -216,8 +216,7 @@ export default function PrivacyPage() {
                 fill out one of our forms (section 2).
               </Item>
               <Item label="Client portal users.">
-                People who sign in to a Simpl client portal, such as
-                noovis.simpl.pro and other client portals on simpl.pro
+                People who sign in to a Simpl client portal, on simpl.pro
                 subdomains, or our own internal portal, hq.simpl.pro (section 3).
               </Item>
               <Item label="Phone line callers.">
@@ -619,7 +618,7 @@ export default function PrivacyPage() {
           </div>
         </section>
       </main>
-      <Footer showLeadForm={false} />
+      <Footer />
     </div>
   );
 }

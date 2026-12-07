@@ -56,7 +56,7 @@ export default function FaqPage() {
           </div>
           <div className="os-wrap" style={{ marginTop: 56 }}>
             <p className="os-lead" style={{ marginBottom: 20 }}>Still have a question? Ask it on a call, or start with your own market.</p>
-            <ReportCtas secondary={{ label: "Book a call", href: "/get-started?want=call" }} />
+            <ReportCtas />
           </div>
         </section>
       </main>

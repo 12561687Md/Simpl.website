@@ -46,7 +46,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const url = `${SITE_URL}/resources/${a.slug}`;
   const m = articleMeta(a.slug);
   const offer = OFFERS[m.offer];
-  const crumbs = [{ name: "Blog", path: "/resources" }, { name: a.title, path: `/resources/${a.slug}` }];
+  const crumbs = [{ name: "Blog", path: "/blog" }, { name: a.title, path: `/resources/${a.slug}` }];
 
   return (
     <div className="os">
@@ -66,7 +66,6 @@ export default async function ArticlePage({ params }: { params: Params }) {
               mainEntityOfPage: url,
               author: ORG_REF,
               publisher: ORG_REF,
-              citation: a.sources.map((s) => s.href),
             },
             breadcrumb(crumbs),
           ]}
@@ -107,20 +106,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   <h2 style={{ marginTop: 0 }}>Where {offer.name} fits</h2>
                   <p>
                     {m.offer === "growth"
-                      ? "Simpl Growth reads these records for your trade and territory on a schedule and puts the buildings with a dated reason to buy on one short list, each line linked to its record."
+                      ? "Simpl Growth reads these records for your trade and territory on a schedule and puts the buildings with a dated reason to buy on one short list."
                       : "Simpl Operations takes the repeat work this article describes off your team, one workflow at a time, inside the tools you already use."}{" "}
-                    <Link href={offer.href}>See {offer.name}</Link>, or read <Link href="/success-stories">how it runs for Noovis</Link>.
+                    <Link href={offer.href}>See {offer.name}</Link>, or read <Link href="/success-stories">our success story</Link>.
                   </p>
                 </div>
 
-                {a.sources.length ? (
-                  <div style={{ display: "grid", gap: 12, marginTop: 12, paddingTop: 24, borderTop: "1px solid var(--rule)" }}>
-                    <h2 style={{ fontSize: 20, marginTop: 0 }}>Sources</h2>
-                    <ul className="os-sources" style={{ listStyle: "none", paddingLeft: 0 }}>
-                      {a.sources.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}
-                    </ul>
-                  </div>
-                ) : null}
 
                 <div style={{ marginTop: 20, paddingTop: 28, borderTop: "1px solid var(--rule)" }}>
                   <ReportCtas secondary={a.cta === "audit" ? CTA.audit : CTA.howItWorks} />
@@ -136,7 +127,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </section>
         </article>
       </main>
-      <Footer showLeadForm={false} />
+      <Footer />
     </div>
   );
 }

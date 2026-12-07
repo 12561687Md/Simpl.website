@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, CircleDashed, CircleHelp, Info } from "lucide-react";
 import EfficiencyAudit from "../os/EfficiencyAudit";
-import { ExtLink, PrintButton } from "./bits";
+import { PrintButton } from "./bits";
 import type { Load, ReportLead } from "./ReportFlow";
 import type { SiteFacts } from "../../lib/report/site-read";
 import { marketRows, moves, onlineFindings, positioningFindings, type Finding, type ScanData } from "../../lib/report/findings";
@@ -41,7 +41,6 @@ function FindingList({ items }: { items: Finding[] }) {
               <h4>{f.title}</h4>
               {f.evidence.filter(Boolean).map((e, i) => <p key={i} className="rp-evidence">{e}</p>)}
               {f.win ? <p className="rp-win"><strong>The win:</strong> {f.win}</p> : null}
-              {f.link ? <ExtLink href={f.link.href}>{f.link.label}</ExtLink> : null}
             </div>
           </li>
         );
@@ -80,7 +79,6 @@ function RecordRow({ r }: { r: CatalogRow }) {
         <dt>How often it updates</dt><dd>{r.updates}</dd>
         {r.note ? (<><dt>Good to know</dt><dd>{r.note}</dd></>) : null}
       </dl>
-      <ExtLink href={r.url}>Open the agency&apos;s page</ExtLink>
     </li>
   );
 }
@@ -165,11 +163,11 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
                     <b>{r.place}</b>
                     <em>{usd(r.amount)}</em>
                     <span>{REASON_LABEL[r.kind]}, {r.county}. {r.reason}{r.note ? ` ${r.note}` : ""}</span>
-                    <a href={r.url} target="_blank" rel="noopener noreferrer">{r.sourceName}, {r.sourceWhere}</a>
+                    <small>{r.sourceName}, {r.sourceWhere}</small>
                   </li>
                 ))}
               </ul>
-              <p className="os-fine">Inspection counts: {INSPECTION_FACTS.source} {INSPECTION_FACTS.window}. Totals only; inspection results have no per-building public link. <a className="rp-inline" href={INSPECTION_FACTS.url} target="_blank" rel="noopener noreferrer">{INSPECTION_FACTS.urlLabel}</a>.</p>
+              <p className="os-fine">Inspection counts: {INSPECTION_FACTS.source} {INSPECTION_FACTS.window}. Totals only.</p>
             </div>
           ) : (
             <div className="rp-callout">
