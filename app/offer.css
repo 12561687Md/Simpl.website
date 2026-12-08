@@ -146,3 +146,23 @@
   .o-mods { grid-template-columns: minmax(0, 1fr); }
   .o-h1 { font-size: clamp(34px, 9.6vw, 48px); }
 }
+
+/* Round 7 theme rhythm (Matt, 2026-12-07): neighbors never match. Plain
+   sections are a deep navy panel with a faint grid, deep ones near-black,
+   and the counts band is the solid baby-blue moment (ink on #89CFF0, 10:1). */
+.os .o-sec { isolation: isolate; background: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.13), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%); }
+.os .o-sec::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(137, 207, 240, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(137, 207, 240, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, #000 10%, transparent 75%); mask-image: radial-gradient(80% 70% at 50% 30%, #000 10%, transparent 75%);
+}
+.os .o-sec--deep { background: #05070A; }
+.os .o-sec--deep::before { display: none; }
+.os .o-stats { background: radial-gradient(60% 80% at 100% 100%, rgba(255, 255, 255, 0.35), transparent 60%), #89CFF0; color: #081420; }
+.os .o-stats-glow { display: none; }
+.os .o-stats-h, .os .o-stats-h .x-hl { color: #081420; }
+.os .o-stats-h .x-hl { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+.os .o-stats-grid li { border-color: rgba(8, 20, 32, 0.14); background: rgba(255, 255, 255, 0.42); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.os .o-stats-grid strong { color: #081420; }
+.os .o-stats-grid span { color: #163246; }

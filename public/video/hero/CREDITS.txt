@@ -1,10 +1,14 @@
-Homepage hero loop (round 6, 2026-12-07): sources
-Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07 as 2560x1440 originals. Architecture only, no people. Steady shots only: every candidate was scored for frame-to-frame camera shake and only the steadiest were used. No credit is shown on the site; the sources are kept here.
+Homepage hero loop (round 7, 2026-12-07): sources
+Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07 as 2560x1440 renditions of 4K originals. Real footage only, no AI, no posed office people. Every candidate was scored for frame-to-frame camera shake and checked at 100% for sharpness. No credit is shown on the site; the sources are kept here.
 
-hero-d-1920 (desktop, 1920x1080) and hero-m-720 (phones, 720x1280 portrait crop), 14.4 s loop, 0.6 s crossfades
-  0.0-4.2    Blue glass tower, drone        https://www.pexels.com/video/drone-footage-of-a-modern-buliding-2426209/   Tom Fisk   src from 4.0 s (poster frame)
-  3.6-7.8    Glass tower with city reflections   https://www.pexels.com/video/a-tall-building-with-a-reflection-of-a-building-18484700/   Codebase.Media   src from 3.0 s
-  7.2-11.4   Blue glass facade              https://www.pexels.com/video/glass-panel-windows-on-the-building-exterior-6775055/   Kindel Media   src from 3.0 s
-  10.8-15.0  Modern office park, drone      https://www.pexels.com/video/aerial-view-of-modern-office-building-33499539/   David Pickup   src from 3.0 s
+hero-d-1920 (desktop, 1920x1080) and hero-m-720 (phones, 720x1280 portrait crop), 26.2 s loop, 8 shots of 3.8 s, 0.6 s crossfades
+  0.0-3.8    Building: blue glass tower, drone rising    https://www.pexels.com/video/drone-footage-of-a-modern-buliding-2426209/   Tom Fisk   src from 4.0 s (poster frame)
+  3.2-7.0    Systems: network switch, patched cables     https://www.pexels.com/video/a-close-up-video-of-cable-wires-connected-on-a-motherboard-7140937/   MrColo   src from 2.0 s
+  6.4-10.2   Elevator / hoist: worker at the car's control panel   https://www.pexels.com/video/worker-operating-industrial-control-panel-efficiently-30295544/   aksinfo7 universe   src from 3.0 s
+  9.6-13.4   Fire and life safety: annunciator panel, alarm lights   https://www.pexels.com/video/a-close-up-of-a-control-panel-with-red-and-green-lights-16943469/   Videas Cl   src from 1.0 s
+  12.8-16.6  Low voltage: tech terminating and testing a wall box with a meter   https://www.pexels.com/video/technician-attendance-18780266/   Johnny Chen   src from 0.3 s
+  16.0-19.8  Mechanical room: crew in hard hats on the plant piping   https://www.pexels.com/video/frontline-workers-operating-industrial-machinery-32243441/   Usman AbdulrasheedGambo   src from 1.0 s
+  19.2-23.0  Security: night street seen from a camera position   https://www.pexels.com/video/empty-street-at-night-in-black-and-white-40163470/   Altaf Shah   src from 1.0 s
+  22.4-26.2  Technology: site tech reading a plan on a tablet   https://www.pexels.com/video/a-person-holding-a-digital-tablet-8963678/   Mikael Blomkvist   src from 1.0 s
 
-Encodes: H.264 (libx264 slow, crf 30 desktop / 28 phone, faststart) and VP9 WebM (crf 44 / 40). Desktop 4.2 MB mp4, 4.7 MB webm; phone 2.5 MB mp4, 3.1 MB webm. Posters are frame 0 (WebP, 108 KB and 56 KB). The video is attached only after the page has loaded.
+Encodes: H.264 (libx264 slow, crf 30 desktop / 28 phone, faststart) and VP9 WebM (crf 44 / 40). Posters are frame 0 (WebP). The video is attached only after the page has loaded. Hero copy measured at AA on every shot (H1 large text 3:1, lede 4.5:1) at 1440x900, 1280x720 and 390x844.

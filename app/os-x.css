@@ -290,8 +290,6 @@
 .x-phero-photo { aspect-ratio: 4 / 3.4; }
 .x-phero--wide .x-phero-photo { aspect-ratio: 21 / 9; margin-top: clamp(28px, 4vw, 48px); }
 @media (max-width: 960px) { .x-phero-grid { grid-template-columns: 1fr; } .x-phero-photo { aspect-ratio: 16 / 10; } }
-/* A product screen keeps its own shape so no number is cropped (round 6). */
-.os .x-phero-photo--screen { aspect-ratio: 1475 / 830; align-self: center; }
 
 /* The answer block: the 40 to 60 word definition an answer engine can quote. */
 .x-answer { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); padding: clamp(26px, 3.4vw, 44px); border-radius: 24px; border: 1px solid var(--accent-line); background: linear-gradient(135deg, rgba(137,207,240,0.09), rgba(137,207,240,0.02) 60%); }
@@ -491,7 +489,6 @@
    so the floating one only repeated it and covered content. */
 .os-float { display: none !important; }
 @media (max-width: 700px) { .x-ghost { display: none; } }
-.lm-btn.x-marquee-btn { position: static; transform: none; min-height: 36px; }
 
 /* Log in, a quiet text link beside the button (round 5). */
 .x-header-login { display: none; padding: 10px 8px; font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 200ms ease; }
@@ -512,3 +509,41 @@
 .pl-done > p:first-of-type { font-size: 18px; line-height: 1.5; color: var(--fg); }
 .pl-alt { font-size: 15px; color: var(--muted); }
 .pl-alt a { color: var(--accent); }
+
+/* ── SECTION THEMES (round 7, Matt 2026-12-07) ─────────────────────────
+   Neighboring sections never match: near-black, a deep navy panel with the
+   baby-blue light, a light panel, and one solid baby-blue band. Text on each
+   is AA: light #0B0F14 / #3A4450 on #F2F5F8 (18:1, 9:1), accent text there
+   is the deep blue #0A5C85 (6.8:1); ink #081420 on #89CFF0 (10:1). */
+.os .th-black { background: #05070A; }
+.os .th-navy {
+  position: relative; isolation: isolate;
+  background: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.14), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%);
+}
+.os .th-navy::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(137, 207, 240, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(137, 207, 240, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, #000 10%, transparent 75%); mask-image: radial-gradient(80% 70% at 50% 30%, #000 10%, transparent 75%);
+}
+.os .th-navy.th-dots::before {
+  background-image: radial-gradient(rgba(137, 207, 240, 0.16) 1px, transparent 1.4px); background-size: 22px 22px;
+}
+.os .th-light {
+  --fg: #0B0F14; --muted: #3A4450; --fg-dim: #56606B; --rule: rgba(11, 15, 20, 0.12); --rule-strong: rgba(11, 15, 20, 0.2);
+  --bg-elev: #FFFFFF; --t-card: #FFFFFF; --t-line: rgba(11, 15, 20, 0.12); --x-line: rgba(11, 15, 20, 0.1); --x-line-strong: rgba(11, 15, 20, 0.18);
+  --accent-line: rgba(10, 92, 133, 0.35);
+  color: var(--fg);
+  background: radial-gradient(60% 60% at 90% 0%, rgba(137, 207, 240, 0.35), transparent 60%), #F2F5F8;
+}
+.os .th-light :is(.x-hl, .x-pill, .x-accent, .os-textlink, .h-svc-go, .x-offer-name, .x-faq-links a) { color: #0A5C85; }
+.os .th-light .x-ghost { background: linear-gradient(180deg, rgba(10, 92, 133, 0.12) 0%, rgba(10, 92, 133, 0.04) 100%); -webkit-background-clip: text; background-clip: text; }
+.os .th-light .os-faq summary svg { color: #3A4450; }
+.os .th-light .os-faq details[open] summary svg { color: var(--accent-ink); }
+.os .th-light .os-btn--ghost { color: var(--fg); border-color: rgba(11, 15, 20, 0.3); }
+.os .th-blue {
+  --fg: #081420; --muted: #163246; --accent-line: rgba(8, 20, 32, 0.25);
+  color: var(--fg); background: radial-gradient(60% 80% at 100% 100%, rgba(255, 255, 255, 0.35), transparent 60%), #89CFF0;
+}
+.os .th-blue :is(.x-hl, .x-pill) { color: #081420; }
+.os .th-blue .x-hl { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }

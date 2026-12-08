@@ -242,23 +242,8 @@
   .h-stats-label { font-size: 13.5px; line-height: 1.4; }
 }
 
-.h-marquee { overflow: hidden; padding: 14px 0; background: #06101C; }
 .h-film-sec { background: linear-gradient(180deg, #06101C 0%, #0A0F16 100%); }
 
-/* ── LOGOS ───────────────────────────────────────────────────────────── */
-.lm { padding: 14px 0; background: #0A0F16; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.lm-view { overflow: hidden; padding: 8px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.lm-track { display: flex; width: max-content; gap: 10px; }
-.lm-track li { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); white-space: nowrap; font-size: 14px; font-weight: 600; color: #E3E7EB;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease, background-color 240ms ease; }
-.lm-track li:hover { transform: translateY(-3px) scale(1.06); border-color: var(--accent-line); background: rgba(137, 207, 240, 0.07); box-shadow: 0 0 0 1px rgba(137, 207, 240, 0.25), 0 8px 24px -6px rgba(137, 207, 240, 0.45); color: #fff; }
-.lm-track img { width: 22px; height: 22px; }
-.lm-track .lm-wm img { width: 100px; height: 22px; }
-@media (prefers-reduced-motion: no-preference) {
-  .lm-track { animation: lm-scroll 38s linear infinite; }
-}
-@media (prefers-reduced-motion: reduce) { .lm-view { overflow-x: auto; } }
-@keyframes lm-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
 
 /* ── SUCCESS STORY TEASER ────────────────────────────────────────────── */
 .h-story-sec { background: #0A0F16; }
@@ -291,3 +276,51 @@
 @media (prefers-reduced-motion: reduce) { .ns-view { overflow-x: auto; } }
 @keyframes ns-scroll { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
 @media (max-width: 560px) { .ns-card { width: 260px; padding: 18px; } }
+
+/* ── Round 7 theme rhythm on the homepage: video, navy, light, black, blue,
+   black, navy, light, then the black lead form. ─────────────────────────── */
+.os .h-trades-sec { background: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.16), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%); }
+.os .h-svc-sec.th-light { background: radial-gradient(60% 60% at 90% 0%, rgba(137, 207, 240, 0.35), transparent 60%), #F2F5F8; }
+.th-light .h-svc { background: #FFFFFF; border-color: rgba(11, 15, 20, 0.1); box-shadow: 0 20px 50px -30px rgba(8, 20, 32, 0.35); }
+.th-light .h-svc:hover { border-color: rgba(10, 92, 133, 0.4); box-shadow: 0 30px 60px -30px rgba(10, 92, 133, 0.45); }
+.th-light .h-svc-body h3 a:hover, .th-light .h-svc-mods a:hover { color: #0A5C85; }
+.th-light .h-svc-mods li { color: #2A333D; }
+.th-light .h-svc-mods svg { color: #0A5C85; }
+.os .w-sec { background: #05070A; }
+.w-sec::before, .w-sec::after { display: none; }
+.os .h-stats.th-blue { background: radial-gradient(60% 80% at 100% 100%, rgba(255, 255, 255, 0.35), transparent 60%), #89CFF0; }
+.th-blue .h-stats-bg { display: none; }
+.th-blue .h-stats-grid li { background: rgba(255, 255, 255, 0.42); border-color: rgba(8, 20, 32, 0.14); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.th-blue .h-stats-grid li:hover { border-color: rgba(8, 20, 32, 0.35); }
+.th-blue .h-stats-num { background: none; color: #081420; -webkit-text-fill-color: #081420; }
+.th-blue .h-stats-label { color: #163246; }
+.th-blue .h-states { border-color: rgba(8, 20, 32, 0.16); background: rgba(255, 255, 255, 0.3); }
+.th-blue .h-states-label { color: #081420; }
+.th-blue .h-states span { color: #163246; }
+.os .h-film-sec { background: #05070A; }
+.os .h-story-sec { background: radial-gradient(70% 80% at 15% 0%, rgba(137, 207, 240, 0.14), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%); }
+
+/* The trades strip, more premium (round 7): gradient edge, inner light, a
+   soft glow, and it never pauses. */
+.ns-view { padding: 18px 0 26px; }
+.ns-track { gap: 18px; }
+.ns-card {
+  position: relative; width: 310px; padding: 24px 24px 26px; border-radius: 22px; gap: 12px;
+  border: 1px solid rgba(137, 207, 240, 0.16);
+  background: radial-gradient(120% 80% at 0% 0%, rgba(137, 207, 240, 0.16), transparent 55%), linear-gradient(180deg, rgba(20, 36, 54, 0.92), rgba(10, 20, 32, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 40px -22px rgba(0, 0, 0, 0.8), 0 0 40px -24px rgba(137, 207, 240, 0.5);
+}
+.ns-card::after { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(137, 207, 240, 0.7), transparent); }
+.ns-card:hover { transform: translateY(-6px) scale(1.035); border-color: rgba(137, 207, 240, 0.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 50px -20px rgba(0, 0, 0, 0.8), 0 0 50px -12px rgba(137, 207, 240, 0.55); }
+.ns-ic { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(160deg, rgba(137, 207, 240, 0.28), rgba(137, 207, 240, 0.08)); box-shadow: 0 0 22px -6px rgba(137, 207, 240, 0.6); }
+.ns-card p { color: #C3CED8; }
+.ns-view:hover .ns-track, .ns-view:focus-within .ns-track { animation-play-state: running !important; }
+
+/* The tools, one still row under the strip (round 7: one marquee only). */
+.tr { display: grid; justify-items: center; gap: 14px; margin-top: clamp(28px, 4vw, 44px); }
+.tr-label { font-family: var(--font-jetbrains-mono), monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #A9C4D6; }
+.tr-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 10px; max-width: 1040px; }
+.tr-list li { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); font-size: 13.5px; font-weight: 600; color: #DCE3EA; }
+.tr-list img { width: 20px; height: 20px; }
+.tr-list .tr-wm img { width: 92px; height: 20px; }
+@media (max-width: 560px) { .tr-list li { height: 36px; padding: 0 11px; font-size: 12.5px; } }

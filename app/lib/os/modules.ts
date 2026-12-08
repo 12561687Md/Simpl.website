@@ -46,7 +46,7 @@ export const STATUS_LABEL: Record<ModuleStatus, string> = {
 export const MODULES: Module[] = [
   /* ── GROWTH ─────────────────────────────────────────────────────────── */
   {
-    slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", k: "tradeElevator",
+    slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", k: "elevPanel",
     name: "Market intelligence",
     promise: "Every building in your territory that could buy from you, in one place.",
     answer: "Market intelligence is a private map and list of every building in your territory that fits the work you sell, built from public records for your trade and your state. We build it, keep it current and run it for you.",
@@ -64,7 +64,7 @@ export const MODULES: Module[] = [
     description: "Every building in your territory that fits the work you sell, built from public records for your trade and state, kept current and run for you by Simpl.",
   },
   {
-    slug: "buying-signals", offer: "growth", ref: "G3", status: "live", k: "tradeFire",
+    slug: "buying-signals", offer: "growth", ref: "G3", status: "live", k: "fireDeptConnection",
     name: "Buying signals",
     promise: "Know which buildings are about to buy, before your competitors hear about it.",
     answer: "Buying signals are dated reasons a building is likely to buy soon: a failed inspection, a funded project, a permit, a contract ending or a new owner. We find them in public records and score every building from 0 to 100 on how ready it is.",
@@ -82,7 +82,7 @@ export const MODULES: Module[] = [
     description: "Dated, public reasons a building is about to buy: failed inspections, funded projects, permits, contracts ending. Scored and ranked for your team by Simpl.",
   },
   {
-    slug: "call-lists", offer: "growth", ref: "G6", status: "live", k: "teamTable",
+    slug: "call-lists", offer: "growth", ref: "G6", status: "live", k: "cardReader",
     name: "Call lists and account briefs",
     promise: "A short list every morning, with what to say on each call.",
     answer: "A call list is a short, ranked list of the buildings your reps should call today, each with a one-page brief: why now, what the building has, and who runs it. Briefs print or export to Word, branded for your company.",
@@ -100,7 +100,7 @@ export const MODULES: Module[] = [
     description: "A short, ranked call list every morning with a one-page brief per account: why now, what the building has, and who runs it. Built and run by Simpl.",
   },
   {
-    slug: "crm-follow-up", offer: "growth", ref: "G4, G7", status: "build", k: "tradeNetwork",
+    slug: "crm-follow-up", offer: "growth", ref: "G4, G7", status: "build", k: "switchPorts",
     name: "CRM follow-up",
     promise: "Every call logged and every follow-up on the calendar, without anyone typing it in.",
     answer: "CRM follow-up is what we build to connect your call list to your CRM: accounts, notes and next steps flow in on their own, and follow-up tasks are set for your reps so no account goes quiet.",
@@ -118,7 +118,7 @@ export const MODULES: Module[] = [
     description: "We connect your call list to your CRM: accounts, notes and next steps flow in on their own and follow-ups are set for your reps. Built for you by Simpl.",
   },
   {
-    slug: "account-expansion", offer: "growth", ref: "G8", status: "live", k: "tradeSeniorCommunity",
+    slug: "account-expansion", offer: "growth", ref: "G8", status: "live", k: "seniorBuilding",
     name: "Account expansion",
     promise: "Win one building, then see every other building that owner runs.",
     answer: "Account expansion shows every building an owner, operator or manager runs in your territory, so one won account becomes a list of the next ones to call.",
@@ -138,7 +138,7 @@ export const MODULES: Module[] = [
 
   /* ── OPERATIONS ─────────────────────────────────────────────────────── */
   {
-    slug: "morning-briefs", offer: "operations", ref: "O1", status: "build", k: "accentGlass",
+    slug: "morning-briefs", offer: "operations", ref: "O1", status: "build", k: "hvacDuctFacade",
     name: "Morning briefs",
     promise: "What happened yesterday and what needs you today, in one email before 7.",
     answer: "A morning brief is what we build for owners and managers: one short email each morning with what moved yesterday, what is due today and what needs a decision.",
@@ -156,7 +156,7 @@ export const MODULES: Module[] = [
     description: "One short email every morning with what moved yesterday, what is due today and what needs a decision, built from your own systems by Simpl.",
   },
   {
-    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "tradeConcretePour",
+    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "tradeConcrete",
     name: "Field reports",
     promise: "Photos and notes in, a finished report out, ready for a person to approve.",
     answer: "Field reports are what we build for crews in the field: they send photos, scans and notes from the job, and a numbered, branded report in Word and PDF is drafted for a person to check and send.",
@@ -174,7 +174,7 @@ export const MODULES: Module[] = [
     description: "Crews send photos and notes; a numbered, branded report in Word and PDF is drafted for a person to approve. Field report automation built by Simpl.",
   },
   {
-    slug: "support-line", offer: "operations", ref: "O3, O5", status: "pilot", k: "opsAfterHours",
+    slug: "support-line", offer: "operations", ref: "O3, O5", status: "pilot", k: "domeCamera",
     name: "24/7 support line",
     promise: "Every call answered, day or night, and turned into a numbered ticket.",
     answer: "The 24/7 support line answers your customers' calls at any hour, takes down the problem, and turns every call into a numbered ticket your team can see in the morning, or sooner when it is urgent.",
@@ -192,7 +192,7 @@ export const MODULES: Module[] = [
     description: "A 24/7 support line that answers every customer call and turns it into a numbered ticket for your team. Built and run by Simpl.",
   },
   {
-    slug: "renewal-calendars", offer: "operations", ref: "O7", status: "build", k: "recordsFileCabinet",
+    slug: "renewal-calendars", offer: "operations", ref: "O7", status: "build", k: "fireRiser",
     name: "Renewal calendars",
     promise: "Every contract, inspection and certificate date, with a reminder before it lapses.",
     answer: "A renewal calendar is what we build to track every contract end date, inspection and certificate your company and your customers depend on, with reminders early enough to act.",

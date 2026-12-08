@@ -33,7 +33,7 @@ import { HERO_TERMS } from "../../../lib/os/niches";
 
 type Variant = "trades";
 
-/* Round 6: re-sourced from 2560x1440 originals. Desktop 1920x1080, phones a
+/* Round 7: eight shots (building, systems, then the trades), 2560x1440 sources. Desktop 1920x1080, phones a
    720x1280 portrait crop of the same shots, each with its own poster. */
 const MEDIA: Record<Variant, { posterDesk: string; posterPhone: string; desk: string; phone: string }> = {
   trades: { posterDesk: "/video/hero/hero-d-poster.webp", posterPhone: "/video/hero/hero-m-poster.webp", desk: "/video/hero/hero-d-1920", phone: "/video/hero/hero-m-720" },

@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("recordsFileCabinet"), alt: "An open drawer of a steel filing cabinet packed with index cards" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("recordsFileCabinet")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("blueprints"), alt: "Architectural floor plans spread across a table" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("blueprints")] },
 };
 
 const INSIDE = [
@@ -122,7 +122,7 @@ export default function ReportPage() {
               <li><strong>Your answers stay yours.</strong> The sales audit is labeled as your own numbers.</li>
             </ul>
           </div>
-          <Photo k="recordsFileCabinet" className="rp-honest-photo" sizes="(max-width: 900px) 100vw, 40vw" />
+          <Photo k="blueprints" className="rp-honest-photo" sizes="(max-width: 900px) 100vw, 40vw" />
         </div>
       </section>
 

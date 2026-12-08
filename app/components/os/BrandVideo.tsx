@@ -83,7 +83,7 @@ export default function BrandVideo() {
   // honest line about where the film is, with somewhere useful to go instead.
   // No fake play button. Nothing on the page moves when the film arrives.
   if (!v.ready) {
-    const still = IMG.elevatorHall;
+    const still = IMG.rpSales;
     return (
       <div className="x-film-frame os-reveal" ref={box}>
         <Image src={still.src} alt={still.alt} width={still.w} height={still.h} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" />
@@ -121,18 +121,18 @@ export default function BrandVideo() {
                 muted
                 loop
                 playsInline
+                controls
+                controlsList="nodownload noremoteplayback"
                 preload="none"
-                aria-hidden="true"
-                tabIndex={-1}
+                aria-label={`${v.title} (film, no sound)`}
                 onPlaying={() => setMoving(true)}
                 onPause={() => setMoving(false)}
-                onClick={(e) => { const el = e.currentTarget; if (el.paused) el.play().catch(() => {}); else el.pause(); }}
               />
             ) : null}
             {/* A big play button only while nothing is moving (reduced motion,
                 Save-Data, or autoplay refused). Once the loop runs, the button
                 lives under the frame so it never covers the film's own words. */}
-            {!moving ? (
+            {!moving && mode === "poster" ? (
               <button type="button" className="os-btn os-video-play" onClick={() => { setMode("full"); window.setTimeout(() => ambient.current?.play().catch(() => {}), 50); }}>
                 <span className="os-btn-arrow" aria-hidden="true"><Play size={16} strokeWidth={1.75} /></span>
                 {fullLabel}
@@ -141,9 +141,11 @@ export default function BrandVideo() {
           </>
         )}
       </div>
-      {/* Round 3 (Matt, 2026-12-07): no caption, no player chrome, no
-          scrubber or timestamp. The film has no spoken words, so its on-screen
-          lines are kept for screen readers only. */}
+      {/* Round 7 (Matt, 2026-12-07): a normal embed. It still starts muted as
+          the loop, and the browser's own control bar (play and pause, the
+          scrubber, fullscreen) shows on hover and on tap; a click pauses it.
+          The film has no spoken words, so its on-screen lines are kept for
+          screen readers. */}
       <ol className="sr-only">
         {v.transcript.map((line) => <li key={line}>{line}</li>)}
       </ol>

@@ -21,8 +21,8 @@ const ANSWER =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("entMarbleLobby"), width: 1600, height: 1200, alt: "A marble elevator lobby in a commercial building, elevator doors on both sides" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("entMarbleLobby")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("elevCabins"), width: 1920, height: 1080, alt: "Two elevator cars standing in an open steel shaft structure" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("elevCabins")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -50,15 +50,15 @@ export default function EnterprisePage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/ent-marble-lobby.jpg"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })) } },
+            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/elevCabins.webp"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })) } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
         />
 
         <OfferHero
-          bg="entMarbleLobby"
-          card="tradeElevator"
+          bg="elevCabins"
+          card="seniorCampus"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.enterprise.name}
           title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}

@@ -60,7 +60,7 @@ export default function OperationsPage() {
 
         <OfferHero
           bg="opsFieldTech"
-          card="tradeFire"
+          card="workerHardHat"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.operations.name}
           title={<>Run your business <span className="x-hl">more efficiently</span>.</>}

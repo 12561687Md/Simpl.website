@@ -8,7 +8,7 @@ import { RelatedArticles } from "../components/os/Related";
 import { Arrive, ModuleGrid, OfferHero, StatBand, Steps } from "../components/os/Offer";
 import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
-import { imgUrl } from "../lib/os/images";
+import { IMG, imgUrl } from "../lib/os/images";
 import { modulesFor } from "../lib/os/modules";
 import "../offer.css";
 
@@ -22,8 +22,8 @@ const ANSWER =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("growthRepCall"), width: 1600, height: 900, alt: "Looking up the glass face of an office tower against a pale blue sky" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("growthRepCall")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("rebarWorker"), width: 1920, height: 1080, alt: IMG.rebarWorker.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("rebarWorker")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -45,15 +45,15 @@ export default function GrowthPage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.growth, ANSWER, "/img/tower-daylight.jpg"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.growth.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/growth/${m.slug}` } })) } },
+            { ...serviceLd(OFFERS.growth, ANSWER, "/img/rebarWorker.webp"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.growth.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/growth/${m.slug}` } })) } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
         />
 
         <OfferHero
-          bg="growthRepCall"
-          card="accentGlass"
+          bg="rebarWorker"
+          card="fireHorn"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.growth.name}
           title={<>Generate and capture <span className="x-hl">more revenue</span>.</>}

@@ -1048,8 +1048,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 5,
     updated: "2026-07-23",
     image: "/blog/local-services-ads-vs-google-ads.webp",
-    imageAlt: "A laptop showing a Google advertising dashboard",
-    imageCredit: "cottonbro studio / Pexels",
+    imageAlt: "Two hands holding a phone with a map search open",
+    imageCredit: "Ingo Joseph / Pexels",
     keyTakeaways: [
       "Local Services Ads (LSAs) sit at the very top, carry a Google Guaranteed badge, and charge per lead; standard Google Ads sit below them and charge per click.",
       "LSAs require license and background verification, which keeps competition out but limits them to eligible service categories.",

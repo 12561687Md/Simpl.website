@@ -14,8 +14,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("closeOfficeNight"), width: 2000, height: 1125, alt: "An office building at night" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("closeOfficeNight")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("cablesRack"), width: 1920, height: 1080, alt: "Network cables plugged into a rack of servers" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("cablesRack")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -44,7 +44,7 @@ export default function WhySimplPage() {
         />
 
         <section className="x-hero" style={{ minHeight: "min(70svh, 720px)" }}>
-          <div className="x-hero-media"><BgPhoto k="closeOfficeNight" priority /></div>
+          <div className="x-hero-media"><BgPhoto k="cablesRack" priority /></div>
           <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
             <Crumbs items={crumbs} />
             <span className="x-pill">How we work</span>

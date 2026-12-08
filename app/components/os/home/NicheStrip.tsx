@@ -3,9 +3,9 @@ import { NICHES } from "../../../lib/os/niches";
 
 /**
  * "Built for companies that sell to commercial buildings" (round 6, Matt
- * 2026-12-07): every trade we serve, as one smooth strip that never jumps,
- * pauses while the pointer or keyboard focus is on it, and lifts each card on
- * hover. Plain text in the server HTML, so search reads every trade. The
+ * 2026-12-07): every trade we serve, as one smooth strip that never jumps and
+ * never pauses (round 7: it keeps moving under the pointer too), and lifts
+ * each card on hover. Plain text in the server HTML, so search reads every trade. The
  * second copy exists only for the loop and is hidden from screen readers.
  * Reduced motion gets a still row that scrolls sideways.
  */
@@ -34,7 +34,7 @@ export default function NicheStrip() {
       );
     });
   return (
-    <div className="ns-view" tabIndex={0} aria-label="Trades we build for">
+    <div className="ns-view" role="region" aria-label="Trades we build for">
       <ul className="ns-track">{row(false)}{row(true)}</ul>
     </div>
   );

@@ -8,8 +8,7 @@ import BrandVideo from "./components/os/BrandVideo";
 import Hero from "./components/os/home/Hero";
 import WhatWeDo from "./components/os/home/WhatWeDo";
 import "./home.css";
-import Marquee from "./components/os/Marquee";
-import LogoMarquee from "./components/os/LogoMarquee";
+import ToolRow from "./components/os/home/ToolRow";
 import NicheStrip from "./components/os/home/NicheStrip";
 import { TOOLS } from "./lib/os/tools";
 import { FaqList } from "./components/os/Sections";
@@ -32,8 +31,8 @@ const DESCRIPTION =
 export const HOME_METADATA: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("tradeElevator"), width: 1080, height: 1350, alt: IMG.tradeElevator.alt }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("tradeElevator")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("techControlPanel"), width: 1600, height: 1000, alt: IMG.techControlPanel.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("techControlPanel")] },
   alternates: { canonical: SITE_URL },
 };
 
@@ -41,23 +40,22 @@ export const HOME_METADATA: Metadata = {
 /** The three offers (docs/strategy/SIMPL_OS_FRAMEWORK.md section 1). No prices. */
 const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; mods: { name: string; href?: string }[] }[] = [
   {
-    k: "shotHome", offer: OFFERS.growth, title: "Win more of the right accounts",
+    k: "securityCams", offer: OFFERS.growth, title: "Win more of the right accounts",
     text: "We find the buildings about to buy, rank them, and hand your sales team a short list every morning with the reason to call.",
     mods: modulesFor("growth").map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
   {
-    k: "opsFieldTech", offer: OFFERS.operations, title: "Get your evenings and Mondays back",
+    k: "hvacRooftopDucts", offer: OFFERS.operations, title: "Get your evenings and Mondays back",
     text: "We take the repeat work off your people one workflow at a time, inside the tools you already use.",
     mods: modulesFor("operations").map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
   {
-    k: "entMarbleLobby", offer: OFFERS.enterprise, title: "Run every branch from one system",
+    k: "elevShaftDown", offer: OFFERS.enterprise, title: "Run every branch from one system",
     text: "Growth and Operations together in one private portal under your brand, with a view for the owner and each office.",
     mods: [{ name: "Everything in Growth and Operations" }, { name: "One portal under your brand" }, { name: "A view for the owner and every branch" }],
   },
 ];
 
-const MARQUEE = ["Sales call lists", "Field reports", "24/7 support lines", "Morning briefs", "Renewal calendars", "CRM follow-ups", "Branded portals", "Weekly releases"];
 
 /** The homepage body (app/page.tsx). */
 export default function HomeView() {
@@ -85,19 +83,17 @@ export default function HomeView() {
         {/* 1. Hero: modern commercial buildings, moving. */}
         <Hero />
 
-        {/* 1b. The tools we build on, in their own colors, right under the hero. */}
-        <LogoMarquee />
-
         {/* 2. Who we build for, right after the hero. */}
-        <section className="x-sec h-trades-sec" aria-labelledby="trades-h">
+        <section className="x-sec h-trades-sec th-navy" aria-labelledby="trades-h">
           <div className="os-wrap">
             <THead id="trades-h" title={<>Built for companies that sell to <span className="x-hl">commercial buildings</span>.</>} lede="Every trade buys on a different signal. We build your system around the ones that move your sales, in your state." />
           </div>
           <NicheStrip />
+          <ToolRow />
         </section>
 
         {/* 3. Services: the three offers and what is inside each. */}
-        <section id="services" className="x-sec h-svc-sec" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
+        <section id="services" className="x-sec h-svc-sec th-light" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
           <div className="os-wrap">
             <THead id="offers-h" center ghost="Services" title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede="Three ways to work with us. Most companies start with the one that pays back fastest, then add the next." />
             <div className="h-svcs">
@@ -123,7 +119,7 @@ export default function HomeView() {
         <WhatWeDo />
 
         {/* 5. The numbers behind the systems we run. */}
-        <section className="h-stats" aria-labelledby="stats-h">
+        <section className="h-stats th-blue" aria-labelledby="stats-h">
           <div className="h-stats-bg" aria-hidden="true" />
           <div className="os-wrap">
             <div className="h-stats-head os-reveal">
@@ -145,8 +141,6 @@ export default function HomeView() {
           </div>
         </section>
 
-        <div className="h-marquee"><Marquee items={MARQUEE} /></div>
-
         {/* 6. The film: no caption, no player chrome. */}
         <section id="film" className="x-sec h-film-sec" aria-labelledby="film-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
           <div className="os-wrap t-film">
@@ -158,9 +152,9 @@ export default function HomeView() {
         </section>
 
         {/* 8. Success stories teaser (no client named on the homepage). */}
-        <section className="x-sec h-story-sec" aria-labelledby="story-h">
+        <section className="x-sec h-story-sec th-navy th-dots" aria-labelledby="story-h">
           <div className="os-wrap h-story">
-            <div className="h-story-photo os-reveal"><BgPhoto k="tradeNetwork" sizes="(max-width: 900px) 100vw, 45vw" /></div>
+            <div className="h-story-photo os-reveal"><BgPhoto k="workSixState" sizes="(max-width: 900px) 100vw, 45vw" /></div>
             <div className="h-story-copy os-reveal">
               <span className="x-pill">Success stories</span>
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
@@ -171,7 +165,7 @@ export default function HomeView() {
         </section>
 
         {/* 9. FAQ. */}
-        <section className="x-sec t-tone-lift" aria-labelledby="faq-h">
+        <section className="x-sec th-light" aria-labelledby="faq-h">
           <div className="os-wrap x-faq-split">
             <div className="os-reveal">
               <span className="x-pill">Common questions</span>

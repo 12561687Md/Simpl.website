@@ -138,22 +138,6 @@
 .x-sources span { font-family: var(--t-display); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(243, 242, 237, 0.55); white-space: nowrap; }
 .x-sources em { font-style: normal; font-size: 13px; color: var(--fg-dim); flex-basis: 100%; text-align: center; }
 
-/* ── Marquee strip (one per page) ───────────────────────────────────────── */
-.x-marquee { position: relative; overflow: hidden; border-top: 1px solid var(--t-line); border-bottom: 1px solid var(--t-line); background: #0b0d0f; transform: rotate(-1deg); margin: 8px 0; }
-.x-marquee-track { display: flex; width: max-content; gap: 0; padding: 16px 0; }
-.x-marquee-track span { font-family: var(--t-display); font-weight: 600; font-size: clamp(14px, 1.4vw, 18px); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; padding: 0 22px; }
-.x-marquee-track span::after { content: "*"; color: var(--accent); margin-left: 44px; }
-@media (prefers-reduced-motion: no-preference) {
-  .x-marquee-track { animation: x-marquee 48s linear infinite; }
-  .x-marquee[data-paused="true"] .x-marquee-track { animation-play-state: paused; }
-}
-@keyframes x-marquee { to { transform: translateX(-50%); } }
-.x-marquee-btn {
-  position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 1;
-  border: 1px solid var(--t-line); background: #0b0d0f; color: var(--muted); border-radius: 6px;
-  font: inherit; font-size: 12px; padding: 6px 10px; cursor: pointer;
-}
-
 /* ── Split FAQ: heading on the left, boxed accordion on the right ───────── */
 .x-faq-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .x-faq-split > div:first-child { position: sticky; top: calc(var(--os-header-h) + 24px); display: grid; gap: 18px; justify-items: start; }
@@ -175,8 +159,11 @@
 }
 
 /* ── Section rhythm: near-black steps, like both references ─────────────── */
-.os .x-tone-ink { background: #0f141a; }
-.os .x-tone-graphite { background: #131a21; }
+.os .x-tone-ink { background: radial-gradient(rgba(137, 207, 240, 0.12) 1px, transparent 1.4px) 0 0 / 22px 22px, linear-gradient(180deg, #102536 0%, #0C1C2A 100%); }
+/* Round 7 rhythm: graphite is the navy grid panel, navy is near-black, ink is
+   a steel-blue panel with a dot texture, so neighbors never match. */
+.os .x-tone-graphite { background: linear-gradient(rgba(137, 207, 240, 0.05) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgba(137, 207, 240, 0.05) 1px, transparent 1px) 0 0 / 64px 64px, radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.13), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%); }
+.os .x-tone-navy { background: #05070A; }
 .os .x-sec { padding: clamp(64px, 7vw, 96px) 0; }
 
 /* Pains in two columns with + markers (Shop Positioner). */
@@ -227,7 +214,7 @@
 .os .rp-cover { position: relative; isolation: isolate; overflow: hidden; background: #08090a; }
 .os .rp-cover::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(8,13,19,0.96) 0%, rgba(8,13,19,0.80) 55%, rgba(8,13,19,0.55) 100%), url("/img/hero-facade.jpg") center 40% / cover no-repeat;
+  background: linear-gradient(90deg, rgba(8,13,19,0.96) 0%, rgba(8,13,19,0.80) 55%, rgba(8,13,19,0.55) 100%), url("/img/rpCover.webp") center 40% / cover no-repeat;
 }
 .os .rp-toc a { border-radius: 6px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 12.5px; font-weight: 600; }
 
@@ -236,11 +223,11 @@
   background: linear-gradient(90deg, rgba(8,13,19,0.15), rgba(8,13,19,0.55)), var(--rp-photo, none) center / cover no-repeat;
   border: 1px solid var(--t-line);
 }
-.os #rp-market { --rp-photo: url("/img/records-file-cabinet.jpg"); }
-.os #rp-online { --rp-photo: url("/img/tower-daylight.jpg"); }
-.os #rp-position { --rp-photo: url("/img/skyline-dusk.jpg"); }
-.os #rp-moves { --rp-photo: url("/img/site-formwork.jpg"); }
-.os #rp-sales { --rp-photo: url("/img/desk-lamp.jpg"); }
+.os #rp-market { --rp-photo: url("/img/rpMarket.webp"); }
+.os #rp-online { --rp-photo: url("/img/rpOnline.webp"); }
+.os #rp-position { --rp-photo: url("/img/rpPosition.webp"); }
+.os #rp-moves { --rp-photo: url("/img/rpMoves.webp"); }
+.os #rp-sales { --rp-photo: url("/img/rpSales.webp"); }
 .os .rp-num { font-family: var(--t-display); font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1px var(--accent); }
 .os .rp-sec { background: #08090a; }
 .os .rp-sec:nth-of-type(even) { background: #0e1012; }

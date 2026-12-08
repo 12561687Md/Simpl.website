@@ -123,7 +123,7 @@ export default function Header() {
                       </div>
                     ))}
                     <Link href={OFFERS.enterprise.href} className="x-dd-feature">
-                      <Image src="/img/trade-elevator-lobby.jpg" alt="" width={440} height={550} sizes="220px" />
+                      <Image src="/img/elevDoorsRed.webp" alt="" width={440} height={550} sizes="220px" />
                       <span>
                         {OFFERS.enterprise.name}
                         <small>{OFFERS.enterprise.promise}</small>
@@ -158,7 +158,7 @@ export default function Header() {
                       ))}
                     </div>
                     <Link href="/success-stories/noovis" className="x-dd-feature">
-                      <Image src="/img/trade-network.webp" alt="" width={440} height={550} sizes="220px" />
+                      <Image src="/img/cablesBundle.webp" alt="" width={440} height={550} sizes="220px" />
                       <span>
                         How a network integrator finds its next accounts
                         <small>Read the success story</small>

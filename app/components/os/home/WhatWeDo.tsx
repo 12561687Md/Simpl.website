@@ -21,22 +21,22 @@ const STEPS: Step[] = [
   {
     n: "01", short: "Map", title: "We map your market",
     text: "We read the public records for your trade and your state, and map every building that could buy from you.",
-    k: "entMarbleLobby", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"], from: { x: -40, y: 0 },
+    k: "surveyorLevel", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"], from: { x: -40, y: 0 },
   },
   {
     n: "02", short: "Spot", title: "We spot who is about to buy",
     text: "Every building gets a dated reason and a readiness score, so the ones about to buy rise to the top before your competitors hear about it.",
-    k: "tradeFire", chips: ["Failed inspection", "Funded project", "New owner", "Contract ending"], from: { x: 40, y: 0 },
+    k: "firePumpPanel", chips: ["Failed inspection", "Funded project", "New owner", "Contract ending"], from: { x: 40, y: 0 },
   },
   {
     n: "03", short: "Call", title: "We hand your team the calls",
     text: "A short list every morning, with a one-page brief on each account: why now, what is in the building, and who runs it.",
-    k: "teamTable", chips: ["Morning call list", "Account briefs", "Branded for you"], from: { x: 0, y: 40 },
+    k: "techTablet", chips: ["Morning call list", "Account briefs", "Branded for you"], from: { x: 0, y: 40 },
   },
   {
     n: "04", short: "Run", title: "We run the follow-through",
     text: "CRM follow-up, renewal calendars, field reports and a 24/7 support line, built around how your team already works.",
-    k: "tradeNetwork", chips: ["CRM follow-up", "Renewal calendars", "Field reports", "24/7 support line"], from: { x: 0, y: -40 },
+    k: "techControlPanel", chips: ["CRM follow-up", "Renewal calendars", "Field reports", "24/7 support line"], from: { x: 0, y: -40 },
   },
 ];
 

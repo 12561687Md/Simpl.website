@@ -1,4 +1,4 @@
-/** The tools our systems are built on (official marks in public/logos/color). Shared by LogoMarquee and the homepage structured data. */
+/** The tools our systems are built on (official marks in public/logos/color). Shared by the homepage tool row (ToolRow) and its structured data. */
 export const TOOLS = [
   { file: "googlecloud", name: "Google Cloud" },
   { file: "vercel", name: "Vercel" },

@@ -16,8 +16,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("shotHome"), width: 1475, height: 830, alt: IMG.shotHome.alt }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("shotHome")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("techAtPanel"), width: 1600, height: 1360, alt: IMG.techAtPanel.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("techAtPanel")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
               "@type": "HowTo",
               name: `How ${BRAND} works`,
               description: DESCRIPTION,
-              image: imgUrl("shotHome"),
+              image: imgUrl("techAtPanel"),
               provider: ORG_REF,
               step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
             },
@@ -68,7 +68,7 @@ export default function HowItWorksPage() {
               <p className="x-lede">Five steps. You answer questions and review what we build; we do the rest, and we keep it right after it is live.</p>
               <ReportCtas secondary={CTA.audit} />
             </div>
-            <Photo k="shotHome" offset className="x-phero-photo x-phero-photo--screen" priority sizes="(max-width: 960px) 100vw, 46vw" />
+            <Photo k="techAtPanel" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 

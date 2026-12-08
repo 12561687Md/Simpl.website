@@ -8,7 +8,7 @@ import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
 import { Screen } from "../../components/os/Proof";
 import { BRAND, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../../lib/os/casestudy";
-import { imgUrl } from "../../lib/os/images";
+import { IMG, imgUrl } from "../../lib/os/images";
 
 /**
  * THE NOOVIS STORY (Matt, 2026-12-01: Noovis is the one client that may be
@@ -30,8 +30,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("tradeLowVoltage"), width: 1200, height: 1500, alt: "A technician working inside a network equipment rack" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("tradeLowVoltage")] },
+  openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("techInCables"), width: 1600, height: 1360, alt: IMG.techInCables.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("techInCables")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -78,7 +78,7 @@ export default function SuccessStoryPage() {
                 </p>
                 <p className="os-fine">Published December 1, 2026. Written by the {BRAND} team.</p>
               </div>
-              <Photo k="tradeLowVoltage" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
+              <Photo k="techInCables" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
             </div>
           </section>
 
