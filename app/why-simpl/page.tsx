@@ -7,7 +7,7 @@ import { BRAND, ORG_REF, POSITIONING, SITE_URL, breadcrumb } from "../lib/os/sit
 import { imgUrl } from "../lib/os/images";
 
 const PATH = "/why-simpl";
-const TITLE = "Why Simpl: Built and Run for Building Service Companies";
+const TITLE = "About Us: Built and Run for Building Service Companies | Simpl";
 const DESCRIPTION =
   "Why owners pick Simpl: we build and run the system, every reason to call is backed by a record, the terms are plain, and you are not paying for an office.";
 
@@ -31,7 +31,7 @@ const REASONS = [
 ];
 
 export default function WhySimplPage() {
-  const crumbs = [{ name: `Why ${BRAND}`, path: PATH }];
+  const crumbs = [{ name: "About Us", path: PATH }];
   return (
     <div className="os">
       <Header />

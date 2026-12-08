@@ -24,10 +24,10 @@ const inter = Geist({
 
 // The display face (2026-12-01 template pass). Both reference sites set every
 // heading in a wide geometric face, uppercase. Unbounded gives the same
-// engineered feel without borrowing either site's typeface.
+// engineered feel without borrowing either site's typeface. Loaded as the
+// variable font (round 5) so every H1 can sit at the homepage weight, 470.
 const display = Unbounded({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   display: "swap",
   variable: "--font-display",
 });

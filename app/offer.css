@@ -14,8 +14,8 @@
 
 .o-h1 {
   margin: 0; font-family: var(--font-hero), var(--font-display), system-ui, sans-serif;
-  font-variation-settings: "wdth" 80, "opsz" 96; font-weight: 800;
-  font-size: clamp(38px, 4.6vw, 72px); line-height: 0.98; letter-spacing: -0.02em; color: #F7F8F8; text-wrap: balance;
+  font-variation-settings: "wdth" 86, "opsz" 96; font-weight: 470;
+  font-size: clamp(38px, 4.6vw, 72px); line-height: 0.98; letter-spacing: -0.025em; color: #F7F8F8; text-wrap: balance;
 }
 .o-h1 .x-hl, .o-hl {
   background: linear-gradient(100deg, #DFF3FC 0%, #89CFF0 60%, #5FB8E6 100%);

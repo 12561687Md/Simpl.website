@@ -30,6 +30,8 @@
   letter-spacing: -0.015em;
 }
 .os .os-h1 { font-size: clamp(28px, 3.5vw, 48px); line-height: 1.12; }
+/* One H1 weight across the site, matching the homepage hero (round 5). */
+.os :is(.os-h1, .o-h1, .h-h1, h1.pl-h) { font-weight: 470; }
 .os .x-hero .os-hero-h1 { font-size: clamp(28px, 3.7vw, 52px); line-height: 1.1; max-width: 1040px; }
 .os .os-h2 { font-size: clamp(22px, 2.5vw, 36px); line-height: 1.16; }
 .os .os-h3 { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.3; }
