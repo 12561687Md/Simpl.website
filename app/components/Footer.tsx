@@ -82,7 +82,7 @@ export default function Footer({ showLeadForm = true, sourcePage }: { showLeadFo
                 </li>
                 <li style={{ display: "flex", alignItems: "center", gap: 10, ...linkStyle }}>
                   <MapPin size={16} style={{ color: "var(--accent)", flexShrink: 0 }} />
-                  <address style={{ fontStyle: "normal", margin: 0 }}>PO Box 186, Wrightsville Beach, NC 28480 · Serving the US</address>
+                  <address style={{ fontStyle: "normal", margin: 0 }}>Serving the US</address>
                 </li>
               </ul>
             </div>
