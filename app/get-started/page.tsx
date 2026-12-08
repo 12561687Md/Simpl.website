@@ -6,7 +6,9 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import GetStarted from "../components/os/GetStarted";
 import { JsonLd } from "../components/os/ui";
-import { BRAND, SITE_URL, breadcrumb } from "../lib/os/site";
+import { ContactOptions } from "../components/os/Persuade";
+import "../offer.css";
+import { BRAND, ORG_REF, SITE_URL, breadcrumb } from "../lib/os/site";
 import { bookingUrl } from "../lib/os/booking";
 
 const TITLE = "Get Started: Free Efficiency Audit or a Call | Simpl";
@@ -37,7 +39,7 @@ export default async function GetStartedPage({ searchParams }: { searchParams: P
         <JsonLd
           data={[
             breadcrumb([{ name: "Get started", path: "/get-started" }]),
-            { "@context": "https://schema.org", "@type": "ContactPage", name: `Get started with ${BRAND}`, url: `${SITE_URL}/get-started`, description: DESCRIPTION },
+            { "@context": "https://schema.org", "@type": "ContactPage", name: `Get started with ${BRAND}`, url: `${SITE_URL}/get-started`, description: DESCRIPTION, mainEntity: ORG_REF },
           ]}
         />
 
@@ -56,7 +58,10 @@ export default async function GetStartedPage({ searchParams }: { searchParams: P
                 <li><div><strong>A real person reads it.</strong><p>Every form goes to the {BRAND} team, not a queue.</p></div></li>
                 <li><div><strong>A reply by the next business day.</strong><p>With your audit questions, or two times for a call.</p></div></li>
                 <li><div><strong>Your details stay with us.</strong><p>We never sell or share them.</p></div></li>
+                <li><div><strong>Why we ask what you sell and where.</strong><p>So the audit or the call is about your trade and your territory, not a generic demo.</p></div></li>
               </ul>
+              <p className="t-contact-or">Rather talk to a person now?</p>
+              <ContactOptions compact />
             </aside>
           </div>
         </section>

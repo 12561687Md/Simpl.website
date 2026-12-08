@@ -36,6 +36,17 @@ function allCards(): Card[] {
   return [...articles, ...posts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
+/* Round 8 (playbook D2, A4): one link per trade into its own article. */
+const TRADE_STARTS = [
+  { href: "/resources/elevator-modernization-leads-from-public-records", label: "Elevator" },
+  { href: "/resources/fire-alarm-sprinkler-inspection-records-sales-signals", label: "Fire and life safety" },
+  { href: "/resources/low-voltage-structured-cabling-leads-from-permits", label: "Low voltage and cabling" },
+  { href: "/resources/e-rate-form-470-leads-network-integrators", label: "Network integrators" },
+  { href: "/resources/capital-budgets-cip-leads-building-services", label: "HVAC and mechanical" },
+  { href: "/resources/gpr-concrete-scanning-leads-permits-filed-plans", label: "Concrete scanning and GPR" },
+  { href: "/resources/senior-living-supplier-sales-cms-care-compare", label: "Senior living suppliers" },
+] as const;
+
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export default function BlogIndex() {
@@ -77,6 +88,12 @@ export default function BlogIndex() {
               <span className="x-pill">Blog</span>
               <h1 className="os-h1">The {BRAND} blog: <span className="x-hl">win more work and run leaner</span>.</h1>
               <p className="x-lede">{cards.length} plain articles from our team on finding buildings about to buy, follow-up that runs itself, and getting found online.</p>
+              <nav className="b-trades" aria-label="Start with your trade">
+                <span className="b-trades-h">Start with your trade</span>
+                <ul>
+                  {TRADE_STARTS.map((t) => <li key={t.href}><Link href={t.href}>{t.label}</Link></li>)}
+                </ul>
+              </nav>
             </div>
           </div>
         </section>

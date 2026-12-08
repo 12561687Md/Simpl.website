@@ -214,7 +214,7 @@ export function breadcrumb(items: { name: string; path: string }[]) {
 }
 
 /** A Service node for one offer. Never carries a price. */
-export function serviceLd(offer: { name: string; promise: string; href: string }, description: string, image?: string) {
+export function serviceLd(offer: { name: string; promise: string; href: string }, description: string, image?: string, audience?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -227,7 +227,7 @@ export function serviceLd(offer: { name: string; promise: string; href: string }
     ...(image ? { image: `${SITE_URL}${image}` } : {}),
     provider: ORG_REF,
     areaServed: { "@type": "Country", name: "United States" },
-    audience: { "@type": "BusinessAudience", audienceType: "Commercial building service companies" },
+    audience: { "@type": "BusinessAudience", audienceType: audience ?? "Commercial building service companies" },
   };
 }
 

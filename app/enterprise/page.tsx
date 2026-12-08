@@ -9,6 +9,7 @@ import { BRAND, CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } fr
 import { faqLd, faqsById } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
 import { MODULES, moduleHref } from "../lib/os/modules";
+import { FOR_WHO, PROOF_ENTERPRISE, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
 
 const PATH = "/enterprise";
@@ -50,7 +51,7 @@ export default function EnterprisePage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/elevCabins.webp"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })) } },
+            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/elevCabins.webp", audienceOf(FOR_WHO.enterprise)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })) } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
@@ -64,6 +65,8 @@ export default function EnterprisePage() {
           title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}
           lede="Growth and Operations in one private portal under your own brand. Your name on the door, every branch inside."
           ghost={{ label: "See what is inside", href: "#modules" }}
+          forWho={FOR_WHO.enterprise}
+          proof={PROOF_ENTERPRISE}
         />
 
         <section className="o-sec">
@@ -73,7 +76,7 @@ export default function EnterprisePage() {
                 <h2>What is {OFFERS.enterprise.name}?</h2>
                 <div>
                   <p>{ANSWER}</p>
-                  <p>It is for companies with several offices or brands, a sales team and a service desk. Not there yet? Start with <a href={OFFERS.growth.href} style={{ color: "var(--accent)" }}>{OFFERS.growth.name}</a> or <a href={OFFERS.operations.href} style={{ color: "var(--accent)" }}>{OFFERS.operations.name}</a> and grow into it.</p>
+                  <p>Not there yet? Start with <a href={OFFERS.growth.href} style={{ color: "var(--accent)" }}>{OFFERS.growth.name}</a> or <a href={OFFERS.operations.href} style={{ color: "var(--accent)" }}>{OFFERS.operations.name}</a> and grow into it.</p>
                 </div>
               </div>
             </Arrive>
@@ -107,9 +110,10 @@ export default function EnterprisePage() {
               <h2 id="how-h" className="os-h2">How the whole company <span className="x-hl">moves onto one system</span>.</h2>
             </Arrive>
             <Steps items={STEPS} />
-            <div className="o-next">
-              <TextLink href={OFFERS.growth.href}>{OFFERS.growth.name}</TextLink>
-              <TextLink href={OFFERS.operations.href}>{OFFERS.operations.name}</TextLink>
+            <div className="o-ctas o-cmp-cta">
+              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+              <TextLink href={OFFERS.growth.href}>Start with {OFFERS.growth.name}</TextLink>
+              <TextLink href={OFFERS.operations.href}>Start with {OFFERS.operations.name}</TextLink>
             </div>
           </div>
         </section>

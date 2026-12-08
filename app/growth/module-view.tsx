@@ -7,6 +7,9 @@ import { Arrive, Gets, ModuleGrid, ModuleHero, Steps } from "../components/os/Of
 import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { IMG } from "../lib/os/images";
 import { STATUS_LABEL, modulesFor, moduleHref, type Module } from "../lib/os/modules";
+import { FaqList } from "../components/os/Sections";
+import { faqLd, faqsById } from "../lib/os/faq";
+import { FOR_WHO, MODULE_FAQ, PROOF_MODULE, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
 
 /**
@@ -34,6 +37,8 @@ export default function ModuleView({ m }: { m: Module }) {
   const crumbs = [{ name: offer.name, path: offer.href }, { name: m.name, path: href }];
   const related = modulesFor(m.offer).filter((x) => x.slug !== m.slug).slice(0, 3);
   const live = m.status !== "build";
+  const faq = faqsById(...(MODULE_FAQ[m.slug] ?? []));
+  const proof = m.status === "live" ? PROOF_MODULE[m.slug] : undefined;
 
   return (
     <div className="os">
@@ -42,12 +47,13 @@ export default function ModuleView({ m }: { m: Module }) {
         <JsonLd
           data={[
             webPageLd(href, m.title, m.description),
-            { ...serviceLd({ name: `${offer.name}: ${m.name}`, promise: m.promise, href }, m.answer, IMG[m.k].src), isRelatedTo: { "@id": `${SITE_URL}${offer.href}#service` } },
+            { ...serviceLd({ name: `${offer.name}: ${m.name}`, promise: m.promise, href }, m.answer, IMG[m.k].src, audienceOf(FOR_WHO[m.offer])), isRelatedTo: { "@id": `${SITE_URL}${offer.href}#service` } },
             breadcrumb(crumbs),
+            ...(faq.length ? [faqLd(faq, href)] : []),
           ]}
         />
 
-        <ModuleHero m={m} crumbs={<Crumbs items={crumbs} />} offerName={offer.name} />
+        <ModuleHero m={m} crumbs={<Crumbs items={crumbs} />} offerName={offer.name} forWho={FOR_WHO[m.offer]} proof={proof} />
 
         <section className="o-sec">
           <div className="os-wrap">
@@ -93,8 +99,22 @@ export default function ModuleView({ m }: { m: Module }) {
           </div>
         </section>
 
+        {faq.length ? (
+          <section className="o-sec o-sec--deep" aria-labelledby="mfaq-h">
+            <div className="os-wrap x-faq-split">
+              <div>
+                <span className="o-pill">Common questions</span>
+                <h2 id="mfaq-h" className="os-h2">Before you <span className="x-hl">book the call</span>.</h2>
+                <p className="x-lede">What owners and sales leads ask us about this first.</p>
+                <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+              </div>
+              <FaqList items={faq} />
+            </div>
+          </section>
+        ) : null}
+
         {related.length ? (
-          <section className="o-sec o-sec--deep" aria-labelledby="rel-h">
+          <section className="o-sec" aria-labelledby="rel-h">
             <div className="os-wrap">
               <Arrive from="left" className="o-head">
                 <h2 id="rel-h" className="os-h2">More in <span className="x-hl">{offer.name}</span>.</h2>

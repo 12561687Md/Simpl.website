@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { BgPhoto, Crumbs, ReportCtas } from "../components/os/x";
+import { BgPhoto, Crumbs } from "../components/os/x";
 import { BRAND, ORG_REF, POSITIONING, SITE_URL, breadcrumb } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
+import { ContactOptions, TradeGrid } from "../components/os/Persuade";
+import "../offer.css";
 
 const PATH = "/why-simpl";
 const TITLE = "About Us: Built and Run for Building Service Companies | Simpl";
 const DESCRIPTION =
-  "Why owners pick Simpl: we build and run the system, every reason to call is backed by a record, the terms are plain, and you are not paying for an office.";
+  "Why owners pick Simpl: we build and run the system for elevator, fire, low-voltage, security, HVAC and concrete scanning companies, every reason to call is backed by a record, and the terms are plain.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -39,7 +41,7 @@ export default function WhySimplPage() {
         <JsonLd
           data={[
             breadcrumb(crumbs),
-            { "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}${PATH}#webpage`, name: TITLE, url: `${SITE_URL}${PATH}`, description: DESCRIPTION, about: ORG_REF, isPartOf: { "@id": `${SITE_URL}/#website` } },
+            { "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}${PATH}#webpage`, name: TITLE, url: `${SITE_URL}${PATH}`, description: DESCRIPTION, about: ORG_REF, mainEntity: ORG_REF, isPartOf: { "@id": `${SITE_URL}/#website` } },
           ]}
         />
 
@@ -57,6 +59,7 @@ export default function WhySimplPage() {
           <div className="os-wrap x-check">
             <div className="os-reveal" style={{ display: "grid", gap: 20, alignContent: "start" }}>
               <h2 id="why-h" className="os-h2">Six things we hold ourselves to.</h2>
+              <p className="x-lede">{BRAND} is a market intelligence partner for companies that sell to commercial buildings. We read the public records for your trade and your state, find the buildings with a dated reason to buy, and run the follow-through with your team.</p>
             </div>
             <ul className="x-steps os-reveal" style={{ alignContent: "start" }}>
               {REASONS.map((r, i) => (
@@ -69,6 +72,16 @@ export default function WhySimplPage() {
           </div>
         </section>
 
+        <section className="x-sec x-tone-ink" aria-labelledby="who-h">
+          <div className="os-wrap">
+            <div className="x-head os-reveal">
+              <h2 id="who-h" className="os-h2">Who we build for.</h2>
+              <p className="x-lede">Companies that sell a service to commercial buildings. Each trade buys on a different record, so each gets its own system.</p>
+            </div>
+            <TradeGrid />
+          </div>
+        </section>
+
         <section className="x-sec x-tone-navy" aria-labelledby="proof-h">
           <div className="os-wrap">
             <div className="x-row-copy os-reveal" style={{ maxWidth: 760 }}>
@@ -77,7 +90,10 @@ export default function WhySimplPage() {
               <TextLink href="/success-stories/noovis">Read the success story</TextLink>
             </div>
           </div>
-          <div className="os-wrap" style={{ marginTop: 48 }}><ReportCtas /></div>
+          <div className="os-wrap" style={{ marginTop: 56 }}>
+            <h2 className="os-h2" style={{ fontSize: "clamp(24px, 2.4vw, 32px)", marginBottom: 20 }}>Talk to the people who build your system.</h2>
+            <ContactOptions />
+          </div>
         </section>
       </main>
       <Footer />

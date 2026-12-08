@@ -3,8 +3,10 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaqList } from "../components/os/Sections";
 import { JsonLd } from "../components/os/ui";
-import { Crumbs, Photo, ReportCtas } from "../components/os/x";
-import { BRAND, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
+import { Crumbs, Photo } from "../components/os/x";
+import { ContactOptions } from "../components/os/Persuade";
+import "../offer.css";
+import { BRAND, SITE_URL, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF, breadcrumb, webPageLd } from "../lib/os/site";
 import { FAQS, FAQ_GROUPS, faqLd, faqsIn } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
 
@@ -35,7 +37,7 @@ export default function FaqPage() {
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
               <h1 className="os-h1">{BRAND} FAQ: <span className="x-hl">straight answers</span> before the first call.</h1>
-              <p className="x-lede">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence, grouped by topic. Still stuck? Email team@simpl.pro or call (919) 428-9452.</p>
+              <p className="x-lede">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence, grouped by topic. Still stuck? Email <a href={`mailto:${TEAM_EMAIL}`} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_EMAIL}</a> or call <a href={TEAM_PHONE_HREF} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_PHONE_DISPLAY}</a>.</p>
               <nav aria-label="FAQ topics" style={{ display: "flex", flexWrap: "wrap", gap: "10px 22px" }}>
                 {FAQ_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="os-textlink">{g.title}</a>)}
               </nav>
@@ -54,8 +56,8 @@ export default function FaqPage() {
             ))}
           </div>
           <div className="os-wrap" style={{ marginTop: 56 }}>
-            <p className="os-lead" style={{ marginBottom: 20 }}>Still have a question? Ask our team on a 30 minute call.</p>
-            <ReportCtas />
+            <h2 className="os-h2" style={{ fontSize: "clamp(24px, 2.4vw, 32px)", marginBottom: 20 }}>Still have a question? Ask a person on our team.</h2>
+            <ContactOptions />
           </div>
         </section>
       </main>

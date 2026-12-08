@@ -1,4 +1,5 @@
-import { ArrowUpDown, Building2, Cable, Fan, Flame, HeartHandshake, Network, Radar, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Building2 } from "lucide-react";
+import { NICHE_ICONS } from "../Persuade";
 import { NICHES } from "../../../lib/os/niches";
 
 /**
@@ -9,17 +10,7 @@ import { NICHES } from "../../../lib/os/niches";
  * second copy exists only for the loop and is hidden from screen readers.
  * Reduced motion gets a still row that scrolls sideways.
  */
-const ICONS: Record<string, LucideIcon> = {
-  "commercial building services": Building2,
-  "elevator contractors": ArrowUpDown,
-  "fire and life safety": Flame,
-  "low-voltage integrators": Network,
-  "structured cabling": Cable,
-  "security and access control": ShieldCheck,
-  "HVAC and mechanical": Fan,
-  "concrete scanning and GPR": Radar,
-  "senior living suppliers": HeartHandshake,
-};
+const ICONS = NICHE_ICONS;
 
 export default function NicheStrip() {
   const row = (copy: boolean) =>

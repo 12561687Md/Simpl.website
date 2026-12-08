@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import { JsonLd } from "../components/os/ui";
 import { Crumbs } from "../components/os/x";
 import { BRAND, CONSULT, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
-import { STORY, STORY_HEADLINE, STORY_HOME } from "../lib/os/casestudy";
+import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOME } from "../lib/os/casestudy";
 import { IMG, imgUrl } from "../lib/os/images";
 import "../blog.css";
 
@@ -22,7 +22,9 @@ const TITLE = "Success Stories: Systems We Built for Clients | Simpl";
 const DESCRIPTION =
   "What our team built for clients who sell to commercial buildings, what each system reads, and how their teams use it every week.";
 
-type Story = { href: string; title: string; description: string; img: keyof typeof IMG; tag: string; date: string };
+/* Round 8 (playbook C2, NN/g): each story card reads Challenge, What we built,
+   Results, so a buyer can compare stories at a glance. Facts from casestudy.ts. */
+type Story = { href: string; title: string; description: string; img: keyof typeof IMG; tag: string; date: string; glance?: { k: string; v: string }[] };
 
 const STORIES: Story[] = [
   {
@@ -32,6 +34,12 @@ const STORIES: Story[] = [
     img: "tradeLowVoltage",
     tag: "Network and low-voltage",
     date: STORY.updated,
+    glance: [
+      { k: "The challenge", v: "Sales cycles of six to eighteen months across six states, won through relationships, referrals and public bids." },
+      { k: "What we built", v: "A private portal under their own brand, at their own address, read from public records." },
+      { k: "Running today", v: "A call list with a dated reason on every row, call prep on one page, and a release every week." },
+      { k: "Checked", v: `${STORY_FACTS[3].value} ${STORY_FACTS[3].label}.` },
+    ],
   },
 ];
 
@@ -61,7 +69,7 @@ export default function SuccessStoriesHub() {
               "@type": "ItemList",
               name: `${BRAND} success stories`,
               numberOfItems: STORIES.length,
-              itemListElement: STORIES.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${s.href}`, name: s.title })),
+              itemListElement: STORIES.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${s.href}`, name: s.title, description: s.glance ? s.glance.map((g) => `${g.k}: ${g.v}`).join(" ") : s.description })),
             },
             breadcrumb(crumbs),
           ]}
@@ -86,6 +94,13 @@ export default function SuccessStoriesHub() {
                 <span className="b-meta"><span className="b-tag">{lead.tag}</span>Updated {fmt(lead.date)}</span>
                 <h2>{lead.title}</h2>
                 <p>{lead.description}</p>
+                {lead.glance ? (
+                  <dl className="b-glance">
+                    {lead.glance.map((g) => (
+                      <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>
+                    ))}
+                  </dl>
+                ) : null}
                 <span className="b-go">Read the story</span>
               </div>
             </Link>

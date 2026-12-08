@@ -6,10 +6,12 @@ import { Btn, JsonLd, TextLink } from "../components/os/ui";
 import { Crumbs } from "../components/os/x";
 import { RelatedArticles } from "../components/os/Related";
 import { Arrive, ModuleGrid, OfferHero, StatBand, Steps } from "../components/os/Offer";
-import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
+import { CONSULT, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
 import { modulesFor } from "../lib/os/modules";
+import { Compare, type CompareCol, type CompareRow } from "../components/os/Persuade";
+import { FOR_WHO, PROOF_OPERATIONS, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
 
 const PATH = "/operations";
@@ -36,6 +38,16 @@ const STEPS = [
   { title: "Every week", text: "Something else comes off your team's plate, with plain notes on what changed." },
 ];
 
+/* Round 8, playbook B1 + C3: the alternatives an owner actually weighs, "leave it as is" included. */
+const CMP_COLS: CompareCol[] = [{ name: "Hiring office help" }, { name: "Another software tool" }, { name: "Leaving it as is" }, { name: OFFERS.operations.name, ours: true }];
+const CMP_ROWS: CompareRow[] = [
+  { label: "Who does the repeat work", cells: ["A new hire, by hand", "Your team, inside one more tool", "Your techs and office, after hours", "A system we build inside the tools you already use"] },
+  { label: "Setup", cells: ["Recruiting and training", "Your team configures it", "None", "We build it on your real files"] },
+  { label: "Before a customer sees it", cells: ["Depends on the person", "Whatever the settings send", "Whoever has time", "A person on your team approves every draft"] },
+  { label: "Gets better over time", cells: ["With experience", "When the vendor ships updates", "No", "A release every week, with plain notes"] },
+  { label: "Terms", cells: ["Salary and benefits", "Set by the vendor", "The hours it costs you", "Three months, then month to month"] },
+];
+
 const RULES = [
   { title: "We start with the costliest hours", text: "We rank your bottlenecks by hours and by risk, build the first workflow, prove it, then move to the next." },
   { title: "We stay out of what is not ours", text: "Not your people's inboxes, not your customers' private data beyond what a workflow needs, and never safety-critical judgment." },
@@ -52,7 +64,7 @@ export default function OperationsPage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.operations, ANSWER, "/img/ops-field-tech.jpg"), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.operations.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/operations/${m.slug}` } })) } },
+            { ...serviceLd(OFFERS.operations, ANSWER, "/img/ops-field-tech.jpg", audienceOf(FOR_WHO.operations)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.operations.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/operations/${m.slug}` } })) } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
@@ -65,6 +77,8 @@ export default function OperationsPage() {
           pill={OFFERS.operations.name}
           title={<>Run your business <span className="x-hl">more efficiently</span>.</>}
           lede="Give your people their evenings back. We take the reports, calls, morning numbers and renewal dates off your team, one workflow at a time."
+          forWho={FOR_WHO.operations}
+          proof={PROOF_OPERATIONS}
         />
 
         <section className="o-sec">
@@ -74,7 +88,7 @@ export default function OperationsPage() {
                 <h2>What is {OFFERS.operations.name}?</h2>
                 <div>
                   <p>{ANSWER}</p>
-                  <p>It fits field service and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.</p>
+                  <p>One workflow at a time, starting with the one that costs your team the most hours, and a person on your team signs off on anything a customer sees.</p>
                 </div>
               </div>
             </Arrive>
@@ -115,7 +129,21 @@ export default function OperationsPage() {
           </div>
         </section>
 
-        <section className="o-sec" aria-labelledby="ofaq-h">
+        <section className="o-sec" aria-labelledby="cmp-h">
+          <div className="os-wrap">
+            <Arrive from="left" className="o-head">
+              <h2 id="cmp-h" className="os-h2">{OFFERS.operations.name} next to <span className="x-hl">the usual ways to get hours back</span>.</h2>
+              <p>What owners weigh us against, side by side, including doing nothing.</p>
+            </Arrive>
+            <Compare caption={`${OFFERS.operations.name} compared with hiring office help, another software tool and leaving it as is`} cols={CMP_COLS} rows={CMP_ROWS} />
+            <div className="o-ctas o-cmp-cta">
+              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+              <TextLink href={CTA.audit.href}>Find where your team&apos;s hours go, free</TextLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="o-sec o-sec--deep" aria-labelledby="ofaq-h">
           <div className="os-wrap x-faq-split">
             <div>
               <span className="o-pill">Common questions</span>
@@ -127,7 +155,7 @@ export default function OperationsPage() {
           </div>
         </section>
 
-        <section className="o-sec o-sec--deep">
+        <section className="o-sec">
           <div className="os-wrap">
             <RelatedArticles heading="Read before your first call" slugs={["15-questions-that-show-where-your-week-goes", "your-reps-need-a-reason-to-call"]} />
           </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import PortalLogin from "../components/os/PortalLogin";
-import { BRAND, CONSULT } from "../lib/os/site";
+import { BRAND, CONSULT, TEAM_EMAIL } from "../lib/os/site";
 
 /**
  * Client portal sign-in (round 5, 2026-12-07). Signed clients only. No
@@ -27,6 +27,7 @@ export default function LoginPage() {
             <p className="pl-lede">Enter your work email and we will send a sign-in link to your company&apos;s {BRAND} portal.</p>
             <PortalLogin />
           </div>
+          <p className="pl-alt">Trouble signing in? Email <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a> and a person on our team will help.</p>
           <p className="pl-alt">Not a client yet? <Link href={CONSULT.href}>{CONSULT.label}</Link></p>
         </div>
       </main>

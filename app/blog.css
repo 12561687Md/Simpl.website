@@ -37,3 +37,17 @@
 /* /success-stories hub: the invitation card has no photo and a dashed edge. */
 .b-card--next { grid-template-rows: 1fr; border-style: dashed; background: transparent; }
 .b-card--next .b-card-body { padding: 24px 24px 26px; align-content: center; }
+
+/* Round 8: a story card's Challenge / What we built / Results (NN/g). */
+.b-glance { display: grid; gap: 10px; margin: 2px 0 4px; padding: 14px 0 0; border-top: 1px solid var(--rule); }
+.b-glance > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; }
+.b-glance dt { font-size: 12px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); line-height: 1.7; }
+.b-glance dd { margin: 0; font-size: 15px; line-height: 1.5; color: #D3DAE1; }
+@media (max-width: 560px) { .b-glance > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* "Start with your trade" links on the blog index (round 8). */
+.b-trades { display: grid; gap: 12px; margin-top: 8px; }
+.b-trades-h { font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6B2; }
+.b-trades ul { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.b-trades a { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent); font-weight: 600; font-size: 15.5px; text-underline-offset: 4px; }
+.b-trades a:hover { text-decoration: underline; }

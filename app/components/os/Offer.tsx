@@ -46,6 +46,26 @@ export function Arrive({ from = "up", delay = 0, className, children }: { from?:
 }
 
 /**
+ * Proof right under the hero buttons (playbook A1, D1: ZoomInfo, Apollo,
+ * Directive). Only true facts from lib/os/casestudy.ts, linked to the story.
+ */
+export type Proof = { text: string; facts?: readonly { value: string; label: string }[]; href: string; label: string };
+
+export function ProofLine({ p }: { p: Proof }) {
+  return (
+    <div className="o-proof">
+      <p className="o-proof-text">{p.text}</p>
+      {p.facts?.length ? (
+        <ul className="o-proof-facts">
+          {p.facts.map((f) => <li key={f.value}><strong>{f.value}</strong> <span>{f.label}</span></li>)}
+        </ul>
+      ) : null}
+      <Link href={p.href} className="o-proof-link">{p.label} <ArrowRight size={15} aria-hidden="true" /></Link>
+    </div>
+  );
+}
+
+/**
  * The offer hero: a full-bleed photograph, the copy sliding in from the left
  * and a second, brighter photograph sliding in from the right at an angle.
  */
@@ -57,6 +77,8 @@ export function OfferHero({
   title,
   lede,
   ghost = { label: "See what we build", href: "#modules" },
+  forWho,
+  proof,
 }: {
   bg: ImgKey;
   card: ImgKey;
@@ -65,6 +87,8 @@ export function OfferHero({
   title: React.ReactNode;
   lede: React.ReactNode;
   ghost?: { label: string; href: string };
+  forWho?: string;
+  proof?: Proof;
 }) {
   const b = IMG[bg];
   const c = IMG[card];
@@ -88,6 +112,8 @@ export function OfferHero({
               </Link>
               <a href={ghost.href} className="os-btn os-btn--ghost os-btn--plain">{ghost.label}</a>
             </div>
+            {forWho ? <p className="o-for">{forWho}</p> : null}
+            {proof ? <ProofLine p={proof} /> : null}
           </motion.div>
           <motion.figure
             className="o-hero-card"
@@ -104,7 +130,7 @@ export function OfferHero({
 }
 
 /** The module hero: copy on the left, the photograph on the right. */
-export function ModuleHero({ m, crumbs, offerName }: { m: Module; crumbs: React.ReactNode; offerName: string }) {
+export function ModuleHero({ m, crumbs, offerName, forWho, proof }: { m: Module; crumbs: React.ReactNode; offerName: string; forWho?: string; proof?: Proof }) {
   const img = IMG[m.k];
   return (
     <MotionConfig reducedMotion="user">
@@ -126,6 +152,8 @@ export function ModuleHero({ m, crumbs, offerName }: { m: Module; crumbs: React.
               </Link>
               <a href="#get" className="os-btn os-btn--ghost os-btn--plain">What you get</a>
             </div>
+            {forWho ? <p className="o-for">{forWho}</p> : null}
+            {proof ? <ProofLine p={proof} /> : null}
           </motion.div>
           <motion.figure
             className="o-mhero-photo"
