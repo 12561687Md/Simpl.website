@@ -54,7 +54,11 @@
 }
 
 /* Ghost word behind a section heading (Haydn's device, used sparingly). */
-.x-ghosted { position: relative; isolation: isolate; overflow-x: clip; overflow-clip-margin: 0; }
+/* The ghost word is wider than the 760px heading box. Clipping the box cut
+   the first and last letters (each S of SERVICES, Matt round 6), so the clip
+   moved out to the full-width section instead. */
+.x-ghosted { position: relative; isolation: isolate; }
+.x-sec:has(.x-ghosted) { overflow-x: clip; }
 .x-ghost {
   position: absolute; left: 0; top: -0.26em; z-index: -1; pointer-events: none; user-select: none;
   /* Padding so the clipped-text background covers the round letters' overshoot

@@ -119,9 +119,7 @@ export const RESOURCES_MENU = [
 
 /** The header, left to right (Matt, round 5, 2026-12-07). */
 export const NAV_LINKS = {
-  work: { href: "/success-stories", label: "Our Work" },
   about: { href: "/why-simpl", label: "About Us" },
-  contact: { href: "/get-started", label: "Contact Us" },
   login: { href: "/login", label: "Log in" },
 } as const;
 

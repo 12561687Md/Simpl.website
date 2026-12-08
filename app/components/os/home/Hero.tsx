@@ -5,7 +5,7 @@ import { preload } from "react-dom";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Btn } from "../ui";
 import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
-import { NICHES } from "../../../lib/os/niches";
+import { HERO_TERMS } from "../../../lib/os/niches";
 
 /**
  * THE HOMEPAGE HERO (Matt's nine rules, 2026-12-06; round 3, 2026-12-07).
@@ -14,28 +14,31 @@ import { NICHES } from "../../../lib/os/niches";
  * we see who is about to buy before anyone else does, then we run the
  * follow-through. Two plain buttons. No record card.
  *
- * The picture is one moving loop of modern commercial architecture with no
- * people in frame (round 5, 2026-12-07): a glass tower against blue sky (the
- * poster), a steel elevator bank, a glass elevator core in an atrium, curved
- * glass towers and a glass curtain wall over the city at dusk. No box on top.
+ * The picture is one moving loop of modern commercial architecture, no people
+ * in frame (round 6, 2026-12-07): four steady drone and locked-off shots from
+ * 2560x1440 originals: a blue glass tower (the poster), a glass tower with the
+ * city in its windows, a blue glass facade and a modern office park.
  *
- * Round 5: the last words of the H1 rotate through the trades we serve
- * (lib/os/niches.ts). Every term is in the server HTML; the first shows before
- * the script runs and for anyone who asks for reduced motion.
+ * The last words of the H1 rotate through four trades (HERO_TERMS in
+ * lib/os/niches.ts, round 6). All four are in the server HTML; the first shows
+ * before the script runs and for anyone who asks for reduced motion.
  *
  * Speed: the poster is a preloaded still and is the largest paint. The video is
  * attached after load, never with reduced motion or Save-Data (those visitors
- * keep the still), and pauses off screen. Phones get the 720 wide file.
+ * keep the still), and pauses off screen. Phones get their own portrait file
+ * and poster (picture + media preloads), desktops the 1920 file.
  *
  * Footage: Pexels (Pexels License). Sources in public/video/hero/CREDITS.txt.
  */
 
 type Variant = "trades";
 
-const MEDIA: Record<Variant, { poster: [string, string]; desk: string; phone: string; w: number; h: number }> = {
-  trades: { poster: ["/video/hero/hero-t-poster-720.webp", "/video/hero/hero-t-poster-960.webp"], desk: "/video/hero/hero-t-960", phone: "/video/hero/hero-t-720", w: 960, h: 1200 },
+/* Round 6: re-sourced from 2560x1440 originals. Desktop 1920x1080, phones a
+   720x1280 portrait crop of the same shots, each with its own poster. */
+const MEDIA: Record<Variant, { posterDesk: string; posterPhone: string; desk: string; phone: string }> = {
+  trades: { posterDesk: "/video/hero/hero-d-poster.webp", posterPhone: "/video/hero/hero-m-poster.webp", desk: "/video/hero/hero-d-1920", phone: "/video/hero/hero-m-720" },
 };
-const POSTER_SIZES = "(max-width: 900px) 100vw, 60vw";
+const PHONE_MQ = "(max-width: 900px)";
 
 function Stage({ variant }: { variant: Variant }) {
   const m = MEDIA[variant];
@@ -44,13 +47,14 @@ function Stage({ variant }: { variant: Variant }) {
   const [src, setSrc] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
 
-  preload(m.poster[1], { as: "image", imageSrcSet: `${m.poster[0]} 720w, ${m.poster[1]} ${m.w}w`, imageSizes: POSTER_SIZES, fetchPriority: "high" });
+  preload(m.posterPhone, { as: "image", media: PHONE_MQ, fetchPriority: "high" });
+  preload(m.posterDesk, { as: "image", media: "(min-width: 901px)", fetchPriority: "high" });
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (reduced || saveData) return;
-    const pick = () => setSrc(window.matchMedia("(max-width: 900px)").matches ? m.phone : m.desk);
+    const pick = () => setSrc(window.matchMedia(PHONE_MQ).matches ? m.phone : m.desk);
     if (document.readyState === "complete") {
       const t = window.setTimeout(pick, 200);
       return () => window.clearTimeout(t);
@@ -73,23 +77,23 @@ function Stage({ variant }: { variant: Variant }) {
 
   return (
     <div ref={box} className={`h-stage${playing ? " is-playing" : ""}`} aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className="h-stage-media h-poster"
-        src={m.poster[1]}
-        srcSet={`${m.poster[0]} 720w, ${m.poster[1]} ${m.w}w`}
-        sizes={POSTER_SIZES}
-        alt=""
-        width={m.w}
-        height={m.h}
-        fetchPriority="high"
-        decoding="async"
-      />
+      <picture>
+        <source media={PHONE_MQ} srcSet={m.posterPhone} width={720} height={1280} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="h-stage-media h-poster"
+          src={m.posterDesk}
+          alt=""
+          width={1920}
+          height={1080}
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
       {src ? (
         <video
           ref={vid}
           className="h-stage-media h-video"
-          poster={m.poster[1]}
           muted
           loop
           playsInline
@@ -118,20 +122,20 @@ function Rotator() {
     if (reduce) { setI(0); setPrev(-1); return; }
     const t = window.setInterval(() => {
       if (document.hidden) return;
-      setI((c) => { setPrev(c); return (c + 1) % NICHES.length; });
+      setI((c) => { setPrev(c); return (c + 1) % HERO_TERMS.length; });
     }, 2600);
     return () => window.clearInterval(t);
   }, [reduce]);
   return (
     <span className="h-rot">
-      {NICHES.map((n, k) => (
+      {HERO_TERMS.map((term, k) => (
         <span
-          key={n.term}
+          key={term}
           className="h-rot-i h-hl"
           data-state={k === i ? "on" : k === prev ? "out" : "off"}
           aria-hidden={k === i ? undefined : true}
         >
-          {n.term}.
+          {term}.
         </span>
       ))}
     </span>

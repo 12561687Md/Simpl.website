@@ -128,7 +128,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                     {m.offer === "growth"
                       ? "Simpl Growth reads these records for your trade and territory on a schedule and puts the buildings with a dated reason to buy on one short list."
                       : "Simpl Operations takes the repeat work this article describes off your team, one workflow at a time, inside the tools you already use."}{" "}
-                    <Link href={offer.href}>See {offer.name}</Link>, or read <Link href="/success-stories">our success story</Link>.
+                    <Link href={offer.href}>See {offer.name}</Link>, or read <Link href="/success-stories/noovis">our success story</Link>.
                   </p>
                 </div>
 

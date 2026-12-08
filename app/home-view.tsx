@@ -10,6 +10,7 @@ import WhatWeDo from "./components/os/home/WhatWeDo";
 import "./home.css";
 import Marquee from "./components/os/Marquee";
 import LogoMarquee from "./components/os/LogoMarquee";
+import NicheStrip from "./components/os/home/NicheStrip";
 import { TOOLS } from "./lib/os/tools";
 import { FaqList } from "./components/os/Sections";
 import { Btn, JsonLd, TextLink } from "./components/os/ui";
@@ -36,14 +37,6 @@ export const HOME_METADATA: Metadata = {
   alternates: { canonical: SITE_URL },
 };
 
-/** Who we build for, right after the hero (Matt, 2026-12-07). */
-const TRADES: { k: ImgKey; name: string; watch: string }[] = [
-  { k: "tradeNetwork", name: "IT, network and low voltage", watch: "Permits, contract renewals and phone lines on a retirement notice." },
-  { k: "tradeFire", name: "Fire and life safety", watch: "New construction, ownership changes and inspection findings." },
-  { k: "tradeElevator", name: "Elevator service and modernization", watch: "Inspections, funded modernizations and contracts ending." },
-  { k: "tradeConcretePour", name: "Construction and concrete", watch: "Filed plans and permits, before the first core is drilled." },
-  { k: "tradeSeniorCommunity", name: "Suppliers to senior living", watch: "Federal facility data, new communities and new owners." },
-];
 
 /** The three offers (docs/strategy/SIMPL_OS_FRAMEWORK.md section 1). No prices. */
 const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; mods: { name: string; href?: string }[] }[] = [
@@ -99,15 +92,8 @@ export default function HomeView() {
         <section className="x-sec h-trades-sec" aria-labelledby="trades-h">
           <div className="os-wrap">
             <THead id="trades-h" title={<>Built for companies that sell to <span className="x-hl">commercial buildings</span>.</>} lede="Every trade buys on a different signal. We build your system around the ones that move your sales, in your state." />
-            <ul className="h-rail" aria-label={`Trades ${BRAND} builds for`}>
-              {TRADES.map((t, i) => (
-                <li key={t.name} className="h-rail-card os-reveal" style={{ ["--i" as string]: i }}>
-                  <BgPhoto k={t.k} sizes="(max-width: 560px) 80vw, (max-width: 1100px) 42vw, 22vw" />
-                  <div className="h-rail-body"><h3>{t.name}</h3><p>{t.watch}</p></div>
-                </li>
-              ))}
-            </ul>
           </div>
+          <NicheStrip />
         </section>
 
         {/* 3. Services: the three offers and what is inside each. */}
@@ -179,7 +165,7 @@ export default function HomeView() {
               <span className="x-pill">Success stories</span>
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
               <p className="x-lede">A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.</p>
-              <Btn href="/success-stories">Read the success story</Btn>
+              <Btn href="/success-stories/noovis">Read the success story</Btn>
             </div>
           </div>
         </section>

@@ -34,3 +34,6 @@
 @media (max-width: 1000px) { .b-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .b-lead { grid-template-columns: minmax(0, 1fr); } .b-lead-photo { min-height: 0; aspect-ratio: 16 / 9; } }
 @media (max-width: 640px) { .b-grid { grid-template-columns: minmax(0, 1fr); } }
+/* /success-stories hub: the invitation card has no photo and a dashed edge. */
+.b-card--next { grid-template-rows: 1fr; border-style: dashed; background: transparent; }
+.b-card--next .b-card-body { padding: 24px 24px 26px; align-content: center; }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { BgPhoto, Crumbs, Photo, ReportCtas } from "../components/os/x";
+import { BgPhoto, Crumbs, ReportCtas } from "../components/os/x";
 import { BRAND, ORG_REF, POSITIONING, SITE_URL, breadcrumb } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
 
@@ -57,7 +57,6 @@ export default function WhySimplPage() {
           <div className="os-wrap x-check">
             <div className="os-reveal" style={{ display: "grid", gap: 20, alignContent: "start" }}>
               <h2 id="why-h" className="os-h2">Six things we hold ourselves to.</h2>
-              <Photo k="auditConversation" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 45vw" />
             </div>
             <ul className="x-steps os-reveal" style={{ alignContent: "start" }}>
               {REASONS.map((r, i) => (
@@ -71,13 +70,12 @@ export default function WhySimplPage() {
         </section>
 
         <section className="x-sec x-tone-navy" aria-labelledby="proof-h">
-          <div className="os-wrap x-row">
-            <div className="x-row-copy os-reveal">
+          <div className="os-wrap">
+            <div className="x-row-copy os-reveal" style={{ maxWidth: 760 }}>
               <h2 id="proof-h" className="os-h2">Proof, not promises: a system running for a real client.</h2>
               <p>A Mid-Atlantic network integrator runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
-              <TextLink href="/success-stories">Read the success story</TextLink>
+              <TextLink href="/success-stories/noovis">Read the success story</TextLink>
             </div>
-            <Photo k="tradeLowVoltage" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
           </div>
           <div className="os-wrap" style={{ marginTop: 48 }}><ReportCtas /></div>
         </section>

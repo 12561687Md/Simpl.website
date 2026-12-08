@@ -1,7 +1,8 @@
 import { TOOLS } from "../../lib/os/tools";
 
 /**
- * The tools we build on, as a strip of their own marks in their own colors
+ * The tools we build on, as a slim strip of their own marks in their own colors
+ * (round 6: smaller pills, no label)
  * that never stops (round 4, 2026-12-07: sits right under the hero, no pause
  * button; each logo lifts and glows on hover). Official SVGs: Simple Icons for
  * most, the published multicolor marks for Google Ads and HighLevel. They show
@@ -15,15 +16,12 @@ export default function LogoMarquee() {
     TOOLS.map((t) => (
       <li key={`${t.file}${copy ? "-c" : ""}`} className={"wordmark" in t ? "lm-wm" : undefined} aria-hidden={copy || undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/logos/color/${t.file}.svg`} alt={"wordmark" in t && !copy ? t.name : ""} height={30} width={"wordmark" in t ? 136 : 30} loading="lazy" />
+        <img src={`/logos/color/${t.file}.svg`} alt={"wordmark" in t && !copy ? t.name : ""} height={22} width={"wordmark" in t ? 100 : 22} loading="lazy" />
         {"wordmark" in t ? null : <span>{t.name}</span>}
       </li>
     ));
   return (
-    <section className="lm" aria-labelledby="lm-h">
-      <div className="os-wrap lm-head">
-        <h2 id="lm-h" className="lm-label">Built on tools you already trust</h2>
-      </div>
+    <section className="lm" aria-label="Tools our systems are built on">
       <div className="lm-view">
         <ul className="lm-track">{row(false)}{row(true)}</ul>
       </div>

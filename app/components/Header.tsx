@@ -20,9 +20,10 @@ import { modulesFor, moduleHref } from "../lib/os/modules";
  * edge. Restyled for the new design, and made keyboard-proper: each trigger is
  * a real button with aria-expanded.
  *
- * Round 5 (Matt, 2026-12-07): Services, Our Work, Resources (Blog, FAQ,
- * Success Stories), About Us, Contact Us, then Log in and the consultation
- * button on the right. The mobile menu keeps the same order.
+ * Round 6 (Matt, 2026-12-07): Services, Resources (Blog, FAQ, Success
+ * Stories) and About Us, then Log in and the consultation button at the far
+ * right of the full-width bar. The consultation button is the contact CTA
+ * (/contact redirects to the form). The mobile menu keeps the same order.
  */
 type MenuId = "services" | "resources" | null;
 
@@ -133,8 +134,6 @@ export default function Header() {
               ) : null}
             </div>
 
-            <Link href={NAV_LINKS.work.href} aria-current={current(NAV_LINKS.work.href)}>{NAV_LINKS.work.label}</Link>
-
             {/* Resources */}
             <div className="x-dd" onMouseEnter={() => hoverOpen("resources")} onMouseLeave={() => setMenu((m) => (m === "resources" ? null : m))}>
               <button
@@ -158,7 +157,7 @@ export default function Header() {
                         </Link>
                       ))}
                     </div>
-                    <Link href="/success-stories" className="x-dd-feature">
+                    <Link href="/success-stories/noovis" className="x-dd-feature">
                       <Image src="/img/trade-network.webp" alt="" width={440} height={550} sizes="220px" />
                       <span>
                         How a network integrator finds its next accounts
@@ -171,7 +170,6 @@ export default function Header() {
             </div>
 
             <Link href={NAV_LINKS.about.href} aria-current={current(NAV_LINKS.about.href)}>{NAV_LINKS.about.label}</Link>
-            <Link href={NAV_LINKS.contact.href} aria-current={current(NAV_LINKS.contact.href)}>{NAV_LINKS.contact.label}</Link>
           </nav>
 
           <div className="os-header-right">
@@ -203,13 +201,11 @@ export default function Header() {
                 <Link key={o.href} href={o.href} aria-current={current(o.href)}>{o.name}</Link>
               ))}
             </div>
-            <Link href={NAV_LINKS.work.href} className="os-mobile-link" aria-current={current(NAV_LINKS.work.href)}>{NAV_LINKS.work.label}</Link>
             <div className="os-mobile-group">
               <span>Resources</span>
               {RESOURCES_MENU.map((r) => <Link key={r.href} href={r.href} aria-current={current(r.href)}>{r.label}</Link>)}
             </div>
             <Link href={NAV_LINKS.about.href} className="os-mobile-link" aria-current={current(NAV_LINKS.about.href)}>{NAV_LINKS.about.label}</Link>
-            <Link href={NAV_LINKS.contact.href} className="os-mobile-link" aria-current={current(NAV_LINKS.contact.href)}>{NAV_LINKS.contact.label}</Link>
             <Link href={NAV_LINKS.login.href} className="os-mobile-link" aria-current={current(NAV_LINKS.login.href)}>{NAV_LINKS.login.label}</Link>
             <div className="os-mobile-cta">
               <Link href={CONSULT.href} className="os-btn">

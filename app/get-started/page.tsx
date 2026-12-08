@@ -6,7 +6,6 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import GetStarted from "../components/os/GetStarted";
 import { JsonLd } from "../components/os/ui";
-import { Photo } from "../components/os/x";
 import { BRAND, SITE_URL, breadcrumb } from "../lib/os/site";
 import { bookingUrl } from "../lib/os/booking";
 
@@ -53,8 +52,7 @@ export default async function GetStartedPage({ searchParams }: { searchParams: P
               </p>
             </div>
             <aside className="t-contact-side" aria-label="What happens after you send the form">
-              <Photo k="auditConversation" offset className="x-row-photo" sizes="(max-width: 960px) 100vw, 38vw" />
-              <ul className="x-rules" style={{ marginTop: 28 }}>
+              <ul className="x-rules">
                 <li><div><strong>A real person reads it.</strong><p>Every form goes to the {BRAND} team, not a queue.</p></div></li>
                 <li><div><strong>A reply by the next business day.</strong><p>With your audit questions, or two times for a call.</p></div></li>
                 <li><div><strong>Your details stay with us.</strong><p>We never sell or share them.</p></div></li>

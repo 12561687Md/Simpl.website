@@ -6,7 +6,7 @@ import { Pairs, SystemsTable } from "../components/os/Sections";
 import { JsonLd, TextLink } from "../components/os/ui";
 import { Boxes, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { BRAND, CTA, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
-import { imgUrl } from "../lib/os/images";
+import { IMG, imgUrl } from "../lib/os/images";
 
 const PATH = "/how-it-works";
 const TITLE = "How Simpl Works: From Free Audit to a Working System";
@@ -16,8 +16,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("auditConversation"), width: 1600, height: 900, alt: "Two men talking across a table" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("auditConversation")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("shotHome"), width: 1475, height: 830, alt: IMG.shotHome.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("shotHome")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
               "@type": "HowTo",
               name: `How ${BRAND} works`,
               description: DESCRIPTION,
-              image: imgUrl("auditConversation"),
+              image: imgUrl("shotHome"),
               provider: ORG_REF,
               step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
             },
@@ -68,7 +68,7 @@ export default function HowItWorksPage() {
               <p className="x-lede">Five steps. You answer questions and review what we build; we do the rest, and we keep it right after it is live.</p>
               <ReportCtas secondary={CTA.audit} />
             </div>
-            <Photo k="auditConversation" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
+            <Photo k="shotHome" offset className="x-phero-photo x-phero-photo--screen" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 
@@ -97,9 +97,8 @@ export default function HowItWorksPage() {
         </section>
 
         <section className="x-sec x-tone-graphite" aria-labelledby="sec-h">
-          <div className="os-wrap x-row">
-            <Photo k="opsAfterHours" offset className="x-row-photo" sizes="(max-width: 900px) 100vw, 50vw" />
-            <div className="x-row-copy os-reveal">
+          <div className="os-wrap">
+            <div className="x-row-copy os-reveal" style={{ maxWidth: 760 }}>
               <h2 id="sec-h" className="os-h2">Security: your data in its own service and its own database.</h2>
               <p>Never mixed with another company&apos;s. Sign-in is by emailed one-time code, and we never sell your information. The details are in our <Link href="/privacy" style={{ color: "var(--accent)" }}>privacy policy</Link>.</p>
               <TextLink href="/faq#terms-and-security">More on terms, cost and security</TextLink>

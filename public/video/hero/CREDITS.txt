@@ -1,11 +1,10 @@
-Homepage hero loop (round 5, 2026-12-07): sources
-Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07. Trimmed, cropped to 4:5, color graded, no audio. Architecture only, no people in frame (Matt, round 5). No paid or generated footage. No credit is shown on the site; the sources are kept here.
+Homepage hero loop (round 6, 2026-12-07): sources
+Footage: Pexels only, Pexels License (https://www.pexels.com/license/): free, commercial use allowed, attribution not required. Fetched through the Pexels API on 2026-12-07 as 2560x1440 originals. Architecture only, no people. Steady shots only: every candidate was scored for frame-to-frame camera shake and only the steadiest were used. No credit is shown on the site; the sources are kept here.
 
-hero-t-*  (the homepage, 15.4 s loop, 0.4 s crossfades)
-  0.0-3.4    Glass tower against blue sky       https://www.pexels.com/video/low-angle-shot-of-a-building-8477677/   Sergey Meshkov   src from 2.0 s (poster frame)
-  3.0-6.4    Steel elevator bank, empty lobby   Pexels video 34779661   src from 13.6 s
-  6.0-9.4    Glass elevator core in an atrium   https://www.pexels.com/video/modern-library-interior-with-glass-elevator-34345704/   Atif Dar   src from 2.6 s (framed on the elevator core)
-  9.0-12.4   Curved glass towers, sky           Pexels video 8477689   Sergey Meshkov   src from 10.0 s
-  12.0-15.4  Glass curtain wall over the city at dusk   Pexels video 7076549   src from 2.0 s
+hero-d-1920 (desktop, 1920x1080) and hero-m-720 (phones, 720x1280 portrait crop), 14.4 s loop, 0.6 s crossfades
+  0.0-4.2    Blue glass tower, drone        https://www.pexels.com/video/drone-footage-of-a-modern-buliding-2426209/   Tom Fisk   src from 4.0 s (poster frame)
+  3.6-7.8    Glass tower with city reflections   https://www.pexels.com/video/a-tall-building-with-a-reflection-of-a-building-18484700/   Codebase.Media   src from 3.0 s
+  7.2-11.4   Blue glass facade              https://www.pexels.com/video/glass-panel-windows-on-the-building-exterior-6775055/   Kindel Media   src from 3.0 s
+  10.8-15.0  Modern office park, drone      https://www.pexels.com/video/aerial-view-of-modern-office-building-33499539/   David Pickup   src from 3.0 s
 
-Encodes: H.264 (libx264 crf 35/34, faststart) and VP9 WebM (crf 53/52). 960x1200 desktop (864 KB mp4, 741 KB webm) and 720x900 phone (635 KB mp4, 557 KB webm). Posters are frame 0 (WebP, 92 KB and 65 KB).
+Encodes: H.264 (libx264 slow, crf 30 desktop / 28 phone, faststart) and VP9 WebM (crf 44 / 40). Desktop 4.2 MB mp4, 4.7 MB webm; phone 2.5 MB mp4, 3.1 MB webm. Posters are frame 0 (WebP, 108 KB and 56 KB). The video is attached only after the page has loaded.

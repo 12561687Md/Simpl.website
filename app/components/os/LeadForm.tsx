@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { ArrowRight, Check, Mail, Phone } from "lucide-react";
 import { track } from "../../lib/analytics";
 import { BRAND, CONSULT, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../../lib/os/site";
@@ -69,9 +68,9 @@ export default function LeadForm() {
 
   return (
     <section className="os lf" aria-labelledby="lf-h">
-      <div className="lf-bg" aria-hidden="true">
-        <Image src="/img/close-office-night.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
-      </div>
+      {/* No photo here (round 6 rule: at most one image per page, and this
+          form sits on every page). A coded grid carries the texture instead. */}
+      <div className="lf-bg" aria-hidden="true" />
       <div className="os-wrap lf-grid">
         <div className="lf-copy">
           <span className="x-pill">Talk to our team</span>
