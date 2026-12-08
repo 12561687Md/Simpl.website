@@ -64,7 +64,7 @@ Round 8, researched 2026-12-08. Every technique below was read on the source pag
 
 Our hard rules override any technique:
 - No invented numbers, clients, quotes or results.
-- Noovis is named only on its own story and the homepage; elsewhere it is "a Maryland network integrator", linked to the story.
+- Noovis (Matt, 12-08): named at most once per service page, in the proof line; every other reference stays generic ("a Maryland network integrator").
 - No prices.
 - No pills.
 - No "AI" or "agents" in our voice.
@@ -80,3 +80,10 @@ Our hard rules override any technique:
 | /blog | D2 + A4: "Start with your trade" links into each trade's article. |
 | /get-started | C4: phone and email alternatives, and why we ask for company details. |
 | /login | C4: a help line with an email address. |
+
+### Round 8b (2026-12-08, Matt's answers)
+
+- **One comparison table** on /growth (#compare), with columns Hiring (an SDR or office help), Software, An agency and Simpl, and rows grouped Finding buyers / Running the office / Working together (B1, C3). Operations links to it instead of keeping its own table.
+- **Main CTA is now a call-to-value**, "See who's buying in your market", used site-wide and still pointing at /get-started (B5).
+- **Trade grid is now compact rows** of name, one line and a link (D2), so phones no longer get a long scroll.
+- **Prices** stay off (C4 noted, not applied).

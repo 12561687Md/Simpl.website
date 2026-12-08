@@ -1,9 +1,9 @@
 /**
  * Proof lines and "built for" lines for the service pages (round 8, 2026-12-08,
  * docs/research/SERVICE_PAGE_PLAYBOOK.md A1, B3, D1). Every proof line is taken
- * from lib/os/casestudy.ts, which carries the source of each fact. Noovis is
- * named only on its own story and the homepage, so here it is "a Maryland
- * network integrator" with a link to the story.
+ * from lib/os/casestudy.ts, which carries the source of each fact. Matt (12-08):
+ * name Noovis "a little bit", so each page names it once, here in the proof
+ * line, and every other reference on the page stays generic.
  */
 import { STORY_FACTS } from "./casestudy";
 import type { Proof } from "../../components/os/Offer";
@@ -18,29 +18,29 @@ const fact = (v: string) => {
 };
 
 export const PROOF_GROWTH: Proof = {
-  text: "Running today: a Maryland network integrator works a six-state market from a private portal we built and run.",
+  text: "Running today: Noovis, a Maryland network integrator, works a six-state market from a private portal we built and run.",
   facts: [fact("5,045"), fact("352")],
   href: STORY,
   label: READ,
 };
 
 export const PROOF_OPERATIONS: Proof = {
-  text: "Every client system gets a release each week. In one October round a client's team asked for five changes, and all five shipped that week.",
+  text: "Every client system gets a release each week. In one October round Noovis' team asked for five changes, and all five shipped that week.",
   href: STORY,
   label: READ,
 };
 
 export const PROOF_ENTERPRISE: Proof = {
-  text: "Running today: a Maryland network integrator works from a private portal under its own brand, at its own address, with printed briefs in its own colors.",
+  text: "Running today: Noovis, a Maryland network integrator, works from a private portal under its own brand, at its own address, with printed briefs in its own colors.",
   href: STORY,
   label: READ,
 };
 
 /** Live modules only: what the running system does today (casestudy STORY_LIVE). */
 export const PROOF_MODULE: Record<string, Proof> = {
-  "market-intelligence": { text: "Running today: one map of a six-state market, with permits, contracts and outages in layers, for a Maryland network integrator.", href: STORY, label: READ },
-  "buying-signals": { text: "Running today: every account on a Maryland network integrator's call list carries a dated reason and a link to the record behind it.", href: STORY, label: READ },
-  "call-lists": { text: "Running today: a Maryland network integrator's reps prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
+  "market-intelligence": { text: "Running today: one map of a six-state market, with permits, contracts and outages in layers, for Noovis, a Maryland network integrator.", href: STORY, label: READ },
+  "buying-signals": { text: "Running today: every account on the call list at Noovis, a Maryland network integrator, carries a dated reason and a link to the record behind it.", href: STORY, label: READ },
+  "call-lists": { text: "Running today: reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
 };
 
 export const FOR_WHO = {

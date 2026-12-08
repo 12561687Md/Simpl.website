@@ -10,7 +10,7 @@ import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../
 import { faqLd, faqsById } from "../lib/os/faq";
 import { IMG, imgUrl } from "../lib/os/images";
 import { modulesFor } from "../lib/os/modules";
-import { Compare, TradeGrid, type CompareCol, type CompareRow } from "../components/os/Persuade";
+import { Compare, TradeGrid } from "../components/os/Persuade";
 import { FOR_WHO, PROOF_GROWTH, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
 
@@ -31,17 +31,6 @@ export const metadata: Metadata = {
 
 const FAQ = faqsById("what-is-market-intelligence", "lead-list-vs-simpl", "where-does-data-come-from", "right-contact", "how-current", "competitor-same-data");
 const MODS = modulesFor("growth");
-
-/* Round 8, playbook B1 + C3: the alternatives a sales lead actually weighs. */
-const CMP_COLS: CompareCol[] = [{ name: "Hiring an SDR" }, { name: "A data tool" }, { name: "An agency" }, { name: OFFERS.growth.name, ours: true }];
-const CMP_ROWS: CompareRow[] = [
-  { label: "Where the accounts come from", cells: ["Whatever list they can build or buy", "A national database across every industry", "The agency's own research", "The public records for your trade and your state"] },
-  { label: "The reason to call", cells: ["Researched one account at a time", "Contact details and broad intent signals", "Campaign messaging", "A dated reason and the record behind it, on every row"] },
-  { label: "Knows your trade", cells: ["Learns it on the job", "Built for every industry", "Varies by agency", "Built only for companies that sell to buildings"] },
-  { label: "Who keeps it current", cells: ["The rep, between calls", "Your team, through exports and cleanup", "The agency, on its schedule", "Our team, re-reading each source on a schedule"] },
-  { label: "What you manage", cells: ["Hiring, training and turnover", "Seats, exports and list cleanup", "Briefs, meetings and reports", "A weekly release and a monthly review"] },
-  { label: "Terms", cells: ["Salary and benefits", "Set by the vendor", "Set by the agency", "Three months, then month to month"] },
-];
 
 const STEPS = [
   { title: "The consultation", text: "One call. We learn what you sell, where, and which signals start a buying cycle in your trade." },
@@ -82,7 +71,7 @@ export default function GrowthPage() {
                 <h2>What is {OFFERS.growth.name}?</h2>
                 <div>
                   <p>{ANSWER}</p>
-                  <p>Find your trade further down, then see how we compare with hiring an SDR, a data tool or an agency.</p>
+                  <p>Find your trade further down, then see how we compare with hiring, software or an agency.</p>
                 </div>
               </div>
             </Arrive>
@@ -103,7 +92,7 @@ export default function GrowthPage() {
           <div className="os-wrap">
             <Arrive from="right" className="o-head">
               <h2 id="trades-h" className="os-h2">Find your trade, and <span className="x-hl">the records we watch for it</span>.</h2>
-              <p>Every trade buys on a different signal. Each card links to how we read the records for yours.</p>
+              <p>Every trade buys on a different signal. Each one links to how we read the records for yours.</p>
             </Arrive>
             <TradeGrid />
           </div>
@@ -124,16 +113,16 @@ export default function GrowthPage() {
           </div>
         </section>
 
-        <section className="o-sec" aria-labelledby="cmp-h">
+        <section id="compare" className="o-sec" aria-labelledby="cmp-h">
           <div className="os-wrap">
             <Arrive from="left" className="o-head">
-              <h2 id="cmp-h" className="os-h2">{OFFERS.growth.name} next to <span className="x-hl">the usual ways to fill a pipeline</span>.</h2>
-              <p>What sales leads weigh us against, side by side.</p>
+              <h2 id="cmp-h" className="os-h2">Simpl next to <span className="x-hl">hiring, software or an agency</span>.</h2>
+              <p>What owners and sales leads weigh us against, side by side, for finding buyers and for running the office.</p>
             </Arrive>
-            <Compare caption={`${OFFERS.growth.name} compared with hiring an SDR, a data tool and an agency`} cols={CMP_COLS} rows={CMP_ROWS} />
+            <Compare />
             <div className="o-ctas o-cmp-cta">
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
-              <TextLink href="/report">See which buildings in your market are about to buy</TextLink>
+              <TextLink href="/success-stories/noovis">See it running for a Maryland network integrator</TextLink>
             </div>
           </div>
         </section>

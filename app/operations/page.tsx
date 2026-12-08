@@ -6,11 +6,10 @@ import { Btn, JsonLd, TextLink } from "../components/os/ui";
 import { Crumbs } from "../components/os/x";
 import { RelatedArticles } from "../components/os/Related";
 import { Arrive, ModuleGrid, OfferHero, StatBand, Steps } from "../components/os/Offer";
-import { CONSULT, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
+import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
 import { modulesFor } from "../lib/os/modules";
-import { Compare, type CompareCol, type CompareRow } from "../components/os/Persuade";
 import { FOR_WHO, PROOF_OPERATIONS, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
 
@@ -36,16 +35,6 @@ const STEPS = [
   { title: "The consultation", text: "One call. We find the repeat work that costs your team the most hours each week." },
   { title: "The first workflow", text: "We build it on your real files, inside the tools you already use, and prove it before the next one." },
   { title: "Every week", text: "Something else comes off your team's plate, with plain notes on what changed." },
-];
-
-/* Round 8, playbook B1 + C3: the alternatives an owner actually weighs, "leave it as is" included. */
-const CMP_COLS: CompareCol[] = [{ name: "Hiring office help" }, { name: "Another software tool" }, { name: "Leaving it as is" }, { name: OFFERS.operations.name, ours: true }];
-const CMP_ROWS: CompareRow[] = [
-  { label: "Who does the repeat work", cells: ["A new hire, by hand", "Your team, inside one more tool", "Your techs and office, after hours", "A system we build inside the tools you already use"] },
-  { label: "Setup", cells: ["Recruiting and training", "Your team configures it", "None", "We build it on your real files"] },
-  { label: "Before a customer sees it", cells: ["Depends on the person", "Whatever the settings send", "Whoever has time", "A person on your team approves every draft"] },
-  { label: "Gets better over time", cells: ["With experience", "When the vendor ships updates", "No", "A release every week, with plain notes"] },
-  { label: "Terms", cells: ["Salary and benefits", "Set by the vendor", "The hours it costs you", "Three months, then month to month"] },
 ];
 
 const RULES = [
@@ -125,25 +114,12 @@ export default function OperationsPage() {
             <div className="o-next">
               <TextLink href={OFFERS.growth.href}>Need more accounts too? See {OFFERS.growth.name}</TextLink>
               <TextLink href={OFFERS.enterprise.href}>Both, for every branch: {OFFERS.enterprise.name}</TextLink>
+              <TextLink href={`${OFFERS.growth.href}#compare`}>See how Simpl compares with hiring office help, software or an agency</TextLink>
             </div>
           </div>
         </section>
 
-        <section className="o-sec" aria-labelledby="cmp-h">
-          <div className="os-wrap">
-            <Arrive from="left" className="o-head">
-              <h2 id="cmp-h" className="os-h2">{OFFERS.operations.name} next to <span className="x-hl">the usual ways to get hours back</span>.</h2>
-              <p>What owners weigh us against, side by side, including doing nothing.</p>
-            </Arrive>
-            <Compare caption={`${OFFERS.operations.name} compared with hiring office help, another software tool and leaving it as is`} cols={CMP_COLS} rows={CMP_ROWS} />
-            <div className="o-ctas o-cmp-cta">
-              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
-              <TextLink href={CTA.audit.href}>Find where your team&apos;s hours go, free</TextLink>
-            </div>
-          </div>
-        </section>
-
-        <section className="o-sec o-sec--deep" aria-labelledby="ofaq-h">
+        <section className="o-sec" aria-labelledby="ofaq-h">
           <div className="os-wrap x-faq-split">
             <div>
               <span className="o-pill">Common questions</span>
@@ -155,7 +131,7 @@ export default function OperationsPage() {
           </div>
         </section>
 
-        <section className="o-sec">
+        <section className="o-sec o-sec--deep">
           <div className="os-wrap">
             <RelatedArticles heading="Read before your first call" slugs={["15-questions-that-show-where-your-week-goes", "your-reps-need-a-reason-to-call"]} />
           </div>

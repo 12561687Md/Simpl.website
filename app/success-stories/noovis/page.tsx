@@ -6,7 +6,7 @@ import Footer from "../../components/Footer";
 import { JsonLd } from "../../components/os/ui";
 import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
 import { Screen } from "../../components/os/Proof";
-import { BRAND, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../../lib/os/site";
+import { BRAND, CONSULT, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../../lib/os/casestudy";
 import { IMG, imgUrl } from "../../lib/os/images";
 
@@ -172,7 +172,7 @@ export default function SuccessStoryPage() {
 
                 <section aria-labelledby="s-you">
                   <h2 id="s-you">What the same system would read for your trade.</h2>
-                  <p>The engine is built per trade and per state. For an elevator company in Maryland it reads the state&apos;s inspection files and capital budgets; for a concrete scanning company it reads permits and filed plans. <Link href={`${OFFERS.growth.href}#records`}>See the records we read, trade by trade</Link>, or book a consultation.</p>
+                  <p>The engine is built per trade and per state. For an elevator company in Maryland it reads the state&apos;s inspection files and capital budgets; for a concrete scanning company it reads permits and filed plans. <Link href={`${OFFERS.growth.href}#records`}>See the records we read, trade by trade</Link>, or <Link href={CONSULT.href}>see who&apos;s buying in your market</Link>.</p>
                   <ReportCtas secondary={{ label: "How it works", href: "/how-it-works" }} />
                 </section>
               </div>

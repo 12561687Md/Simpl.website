@@ -64,10 +64,11 @@ export const REPORT = {
   href: "/report",
 } as const;
 
-/** The main action everywhere (Matt, 2026-12-07): a plain consultation, not the report. */
+/** The main action everywhere (Matt, 2026-12-07): a 30 minute call, not the report.
+ *  Label (Matt, 12-08): an outcome, "See who's buying in your market" (Harry Dry, call-to-value). */
 export const CONSULT = {
-  label: "Book a consultation",
-  short: "Book a call",
+  label: "See who's buying in your market",
+  short: "See who's buying",
   under: "A 30 minute call with our team. No slides, no pressure.",
   href: "/get-started?want=call",
 } as const;
@@ -81,7 +82,7 @@ export const CTA = {
     under: "Six questions, then a one-page build plan and a quote.",
     href: "/get-started?want=audit",
   },
-  call: { label: "Book a call", href: "/get-started?want=call" },
+  call: { label: "See who's buying in your market", href: "/get-started?want=call" },
   howItWorks: { label: "See how it works", href: "/how-it-works" },
 } as const;
 
