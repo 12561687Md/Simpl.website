@@ -9,6 +9,8 @@
  * "your audit ends with a quote".
  */
 
+import { NICHES } from "./niches";
+
 export const BRAND = "Simpl";
 /** The short form, for the header lockup and the small line above page titles. */
 export const CATEGORY = "Business Automation & Intelligence";
@@ -113,8 +115,15 @@ export const RESOURCES_MENU = [
   { href: "/blog", label: "Blog", desc: "Plain articles on finding work and running lean." },
   { href: "/faq", label: "FAQ", desc: "Straight answers, first sentence first." },
   { href: "/success-stories", label: "Success Stories", desc: "What we built for a client, and what it changed." },
-  { href: "/how-it-works", label: "How it works", desc: "From the first call to a working system." },
 ] as const;
+
+/** The header, left to right (Matt, round 5, 2026-12-07). */
+export const NAV_LINKS = {
+  work: { href: "/success-stories", label: "Our Work" },
+  about: { href: "/why-simpl", label: "About Us" },
+  contact: { href: "/get-started", label: "Contact Us" },
+  login: { href: "/login", label: "Log in" },
+} as const;
 
 /** Kept for older imports: the plain links that used to sit in the header. */
 export const NAV = [
@@ -178,6 +187,7 @@ export const ORGANIZATION_LD = {
     "Business process automation",
     "Field report automation",
     "After-hours support lines and ticketing",
+    ...NICHES.slice(1).map((n) => `Market intelligence for ${n.term}`),
   ],
 };
 

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import { BRAND, CATEGORY, CONSULT, OFFERS, RESOURCES_MENU } from "../lib/os/site";
+import { BRAND, CATEGORY, CONSULT, NAV_LINKS, OFFERS, RESOURCES_MENU } from "../lib/os/site";
 import { modulesFor, moduleHref } from "../lib/os/modules";
 
 /**
@@ -20,6 +20,9 @@ import { modulesFor, moduleHref } from "../lib/os/modules";
  * edge. Restyled for the new design, and made keyboard-proper: each trigger is
  * a real button with aria-expanded.
  *
+ * Round 5 (Matt, 2026-12-07): Services, Our Work, Resources (Blog, FAQ,
+ * Success Stories), About Us, Contact Us, then Log in and the consultation
+ * button on the right. The mobile menu keeps the same order.
  */
 type MenuId = "services" | "resources" | null;
 
@@ -119,7 +122,7 @@ export default function Header() {
                       </div>
                     ))}
                     <Link href={OFFERS.enterprise.href} className="x-dd-feature">
-                      <Image src="/img/trade-elevator-atrium.webp" alt="" width={440} height={550} sizes="220px" />
+                      <Image src="/img/trade-elevator-lobby.jpg" alt="" width={440} height={550} sizes="220px" />
                       <span>
                         {OFFERS.enterprise.name}
                         <small>{OFFERS.enterprise.promise}</small>
@@ -129,6 +132,8 @@ export default function Header() {
                 </div>
               ) : null}
             </div>
+
+            <Link href={NAV_LINKS.work.href} aria-current={current(NAV_LINKS.work.href)}>{NAV_LINKS.work.label}</Link>
 
             {/* Resources */}
             <div className="x-dd" onMouseEnter={() => hoverOpen("resources")} onMouseLeave={() => setMenu((m) => (m === "resources" ? null : m))}>
@@ -165,10 +170,12 @@ export default function Header() {
               ) : null}
             </div>
 
-            <Link href="/why-simpl" aria-current={current("/why-simpl")}>Why {BRAND}</Link>
+            <Link href={NAV_LINKS.about.href} aria-current={current(NAV_LINKS.about.href)}>{NAV_LINKS.about.label}</Link>
+            <Link href={NAV_LINKS.contact.href} aria-current={current(NAV_LINKS.contact.href)}>{NAV_LINKS.contact.label}</Link>
           </nav>
 
           <div className="os-header-right">
+            <Link href={NAV_LINKS.login.href} className="x-header-login" aria-current={current(NAV_LINKS.login.href)}>{NAV_LINKS.login.label}</Link>
             <Link href={CONSULT.href} className="os-btn os-btn--sm os-btn--plain x-header-cta">
               <span className="os-header-cta-long">{CONSULT.label}</span>
               <span className="os-header-cta-short">{CONSULT.short}</span>
@@ -190,16 +197,20 @@ export default function Header() {
       {open && (
         <div className="os-mobile" id="os-mobile-menu">
           <nav aria-label="Main, mobile">
-            {[OFFERS.growth, OFFERS.operations, OFFERS.enterprise].map((o) => (
-              <Link key={o.href} href={o.href} className="os-mobile-link" aria-current={current(o.href)}>{o.name}</Link>
-            ))}
+            <div className="os-mobile-group os-mobile-group--first">
+              <span>Services</span>
+              {[OFFERS.growth, OFFERS.operations, OFFERS.enterprise].map((o) => (
+                <Link key={o.href} href={o.href} aria-current={current(o.href)}>{o.name}</Link>
+              ))}
+            </div>
+            <Link href={NAV_LINKS.work.href} className="os-mobile-link" aria-current={current(NAV_LINKS.work.href)}>{NAV_LINKS.work.label}</Link>
             <div className="os-mobile-group">
               <span>Resources</span>
-              {RESOURCES_MENU.map((r) => <Link key={r.href} href={r.href}>{r.label}</Link>)}
+              {RESOURCES_MENU.map((r) => <Link key={r.href} href={r.href} aria-current={current(r.href)}>{r.label}</Link>)}
             </div>
-            <div className="os-mobile-group">
-              <Link href="/why-simpl">Why {BRAND}</Link>
-            </div>
+            <Link href={NAV_LINKS.about.href} className="os-mobile-link" aria-current={current(NAV_LINKS.about.href)}>{NAV_LINKS.about.label}</Link>
+            <Link href={NAV_LINKS.contact.href} className="os-mobile-link" aria-current={current(NAV_LINKS.contact.href)}>{NAV_LINKS.contact.label}</Link>
+            <Link href={NAV_LINKS.login.href} className="os-mobile-link" aria-current={current(NAV_LINKS.login.href)}>{NAV_LINKS.login.label}</Link>
             <div className="os-mobile-cta">
               <Link href={CONSULT.href} className="os-btn">
                 {CONSULT.label}

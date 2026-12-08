@@ -5,6 +5,7 @@ import { preload } from "react-dom";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Btn } from "../ui";
 import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
+import { NICHES } from "../../../lib/os/niches";
 
 /**
  * THE HOMEPAGE HERO (Matt's nine rules, 2026-12-06; round 3, 2026-12-07).
@@ -13,11 +14,14 @@ import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
  * we see who is about to buy before anyone else does, then we run the
  * follow-through. Two plain buttons. No record card.
  *
- * The picture is one moving loop of upscale, modern commercial buildings
- * (round 4b, 2026-12-07): glass office towers against the sky, a white glass
- * atrium, a modern steel elevator cab, a data room and professionals in a
- * lobby with glass elevators. No signage, campus or residential shots. No box on top
- * of it (Matt removed the "Built for" list).
+ * The picture is one moving loop of modern commercial architecture with no
+ * people in frame (round 5, 2026-12-07): a glass tower against blue sky (the
+ * poster), a steel elevator bank, a glass elevator core in an atrium, curved
+ * glass towers and a glass curtain wall over the city at dusk. No box on top.
+ *
+ * Round 5: the last words of the H1 rotate through the trades we serve
+ * (lib/os/niches.ts). Every term is in the server HTML; the first shows before
+ * the script runs and for anyone who asks for reduced motion.
  *
  * Speed: the poster is a preloaded still and is the largest paint. The video is
  * attached after load, never with reduced motion or Save-Data (those visitors
@@ -104,6 +108,36 @@ function Stage({ variant }: { variant: Variant }) {
   );
 }
 
+/** The rotating end of the H1. All terms stay in the DOM (search sees them);
+ *  only the current one is visible and exposed to screen readers. */
+function Rotator() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  const [prev, setPrev] = useState(-1);
+  useEffect(() => {
+    if (reduce) { setI(0); setPrev(-1); return; }
+    const t = window.setInterval(() => {
+      if (document.hidden) return;
+      setI((c) => { setPrev(c); return (c + 1) % NICHES.length; });
+    }, 2600);
+    return () => window.clearInterval(t);
+  }, [reduce]);
+  return (
+    <span className="h-rot">
+      {NICHES.map((n, k) => (
+        <span
+          key={n.term}
+          className="h-rot-i h-hl"
+          data-state={k === i ? "on" : k === prev ? "out" : "off"}
+          aria-hidden={k === i ? undefined : true}
+        >
+          {n.term}.
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function Hero({ variant = "trades" }: { variant?: Variant }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -131,7 +165,8 @@ export default function Hero({ variant = "trades" }: { variant?: Variant }) {
 
       <motion.div className="os-wrap h-in" style={{ y: copyY }}>
         <h1 id="hero-h" className="h-h1">
-          {BRAND}, the {CLAIM ? `${CLAIM} ` : ""}market intelligence partner for <span className="h-hl">commercial building services</span>.
+          {BRAND}, the {CLAIM ? `${CLAIM} ` : ""}market intelligence partner for{" "}
+          <Rotator />
         </h1>
         <p className="h-lede">
           We spot the buildings about to buy before your competitors hear about it. Then we run the follow-through for you: call lists, CRM follow-up, morning briefs and a 24/7 support line.

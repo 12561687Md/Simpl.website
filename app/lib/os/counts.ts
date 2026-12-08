@@ -10,18 +10,16 @@
  *  - Permits (distinct permit numbers), organizations scored (distinct), state
  *    inspection findings, E-Rate requests and HUD-assisted housing contracts:
  *    our market intelligence database for building services, 2026-12-07.
+ * Round 5 (2026-12-07): Matt asked for the four strongest only. Also on
+ * record, not shown: 21,227 organizations scored, 67,914 state inspection
+ * findings, 14,620 E-Rate requests, 12,309 federal fines, 2,511 HUD contracts.
  * To refresh: recount, change the value, move the date above.
  */
 export const COUNTS = [
   { value: "123,862", label: "elevators across five states" },
-  { value: "29,133", label: "senior living communities with 16 or more beds" },
   { value: "615,814", label: "federal inspection citations" },
   { value: "99,908", label: "building permits tracked" },
-  { value: "21,227", label: "organizations scored and ranked" },
-  { value: "67,914", label: "state inspection findings" },
-  { value: "14,620", label: "E-Rate funding requests read" },
-  { value: "12,309", label: "federal fines on record" },
-  { value: "2,511", label: "federal housing contracts tracked to their end dates" },
+  { value: "29,133", label: "senior living communities with 16 or more beds" },
 ] as const;
 
 export const ELEVATOR_STATES = [

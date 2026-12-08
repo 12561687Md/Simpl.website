@@ -53,7 +53,7 @@ export default function GrowthPage() {
 
         <OfferHero
           bg="growthRepCall"
-          card="teamTable"
+          card="accentGlass"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.growth.name}
           title={<>Generate and capture <span className="x-hl">more revenue</span>.</>}

@@ -99,6 +99,7 @@
   .x-dd-panel { animation: x-pop 260ms var(--x-ease) both; transform-origin: top right; }
 }
 @keyframes x-pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.os-mobile-group--first { margin-top: 0 !important; padding-top: 4px !important; border-top: 0 !important; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
 .os-mobile-group { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; gap: 2px; }
 .os-mobile-group > span { font-size: 13px; font-weight: 600; color: var(--fg-dim); padding: 4px 0 6px; }
 .os-mobile-group a { padding: 10px 0; font-size: 17px; color: var(--muted); text-decoration: none; }
@@ -484,3 +485,23 @@
 .os-float { display: none !important; }
 @media (max-width: 700px) { .x-ghost { display: none; } }
 .lm-btn.x-marquee-btn { position: static; transform: none; min-height: 36px; }
+
+/* Log in, a quiet text link beside the button (round 5). */
+.x-header-login { display: none; padding: 10px 8px; font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color 200ms ease; }
+.x-header-login:hover, .x-header-login[aria-current="page"] { color: var(--fg); }
+@media (min-width: 1180px) { .x-header-login { display: inline-flex; } }
+
+/* Portal sign-in (/login, round 5). */
+.pl { min-height: 70svh; display: grid; align-items: center; }
+.pl-wrap { display: grid; justify-items: center; gap: 22px; padding-top: clamp(48px, 8vw, 110px); padding-bottom: clamp(56px, 8vw, 110px); }
+.pl-card { width: min(100%, 480px); padding: clamp(24px, 4vw, 40px); border-radius: 24px; border: 1px solid var(--x-line-strong); background: rgba(255, 255, 255, 0.03); display: grid; gap: 16px; }
+.pl-h { font-size: clamp(28px, 3vw, 38px); }
+.pl-lede { color: var(--muted); font-size: 16.5px; line-height: 1.55; }
+.pl-form { display: grid; gap: 16px; margin-top: 6px; }
+.pl-form .lf-f em { font-style: normal; font-size: 14px; color: #F2A7A7; }
+.pl-form .lf-submit { width: 100%; justify-content: space-between; }
+.pl-fine { font-size: 13.5px; line-height: 1.5; color: var(--fg-dim); }
+.pl-done { display: grid; gap: 12px; justify-items: start; }
+.pl-done > p:first-of-type { font-size: 18px; line-height: 1.5; color: var(--fg); }
+.pl-alt { font-size: 15px; color: var(--muted); }
+.pl-alt a { color: var(--accent); }

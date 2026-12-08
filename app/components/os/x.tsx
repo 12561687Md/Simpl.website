@@ -164,7 +164,7 @@ export function THead({
 }) {
   const H = as;
   return (
-    <div className={`x-head os-reveal x-ghosted${center ? " x-head--center" : ""}`} style={ghost ? { paddingTop: "clamp(18px, 3vw, 40px)" } : undefined}>
+    <div className={`x-head os-reveal x-ghosted${center ? " x-head--center" : ""}`} style={ghost ? { paddingTop: "clamp(24px, 4.6vw, 66px)" } : undefined}>
       {ghost ? <span className="x-ghost" aria-hidden="true">{ghost}</span> : null}
       <H id={id} className={as === "h1" ? "os-h1" : "os-h2"}>{title}</H>
       {lede ? <p className="x-lede">{lede}</p> : null}

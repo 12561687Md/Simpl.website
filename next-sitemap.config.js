@@ -60,6 +60,7 @@ module.exports = {
     "/archive/*",
     "/audit",
     "/about",
+    "/login",
     "/blog",
     "/icon.svg",
     "/manifest.webmanifest",

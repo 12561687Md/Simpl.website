@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
       { source: "/scan", destination: "/report", permanent: false },
       { source: "/results", destination: "/report", permanent: false },
       { source: "/book", destination: "/get-started?want=call", permanent: false },
+      { source: "/contact", destination: "/get-started", permanent: false },
     ];
   },
 };

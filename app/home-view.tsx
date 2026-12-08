@@ -18,6 +18,7 @@ import { BRAND, CATEGORY_LINE, CONSULT, OFFERS, SITE_URL, webPageLd } from "./li
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
 import { brandVideoLd } from "./lib/os/video";
 import { IMG, imgUrl, type ImgKey } from "./lib/os/images";
+import { NICHES } from "./lib/os/niches";
 import { modulesFor, moduleHref } from "./lib/os/modules";
 import { COUNTS, ELEVATOR_STATES } from "./lib/os/counts";
 
@@ -47,7 +48,7 @@ const TRADES: { k: ImgKey; name: string; watch: string }[] = [
 /** The three offers (docs/strategy/SIMPL_OS_FRAMEWORK.md section 1). No prices. */
 const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; mods: { name: string; href?: string }[] }[] = [
   {
-    k: "teamTable", offer: OFFERS.growth, title: "Win more of the right accounts",
+    k: "shotHome", offer: OFFERS.growth, title: "Win more of the right accounts",
     text: "We find the buildings about to buy, rank them, and hand your sales team a short list every morning with the reason to call.",
     mods: modulesFor("growth").map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
@@ -74,7 +75,7 @@ export default function HomeView() {
     name: `What ${BRAND} does`,
     itemListElement: SERVICES.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${s.offer.href}`, name: s.offer.name })),
   };
-  const audienceLd = TRADES.map((t) => ({ "@type": "BusinessAudience", audienceType: t.name }));
+  const audienceLd = NICHES.slice(1).map((n) => ({ "@type": "BusinessAudience", audienceType: n.audience }));
 
   return (
     <div className="os">
