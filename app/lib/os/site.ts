@@ -165,6 +165,30 @@ export function jsonLd(data: unknown): string {
 
 export const ORG_REF = { "@id": ORG_ID } as const;
 
+/** Where we work (main #24, 12-08): East Coast states first, then the United States.
+ *  No street or PO Box address anywhere on the site (Matt, 12-08). */
+export const AREA_SERVED = [
+  { "@type": "AdministrativeArea", name: "North Carolina" },
+  { "@type": "AdministrativeArea", name: "South Carolina" },
+  { "@type": "AdministrativeArea", name: "Virginia" },
+  { "@type": "AdministrativeArea", name: "Maryland" },
+  { "@type": "AdministrativeArea", name: "District of Columbia" },
+  { "@type": "AdministrativeArea", name: "Delaware" },
+  { "@type": "AdministrativeArea", name: "Pennsylvania" },
+  { "@type": "AdministrativeArea", name: "New Jersey" },
+  { "@type": "AdministrativeArea", name: "New York" },
+  { "@type": "AdministrativeArea", name: "Connecticut" },
+  { "@type": "AdministrativeArea", name: "Rhode Island" },
+  { "@type": "AdministrativeArea", name: "Massachusetts" },
+  { "@type": "AdministrativeArea", name: "Vermont" },
+  { "@type": "AdministrativeArea", name: "New Hampshire" },
+  { "@type": "AdministrativeArea", name: "Maine" },
+  { "@type": "AdministrativeArea", name: "West Virginia" },
+  { "@type": "AdministrativeArea", name: "Georgia" },
+  { "@type": "AdministrativeArea", name: "Florida" },
+  { "@type": "Country", name: "United States" },
+];
+
 export const ORGANIZATION_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -178,7 +202,7 @@ export const ORGANIZATION_LD = {
   email: TEAM_EMAIL,
   telephone: "+1-919-428-9452",
   contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, telephone: "+1-919-428-9452", contactType: "sales", areaServed: "US" },
-  areaServed: { "@type": "Country", name: "United States" },
+  areaServed: AREA_SERVED,
   knowsAbout: [
     "Market intelligence from public records",
     "Sales prospecting for commercial building service companies",
@@ -227,7 +251,7 @@ export function serviceLd(offer: { name: string; promise: string; href: string }
     url: `${SITE_URL}${offer.href}`,
     ...(image ? { image: `${SITE_URL}${image}` } : {}),
     provider: ORG_REF,
-    areaServed: { "@type": "Country", name: "United States" },
+    areaServed: AREA_SERVED,
     audience: { "@type": "BusinessAudience", audienceType: audience ?? "Commercial building service companies" },
   };
 }
