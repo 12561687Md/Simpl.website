@@ -16,6 +16,13 @@ export const BRAND = "Simpl";
 export const CATEGORY = "Business Automation & Intelligence";
 /** In running sentences the ampersand is written out. */
 export const CATEGORY_SPOKEN = "Business Automation and Intelligence";
+/** THE LABEL (Matt, 2026-12-10), word for word in every piece of content:
+ *  "We're Simpl, the Growth & Automation Partner for Commercial Services."
+ *  The homepage hero opens with it. */
+export const LABEL_TAIL = "the Growth & Automation Partner for Commercial Services";
+export const LABEL = `We're ${BRAND}, ${LABEL_TAIL}.`;
+/** The slogan (Matt, 2026-12-01): the hero's huge line. */
+export const SLOGAN = "Know who's buying first.";
 /** The positioning line (2026-11-18): always paired with an outcome. */
 export const POSITIONING = "The market intelligence partner for commercial building services";
 
@@ -28,7 +35,8 @@ export const CLAIM = "#1";
 const claim = CLAIM ? `${CLAIM} ` : "";
 
 /** The category line. Title tag, schema, footer, llms.txt. */
-export const CATEGORY_LINE = `${BRAND}: The ${claim}Business Automation & Intelligence Platform for B2B Businesses`;
+/** Launch (2026-12-11): moved onto the 12-10 label so the title tag, the hero and the schema say the same thing. */
+export const CATEGORY_LINE = `${BRAND}: The ${claim}Growth & Automation Partner for Commercial Services`;
 
 /**
  * The homepage H1. The static part carries the keyword phrase; the last few
@@ -47,7 +55,7 @@ export const ONE_LINE =
   "Built and run for you. We find the buildings with a dated reason to buy from you, and take the reports, calls and follow-ups off your team.";
 
 export const META_DESCRIPTION =
-  `${BRAND} is the ${claim}automation and intelligence platform for B2B service companies. Built and run for you: it finds accounts with a public reason to buy now and takes the busywork off your team.`;
+  `${BRAND} is the ${claim}growth and automation partner for commercial service companies. Know who's buying first: we find accounts with a public reason to buy now, and take the busywork off your team.`;
 
 /**
  * THE REPORT. Matt, 2026-12-01: the main call to action is "get your report
@@ -197,7 +205,7 @@ export const ORGANIZATION_LD = {
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/simpl-logo-1024.png`, width: 1024, height: 1024 },
   image: `${SITE_URL}/brand/simpl-cover-1200x675.png`,
-  slogan: POSITIONING,
+  slogan: SLOGAN,
   description: META_DESCRIPTION,
   email: TEAM_EMAIL,
   telephone: "+1-919-428-9452",

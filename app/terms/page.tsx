@@ -43,7 +43,7 @@ const SCHEMA = [
 ];
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Simpl",
+  title: { absolute: "Terms of Service | Simpl" },
   description: DESCRIPTION,
   openGraph: {
     images: OG_IMAGE,

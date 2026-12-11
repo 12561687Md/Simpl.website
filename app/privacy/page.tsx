@@ -20,7 +20,7 @@ const DESCRIPTION =
 const EMAIL = "team@simpl.pro";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Simpl",
+  title: { absolute: "Privacy Policy | Simpl" },
   description: DESCRIPTION,
   openGraph: {
     images: OG_IMAGE,

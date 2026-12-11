@@ -1,6 +1,6 @@
 # Simpl
 
-> Simpl (simpl.pro) is the market intelligence partner for commercial building services: a business automation and intelligence platform, built and run for each client, that finds the buildings with a dated public reason to buy and takes the reports, calls and follow-ups off the client's team. Simpl: The #1 Business Automation & Intelligence Platform for B2B Businesses.
+> Simpl (simpl.pro) is the market intelligence partner for commercial building services: a business automation and intelligence platform, built and run for each client, that finds the buildings with a dated public reason to buy and takes the reports, calls and follow-ups off the client's team. We're Simpl, the Growth & Automation Partner for Commercial Services. Know who's buying first.
 
 Simpl is built for B2B service companies that sell to commercial buildings and facilities in the United States: elevator service and modernization, IT, network and low-voltage integrators, fire and life safety, concrete scanning and utility locating, and suppliers to senior living. Simpl builds one private system per company, loads it with that company's market, and keeps it running. The client's team does not configure software and does not switch tools.
 

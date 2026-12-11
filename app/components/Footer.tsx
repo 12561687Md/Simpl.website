@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import LeadForm from "./os/LeadForm";
-import { BRAND, FOOTER_COMPANY, FOOTER_LEARN, FOOTER_OFFERS, POSITIONING, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
+import { BRAND, FOOTER_COMPANY, FOOTER_LEARN, FOOTER_OFFERS, LABEL, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
 
 /**
  * Site footer, 2026-12-01.
@@ -33,7 +33,7 @@ export default function Footer({
                 <SimplWordmark size={32} />
               </Link>
               <p>
-                {POSITIONING}. We find the buildings about to buy before your competitors do, and run the follow-through for you.
+                {LABEL} We find the buildings about to buy before your competitors do, and run the follow-through for you.
               </p>
               <div className="os-footer-contact">
                 <a href={`mailto:${TEAM_EMAIL}`}><Mail size={16} strokeWidth={1.75} aria-hidden="true" /> {TEAM_EMAIL}</a>

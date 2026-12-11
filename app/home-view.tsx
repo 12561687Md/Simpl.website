@@ -26,7 +26,7 @@ import { COUNTS, ELEVATOR_STATES } from "./lib/os/counts";
 // constants as the H1, so the claim slot changes both at once.
 const TITLE = CATEGORY_LINE;
 const DESCRIPTION =
-  "Simpl spots the commercial buildings about to buy before your competitors hear about it, then runs the follow-through for you: call lists, CRM follow-up, morning briefs and a 24/7 support line.";
+  "Know who's buying first. Simpl finds the commercial buildings about to buy before your competitors do, then runs the follow-through: call lists, CRM follow-up and a 24/7 support line.";
 
 export const HOME_METADATA: Metadata = {
   title: { absolute: TITLE },

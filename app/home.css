@@ -74,6 +74,24 @@
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   padding-bottom: 0.04em;
 }
+/* Launch hero (2026-12-11): the label sits small on top of the H1, the slogan
+   is the one huge line, and the trades rotate in their own line below. */
+.h-h1 .h-label {
+  display: block; margin: 0 0 18px; max-width: 34em;
+  font-family: var(--font-inter), system-ui, sans-serif; font-variation-settings: normal;
+  font-size: clamp(16px, 1.3vw, 20px); font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  color: #E1E6EB; text-wrap: pretty;
+}
+.h-h1 .h-big { display: block; }
+.h-for {
+  margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.32em;
+  font-family: var(--font-hero), var(--font-display), system-ui, sans-serif;
+  font-variation-settings: "wdth" 86, "opsz" 96; font-weight: 470;
+  font-size: clamp(21px, 2vw, 32px); line-height: 1.15; color: #F7F8F8;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+.h-for .h-rot { display: inline-grid; margin: 0; }
+.h-for .h-hl { text-shadow: none; }
 .h-lede { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: #E1E6EB; max-width: 40ch; text-wrap: pretty; text-shadow: 0 1px 16px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.5); }
 .h-ctas { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: center; }
 .h-ctas .os-btn--ghost { background: rgba(5, 7, 10, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }

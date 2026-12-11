@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Btn } from "../ui";
-import { BRAND, CLAIM, CONSULT } from "../../../lib/os/site";
+import { BRAND, CONSULT, LABEL_TAIL } from "../../../lib/os/site";
 import { HERO_TERMS } from "../../../lib/os/niches";
 
 /**
@@ -168,12 +168,18 @@ export default function Hero({ variant = "trades" }: { variant?: Variant }) {
       <div className="h-shade" aria-hidden="true" />
 
       <motion.div className="os-wrap h-in" style={{ y: copyY }}>
+        {/* Launch (2026-12-11), Satterfield's 10-second test: the label says what
+            we are and who it is for (Matt 12-10, word for word), the huge line
+            says why us (Matt's slogan, 12-01), the rotator names the trades. */}
         <h1 id="hero-h" className="h-h1">
-          {BRAND}, the {CLAIM ? `${CLAIM} ` : ""}market intelligence partner for{" "}
-          <Rotator />
+          <span className="h-label">We&apos;re {BRAND}, {LABEL_TAIL}.</span>
+          <span className="h-big">Know who&apos;s <span className="h-hl">buying first.</span></span>
         </h1>
+        <p className="h-for">
+          <span>Built for</span><Rotator />
+        </p>
         <p className="h-lede">
-          We spot the buildings about to buy before your competitors hear about it. Then we run the follow-through for you: call lists, CRM follow-up, morning briefs and a 24/7 support line.
+          We find the buildings with a dated reason to buy from you, before your competitors hear about it. Then we run the follow-through: call lists, CRM follow-up, morning briefs and a 24/7 support line.
         </p>
         <div className="h-ctas">
           <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

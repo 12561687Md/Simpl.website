@@ -6,7 +6,7 @@ import Footer from "../../components/Footer";
 import { BLOG_POSTS, getPost } from "../../lib/blog";
 import { RichText } from "../RichText";
 import { Btn } from "../../components/os/ui";
-import { CONSULT, OFFERS } from "../../lib/os/site";
+import { CONSULT, CTA, OFFERS } from "../../lib/os/site";
 
 const mono = { fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace" };
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) return { title: "Not found | Simpl" };
   return {
-    title: `${post.metaTitle} | Simpl`,
+    title: { absolute: `${post.metaTitle} | Simpl` },
     description: post.description,
     alternates: { canonical: `https://www.simpl.pro/blog/${post.slug}` },
     openGraph: {
@@ -141,10 +141,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {si === 1 && (
                 <div style={{ margin: "8px 0 4px", padding: "20px 22px", borderRadius: 10, border: "1px solid var(--rule-strong)", background: "var(--bg-soft)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 14 }}>
                   <span style={{ fontSize: 15.5, lineHeight: 1.5, maxWidth: 420 }}>
-                    Want this checked on your own site? The free Simpl scan finds exactly which of these is holding you back.
+                    Want to know where your own week goes? Our free efficiency audit is six questions, then a one-page plan.
                   </span>
-                  <Link href="/start-now" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "11px 20px", fontSize: 14, fontWeight: 600, borderRadius: 999, whiteSpace: "nowrap" }}>
-                    Run the free scan →
+                  <Link href={CTA.audit.href} className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "11px 20px", fontSize: 14, fontWeight: 600, borderRadius: 999, whiteSpace: "nowrap" }}>
+                    Get my free audit →
                   </Link>
                 </div>
               )}
