@@ -1,57 +1,133 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-
-export const metadata: Metadata = {
-  title: "Success Stories | Simpl",
-  description: "Real before/afters from Simpl clients, coming as soon as the work is done.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "https://www.simpl.pro/success-stories" },
-};
+import { JsonLd } from "../components/os/ui";
+import { Crumbs } from "../components/os/x";
+import { BRAND, CONSULT, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
+import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOME } from "../lib/os/casestudy";
+import { IMG, imgUrl } from "../lib/os/images";
+import "../blog.css";
 
 /**
- * Honest empty state. Simpl has zero paying clients as of this build
- * (docs/STATUS.md) — no invented numbers, names, or testimonials belong
- * here under any circumstance (docs/standards/TRUST_SIGNALS.md). This page
- * exists so the nav link works and says something true, not something
- * impressive. Replace this file's content with real case studies the
- * moment a client has a real before/after to show.
+ * SUCCESS STORIES HUB (round 6, 2026-12-07). Laid out like the blog index:
+ * one card per story. Noovis is the only story today; add the next one to
+ * STORIES and it takes the lead slot or joins the grid. The "your company"
+ * card is an invitation, not a story, so it stays out of the ItemList schema.
  */
-export default function SuccessStoriesPage() {
+
+const PATH = "/success-stories";
+const TITLE = "Success Stories: Systems We Built for Clients | Simpl";
+const DESCRIPTION =
+  "What our team built for clients who sell to commercial buildings, what each system reads, and how their teams use it every week.";
+
+/* Round 8 (playbook C2, NN/g): each story card reads Challenge, What we built,
+   Results, so a buyer can compare stories at a glance. Facts from casestudy.ts. */
+type Story = { href: string; title: string; description: string; img: keyof typeof IMG; tag: string; date: string; glance?: { k: string; v: string }[] };
+
+const STORIES: Story[] = [
+  {
+    href: "/success-stories/noovis",
+    title: STORY_HEADLINE,
+    description: `${STORY_HOME.who} ${STORY_HOME.uses}`,
+    img: "tradeLowVoltage",
+    tag: "Network and low-voltage",
+    date: STORY.updated,
+    glance: [
+      { k: "The challenge", v: "Sales cycles of six to eighteen months across six states, won through relationships, referrals and public bids." },
+      { k: "What we built", v: "A private portal under their own brand, at their own address, read from public records." },
+      { k: "Running today", v: "A call list with a dated reason on every row, call prep on one page, and a release every week." },
+      { k: "Checked", v: `${STORY_FACTS[3].value} ${STORY_FACTS[3].label}.` },
+    ],
+  },
+];
+
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("tradeLowVoltage"), width: IMG.tradeLowVoltage.w, height: IMG.tradeLowVoltage.h, alt: IMG.tradeLowVoltage.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("tradeLowVoltage")] },
+  alternates: { canonical: `${SITE_URL}${PATH}` },
+};
+
+export default function SuccessStoriesHub() {
+  const crumbs = [{ name: "Success Stories", path: PATH }];
+  const [lead, ...rest] = STORIES;
+  const leadImg = IMG[lead.img];
   return (
-    <div>
+    <div className="os">
       <Header />
-      <main>
-        <section style={{ maxWidth: 760, margin: "0 auto", padding: "160px 32px 140px", textAlign: "center" }}>
-          <div className="mono" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 32 }}>
-            Success Stories
+      <main className="os-main">
+        <JsonLd
+          data={[
+            webPageLd(PATH, TITLE, DESCRIPTION, "CollectionPage"),
+            {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: `${BRAND} success stories`,
+              numberOfItems: STORIES.length,
+              itemListElement: STORIES.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${s.href}`, name: s.title, description: s.glance ? s.glance.map((g) => `${g.k}: ${g.v}`).join(" ") : s.description })),
+            },
+            breadcrumb(crumbs),
+          ]}
+        />
+
+        <section className="x-phero x-panel b-hero">
+          <div className="os-wrap">
+            <div className="x-phero-copy" style={{ maxWidth: 860 }}>
+              <Crumbs items={crumbs} />
+              <span className="x-pill">Success stories</span>
+              <h1 className="os-h1">What we built, and <span className="x-hl">how our clients use it</span>.</h1>
+              <p className="x-lede">Each story covers one client: what they sell, the records their system reads, and what their team does with it every week.</p>
+            </div>
           </div>
-          <h1 style={{ margin: 0, fontSize: "clamp(32px, 5vw, 52px)", lineHeight: 1.12, letterSpacing: "-0.025em", fontWeight: 500 }}>
-            We&apos;re just getting started.
-          </h1>
-          <p style={{ marginTop: 28, fontSize: 17, lineHeight: 1.65, color: "var(--muted)", maxWidth: 560, marginInline: "auto" }}>
-            Simpl is new enough that we don&apos;t have a wall of client logos to show you yet, and we&apos;d rather tell you
-            that plainly than dress up something that isn&apos;t true. What we do have: a real scoring engine, a real
-            process, and clients in progress right now.
-          </p>
-          <p style={{ marginTop: 20, fontSize: 17, lineHeight: 1.65, color: "var(--muted)", maxWidth: 560, marginInline: "auto" }}>
-            The first real before/after goes here the moment it exists, with the actual numbers, not a projection.
-          </p>
-          <div style={{ marginTop: 44, display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link
-              href="/scan"
-              className="cta-primary"
-              style={{ display: "inline-flex", alignItems: "center", color: "var(--accent-ink)", padding: "14px 26px", fontSize: 14, fontWeight: 700, borderRadius: 6, textDecoration: "none" }}
-            >
-              See your own score first →
+        </section>
+
+        <section className="x-sec--tight x-tone-ink b-list" aria-label="All success stories">
+          <div className="os-wrap">
+            <Link href={lead.href} className="b-lead">
+              <div className="b-lead-photo"><Image src={leadImg.src} alt={leadImg.alt} width={leadImg.w} height={leadImg.h} sizes="(max-width: 900px) 100vw, 55vw" priority /></div>
+              <div className="b-lead-body">
+                <span className="b-meta"><span className="b-tag">{lead.tag}</span>Updated {fmt(lead.date)}</span>
+                <h2>{lead.title}</h2>
+                <p>{lead.description}</p>
+                {lead.glance ? (
+                  <dl className="b-glance">
+                    {lead.glance.map((g) => (
+                      <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>
+                    ))}
+                  </dl>
+                ) : null}
+                <span className="b-go">Read the story</span>
+              </div>
             </Link>
-            <Link
-              href="/start-now"
-              style={{ display: "inline-flex", alignItems: "center", color: "var(--fg)", padding: "14px 4px", fontSize: 14, fontWeight: 600, textDecoration: "none", borderBottom: "1px solid var(--rule)" }}
-            >
-              Be the first story →
-            </Link>
+
+            <ul className="b-grid">
+              {rest.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className="b-card">
+                    <div className="b-card-body">
+                      <span className="b-meta"><span className="b-tag">{s.tag}</span>Updated {fmt(s.date)}</span>
+                      <h3>{s.title}</h3>
+                      <p>{s.description}</p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={CONSULT.href} className="b-card b-card--next">
+                  <div className="b-card-body">
+                    <span className="b-meta"><span className="b-tag">Next story</span></span>
+                    <h3>Your company could be the next story.</h3>
+                    <p>Tell us what you sell and where. We will show you which buildings in your market are ready to buy.</p>
+                    <span className="b-go">{CONSULT.label}</span>
+                  </div>
+                </Link>
+              </li>
+            </ul>
           </div>
         </section>
       </main>

@@ -10,8 +10,8 @@ import Footer from "../components/Footer";
  * section added (docs/security/PROFESSIONAL_OPS.md, section 2). Schema sync
  * rule: the JSON-LD is built from the same constants the page renders.
  */
-const EFFECTIVE = "November 27, 2026";
-const EFFECTIVE_ISO = "2026-11-27";
+const EFFECTIVE = "December 1, 2026";
+const EFFECTIVE_ISO = "2026-12-01";
 const DESCRIPTION =
   "Terms for using Simpl: the website, free scan, paid services and private client portals. North Carolina law applies.";
 
@@ -43,7 +43,7 @@ const SCHEMA = [
 ];
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Simpl",
+  title: { absolute: "Terms of Service | Simpl" },
   description: DESCRIPTION,
   openGraph: {
     images: OG_IMAGE,
@@ -236,10 +236,8 @@ export default function TermsPage() {
           <div style={sectionBlock} id="portals">
             <h2 style={sectionHeading}>4. Client Portals</h2>
             <p style={paragraph}>
-              Simpl runs private, sign-in-only portals for its clients, such as
-              noovis.simpl.pro, sentrics.simpl.pro, the Action Elevator market
-              intelligence portal at action.simpl.pro, and Simpl&apos;s own
-              internal portal, hq.simpl.pro. This section applies to anyone who
+              Simpl runs private, sign-in-only portals for its clients, on simpl.pro
+              subdomains, and Simpl&apos;s own internal portal, hq.simpl.pro. This section applies to anyone who
               signs in to one of them.
             </p>
             <ul style={list}>
@@ -602,7 +600,7 @@ export default function TermsPage() {
           </div>
         </section>
       </main>
-      <Footer showLeadForm={false} />
+      <Footer />
     </div>
   );
 }

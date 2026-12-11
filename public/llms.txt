@@ -1,37 +1,49 @@
 # Simpl
 
-> Simpl (simpl.pro) is a digital presence team for local service businesses in the United States. It scans a business's website, Google Business Profile, reviews, and SEO, scores the whole presence from 0 to 100 (the Simpl Score), then fixes what's broken so customers find the business before its competitors. The scan is free, takes about 60 seconds, and requires no credit card.
+> Simpl (simpl.pro) is the market intelligence partner for commercial building services: a business automation and intelligence platform, built and run for each client, that finds the buildings with a dated public reason to buy and takes the reports, calls and follow-ups off the client's team. We're Simpl, the Growth & Automation Partner for Commercial Services. Know who's buying first.
 
-Simpl is built for businesses whose customers search "near me": remodelers, general contractors, landscapers, detailers, home health, and other local service companies. Pricing is scoped per business on a free strategy call; there are no published prices.
+Simpl is built for B2B service companies that sell to commercial buildings and facilities in the United States: elevator service and modernization, IT, network and low-voltage integrators, fire and life safety, concrete scanning and utility locating, and suppliers to senior living. Simpl builds one private system per company, loads it with that company's market, and keeps it running. The client's team does not configure software and does not switch tools.
 
-## What Simpl does
+## The three offers
 
-- Free website + presence scan producing the Simpl Score: 0 to 100 across six graded categories (Website Foundation, Crawlability, On-Page SEO, Content & Pages, Social Presence, Google Business Profile), every finding measured from live data
-- Website builds: fast, findable, schema-complete sites built to turn visitors into calls (free with a Team engagement)
-- Local SEO and AI search visibility: ranking in Google Maps, the local 3-pack, organic results, and AI assistant recommendations
-- Google Business Profile optimization and review/reputation management
-- Paid ads management: client owns the ad account, no markup on spend
-- Lead-capture automation: missed-call text-back and instant quoting
+- [Simpl Growth](https://www.simpl.pro/growth): a private call list for a sales team. It reads the public records for the client's trade and territory (state inspections, state and county capital budgets, federal contract awards, property sales, permits, federal facility data) and shows which buildings to call, the dated reason, the record behind it, and who to ask for.
+- [Simpl Operations](https://www.simpl.pro/operations): back-office automation. Field reports drafted on the client's letterhead for a person to approve, an answered after-hours line that turns calls into numbered tickets (built and tested, in pilot), a morning brief for the owner, and deadlines and renewals.
+- [Simpl Enterprise](https://www.simpl.pro/enterprise): Growth and Operations together in one private portal under the client's own brand, with a view for the owner and each branch.
+
+## The Simpl Record Check
+
+Every reason to call must pass four rules before it reaches a client's team: it names one place, it has a date, it opens its public record, and it is still true (records are re-read on a schedule and expired reasons come off). A person is named as a contact only when a current record ties them to the role that decides.
+
+## Case study
+
+- [Noovis](https://www.simpl.pro/success-stories): a network infrastructure and smart-building integrator in Hanover, Maryland, and a Simpl client since August 2026. Simpl built and runs a private portal under the Noovis brand that re-reads federal, state and county records every hour across Maryland, Delaware, DC, Virginia, Pennsylvania and West Virginia. The system holds 5,045 organizations and tracks 55,000+ permits; 17,509 scored accounts were re-checked against their records, and 352 facts on the top 50 accounts were re-checked against live government records with zero mismatches. No sales results are published.
+
+## How it works
+
+1. A free efficiency audit: six questions online, then a call. It ends with a one-page build plan and a flat quote.
+2. The build: Simpl researches the records that drive the client's sales, connects their systems, and builds the first workflow on real files.
+3. Launch: sign-in by emailed code and a short guided tour.
+4. A release every week, with plain notes. Fixes ship the day they are found.
+5. A monthly review.
 
 ## Key pages
 
-- [Free scan](https://simpl.pro/scan): run the free 60-second presence scan
-- [How it works](https://simpl.pro/how-it-works): what the scan checks and what happens after
-- [FAQ](https://simpl.pro/faq): direct answers about the score, local SEO, AI search visibility, reviews, and how Simpl works
-- [Why Simpl](https://simpl.pro/about): the team and the approach
-- [Contact / start](https://simpl.pro/start-now): the form; real people reply the same business day
-- [Services: website build](https://simpl.pro/services/website-build)
-- [Services: local SEO & AI search visibility](https://simpl.pro/services/local-seo)
-- [Services: quick wins & site triage](https://simpl.pro/services/quick-wins)
-- [Services: paid ads](https://simpl.pro/services/paid-ads)
-- [Services: organic growth](https://simpl.pro/services/organic-growth)
-- [Services: fractional CMO & strategy](https://simpl.pro/services/strategy)
+- [Home](https://www.simpl.pro/)
+- [How it works](https://www.simpl.pro/how-it-works)
+- [Why Simpl](https://www.simpl.pro/why-simpl)
+- [FAQ, grouped by topic](https://www.simpl.pro/faq)
+- [Blog and resources](https://www.simpl.pro/resources)
+- [The public records that show a building is about to buy](https://www.simpl.pro/resources/public-records-that-show-a-building-is-about-to-buy)
+- [624 failed elevators in one county](https://www.simpl.pro/resources/624-failed-elevators-montgomery-county)
+- [Free market report](https://www.simpl.pro/report): one short form, then the report opens on screen: the public records in your trade and state that show a building is ready to buy, a read of your website and Google listing, a positioning audit of your homepage, and three first moves
+- [Get started](https://www.simpl.pro/get-started): one short form for the free efficiency audit or a call
 
 ## Facts
 
-- Company: Simpl, simpl.pro, United States
-- Contact: team@simpl.pro
-- The scan is free and self-serve; the full report unlocks with an email address
-- Every engagement starts with a free strategy call; pricing is quoted there, scoped to the business
-- No long-term contracts by default; any minimum term is stated before commitment
-- Findings are never fabricated: every score, rank, and competitor shown is measured from real data
+- Company: Simpl, simpl.pro, serving the United States. Contact: team@simpl.pro
+- Pricing is not published. The free audit ends with a one-page plan and a flat quote. No per-seat credits, no lookup caps.
+- Terms: three months, then month to month. A one-year prepay is available.
+- Simpl does not sell territory exclusivity. Public records are public. A client's own accounts, notes and lists are private to that client and never sold.
+- Each client's data is kept in its own service and its own database. Sign-in is by emailed one-time code.
+- Simpl uses AI to read long records and draft reports; a person checks anything that goes to a customer, and nothing is shown without a source.
+- Simpl also publishes older guides for single-location local businesses at /blog/. That work is not the company's current focus.

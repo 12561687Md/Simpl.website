@@ -34,8 +34,8 @@ export function confirmationEmailHtml(params: {
 
   // If they gave us their site, the next step is THEIR scan, not a generic one.
   const scanUrl = website
-    ? `https://www.simpl.pro/scan?url=${encodeURIComponent(website)}`
-    : "https://www.simpl.pro/scan";
+    ? `https://www.simpl.pro/archive/scan?url=${encodeURIComponent(website)}`
+    : "https://www.simpl.pro/archive/scan";
   const scanLabel = website ? "See what your site scores" : "Run my free scan";
 
   /* table-layout:fixed with an explicit label width, because the default

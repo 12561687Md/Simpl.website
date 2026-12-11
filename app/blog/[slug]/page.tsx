@@ -5,7 +5,8 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { BLOG_POSTS, getPost } from "../../lib/blog";
 import { RichText } from "../RichText";
-import ContactForm from "../../components/ContactForm";
+import { Btn } from "../../components/os/ui";
+import { CONSULT, CTA, OFFERS } from "../../lib/os/site";
 
 const mono = { fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace" };
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) return { title: "Not found | Simpl" };
   return {
-    title: `${post.metaTitle} | Simpl`,
+    title: { absolute: `${post.metaTitle} | Simpl` },
     description: post.description,
     alternates: { canonical: `https://www.simpl.pro/blog/${post.slug}` },
     openGraph: {
@@ -92,7 +93,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <article style={{ maxWidth: 760, margin: 0, padding: 0, minWidth: 0 }}>
           <div style={{ ...mono, fontSize: 12, marginBottom: 22 }}>
             <Link href="/blog" style={{ color: "var(--muted)", textDecoration: "none" }}>
-              ← All answers
+              ← All articles
             </Link>
           </div>
 
@@ -108,9 +109,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <figure style={{ margin: "32px 0 0" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={post.image} alt={post.imageAlt} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 12, display: "block" }} />
-            <figcaption className="mono" style={{ marginTop: 8, fontSize: 10.5, letterSpacing: "0.06em", color: "var(--fg-dim)", textTransform: "uppercase" }}>
-              Photo: {post.imageCredit}
-            </figcaption>
           </figure>
 
           {/* Key takeaways box (answer-first, LLM-extractable) */}
@@ -143,10 +141,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               {si === 1 && (
                 <div style={{ margin: "8px 0 4px", padding: "20px 22px", borderRadius: 10, border: "1px solid var(--rule-strong)", background: "var(--bg-soft)", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 14 }}>
                   <span style={{ fontSize: 15.5, lineHeight: 1.5, maxWidth: 420 }}>
-                    Want this checked on your own site? The free Simpl scan finds exactly which of these is holding you back.
+                    Want to know where your own week goes? Our free efficiency audit is six questions, then a one-page plan.
                   </span>
-                  <Link href="/start-now" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "11px 20px", fontSize: 14, fontWeight: 600, borderRadius: 999, whiteSpace: "nowrap" }}>
-                    Run the free scan →
+                  <Link href={CTA.audit.href} className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "11px 20px", fontSize: 14, fontWeight: 600, borderRadius: 999, whiteSpace: "nowrap" }}>
+                    Get my free audit →
                   </Link>
                 </div>
               )}
@@ -168,37 +166,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           </section>
 
-          {/* Outbound sources, an explicit AEO/E-E-A-T trust signal. */}
-          <section style={{ marginTop: 48 }}>
-            <div className="mono" style={{ fontSize: 11, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 14 }}>
-              Sources
-            </div>
-            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 10 }}>
-              {post.sources.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" style={{ fontSize: 14.5, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--rule)" }}>
-                    {s.label} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
 
           {/* Conversion CTA */}
-          <section style={{ marginTop: 56, padding: "32px 30px", borderRadius: 12, border: "1px solid var(--accent)", background: "linear-gradient(180deg, var(--bg-soft), var(--bg))", boxShadow: "0 16px 48px -30px var(--accent)" }}>
+          <section style={{ marginTop: 56, padding: "32px 30px", borderRadius: 16, border: "1px solid var(--accent-line)", background: "linear-gradient(180deg, var(--bg-soft), var(--bg))" }}>
             <h2 style={{ margin: "0 0 10px", fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em" }}>
-              Want to know how your business actually scores?
+              Want our team to look at your market?
             </h2>
             <p style={{ margin: "0 0 20px", fontSize: 15.5, lineHeight: 1.6, color: "var(--muted)", maxWidth: 520 }}>
-              The free scan shows exactly where you stand on everything above, in about 60 seconds. No credit card, no call required.
+              {CONSULT.under}
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link href="/start-now" className="cta-primary" style={{ display: "inline-flex", alignItems: "center", color: "var(--accent-ink)", padding: "13px 24px", fontSize: 14, fontWeight: 700, borderRadius: 999, textDecoration: "none" }}>
-                Run my free scan →
-              </Link>
-              <a href="tel:+19194289452" style={{ display: "inline-flex", alignItems: "center", color: "var(--fg)", padding: "12px 22px", fontSize: 14, border: "1px solid var(--rule-strong)", borderRadius: 999, textDecoration: "none" }}>
-                (919) 428-9452
-              </a>
+              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+              <Btn href="/growth" variant="ghost" arrow={false}>View our services</Btn>
             </div>
           </section>
 
@@ -229,28 +208,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <aside className="blog-rail">
           <div style={{ position: "sticky", top: 108, display: "grid", gap: 16 }}>
             <div style={{ border: "1px solid var(--rule)", background: "var(--bg-soft)", borderRadius: 14, padding: "16px 16px" }}>
-              <div className="mono" style={{ fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 10 }}>Related services</div>
+              <div className="mono" style={{ fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 10 }}>Our services</div>
               <div style={{ display: "grid", gap: 1 }}>
-                {[
-                  { label: "Custom Website", href: "/services/website-build" },
-                  { label: "Quick Wins & Site Triage", href: "/services/quick-wins" },
-                  { label: "Local SEO & AI Visibility", href: "/services/local-seo" },
-                  { label: "Google Business Profile", href: "/services/google-business-profile" },
-                  { label: "CRM & AI Automation", href: "/services/ai-quoting-agent" },
-                  { label: "Paid Performance Marketing", href: "/services/paid-ads" },
-                  { label: "Long-Term Organic Growth", href: "/services/organic-growth" },
-                  { label: "Fractional CMO & Strategy", href: "/services/strategy" },
-                ].map((s) => (
-                  <Link key={s.href} href={s.href} className="blog-svc-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "8px 6px", borderRadius: 8, textDecoration: "none", color: "var(--fg)", fontSize: 13.5, lineHeight: 1.3 }}>
-                    <span>{s.label}</span>
-                    <span aria-hidden="true" style={{ color: "var(--accent)" }}>→</span>
+                {[OFFERS.growth, OFFERS.operations, OFFERS.enterprise].map((s) => (
+                  <Link key={s.href} href={s.href} className="blog-svc-link" style={{ display: "grid", gap: 2, padding: "10px 6px", borderRadius: 8, textDecoration: "none", color: "var(--fg)", fontSize: 14, lineHeight: 1.35 }}>
+                    <strong style={{ fontWeight: 600 }}>{s.name}</strong>
+                    <span style={{ color: "var(--muted)", fontSize: 13 }}>{s.promise}</span>
                   </Link>
                 ))}
               </div>
             </div>
-            <div style={{ border: "1px solid var(--accent-line)", borderRadius: 14, background: "linear-gradient(180deg, rgba(137,207,240,0.09), rgba(137,207,240,0.02))", boxShadow: "0 30px 70px -42px rgba(137,207,240,0.55)", padding: "16px" }}>
-              <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 10 }}>Tell us what&apos;s going on</div>
-              <ContactForm compact ctaLabel="Fix my business" sourcePage={`/blog/${post.slug}`} />
+            <div style={{ border: "1px solid var(--accent-line)", borderRadius: 14, background: "linear-gradient(180deg, rgba(137,207,240,0.09), rgba(137,207,240,0.02))", padding: "16px", display: "grid", gap: 12 }}>
+              <div style={{ fontSize: 14.5, fontWeight: 600 }}>Talk to our team</div>
+              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)" }}>{CONSULT.under}</p>
+              <Btn href={CONSULT.href} size="sm">{CONSULT.short}</Btn>
             </div>
           </div>
         </aside>

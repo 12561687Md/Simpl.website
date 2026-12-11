@@ -1,20 +1,66 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      // Renamed 2026-07-19 to match the "Start Now" CTA it's linked from.
-      // Permanent redirect so any bookmarked/shared/indexed link still lands.
-      { source: "/what-am-i-missing", destination: "/start-now", permanent: true },
+/**
+ * LAUNCH REDIRECTS (2026-12-11, the simpl-os-site launch PR).
+ *
+ * Every URL the old live site published (its sitemap-0.xml, plus the "Live
+ * pages" list in Simpl.master/CLAUDE.md, plus the older addresses that already
+ * redirected) goes straight to its best page on the new site with a 301. One
+ * hop each: no old URL lands on another redirect, so no chains.
+ *
+ * Addresses that keep their URL on the new site are NOT listed here and need
+ * no redirect: /, /blog, every /blog/[slug] post, /faq, /how-it-works,
+ * /privacy, /terms, /success-stories.
+ *
+ * The old pages under app/services, app/start, app/start-now and app/about are
+ * still in the repo, but a redirect wins over a page with the same path, so
+ * visitors and crawlers never see them.
+ */
+const LOCAL_SEO_ARTICLE = "/resources/local-seo-commercial-building-service-companies";
 
-      // Deprecated 2026-07-21: the four deep-dive pages were folded into the
-      // six service pages. 301 so any indexed URL passes its SEO to the new
-      // home instead of 404ing.
-      { source: "/performance", destination: "/services/quick-wins", permanent: true },
-      { source: "/discoverability", destination: "/services/local-seo", permanent: true },
-      { source: "/reputation", destination: "/services/local-seo", permanent: true },
-      { source: "/spend", destination: "/services/paid-ads", permanent: true },
-    ];
+const MOVED: [string, string][] = [
+  // Company and pricing pages.
+  ["/about", "/why-simpl"],
+  ["/start", "/enterprise"], // the old tier page; the site shows no prices now
+  ["/start-now", "/get-started"], // the old "Start here" form
+  ["/what-am-i-missing", "/get-started"],
+  ["/contact", "/get-started"],
+  ["/book", "/get-started?want=call"],
+
+  // The old free scanner and its result page: the free market report replaced them.
+  ["/scan", "/report"],
+  ["/results", "/report"],
+  ["/demo", "/report"], // /demo/wildgrove is a separate, noindexed page and is untouched
+
+  // The old service pages, each to the closest new page.
+  ["/services", "/"],
+  ["/services/quick-wins", "/how-it-works"],
+  ["/services/local-seo", LOCAL_SEO_ARTICLE],
+  ["/services/google-business-profile", LOCAL_SEO_ARTICLE],
+  ["/services/paid-ads", "/growth"],
+  ["/services/organic-growth", "/growth"],
+  ["/services/website-build", "/growth"],
+  ["/services/strategy", "/enterprise"],
+  ["/services/ai-quoting-agent", "/operations"],
+
+  // The four deep-dive pages folded into the service pages on 2026-07-21. They
+  // used to chain through /services/*; now they go straight to the final page.
+  ["/performance", "/how-it-works"],
+  ["/discoverability", LOCAL_SEO_ARTICLE],
+  ["/reputation", LOCAL_SEO_ARTICLE],
+  ["/spend", "/growth"],
+
+  // The resources index is the blog index (round 3, 2026-12-07). Only the
+  // INDEX moves: every /resources/[slug] article keeps its address.
+  ["/resources", "/blog"],
+];
+
+const nextConfig: NextConfig = {
+  // Photos and product screens are served as AVIF where the browser takes it,
+  // WebP otherwise, resized to the slot by next/image.
+  images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return MOVED.map(([source, destination]) => ({ source, destination, statusCode: 301 as const }));
   },
 };
 
