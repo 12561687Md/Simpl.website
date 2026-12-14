@@ -3,7 +3,8 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v3.3, 2026-12-14; v3.1 of 2026-12-01 with three lines re-cut so it
+ * THE FILM IS IN (v3.4, 2026-12-14: v3.3 with the record screen's source heading masked;
+ * v3.3 = v3.1 of 2026-12-01 with three lines re-cut so it
  * never says how we get our information: "5,056 elevators in Montgomery County",
  * "The proof behind it" twice): a 65 s launch film, silent on purpose (it reads
  * with the sound off; a voiceover script exists for a later cut).
@@ -14,7 +15,7 @@ import { BRAND, SITE_URL } from "./site";
  * Act 1 is real Pexels footage (credits in public/video/CREDITS.txt) with the
  * verified numbers from records.ts; Act 2 shows Simpl's own product screens.
  * Frame 0 is the poster; the last frame is the end card, so the loop wraps.
- * Source projects: Desktop/status-video/launch-film/project-v33h and -v33v.
+ * Source projects: Desktop/status-video/launch-film/project-v34h and -v34v.
  *
  * Not made yet, so set to null: a full cut with sound (brand-full.mp4 and its
  * captions file). Fill in `full` and `captions` when it exists.
