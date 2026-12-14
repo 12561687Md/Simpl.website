@@ -81,6 +81,22 @@ export const CONSULT = {
   href: "/get-started?want=call",
 } as const;
 
+/** Industry pages (2026-12-14): the main button opens the booking calendar
+ *  directly (Matt's calendar share link), so a cold-email reader is one tap
+ *  from a time slot. */
+export const TERRITORY = {
+  label: "See your territory",
+  under: "Pick a 30 minute slot. We open the buildings in your service area on the call.",
+  href: "https://calendar.app.google/tcU6fbWgs8kvdVcS9",
+} as const;
+
+/** Industry pages: one per trade, only where we have real data and a real
+ *  build behind it (2026-12-14: elevator first). Header, footer and sitemap
+ *  read this list. */
+export const INDUSTRIES = [
+  { href: "/industries/elevator", label: "Elevator service and modernization", short: "Elevator companies" },
+] as const;
+
 export const CTA = {
   /** Kept as `primary` so older imports still read the main action. */
   primary: CONSULT,

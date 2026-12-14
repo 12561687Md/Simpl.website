@@ -284,3 +284,38 @@ a.o-trade:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px;
 .o-contact--compact { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) { .o-contact { grid-template-columns: minmax(0, 1fr); } }
 .t-contact-or { margin: 26px 0 12px; font-size: 15px; font-weight: 600; color: var(--fg); }
+
+/* Industry pages (2026-12-14). */
+.o-label { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.45; color: var(--accent); max-width: 52ch; }
+.ind-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); list-style: none; margin: 0; padding: 0; }
+.ind-shot { min-width: 0; }
+.ind-shot--lead { grid-column: 1 / -1; }
+.ind-shot figure { margin: 0; display: grid; gap: 12px; }
+.ind-shot-frame {
+  overflow: hidden; border-radius: 18px; border: 1px solid var(--rule-strong); background: #05080C;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), 0 0 40px -24px rgba(137, 207, 240, 0.45);
+}
+.ind-shot-frame { aspect-ratio: 16 / 9; }
+.ind-shot--lead .ind-shot-frame { aspect-ratio: auto; }
+.ind-shot-frame img { display: block; max-width: 100%; border-radius: 0; }
+.ind-shot:not(.ind-shot--lead) .ind-shot-frame img { height: 100% !important; object-fit: cover; object-position: left top; }
+.ind-shot figcaption { display: grid; gap: 2px; padding: 0 4px; }
+.ind-shot figcaption strong { font-size: 16px; font-weight: 600; color: var(--fg); }
+.ind-shot figcaption span { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.ind-states { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.ind-states > li {
+  display: grid; align-content: start; gap: 10px; min-width: 0; padding: 22px 20px;
+  border-radius: 18px; border: 1px solid var(--rule-strong); background: rgba(5, 7, 10, 0.45);
+}
+.ind-states h3 { margin: 0; font-size: 18px; font-weight: 600; color: var(--fg); }
+.ind-states p { margin: 0; font-size: 14.5px; line-height: 1.5; color: #AEB8C2; overflow-wrap: anywhere; }
+.ind-state-n { display: grid; gap: 2px; }
+.ind-states .ind-state-n strong { font-size: clamp(28px, 2.6vw, 36px); font-weight: 600; line-height: 1.1; color: var(--accent); }
+.ind-states .ind-state-n span { font-size: 14px; color: var(--fg); }
+.ind-states .ind-state-asof { font-size: 12.5px; color: var(--muted); }
+.ind-under { margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+@media (max-width: 1100px) { .ind-states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .ind-shots { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) { .ind-states { grid-template-columns: minmax(0, 1fr); } }

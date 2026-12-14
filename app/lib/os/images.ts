@@ -37,6 +37,15 @@ export const IMG = {
   shotRecord: { src: "/img/product/record.webp", w: 1484, h: 820, alt: "One elevator's state record: four inspections in 2026, all four failed, the certificate expiry date, and the registration details from the state's active elevator list" },
   shotMap: { src: "/img/product/map.webp", w: 1477, h: 820, alt: "The territory board: 946 buildings with a reason to call and 2,099 elevators, drawn on a map of Maryland in clusters by branch" },
   shotDue: { src: "/img/product/due.webp", w: 1476, h: 816, alt: "The inspection calendar: 489 buildings due for the annual inspection in the next 90 days, listed week by week with the best time to call" },
+  /* 2026-12-14, the elevator industry page: no client name, and no line on
+     where the information comes from (Matt 12-14: public content never says
+     how we get it). Home and calendar are the captures above with the
+     "reading the state's records" label, the date-range note and one branch
+     line painted out; out of service is the 12-10 launch film still cropped
+     to the screen body, with a branch name and "from the records" painted out. */
+  indElevHome: { src: "/img/industries/elevator-home.webp", w: 1475, h: 830, alt: "The home screen of a Simpl portal under the sample name Your Company: the best building to call now, this week's work, a chart of inspections coming due and counts by branch" },
+  indElevDue: { src: "/img/industries/elevator-due.webp", w: 1476, h: 816, alt: "The inspection calendar: 489 buildings due for the annual inspection in the next 90 days, listed week by week with the best time to call" },
+  indElevOut: { src: "/img/industries/elevator-out-of-service.webp", w: 1600, h: 787, alt: "The out of service screen: 94 buildings with an elevator sealed or likely out of service, each with its registration number, the failed inspection and a phone number" },
   shotContracts: { src: "/img/product/contracts.webp", w: 1364, h: 820, alt: "The contracts screen: 43 public elevator contracts ending in the next 12 months and two open bids from the State of Maryland and Baltimore City, each with its due date" },
   /* Round 3 (2026-12-07): brighter photographs of the trades we serve. Pexels License (credits in public/img/CREDITS.json). */
   tradeNetwork: { src: "/img/trade-network.webp", w: 1200, h: 1500, alt: "Teal fiber optic patch cords plugged into a row of network switch ports" },

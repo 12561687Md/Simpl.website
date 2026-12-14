@@ -58,7 +58,7 @@ module.exports = {
   transform: async (config, path) => ({
     loc: path,
     changefreq: config.changefreq,
-    priority: path === "/" ? 1.0 : ["/growth", "/operations", "/enterprise", "/report", "/get-started"].includes(path) ? 0.9 : config.priority,
+    priority: path === "/" ? 1.0 : ["/growth", "/operations", "/enterprise", "/report", "/get-started"].includes(path) ? 0.9 : path.startsWith("/industries/") ? 0.8 : config.priority,
     lastmod: new Date().toISOString(),
   }),
   /* next-sitemap reads the build manifest, which does not always carry the

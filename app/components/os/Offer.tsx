@@ -77,6 +77,8 @@ export function OfferHero({
   title,
   lede,
   ghost = { label: "See what we build", href: "#modules" },
+  primary = CONSULT,
+  label,
   forWho,
   proof,
 }: {
@@ -87,6 +89,10 @@ export function OfferHero({
   title: React.ReactNode;
   lede: React.ReactNode;
   ghost?: { label: string; href: string };
+  /** The main button. Defaults to the consultation; an industry page can point it at the booking calendar. */
+  primary?: { label: string; href: string };
+  /** A small line above the pill (the brand label on industry pages). */
+  label?: string;
   forWho?: string;
   proof?: Proof;
 }) {
@@ -102,12 +108,13 @@ export function OfferHero({
         <div className="os-wrap o-hero-grid">
           <motion.div className="o-hero-copy" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE }}>
             {crumbs}
+            {label ? <p className="o-label">{label}</p> : null}
             <span className="o-pill">{pill}</span>
             <h1 className="o-h1">{title}</h1>
             <p className="o-lede">{lede}</p>
             <div className="o-ctas">
-              <Link href={CONSULT.href} className="os-btn">
-                {CONSULT.label}
+              <Link href={primary.href} className="os-btn">
+                {primary.label}
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
               </Link>
               <a href={ghost.href} className="os-btn os-btn--ghost os-btn--plain">{ghost.label}</a>

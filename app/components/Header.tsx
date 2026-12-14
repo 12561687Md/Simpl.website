@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import { BRAND, CATEGORY, CONSULT, NAV_LINKS, OFFERS, RESOURCES_MENU } from "../lib/os/site";
+import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, RESOURCES_MENU } from "../lib/os/site";
 import { modulesFor, moduleHref } from "../lib/os/modules";
 
 /**
@@ -82,7 +82,7 @@ export default function Header() {
   const current = (href: string): "page" | undefined =>
     pathname === href || pathname.startsWith(href + "/") ? "page" : undefined;
 
-  const servicesCurrent = ["/growth", "/operations", "/enterprise"].some((h) => current(h));
+  const servicesCurrent = ["/growth", "/operations", "/enterprise", "/industries"].some((h) => current(h));
   const resourcesCurrent = RESOURCES_MENU.some((r) => current(r.href)) || pathname.startsWith("/resources");
 
   return (
@@ -120,6 +120,16 @@ export default function Header() {
                             <strong>{m.name}</strong>
                           </Link>
                         ))}
+                        {c.offer.href === OFFERS.growth.href ? (
+                          <>
+                            <span className="x-dd-sub">By industry</span>
+                            {INDUSTRIES.map((ind) => (
+                              <Link key={ind.href} href={ind.href} className="x-dd-link x-dd-mod">
+                                <strong>{ind.short}</strong>
+                              </Link>
+                            ))}
+                          </>
+                        ) : null}
                       </div>
                     ))}
                     <Link href={OFFERS.enterprise.href} className="x-dd-feature">
@@ -200,6 +210,10 @@ export default function Header() {
               {[OFFERS.growth, OFFERS.operations, OFFERS.enterprise].map((o) => (
                 <Link key={o.href} href={o.href} aria-current={current(o.href)}>{o.name}</Link>
               ))}
+            </div>
+            <div className="os-mobile-group">
+              <span>Industries</span>
+              {INDUSTRIES.map((ind) => <Link key={ind.href} href={ind.href} aria-current={current(ind.href)}>{ind.short}</Link>)}
             </div>
             <div className="os-mobile-group">
               <span>Resources</span>

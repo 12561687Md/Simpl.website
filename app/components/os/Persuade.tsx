@@ -120,7 +120,7 @@ export const NICHE_ICONS: Record<string, LucideIcon> = {
 
 /** Each trade's own deep page: the article on the records that move its sales. */
 const TRADE_LINK: Record<string, { href: string; label: string }> = {
-  "elevator contractors": { href: "/resources/elevator-modernization-leads-from-public-records", label: "Elevator modernization leads" },
+  "elevator contractors": { href: "/industries/elevator", label: "Elevator companies" },
   "fire and life safety": { href: "/resources/fire-alarm-sprinkler-inspection-records-sales-signals", label: "Fire inspection records" },
   "low-voltage integrators": { href: "/resources/low-voltage-structured-cabling-leads-from-permits", label: "Low-voltage leads from permits" },
   "structured cabling": { href: "/resources/e-rate-form-470-leads-network-integrators", label: "E-Rate network requests" },

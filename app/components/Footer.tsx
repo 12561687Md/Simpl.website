@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import LeadForm from "./os/LeadForm";
-import { BRAND, FOOTER_COMPANY, FOOTER_LEARN, FOOTER_OFFERS, LABEL, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
+import { BRAND, FOOTER_COMPANY, INDUSTRIES, FOOTER_LEARN, FOOTER_OFFERS, LABEL, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
 
 /**
  * Site footer, 2026-12-01.
@@ -45,6 +45,11 @@ export default function Footer({
             <div className="os-footer-col">
               <h2>What we build</h2>
               <ul>{FOOTER_OFFERS.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+            </div>
+
+            <div className="os-footer-col">
+              <h2>Industries</h2>
+              <ul>{INDUSTRIES.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
             </div>
 
             <div className="os-footer-col">
