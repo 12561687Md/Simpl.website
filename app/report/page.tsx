@@ -26,7 +26,7 @@ import "../report.css";
 const PATH = "/report";
 const TITLE = "Free Market Report for Building Service Companies | Simpl";
 const DESCRIPTION =
-  "See the public records that show buildings in your state are ready to buy, what your website tells a buyer, and three first moves. Opens instantly, free.";
+  "See the reasons buildings in your state are ready to buy, what your website tells a buyer, and three first moves. Opens instantly, free.";
 const H1 = "Your free market report, open the moment you ask.";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 const INSIDE = [
-  { t: "Your market on the public record", p: "Which public records in your state and trade show a building has a dated reason to buy, who publishes each one and how often it updates." },
+  { t: "Who is ready to buy in your market", p: "The dated reasons a building in your state is about to buy your kind of work, and what our team already tracks there." },
   { t: "Your business online", p: "Site health, search basics, your Google listing and social profiles, read from your website when you ask." },
   { t: "Positioning and marketing audit", p: "Does your homepage say who you serve, where, why you, with proof and one clear next step? Every answer quotes your own page." },
   { t: "Three first moves", p: "What we would do first, taken only from what the report found." },
@@ -50,25 +50,25 @@ const REPORT_FAQS: Faq[] = [
     id: "report-what",
     group: "what-simpl-does",
     q: "What is in the free Simpl market report?",
-    a: "Four sections built for your trade and state: the public records that show a building has a dated reason to buy, what your website and Google listing show a buyer, a positioning and marketing audit of your homepage with quotes from it, and three first moves taken from those findings. An optional six-question sales audit is at the end.",
+    a: "Four sections built for your trade and state: the dated reasons a building in your market is about to buy, what your website and Google listing show a buyer, a positioning and marketing audit of your homepage with quotes from it, and three first moves taken from those findings. An optional six-question sales audit is at the end.",
   },
   {
     id: "report-when",
     group: "what-simpl-does",
     q: "How fast do I get the report?",
-    a: "It opens on the page the moment you send the form, with no waiting for a person and no emailed link. The public-record section is ready at once. The scan of your website and the read of your homepage usually finish within a minute and fill in as they do. If either cannot finish, the report says so and shows the rest.",
+    a: "It opens on the page the moment you send the form, with no waiting for a person and no emailed link. The market section is ready at once. The scan of your website and the read of your homepage usually finish within a minute and fill in as they do. If either cannot finish, the report says so and shows the rest.",
   },
   {
     id: "report-sources",
     group: "data-and-proof",
-    q: "Where does the market report's data come from?",
-    a: "From three places, and the report says which on every line: public agency records that Simpl has opened and checked, a scan of your website run when you ask, and a read of your homepage's own text, quoted. Your answers to the optional sales audit are labeled as yours.",
+    q: "What is the market report built from?",
+    a: "From three things, and the report says which on every line: what our team tracks in your market, a scan of your website run when you ask, and a read of your homepage's own text, quoted. Your answers to the optional sales audit are labeled as yours.",
   },
   {
     id: "report-estimates",
     group: "data-and-proof",
     q: "Is anything in the report estimated?",
-    a: "No. There are no scores, rankings, competitor lists, traffic or revenue estimates. Where Simpl has verified counts, such as Maryland's elevator records, they are shown with a link to the record. Where we have no verified data for your state or trade, the report says exactly that and shows which records exist to be read.",
+    a: "No. There are no scores, rankings, competitor lists, traffic or revenue estimates. Where our team has verified counts, such as Maryland elevators, they are shown. Where we have none for your state or trade, the report says exactly that and shows the reasons to buy we watch for your trade.",
   },
   {
     id: "report-details",
@@ -86,7 +86,7 @@ const REPORT_FAQS: Faq[] = [
 ];
 
 const SERVICE_DESCRIPTION =
-  "A free market report for B2B companies that sell to commercial buildings: the public records in your state and trade that show a building is ready to buy, a read of your website and Google listing, a positioning and marketing audit of your homepage, and three first moves.";
+  "A free market report for B2B companies that sell to commercial buildings: the reasons buildings in your state and trade are ready to buy, a read of your website and Google listing, a positioning and marketing audit of your homepage, and three first moves.";
 
 export default function ReportPage() {
   const intro = (
@@ -94,7 +94,7 @@ export default function ReportPage() {
       <p className="os-cat">Free market report</p>
       <h1 className="os-h1 rp-gate-h1">{H1}</h1>
       <p className="os-lead">
-        Tell us your trade and territory. Your report opens on this page as soon as you send the form, built from public records and a live read of your website.
+        Tell us your trade and territory. Your report opens on this page as soon as you send the form, built from what our team tracks in your market and a live read of your website.
       </p>
       <ul className="rp-inside">
         {INSIDE.map((x) => (
@@ -114,7 +114,7 @@ export default function ReportPage() {
           <div className="os-reveal">
             <h2 id="rp-honest-h" className="os-h2">Every line comes from somewhere you can check.</h2>
             <p className="x-lede">
-              Your website is read when you ask, every positioning finding quotes your own page, and every public record links to its source. If we cannot tell, the report says so.
+              Your website is read when you ask, every positioning finding quotes your own page, and every market fact is one our team has verified. If we cannot tell, the report says so.
             </p>
             <ul className="rp-rules">
               <li><strong>No estimates.</strong> No scores, ranks, competitors, traffic or revenue guesses.</li>

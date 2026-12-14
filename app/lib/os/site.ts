@@ -228,9 +228,9 @@ export const ORGANIZATION_LD = {
   contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, telephone: "+1-919-428-9452", contactType: "sales", areaServed: "US" },
   areaServed: AREA_SERVED,
   knowsAbout: [
-    "Market intelligence from public records",
+    "Market intelligence for commercial building services",
     "Sales prospecting for commercial building service companies",
-    "Elevator inspection and modernization records",
+    "Elevator inspection and modernization sales",
     "Business process automation",
     "Field report automation",
     "After-hours support lines and ticketing",

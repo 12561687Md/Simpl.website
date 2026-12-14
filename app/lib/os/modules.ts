@@ -49,25 +49,25 @@ export const MODULES: Module[] = [
     slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", k: "elevPanel",
     name: "Market intelligence",
     promise: "Every building in your territory that could buy from you, in one place.",
-    answer: "Market intelligence is a private map and list of every building in your territory that fits the work you sell, built from public records for your trade and your state. We build it, keep it current and run it for you.",
+    answer: "Market intelligence is a private map and list of every building in your territory that fits the work you sell, built for your trade and your state. We build it, keep it current and run it for you.",
     gets: [
       { title: "Your whole market, mapped", text: "Every building that fits your trade, by county and ZIP code, with the owner or operator behind it." },
-      { title: "Built for your trade", text: "Elevators, fire and life safety, network and low voltage, concrete scanning, senior living. Each trade reads different records." },
-      { title: "Kept current for you", text: "Sources are read again on a schedule, so the market you see is this week's, not last year's." },
+      { title: "Built for your trade", text: "Elevators, fire and life safety, network and low voltage, concrete scanning, senior living. Each trade buys on different signals." },
+      { title: "Kept current for you", text: "It refreshes on a schedule, so the market you see is this week's, not last year's." },
     ],
     steps: [
-      { title: "We pick the records", text: "On the first call we agree which public records move sales in your trade and your state." },
+      { title: "We pick the signals", text: "On the first call we agree which moments move sales in your trade and your state." },
       { title: "We build your market", text: "Our team loads, matches and cleans every building, then checks a sample by hand before you see it." },
       { title: "You sign in", text: "Your team gets a private portal under your name, and we keep it current every week." },
     ],
     title: "Market Intelligence for Commercial Building Services | Simpl",
-    description: "Every building in your territory that fits the work you sell, built from public records for your trade and state, kept current and run for you by Simpl.",
+    description: "Every building in your territory that fits the work you sell, built for your trade and state, kept current and run for you by Simpl.",
   },
   {
     slug: "buying-signals", offer: "growth", ref: "G3", status: "live", k: "fireDeptConnection",
     name: "Buying signals",
     promise: "Know which buildings are about to buy, before your competitors hear about it.",
-    answer: "Buying signals are dated reasons a building is likely to buy soon: a failed inspection, a funded project, a permit, a contract ending or a new owner. We find them in public records and score every building from 0 to 100 on how ready it is.",
+    answer: "Buying signals are dated reasons a building is likely to buy soon: a failed inspection, a funded project, a permit, a contract ending or a new owner. We find them and score every building from 0 to 100 on how ready it is.",
     gets: [
       { title: "A reason to call, with a date", text: "Each building carries the reason in plain words, so your rep opens with a fact instead of a pitch." },
       { title: "A readiness score", text: "Every building is scored 0 to 100, so the most ready ones sit at the top of the list." },
@@ -75,11 +75,11 @@ export const MODULES: Module[] = [
     ],
     steps: [
       { title: "We define your signals", text: "Together we list the events that start a buying cycle in your trade." },
-      { title: "We watch for them", text: "Our system reads the sources on a schedule and flags each new event the day it appears." },
+      { title: "We watch for them", text: "Our system checks on a schedule and flags each new event the day it appears." },
       { title: "Your team calls first", text: "New signals land on your team's list every morning, ranked." },
     ],
     title: "Buying Signals for Building Service Sales Teams | Simpl",
-    description: "Dated, public reasons a building is about to buy: failed inspections, funded projects, permits, contracts ending. Scored and ranked for your team by Simpl.",
+    description: "Dated reasons a building is about to buy: failed inspections, funded projects, permits, contracts ending. Scored and ranked for your team by Simpl.",
   },
   {
     slug: "call-lists", offer: "growth", ref: "G6", status: "live", k: "cardReader",
@@ -105,7 +105,7 @@ export const MODULES: Module[] = [
     promise: "Every call logged and every follow-up on the calendar, without anyone typing it in.",
     answer: "CRM follow-up is what we build to connect your call list to your CRM: accounts, notes and next steps flow in on their own, and follow-up tasks are set for your reps so no account goes quiet.",
     gets: [
-      { title: "Accounts in your CRM", text: "New accounts and their reasons land in your CRM with the record attached." },
+      { title: "Accounts in your CRM", text: "New accounts and their reasons land in your CRM with the proof attached." },
       { title: "Follow-ups set for you", text: "After a call, the next step goes on the rep's calendar with a due date." },
       { title: "Nothing goes quiet", text: "Accounts with no next step are flagged before they slip." },
     ],
@@ -149,7 +149,7 @@ export const MODULES: Module[] = [
     ],
     steps: [
       { title: "We pick what matters", text: "On one call we agree the five or six things you want to know every morning." },
-      { title: "We connect the sources", text: "Your CRM, scheduling and accounting tools, read only." },
+      { title: "We connect your tools", text: "Your CRM, scheduling and accounting tools, read only." },
       { title: "It lands every morning", text: "We tune it with you for the first few weeks." },
     ],
     title: "Morning Briefs for Owners and Managers | Simpl",
@@ -202,7 +202,7 @@ export const MODULES: Module[] = [
       { title: "Revenue you keep", text: "Renewals that used to slip get handled on time." },
     ],
     steps: [
-      { title: "We gather the dates", text: "From your contracts, your systems and the public record." },
+      { title: "We gather the dates", text: "From your contracts and your systems, in one place." },
       { title: "We set the rules", text: "Who gets reminded, how early, and what happens next." },
       { title: "It runs quietly", text: "Reminders go out on their own, and we keep the dates current." },
     ],

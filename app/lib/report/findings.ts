@@ -1,5 +1,5 @@
 import type { SiteFacts, Quote } from "./site-read";
-import { catalogFor, TRADES, stateName, type CatalogRow, type TradeId } from "../os/report-catalog";
+import { signalsFor, TRADES, stateName, type TradeId } from "../os/report-catalog";
 import { MD_BUDGET_LINES, MD_BUDGET_TOTAL, INSPECTION_FACTS, usd } from "../os/records";
 
 /**
@@ -261,8 +261,10 @@ export function positioningFindings(facts: SiteFacts, trade: TradeId): Finding[]
 
 /* ── Records summary and moves ────────────────────────────────────────── */
 
+/** What the report shows for the market: buying signals only, never where they
+ *  come from (Matt's 12-14 rule; see report-catalog.ts). */
 export function marketRows(trade: TradeId, state: string) {
-  const { local, national } = catalogFor(trade, state);
+  const { local, national } = signalsFor(trade, state);
   const verifiedMd = state === "MD" && trade === "elevator";
   return { local, national, verifiedMd };
 }
@@ -275,23 +277,18 @@ export function moves(trade: TradeId, state: string, positioning: Finding[] | nu
   if (verifiedMd) {
     out.push({
       title: `Call the ${MD_BUDGET_LINES.length} Maryland buildings with elevator work funded this fiscal year.`,
-      why: `The state's enacted FY2027 capital budget sets aside ${usd(MD_BUDGET_TOTAL)} across those ${MD_BUDGET_LINES.length} lines, and ${INSPECTION_FACTS.montgomery[1].value} Montgomery County elevators ${INSPECTION_FACTS.montgomery[1].label}. Every one is listed above with its record.`,
+      why: `Maryland has set aside ${usd(MD_BUDGET_TOTAL)} for elevator work across those ${MD_BUDGET_LINES.length} buildings this fiscal year, and ${INSPECTION_FACTS.montgomery[1].value} Montgomery County elevators ${INSPECTION_FACTS.montgomery[1].label}. Every one is listed above.`,
     });
-  } else {
-    const dl = local.find((r) => r.access === "download") || local.find((r) => r.access === "lookup");
-    const rq = local.find((r) => r.access === "request");
-    const pick: CatalogRow | undefined = dl || rq;
-    if (pick) {
-      out.push({
-        title: pick.access === "request" ? `Ask ${pick.agency} for ${pick.dataset}.` : `Start reading ${pick.dataset} from ${pick.agency}.`,
-        why: `${pick.signal} ${pick.access === "request" ? "It is not published, so the companies that ask for it see a list most of your competitors never will." : "It is public today, so the win goes to the team that reads it every week."}`,
-      });
-    } else if (national[0]) {
-      out.push({
-        title: `Watch ${national[0].dataset} for ${tradeOf(trade).short} work, and map ${st}'s own records.`,
-        why: `${national[0].signal} Simpl has not catalogued ${st} records for your trade yet; that mapping is the first step of a build.`,
-      });
-    }
+  } else if (local[0]) {
+    out.push({
+      title: `Call the ${st} buildings with this reason first.`,
+      why: `${local[0]} Our team turns it into a ranked call list for your territory every week, with the date on each building.`,
+    });
+  } else if (national[0]) {
+    out.push({
+      title: `Map your ${st} market for ${tradeOf(trade).short} work.`,
+      why: `${national[0]} Our team has not built ${st} for your trade yet; mapping it is the first step of a build.`,
+    });
   }
 
   const gaps: Finding[] = [];
@@ -321,11 +318,12 @@ export function moves(trade: TradeId, state: string, positioning: Finding[] | nu
     out.push({ title: MOVE_TITLE[g.id] || g.title, why: `${g.win || ""} (From: ${g.title.replace(/\.$/, "")}.)`.trim() });
   }
 
-  // Fewer than three gaps: the rest of the moves come from the records.
-  const rest = [...local, ...national].filter((r) => !out.some((m) => m.title.includes(r.dataset)));
-  for (const r of rest) {
+  // Fewer than three gaps: the rest of the moves are the next buying signals.
+  const used = out.map((m) => m.why).join(" ");
+  for (const sig of [...local, ...national]) {
     if (out.length >= 3) break;
-    out.push({ title: r.access === "request" ? `Ask ${r.agency} for ${r.dataset}.` : `Add ${r.dataset} to your weekly reading.`, why: r.signal });
+    if (used.includes(sig)) continue;
+    out.push({ title: sig, why: "Our team watches for it in your territory and puts each building on your call list the week it happens." });
   }
   return out.slice(0, 3);
 }

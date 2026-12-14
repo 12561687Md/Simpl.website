@@ -154,19 +154,19 @@ export const B2B_ARTICLES_2: Article[] = [
   {
     slug: "copper-pots-line-retirement-sales-reason",
     title: "Copper and POTS line retirement: a timely sales reason for alarm, elevator and network companies",
-    description: "Why carrier copper retirements and POTS line changes affect fire alarm communicators, elevator emergency phones and other building lines, and how service companies turn the notices into calls.",
-    updated: "2026-12-07",
+    description: "Why carrier copper retirements and POTS line changes affect fire alarm communicators, elevator emergency phones and other building lines, and how service companies turn a retirement date into a call.",
+    updated: "2026-12-14",
     readMinutes: 5,
     cta: "demo",
     keyFacts: [
-      "Carriers must give public notice of certain network changes, including copper retirement, under FCC rules.",
+      "Each copper retirement has a carrier, an area and a date, so the deadline is known ahead of time.",
       "Many buildings still run fire alarm communicators, elevator emergency phones and other critical lines on copper.",
-      "A retirement notice covering a building's area is a concrete reason to talk about replacing those lines.",
+      "A retirement date covering a building's area is a concrete reason to talk about replacing those lines.",
     ],
     blocks: [
       {
         paragraphs: [
-          "Carriers across the country are retiring copper networks and moving away from traditional analog phone lines, often called POTS lines. Under FCC rules, incumbent carriers must give public notice of certain network changes, including planned copper retirements, and those notices are published. Many commercial buildings still depend on copper for fire alarm communicators, elevator emergency phones, security panels, fax lines and building automation. That makes a retirement notice a concrete, dated reason for alarm, elevator and network companies to call the buildings in the affected area.",
+          "Carriers across the country are retiring copper networks and moving away from traditional analog phone lines, often called POTS lines. Each retirement has an area and a date. Many commercial buildings still depend on copper for fire alarm communicators, elevator emergency phones, security panels, fax lines and building automation. That makes a retirement date a concrete reason for alarm, elevator and network companies to call the buildings in the affected area.",
         ],
       },
       {
@@ -185,12 +185,12 @@ export const B2B_ARTICLES_2: Article[] = [
         ],
       },
       {
-        heading: "Turning notices into a list",
+        heading: "Turning retirement dates into a list",
         list: [
-          "Track network change notices for the carriers and areas you serve.",
-          "Map each notice to the buildings in its wire centers or service areas.",
+          "Know which areas you serve have a copper retirement coming, and when.",
+          "Match each one to the buildings in that area.",
           "Prioritize buildings with life safety lines: fire alarm panels and elevators.",
-          "Call with the notice, its date and a simple offer: an inventory of every copper line in the building.",
+          "Call with the date and a simple offer: an inventory of every copper line in the building.",
           "Quote replacements by device, and schedule the cutovers before the carrier's date.",
         ],
         ordered: true,
@@ -198,18 +198,18 @@ export const B2B_ARTICLES_2: Article[] = [
       {
         heading: "What to say",
         paragraphs: [
-          "Keep it plain and accurate. Say which carrier filed which notice and when, and that some building lines may be affected. Offer to check. Never claim a specific building will lose service unless you have confirmed it.",
+          "Keep it plain and accurate. Say which carrier is retiring copper in the area and when, and that some building lines may be affected. Offer to check. Never claim a specific building will lose service unless you have confirmed it.",
         ],
       },
       {
         heading: "How our team helps",
         paragraphs: [
-          "We match carrier retirement notices to the buildings in your territory and put those with alarm and elevator lines at the top of your list, with the notice and its date written beside each one.",
+          "We match copper retirement dates to the buildings in your territory and put those with alarm and elevator lines at the top of your list, with the carrier and the date written beside each one.",
         ],
       },
     ],
     faq: [
-      { q: "Do carriers have to announce copper retirements?", a: "Yes. FCC rules require incumbent carriers to give public notice of certain network changes, including copper retirement." },
+      { q: "Do copper retirements come with a date?", a: "Yes. A planned copper retirement has a carrier, an area and a cutover date, which gives owners and their service companies time to move critical lines first." },
       { q: "Why does POTS retirement matter for elevators?", a: "Many elevator emergency phones still use analog copper lines. When the line goes away, the phone needs a new connection that still meets the applicable code." },
     ],
     sources: [],

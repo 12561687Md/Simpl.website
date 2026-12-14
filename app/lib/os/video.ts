@@ -32,7 +32,7 @@ export const BRAND_VIDEO = {
 
   title: `${BRAND}: know who's buying first`,
   description:
-    "A 65-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and the state's inspections show 624 Montgomery County elevators that failed and have not passed since; then the Simpl system that turns records like these into who to call, why now, and the record behind it.",
+    "A 65-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it.",
   /** What is in the poster frame, for anyone who cannot see it. */
   posterAlt:
     "The film's opening frame: a city street seen between stone columns, with the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects",

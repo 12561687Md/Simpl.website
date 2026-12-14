@@ -39,7 +39,7 @@ export const PROOF_ENTERPRISE: Proof = {
 /** Live modules only: what the running system does today (casestudy STORY_LIVE). */
 export const PROOF_MODULE: Record<string, Proof> = {
   "market-intelligence": { text: "Running today: one map of a six-state market, with permits, contracts and outages in layers, for Noovis, a Maryland network integrator.", href: STORY, label: READ },
-  "buying-signals": { text: "Running today: every account on the call list at Noovis, a Maryland network integrator, carries a dated reason and a link to the record behind it.", href: STORY, label: READ },
+  "buying-signals": { text: "Running today: every account on the call list at Noovis, a Maryland network integrator, carries a dated reason and the proof behind it.", href: STORY, label: READ },
   "call-lists": { text: "Running today: reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
 };
 
@@ -51,7 +51,7 @@ export const FOR_WHO = {
 
 /** Three objection questions per module page (playbook A5, C5). Ids from lib/os/faq.ts. */
 export const MODULE_FAQ: Record<string, string[]> = {
-  "market-intelligence": ["where-does-data-come-from", "how-current", "which-states"],
+  "market-intelligence": ["what-we-know", "how-current", "which-states"],
   "buying-signals": ["buying-signals", "is-any-of-it-made-up", "competitor-same-data"],
   "call-lists": ["call-list-each-morning", "right-contact", "lead-list-vs-simpl"],
   "crm-follow-up": ["change-crm", "automation-people", "data-safe"],

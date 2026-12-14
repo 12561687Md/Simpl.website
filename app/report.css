@@ -74,22 +74,6 @@
 @media (max-width: 900px) { .rp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 460px) { .rp-stats { grid-template-columns: minmax(0, 1fr); } }
 
-.rp-recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.rp-rec {
-  display: grid; gap: 10px; align-content: start; min-width: 0; padding: 20px; border-radius: 16px;
-  border: 1px solid var(--x-line-strong); background: var(--bg-elev);
-  transition: border-color 300ms var(--x-ease), transform 300ms var(--x-ease);
-}
-.rp-rec:hover { border-color: var(--accent-line); }
-.rp-rec-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; justify-content: space-between; }
-.rp-rec-head h4 { font-size: 18px; line-height: 1.3; font-weight: 600; min-width: 0; flex: 1 1 220px; }
-.rp-rec-head .os-tag { white-space: normal; text-align: left; }
-.rp-rec-agency { font-size: 15px; color: var(--muted); }
-.rp-rec-kv { display: grid; grid-template-columns: minmax(0, 132px) minmax(0, 1fr); gap: 6px 14px; font-size: 15px; line-height: 1.5; margin: 0; }
-.rp-rec-kv dt { color: var(--muted); }
-.rp-rec-kv dd { margin: 0; min-width: 0; }
-@media (max-width: 860px) { .rp-recs { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 460px) { .rp-rec-kv { grid-template-columns: minmax(0, 1fr); } .rp-rec-kv dd { margin-bottom: 6px; } }
 
 .rp-src { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; font-size: 15px; color: var(--fg); text-underline-offset: 4px; text-decoration-color: var(--accent-line); }
 .rp-src:hover { color: var(--accent); }
@@ -148,10 +132,18 @@
   .os-main { padding-top: 0 !important; }
   .rp, .rp * { color: #111 !important; background: transparent !important; box-shadow: none !important; }
   .rp-cover, .rp-sec, .rp-book { padding: 16px 0 !important; border-color: #ccc !important; }
-  .rp-rec, .rp-moves > li, .rp-verified, .rp-callout, .rp-stats > div { border-color: #bbb !important; break-inside: avoid; }
+  .rp-signals li, .rp-moves > li, .rp-verified, .rp-callout, .rp-stats > div { border-color: #bbb !important; break-inside: avoid; }
   .rp-finding { break-inside: avoid; border-color: #ddd !important; }
   .rp-st { border-color: #999 !important; }
-  .rp-recs { grid-template-columns: 1fr 1fr; }
+
   a { text-decoration: underline; }
   .rp-src::after, .x-records a::after { content: " (" attr(href) ")"; font-size: 10px; word-break: break-all; }
 }
+
+/* Buying signals list (12-14: the report shows reasons to buy, never sources). */
+.rp-signals { display: grid; gap: 10px; list-style: none; margin: 0 0 8px; padding: 0; }
+.rp-signals li {
+  position: relative; padding: 14px 18px 14px 44px; border-radius: 14px; border: 1px solid var(--rule-strong);
+  background: rgba(5, 7, 10, 0.45); font-size: 16px; line-height: 1.5; color: var(--fg); overflow-wrap: anywhere;
+}
+.rp-signals li::before { content: ""; position: absolute; left: 18px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }

@@ -37,8 +37,8 @@ const CMP_GROUPS: CmpGroup[] = [
   {
     title: "Finding buyers",
     rows: [
-      { label: "Where the accounts come from", cells: ["Whatever list the rep can build or buy", "A national database across every industry", "The agency's own research", "The public records for your trade and your state"] },
-      { label: "The reason to call", cells: ["Researched one account at a time", "Contact details and broad intent signals", "Campaign messaging", "A dated reason and the record behind it, on every row"] },
+      { label: "Where the accounts come from", cells: ["Whatever list the rep can build or buy", "A national database across every industry", "The agency's own research", "Every building in your trade and territory, with a dated reason to buy"] },
+      { label: "The reason to call", cells: ["Researched one account at a time", "Contact details and broad intent signals", "Campaign messaging", "A dated reason and the proof behind it, on every row"] },
     ],
   },
   {
@@ -118,16 +118,12 @@ export const NICHE_ICONS: Record<string, LucideIcon> = {
   "senior living suppliers": HeartHandshake,
 };
 
-/** Each trade's own deep page: the article on the records that move its sales. */
+/** Each trade's own page or its best article (12-14: source guides pulled under Matt's rule; trades without one show no link). */
 const TRADE_LINK: Record<string, { href: string; label: string }> = {
   "elevator contractors": { href: "/industries/elevator", label: "Elevator companies" },
-  "fire and life safety": { href: "/resources/fire-alarm-sprinkler-inspection-records-sales-signals", label: "Fire inspection records" },
-  "low-voltage integrators": { href: "/resources/low-voltage-structured-cabling-leads-from-permits", label: "Low-voltage leads from permits" },
-  "structured cabling": { href: "/resources/e-rate-form-470-leads-network-integrators", label: "E-Rate network requests" },
+  "fire and life safety": { href: "/resources/nfpa-72-nfpa-25-inspection-cycles-fire-contractors", label: "Fire inspection cycles" },
+  "low-voltage integrators": { href: "/resources/copper-pots-line-retirement-sales-reason", label: "Copper line retirement" },
   "security and access control": { href: "/growth/buying-signals", label: "The buying signals we watch" },
-  "HVAC and mechanical": { href: "/resources/capital-budgets-cip-leads-building-services", label: "Capital budgets as leads" },
-  "concrete scanning and GPR": { href: "/resources/gpr-concrete-scanning-leads-permits-filed-plans", label: "GPR leads from filed plans" },
-  "senior living suppliers": { href: "/resources/senior-living-supplier-sales-cms-care-compare", label: "Senior living supplier sales" },
 };
 
 export function TradeGrid() {

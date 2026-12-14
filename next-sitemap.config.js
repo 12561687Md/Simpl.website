@@ -32,6 +32,18 @@ const REDIRECTED = [
   "/reputation",
   "/spend",
   "/resources",
+  // Source guides pulled 2026-12-14 (they 301 to /blog).
+  "/resources/public-records-that-show-a-building-is-about-to-buy",
+  "/resources/624-failed-elevators-montgomery-county",
+  "/resources/elevator-modernization-leads-from-public-records",
+  "/resources/fire-alarm-sprinkler-inspection-records-sales-signals",
+  "/resources/senior-living-supplier-sales-cms-care-compare",
+  "/resources/low-voltage-structured-cabling-leads-from-permits",
+  "/resources/e-rate-form-470-leads-network-integrators",
+  "/resources/usaspending-sam-gov-federal-contracts-building-services",
+  "/resources/capital-budgets-cip-leads-building-services",
+  "/resources/gpr-concrete-scanning-leads-permits-filed-plans",
+  "/resources/public-records-call-list-vs-bought-lead-list",
 ];
 
 /** Not pages, or pages that are noindexed on purpose. */

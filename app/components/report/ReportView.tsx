@@ -7,16 +7,17 @@ import { PrintButton } from "./bits";
 import type { Load, ReportLead } from "./ReportFlow";
 import type { SiteFacts } from "../../lib/report/site-read";
 import { marketRows, moves, onlineFindings, positioningFindings, type Finding, type ScanData } from "../../lib/report/findings";
-import { ACCESS_LABEL, CATALOG_CHECKED, TRADES, stateName, statesWithRows, type CatalogRow } from "../../lib/os/report-catalog";
+import { TRADES, stateName, statesWithRows } from "../../lib/os/report-catalog";
 import { INSPECTION_FACTS, MD_BUDGET_LINES, MD_BUDGET_TOTAL, PUBLIC_RECORDS, RECORDS_CHECKED, REASON_LABEL, usd } from "../../lib/os/records";
 import { BRAND, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../../lib/os/site";
 import { track } from "../../lib/analytics";
 
 /**
- * The report itself. Every line on it comes from one of four places, and each
- * section says which:
- *   - Simpl's public-record catalog and verified Maryland records
- *     (report-catalog.ts, records.ts), checked on the dates printed;
+ * The report itself. Every line on it comes from one of four places:
+ *   - the buying signals our team watches (report-catalog.ts signalsFor) and
+ *     verified Maryland counts (records.ts). HARD RULE (Matt, 12-14): never
+ *     render where they come from: no agency, dataset, link, access method,
+ *     update cadence or source line;
  *   - the production site scan, run when the visitor asked;
  *   - our read of the homepage HTML, run when the visitor asked, with quotes;
  *   - the visitor's own answers to the six audit questions, labeled as theirs.
@@ -65,24 +66,6 @@ function Failed({ title, reason }: { title: string; reason: string }) {
   );
 }
 
-function RecordRow({ r }: { r: CatalogRow }) {
-  return (
-    <li className="rp-rec">
-      <div className="rp-rec-head">
-        <h4>{r.dataset}</h4>
-        <span className={`os-tag${r.access === "download" ? " os-tag--ok" : r.access === "lookup" ? " os-tag--accent" : ""}`}>{ACCESS_LABEL[r.access]}</span>
-      </div>
-      <p className="rp-rec-agency">{r.agency}</p>
-      <dl className="rp-rec-kv">
-        <dt>What it shows</dt><dd>{r.shows}</dd>
-        <dt>Why it matters</dt><dd>{r.signal}</dd>
-        <dt>How often it updates</dt><dd>{r.updates}</dd>
-        {r.note ? (<><dt>Good to know</dt><dd>{r.note}</dd></>) : null}
-      </dl>
-    </li>
-  );
-}
-
 export default function ReportView({ lead, scan, site, bookingUrl }: { lead: ReportLead; scan: Load<ScanData>; site: Load<SiteFacts>; bookingUrl: string | null }) {
   const [showAudit, setShowAudit] = useState(false);
   const trade = TRADES.find((t) => t.id === lead.trade)!;
@@ -100,8 +83,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
   const settled = scan.state !== "loading" && site.state !== "loading";
   const plan = useMemo(() => (settled ? moves(lead.trade, lead.state, positioning, online) : null), [settled, lead.trade, lead.state, positioning, online]);
 
-  const counts = { download: 0, lookup: 0, request: 0 };
-  for (const r of [...market.local, ...market.national]) counts[r.access] += 1;
   const otherStates = statesWithRows(lead.trade).filter((s) => s !== lead.state).map(stateName);
 
   const auditLead = { name: lead.name, company: lead.company, email: lead.email, industry: trade.label, wants: ["audit" as const] };
@@ -114,7 +95,7 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
           <p className="os-cat">{BRAND} market report</p>
           <h1 id="rp-h1" className="os-h1 rp-h1">{lead.company}: your market report.</h1>
           <p className="os-lead">
-            Prepared for {lead.name}, {lead.role}. {trade.label} in {st}, and what {host} tells a buyer. Built {date} from public records and a live read of your website.
+            Prepared for {lead.name}, {lead.role}. {trade.label} in {st}, and what {host} tells a buyer. Built {date} from what our team tracks in your market and a live read of your website.
           </p>
           <div className="rp-cover-actions rp-noprint">
             <a href="#rp-book" className="os-btn os-btn--sm" onClick={() => track("report_book_jump", {})}>
@@ -124,14 +105,14 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
             <PrintButton />
           </div>
           <nav className="rp-toc rp-noprint" aria-label="In this report">
-            <a href="#rp-market">1. Your market on the public record</a>
+            <a href="#rp-market">1. Who is ready to buy in your market</a>
             <a href="#rp-online">2. Your business online</a>
             <a href="#rp-position">3. Positioning and marketing</a>
             <a href="#rp-moves">4. What {BRAND} would do first</a>
             <a href="#rp-sales">5. Sales audit</a>
           </nav>
           <p className="os-fine rp-how">
-            How to read it: every line is either read from a public record, read from your website today (with the quote), or marked as your own answer. Where we could not tell, the report says so instead of guessing. Nothing here is a score, a rank or an estimate.
+            How to read it: every line is either something our team tracks in your market, read from your website today (with the quote), or marked as your own answer. Where we could not tell, the report says so instead of guessing. Nothing here is a score, a rank or an estimate.
           </p>
         </div>
       </header>
@@ -140,20 +121,20 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       <section id="rp-market" className="rp-sec" aria-labelledby="rp-market-h">
         <div className="os-wrap">
           <p className="rp-num">01</p>
-          <h2 id="rp-market-h" className="os-h2">Your market on the public record.</h2>
+          <h2 id="rp-market-h" className="os-h2">Who is ready to buy in your market.</h2>
           <p className="os-lead">
             {market.local.length
-              ? `${BRAND} has checked ${market.local.length} ${st} source${market.local.length === 1 ? "" : "s"} and ${market.national.length} national source${market.national.length === 1 ? "" : "s"} that can show a building has a dated reason to buy ${trade.short} work: ${counts.download} you can download today, ${counts.lookup} you can look up one record at a time, and ${counts.request} the agency holds and releases on a public records request.`
-              : `${BRAND} has not catalogued ${st} sources for ${trade.short} work yet, so this section shows no ${st} rows and no counts. Here is what exists nationally, today, for your trade.`}
+              ? `Our team watches for ${market.local.length} reason${market.local.length === 1 ? "" : "s"} in ${st}, and ${market.national.length} more nationwide, that tell you a building is about to buy ${trade.short} work. Each one comes with a date, so your reps call while the need is real.`
+              : `Our team has not built ${st} for ${trade.short} work yet, so this section shows no ${st} counts. Here is what we watch nationwide for your trade, today.`}
           </p>
 
           {market.verifiedMd ? (
             <div className="rp-verified">
-              <h3 className="os-h3">What {BRAND} has already read in Maryland.</h3>
-              <p className="os-body">These are real records, opened and recounted {RECORDS_CHECKED}. Each line opens the record itself.</p>
+              <h3 className="os-h3">What our team already tracks in Maryland.</h3>
+              <p className="os-body">Real buildings and real counts, recounted {RECORDS_CHECKED}.</p>
               <div className="rp-stats">
                 <div><strong>{usd(MD_BUDGET_TOTAL)}</strong><span>in elevator work funded across {MD_BUDGET_LINES.length} lines of Maryland&apos;s enacted FY2027 capital budget.</span></div>
-                <div><strong>{INSPECTION_FACTS.montgomery[0].value}</strong><span>{INSPECTION_FACTS.montgomery[0].label}.</span></div>
+                <div><strong>{INSPECTION_FACTS.montgomery[0].value}</strong><span>elevators in Montgomery County.</span></div>
                 <div><strong>{INSPECTION_FACTS.montgomery[1].value}</strong><span>Montgomery County elevators that {INSPECTION_FACTS.montgomery[1].label}.</span></div>
                 <div><strong>{INSPECTION_FACTS.montgomery[2].value}</strong><span>{INSPECTION_FACTS.montgomery[2].label}.</span></div>
               </div>
@@ -162,35 +143,37 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
                   <li key={r.id}>
                     <b>{r.place}</b>
                     <em>{usd(r.amount)}</em>
-                    <span>{REASON_LABEL[r.kind]}, {r.county}. {r.reason}{r.note ? ` ${r.note}` : ""}</span>
-                    <small>{r.sourceName}, {r.sourceWhere}</small>
+                    <span>{REASON_LABEL[r.kind]}, {r.county}. {r.reason}</span>
                   </li>
                 ))}
               </ul>
-              <p className="os-fine">Inspection counts: {INSPECTION_FACTS.source} {INSPECTION_FACTS.window}. Totals only.</p>
+              <p className="os-fine">Inspection counts cover {INSPECTION_FACTS.window.replace(/^Inspections from /, "")}. Totals only.</p>
             </div>
           ) : (
             <div className="rp-callout">
               <p>
                 {lead.state === "MD"
-                  ? `The Maryland figures ${BRAND} has opened and recounted so far are elevator records. None are for ${trade.short} work yet, so we show no counts for your trade.`
-                  : `${BRAND} has verified counts for Maryland elevators only so far (for example, ${INSPECTION_FACTS.montgomery[1].value} Montgomery County elevators that ${INSPECTION_FACTS.montgomery[1].label}). We have no verified counts for ${trade.short} work in ${st}, so we show none. Below is what exists to be read.`}
+                  ? `The Maryland counts our team has verified so far are for elevators. None are for ${trade.short} work yet, so we show no counts for your trade.`
+                  : `The counts in this report are verified ones only, and for ${trade.short} work in ${st} we have none yet, so we show none. Below are the reasons to buy our team watches for your trade.`}
               </p>
             </div>
           )}
 
           {market.local.length ? (
             <>
-              <h3 className="os-h3 rp-sub">{st}: records that signal a building is ready to buy</h3>
-              <ul className="rp-recs">{market.local.map((r) => <RecordRow key={r.id} r={r} />)}</ul>
+              <h3 className="os-h3 rp-sub">{st}: reasons a building is ready to buy</h3>
+              <ul className="rp-signals">{market.local.map((sig) => <li key={sig}>{sig}</li>)}</ul>
             </>
           ) : null}
-          <h3 className="os-h3 rp-sub">National records for {trade.short} work</h3>
-          <ul className="rp-recs">{market.national.map((r) => <RecordRow key={r.id} r={r} />)}</ul>
-          <p className="os-fine rp-srcnote">
-            Agency pages opened {CATALOG_CHECKED}. &ldquo;How often it updates&rdquo; is what each publisher states; where it states nothing, we say so.
-            {otherStates.length ? ` Other states ${BRAND} has catalogued for ${trade.short} work: ${otherStates.join(", ")}.` : ""}
-          </p>
+          {market.national.length ? (
+            <>
+              <h3 className="os-h3 rp-sub">Nationwide, for {trade.short} work</h3>
+              <ul className="rp-signals">{market.national.map((sig) => <li key={sig}>{sig}</li>)}</ul>
+            </>
+          ) : null}
+          {otherStates.length ? (
+            <p className="os-fine rp-srcnote">Other states our team covers for {trade.short} work: {otherStates.join(", ")}.</p>
+          ) : null}
         </div>
       </section>
 

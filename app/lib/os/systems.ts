@@ -35,9 +35,9 @@ export const SYSTEMS: SystemRow[] = [
     setup: "Your shared drive and templates.",
   },
   {
-    group: "Public records",
-    today: "State inspections, property sales, permits, public contracts and budgets.",
-    setup: "The records that matter for your trade and state.",
+    group: "Your market",
+    today: "Inspections, buildings changing hands, new construction, contracts ending and funded projects.",
+    setup: "What matters for your trade and state.",
   },
   {
     group: "Sign-in",

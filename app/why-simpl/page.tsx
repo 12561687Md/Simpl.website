@@ -11,7 +11,7 @@ import "../offer.css";
 const PATH = "/why-simpl";
 const TITLE = "About Us: Built and Run for Building Service Companies | Simpl";
 const DESCRIPTION =
-  "Why owners pick Simpl: we build and run the system for elevator, fire, low-voltage, security, HVAC and concrete scanning companies, every reason to call is backed by a record, and the terms are plain.";
+  "Why owners pick Simpl: we build and run the system for elevator, fire, low-voltage, security, HVAC and concrete scanning companies, every reason to call is backed by proof, and the terms are plain.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -25,11 +25,11 @@ export const metadata: Metadata = {
    that still hold for the B2B offer, rewritten for building services. */
 const REASONS = [
   { title: "We do the work.", text: "Most software hands you a login and a help article. We build the system, load it with your market, and keep it right every week." },
-  { title: "You should understand every line without a records degree.", text: "Each reason to call is one plain sentence with a date and a link. If we cannot explain it simply, it does not go on your list." },
-  { title: "Nothing you have to take on faith.", text: "Every reason is backed by a public record, and the full scoring guide is yours to read. If we cannot prove it, it does not show." },
+  { title: "You should understand every line without a research degree.", text: "Each reason to call is one plain sentence with a date and its proof. If we cannot explain it simply, it does not go on your list." },
+  { title: "Nothing you have to take on faith.", text: "Every reason is backed by proof our team checked, and the full scoring guide is yours to read. If we cannot prove it, it does not show." },
   { title: "If we are not making you money, we should not be taking yours.", text: "Three months, then month to month. No credits, no lookup caps, no territory games, and no long contract holding you in." },
   { title: "Lean on purpose.", text: "You are not paying for an account manager, a sales team, or an office. You work directly with the people who build your system." },
-  { title: "We never sell your information.", text: "Your accounts, notes and lists are private to your company. Only public records and referrals you approve are ever shared." },
+  { title: "We never sell your information.", text: "Your accounts, notes and lists are private to your company. Only market facts anyone could find, and referrals you approve, are ever shared." },
 ];
 
 export default function WhySimplPage() {
@@ -59,7 +59,7 @@ export default function WhySimplPage() {
           <div className="os-wrap x-check">
             <div className="os-reveal" style={{ display: "grid", gap: 20, alignContent: "start" }}>
               <h2 id="why-h" className="os-h2">Six things we hold ourselves to.</h2>
-              <p className="x-lede">{BRAND} is a market intelligence partner for companies that sell to commercial buildings. We read the public records for your trade and your state, find the buildings with a dated reason to buy, and run the follow-through with your team.</p>
+              <p className="x-lede">{BRAND} is a market intelligence partner for companies that sell to commercial buildings. We find the buildings in your trade and territory with a dated reason to buy, and run the follow-through with your team.</p>
             </div>
             <ul className="x-steps os-reveal" style={{ alignContent: "start" }}>
               {REASONS.map((r, i) => (

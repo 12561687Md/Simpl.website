@@ -183,8 +183,7 @@ export default function TermsPage() {
               </li>
               <li style={{ marginBottom: 8 }}>
                 <strong style={{ color: "var(--fg)" }}>Market intelligence services.</strong>{" "}
-                A private client portal of ranked buildings and accounts built
-                from public records, with related CRM setup, follow-up and call
+                A private client portal of ranked buildings and accounts, with related CRM setup, follow-up and call
                 answering, scoped in writing for each client.
               </li>
               <li style={{ marginBottom: 8 }}>
@@ -278,9 +277,9 @@ export default function TermsPage() {
                 including how it works, confidential to your company.
               </li>
               <li style={{ marginBottom: 8 }}>
-                <strong style={{ color: "var(--fg)" }}>Data from public records.</strong>{" "}
-                Much of what a portal shows comes from public records and other
-                outside sources. Those sources can be incomplete, late or wrong,
+                <strong style={{ color: "var(--fg)" }}>Outside information.</strong>{" "}
+                Much of what a portal shows comes from publicly available and
+                other outside information. It can be incomplete, late or wrong,
                 so check anything important before you rely on it.
               </li>
               <li style={{ marginBottom: 8 }}>

@@ -12,14 +12,14 @@ import { IMG } from "../lib/os/images";
 import "../blog.css";
 
 const PATH = "/blog";
-const TITLE = "Simpl Blog: Sales, Public Records and Running Lean";
+const TITLE = "Simpl Blog: Selling to Buildings and Running Lean";
 const DESCRIPTION =
-  "Every Simpl article in one place: finding buildings about to buy, the records behind them, follow-up that runs itself, and winning more work online.";
+  "Every Simpl article in one place: finding buildings about to buy, timing the call, follow-up that runs itself, and winning more work online.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: `${SITE_URL}${IMG.recordsFileCabinet.src}`, width: IMG.recordsFileCabinet.w, height: IMG.recordsFileCabinet.h, alt: IMG.recordsFileCabinet.alt }] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: `${SITE_URL}${IMG.heroFacade.src}`, width: IMG.heroFacade.w, height: IMG.heroFacade.h, alt: IMG.heroFacade.alt }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
@@ -36,15 +36,15 @@ function allCards(): Card[] {
   return [...articles, ...posts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
-/* Round 8 (playbook D2, A4): one link per trade into its own article. */
+/* Round 8 (playbook D2, A4): one link per trade into its own page.
+   12-14: the trade source guides were pulled (Matt: never say how we get our
+   information), so each trade now starts at what we deliver for it. */
 const TRADE_STARTS = [
-  { href: "/resources/elevator-modernization-leads-from-public-records", label: "Elevator" },
-  { href: "/resources/fire-alarm-sprinkler-inspection-records-sales-signals", label: "Fire and life safety" },
-  { href: "/resources/low-voltage-structured-cabling-leads-from-permits", label: "Low voltage and cabling" },
-  { href: "/resources/e-rate-form-470-leads-network-integrators", label: "Network integrators" },
-  { href: "/resources/capital-budgets-cip-leads-building-services", label: "HVAC and mechanical" },
-  { href: "/resources/gpr-concrete-scanning-leads-permits-filed-plans", label: "Concrete scanning and GPR" },
-  { href: "/resources/senior-living-supplier-sales-cms-care-compare", label: "Senior living suppliers" },
+  { href: "/industries/elevator", label: "Elevator" },
+  { href: "/resources/nfpa-72-nfpa-25-inspection-cycles-fire-contractors", label: "Fire and life safety" },
+  { href: "/resources/copper-pots-line-retirement-sales-reason", label: "Alarm and network lines" },
+  { href: "/resources/property-owner-portfolios-account-expansion", label: "Account expansion" },
+  { href: "/resources/service-contract-renewal-calendar", label: "Service renewals" },
 ] as const;
 
 const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });

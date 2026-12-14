@@ -302,7 +302,7 @@ export default function EfficiencyAudit({ lead, sourcePage = "/get-started" }: {
                 {plan.wantsGrowth ? (
                   <li>
                     <h3>For your sales team</h3>
-                    <p>A morning call list: who to call, why now, and the record behind the reason.</p>
+                    <p>A morning call list: who to call, why now, and the proof behind the reason.</p>
                   </li>
                 ) : null}
                 {taskHours > 0 ? (

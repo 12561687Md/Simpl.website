@@ -10,14 +10,14 @@
 
 export const BLOG_MENU = [
   {
-    href: "/resources/public-records-that-show-a-building-is-about-to-buy",
-    title: "The public records that show a building is about to buy",
-    desc: "Five kinds of record, with real Maryland examples.",
+    href: "/resources/what-a-market-intelligence-partner-does",
+    title: "What a market intelligence partner does",
+    desc: "What your team gets every morning, and what it does not do.",
   },
   {
-    href: "/resources/624-failed-elevators-montgomery-county",
-    title: "624 failed elevators in one county",
-    desc: "What the state's own list shows, and what it does not.",
+    href: "/resources/elevator-inspection-certificate-expiry-sales-signal",
+    title: "Elevator inspection dates as a sales signal",
+    desc: "The dates that make a call welcome, and what to say.",
   },
   {
     href: "/resources/your-reps-need-a-reason-to-call",
@@ -34,7 +34,7 @@ export const BLOG_MENU = [
 export const FAQ_GROUPS = [
   { id: "what-simpl-does", title: "About Simpl", desc: "Who we are, what we do and who it is for." },
   { id: "working-with-simpl", title: "How we work", desc: "The audit, the build, launch and every week after." },
-  { id: "data-and-proof", title: "Data and sources", desc: "Where the information comes from and how it is checked." },
+  { id: "data-and-proof", title: "Data and proof", desc: "What we know about your market and how it is checked." },
   { id: "growth", title: "Simpl Growth", desc: "Market intelligence, buying signals and call lists." },
   { id: "operations", title: "Simpl Operations", desc: "Reports, support lines, briefs and renewals." },
   { id: "enterprise", title: "Simpl Enterprise", desc: "One system under your brand for every branch." },

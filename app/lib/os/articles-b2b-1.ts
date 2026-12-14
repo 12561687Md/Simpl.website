@@ -94,8 +94,8 @@ export const B2B_ARTICLES_1: Article[] = [
   {
     slug: "elevator-inspection-certificate-expiry-sales-signal",
     title: "Elevator inspections and certificate expiry dates as a sales signal for service companies",
-    description: "How elevator service companies use annual inspections, periodic tests and certificate dates to time their calls, and what those records can and cannot tell you.",
-    updated: "2026-12-07",
+    description: "How elevator service companies use annual inspections, periodic tests and certificate dates to time their calls, and what those dates can and cannot tell you.",
+    updated: "2026-12-14",
     readMinutes: 6,
     cta: "demo",
     keyFacts: [
@@ -127,10 +127,10 @@ export const B2B_ARTICLES_1: Article[] = [
         ],
       },
       {
-        heading: "Where the data comes from",
+        heading: "What the dates do not tell you",
         paragraphs: [
-          "States handle this differently. Some publish an active elevator list with the registration number, the building and the county. Some publish inspection results. Some answer a public records request with the full inspection history. Large cities sometimes run their own program apart from the state.",
-          "Before building anything on this data, read what the agency says about it: what each field means, how current it is, and what it does not include. The record shows dates and results. It does not show who services each unit, what the contract terms are, or why a unit failed.",
+          "Programs differ by state, and large cities sometimes run their own apart from the state, so the cycle and the paperwork are not the same everywhere.",
+          "A date tells you when a unit is due and whether it passed. It does not tell you why a unit failed, what the owner pays today, or how happy they are with their current company. Those are the questions for the call.",
         ],
       },
       {
@@ -141,26 +141,26 @@ export const B2B_ARTICLES_1: Article[] = [
           "Sort by what is due in the next 30, 60 and 90 days.",
           "Flag buildings with a failed inspection and no pass since, and buildings with several units due at once.",
           "Give each rep their own week of calls, with the reason written beside each building.",
-          "Re-read the source on a schedule, because a date that passes or a unit that passes changes the reason.",
+          "Refresh the dates every week, because a date that passes or a unit that passes changes the reason.",
         ],
         ordered: true,
       },
       {
         heading: "What not to say",
         paragraphs: [
-          "Never tell a building manager their elevators are unsafe because of a record. Never imply you know who services the unit or what they pay. Say what the record says, with its date, and ask a question. The tone that wins is helpful and specific, not alarming.",
+          "Never tell a building manager their elevators are unsafe because of a failed inspection. Never imply you know what they pay. Say what you know, with its date, and ask a question. The tone that wins is helpful and specific, not alarming.",
         ],
       },
       {
         heading: "How our team runs this for you",
         paragraphs: [
-          "We build an inspection calendar for elevator companies from the state's own records: every building in your territory with a date coming due, ranked by how ready it is, with the reason written out and the next step in your CRM. Your reps open it in the morning and call.",
+          "We build an inspection calendar for elevator companies: every building in your territory with a date coming due, ranked by how ready it is, with the reason written out and the next step in your CRM. Your reps open it in the morning and call.",
         ],
       },
     ],
     faq: [
       { q: "How often are elevators inspected?", a: "It depends on the state or city, but many require an annual inspection and an annual certificate of operation. ASME A17.1 also sets periodic tests, including annual Category 1 tests and five-year Category 5 tests." },
-      { q: "Can I see who services an elevator from the state record?", a: "Usually not. Most state records show the unit, the building, the dates and the results, not the service contractor or the contract terms." },
+      { q: "Can you tell who services an elevator today?", a: "Often, yes. Our team shows the service company wherever we can confirm it and marks it unknown where we cannot, so a rep never opens a call on a wrong guess. Contract terms and prices are not something we show." },
       { q: "Is an expiring certificate a good reason to call?", a: "Yes, when you lead with the date and offer help. It is a concern the building manager already has, so a short, specific call is welcome rather than intrusive." },
     ],
     sources: [],
@@ -379,13 +379,13 @@ export const B2B_ARTICLES_1: Article[] = [
   {
     slug: "property-owner-portfolios-account-expansion",
     title: "Account expansion for building service companies: find every building an owner or manager runs",
-    description: "How to turn one won building into a list of the next ones, by linking buildings to owners, LLCs and property managers through public records.",
-    updated: "2026-12-07",
+    description: "How to turn one won building into a list of the next ones, by seeing every building the same owner, operator or property manager runs.",
+    updated: "2026-12-14",
     readMinutes: 5,
     cta: "demo",
     keyFacts: [
       "Owners often hold each building in its own LLC, so portfolios hide behind different names.",
-      "Assessor records, state business registries and permits together reveal who really owns and manages a building.",
+      "The person who decides is often the property manager, whose name is not on the deed.",
       "The cheapest new account is the next building of a customer who already trusts you.",
     ],
     blocks: [
@@ -397,27 +397,25 @@ export const B2B_ARTICLES_1: Article[] = [
       {
         heading: "Why portfolios are hard to see",
         paragraphs: [
-          "Many commercial owners hold each property in its own entity. A portfolio of twenty buildings can look like twenty unrelated owners in the assessor's file. Property managers add another layer: the manager makes the service decisions, but their name may not appear on the deed at all.",
+          "Many commercial owners hold each property in its own entity. A portfolio of twenty buildings can look like twenty unrelated owners on paper. Property managers add another layer: the manager makes the service decisions, but their name may not appear on the deed at all.",
         ],
       },
       {
-        heading: "The records that connect them",
+        heading: "What a portfolio view shows your team",
         list: [
-          "Assessor and deed records: the owner of record and the mailing address for tax bills, which often repeats across a portfolio.",
-          "State business entity registries: the registered agent, the principal office and sometimes the managers of each LLC.",
-          "Permits and inspection registrations: the contact or management company listed for the building.",
-          "Licensing records for regulated buildings, such as senior living, which name the operator.",
+          "Every building in your territory run by the same owner, operator or property manager as a customer you already have.",
+          "Who makes the service decisions at each one, not only whose name is on the deed.",
+          "Which of those buildings you already serve, so the gaps are obvious.",
+          "Any other reason to call each gap now: an inspection due, a funded project, a new owner.",
         ],
       },
       {
-        heading: "How to build the portfolio view",
+        heading: "How to work it",
         list: [
-          "Start with the buildings you already serve.",
-          "Pull the owner of record and the tax mailing address for each one.",
-          "Find every other property in your territory with the same mailing address or the same registered agent.",
-          "Check permits and registrations for the management company on each building.",
-          "Mark the buildings you already serve, so the gaps are obvious.",
-          "Rank the gaps by any other reason to call: an inspection due, a funded project, a new owner.",
+          "Start with the customers who are happiest with your work.",
+          "Pick the one building in each portfolio with the strongest reason to call this month.",
+          "Ask your contact for the introduction before you cold call the site.",
+          "Log every answer, so the next building in the portfolio starts warmer.",
         ],
         ordered: true,
       },
@@ -435,7 +433,7 @@ export const B2B_ARTICLES_1: Article[] = [
       },
     ],
     faq: [
-      { q: "How do I find all the buildings a property owner owns?", a: "Match the owner's tax mailing address and registered agent across assessor and state business records, then confirm with permits and registrations that list the management company." },
+      { q: "How do I find all the buildings a property owner runs?", a: "Owners often hold each building in a separate company, so the names do not match. Our team links them for you and shows every building the same owner, operator or manager runs in your territory, with the ones you already serve marked." },
       { q: "Who makes service decisions in a managed building?", a: "Usually the property manager or the owner's facilities team, which is why linking buildings to the management company matters as much as the deed." },
     ],
     sources: [],

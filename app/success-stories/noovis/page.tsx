@@ -22,10 +22,10 @@ import { IMG, imgUrl } from "../../lib/os/images";
  */
 
 const PATH = "/success-stories/noovis";
-const TITLE = "Noovis Case Study: Public-Record Sales Intelligence | Simpl";
+const TITLE = "Noovis Case Study: Sales Intelligence for a Network Integrator | Simpl";
 const HEADLINE = STORY_HEADLINE;
 const DESCRIPTION =
-  "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: the records it reads and what the team uses.";
+  "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: what it tracks and what the team uses.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -74,7 +74,7 @@ export default function SuccessStoryPage() {
                 <span className="x-pill">Success story</span>
                 <h1 className="os-h1">How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with a private {BRAND} system.</h1>
                 <p className="x-lede">
-                  Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that reads public records every hour and shows their team which buildings to call, why, and when.
+                  Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.
                 </p>
                 <p className="os-fine">Published December 1, 2026. Written by the {BRAND} team.</p>
               </div>
@@ -106,7 +106,7 @@ export default function SuccessStoryPage() {
                 <h2>The short version</h2>
                 <div>
                   <p>
-                    <strong>The setting:</strong> sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. <strong>What we built:</strong> a branded portal that reads federal, state and county records every hour, scores every account, and links each reason to its source. <strong>Where it stands:</strong> live for the Noovis team, improved every week.
+                    <strong>The setting:</strong> sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. <strong>What we built:</strong> a branded portal that refreshes every hour, scores every account, and backs each reason with its proof. <strong>Where it stands:</strong> live for the Noovis team, improved every week.
                   </p>
                 </div>
               </div>
@@ -134,12 +134,12 @@ export default function SuccessStoryPage() {
                 </section>
 
                 <section aria-labelledby="s-built">
-                  <h2 id="s-built">What we built: one private portal that reads the public record.</h2>
-                  <p>{STORY.where} It reads these public sources, matches them to one account per organization, scores each account by market, and links every claim to the record it came from:</p>
+                  <h2 id="s-built">What we built: one private portal that knows the market.</h2>
+                  <p>{STORY.where} It tracks the market below, matches it to one account per organization, scores each account by market, and backs every claim with its proof:</p>
                   <ul>
                     {STORY_SOURCES.map((s) => <li key={s}><Check size={16} aria-hidden="true" /><span>{s}</span></li>)}
                   </ul>
-                  <p>Every hour, on the hour, it re-reads those sources, pulls new permits and filings, re-scores everything and posts what changed. A building that files a permit in the morning can be on the team&apos;s screen that afternoon.</p>
+                  <p>Every hour, on the hour, it refreshes, picks up new construction and filings, re-scores everything and posts what changed. A building that files a permit in the morning can be on the team&apos;s screen that afternoon.</p>
                   <Screen k="workMapLayers" title="The map" sizes="(max-width: 900px) 100vw, 60vw" caption="A real capture of the portal: each bubble is a ZIP code, with layers for security, water damage, outages, phone lines, Wi-Fi complaints, permits and contracts." />
                 </section>
 
@@ -172,7 +172,7 @@ export default function SuccessStoryPage() {
 
                 <section aria-labelledby="s-you">
                   <h2 id="s-you">What the same system would read for your trade.</h2>
-                  <p>The engine is built per trade and per state. For an elevator company in Maryland it reads the state&apos;s inspection files and capital budgets; for a concrete scanning company it reads permits and filed plans. <Link href={`${OFFERS.growth.href}#records`}>See the records we read, trade by trade</Link>, or <Link href={CONSULT.href}>see who&apos;s buying in your market</Link>.</p>
+                  <p>The engine is built per trade and per state. For an elevator company it tracks failed inspections, elevators out of service and funded modernizations; for a concrete scanning company it tracks new construction before coring starts. <Link href="/industries/elevator">See it for elevator companies</Link>, or <Link href={CONSULT.href}>see who&apos;s buying in your market</Link>.</p>
                   <ReportCtas secondary={{ label: "How it works", href: "/how-it-works" }} />
                 </section>
               </div>
@@ -180,7 +180,7 @@ export default function SuccessStoryPage() {
           </section>
         </article>
       </main>
-      <Footer close={{ title: "What would your market look like on the same screen?", text: "Your free market report shows the public records that flag buildings in your state, and what your website tells them. It opens the moment you ask." }} />
+      <Footer close={{ title: "What would your market look like on the same screen?", text: "Your free market report shows the reasons buildings in your state are ready to buy, and what your website tells them. It opens the moment you ask." }} />
     </div>
   );
 }

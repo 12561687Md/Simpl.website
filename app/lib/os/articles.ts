@@ -194,12 +194,12 @@ const FIRST_ARTICLES: Article[] = [
     slug: "your-reps-need-a-reason-to-call",
     title: "Your reps don't need more leads. They need a reason to call.",
     description: "Why a short call list with a reason on every line beats a long lead list, and what a usable reason looks like.",
-    updated: "2026-11-30",
+    updated: "2026-12-14",
     readMinutes: 3,
     cta: "audit",
     keyFacts: [
       "A lead list answers who. A call list answers who, why now, and who to ask for.",
-      "A usable reason is dated, names one place, and can be opened.",
+      "A usable reason is dated, names one place, and can be checked.",
       "A shorter list your reps trust gets worked. A longer one they do not trust gets skipped.",
     ],
     blocks: [
@@ -221,8 +221,8 @@ const FIRST_ARTICLES: Article[] = [
       {
         heading: "What a reason looks like",
         paragraphs: [
-          "\"Their elevator failed inspection in July and has not passed since.\" \"The building sold in March.\" \"The state funded this project this fiscal year.\" \"Their service contract ends in 120 days.\"",
-          "Each of those is one dated fact about one place. Each one can be opened and read. A rep who has it does not need a script, because the first sentence of the call is true and specific.",
+          "\"Their elevator failed inspection in July and has not passed since.\" \"The building sold in March.\" \"The modernization is funded for this fiscal year.\" \"Their service contract ends in 120 days.\"",
+          "Each of those is one dated fact about one place. Each one can be checked. A rep who has it does not need a script, because the first sentence of the call is true and specific.",
         ],
       },
       {
@@ -302,14 +302,40 @@ const FIRST_ARTICLES: Article[] = [
   },
 ];
 
-/** Every article: the first four, then the round 4 trade guides (2026-12-07). */
-export const ARTICLES: Article[] = [...FIRST_ARTICLES, ...B2B_ARTICLES_1, ...B2B_ARTICLES_2, ...B2B_ARTICLES_3];
+/** Every article written: the first four, then the round 4 trade guides (2026-12-07). */
+export const ALL_ARTICLES: Article[] = [...FIRST_ARTICLES, ...B2B_ARTICLES_1, ...B2B_ARTICLES_2, ...B2B_ARTICLES_3];
+
+/**
+ * PULLED 2026-12-14 (Matt's hard rule: public content never says how we get
+ * our information; sources come out only once someone works with us). These
+ * articles' whole premise is a data source, so they are off the site: no page,
+ * no listing, no sitemap entry, and each old URL 301s to /blog (next.config.ts).
+ * The text stays here so they can be reworked around what our team delivers.
+ */
+export const PULLED_SLUGS = [
+  "public-records-that-show-a-building-is-about-to-buy",
+  "624-failed-elevators-montgomery-county",
+  "elevator-modernization-leads-from-public-records",
+  "fire-alarm-sprinkler-inspection-records-sales-signals",
+  "senior-living-supplier-sales-cms-care-compare",
+  "low-voltage-structured-cabling-leads-from-permits",
+  "e-rate-form-470-leads-network-integrators",
+  "usaspending-sam-gov-federal-contracts-building-services",
+  "capital-budgets-cip-leads-building-services",
+  "gpr-concrete-scanning-leads-permits-filed-plans",
+  "public-records-call-list-vs-bought-lead-list",
+] as const;
+
+const PULLED = new Set<string>(PULLED_SLUGS);
+
+/** Every article the site renders, lists and sitemaps. */
+export const ARTICLES: Article[] = ALL_ARTICLES.filter((a) => !PULLED.has(a.slug));
 
 export const COMING: ComingArticle[] = [
   { title: "How elevator modernization deals are really won", angle: "The sales cycle: who decides, and when the window opens." },
   { title: "The report that eats your evenings: field paperwork in 20 minutes", angle: "The field-report workflow for scanning, inspection and service crews." },
   { title: "After hours is when your customers decide if you're any good", angle: "The front desk, tickets, and on-call." },
-  { title: "One new senior living community, four contracts", angle: "How one public record becomes four timed conversations." },
+  { title: "One new senior living community, four contracts", angle: "How one new building becomes four timed conversations." },
 ];
 
 export function getArticle(slug: string): Article | undefined {
@@ -323,27 +349,27 @@ import type { ImgKey } from "./images";
 export const ARTICLE_META: Record<string, { image: ImgKey; offer: "growth" | "operations"; related: string[] }> = {
   "public-records-that-show-a-building-is-about-to-buy": { image: "recordsFileCabinet", offer: "growth", related: ["624-failed-elevators-montgomery-county", "your-reps-need-a-reason-to-call"] },
   "624-failed-elevators-montgomery-county": { image: "elevShaftRig", offer: "growth", related: ["public-records-that-show-a-building-is-about-to-buy", "your-reps-need-a-reason-to-call"] },
-  "your-reps-need-a-reason-to-call": { image: "hvacRoofWorker", offer: "growth", related: ["public-records-that-show-a-building-is-about-to-buy", "15-questions-that-show-where-your-week-goes"] },
-  "15-questions-that-show-where-your-week-goes": { image: "fireStandpipe", offer: "operations", related: ["your-reps-need-a-reason-to-call", "public-records-that-show-a-building-is-about-to-buy"] },
+  "your-reps-need-a-reason-to-call": { image: "hvacRoofWorker", offer: "growth", related: ["what-a-market-intelligence-partner-does", "15-questions-that-show-where-your-week-goes"] },
+  "15-questions-that-show-where-your-week-goes": { image: "fireStandpipe", offer: "operations", related: ["your-reps-need-a-reason-to-call", "service-contract-renewal-calendar"] },
   "elevator-modernization-leads-from-public-records": { image: "elevMachine", offer: "growth", related: ["elevator-inspection-certificate-expiry-sales-signal", "capital-budgets-cip-leads-building-services"] },
-  "elevator-inspection-certificate-expiry-sales-signal": { image: "elevSheaves", offer: "growth", related: ["elevator-modernization-leads-from-public-records", "624-failed-elevators-montgomery-county"] },
+  "elevator-inspection-certificate-expiry-sales-signal": { image: "elevSheaves", offer: "growth", related: ["copper-pots-line-retirement-sales-reason", "what-a-market-intelligence-partner-does"] },
   "fire-alarm-sprinkler-inspection-records-sales-signals": { image: "tradeFire", offer: "growth", related: ["nfpa-72-nfpa-25-inspection-cycles-fire-contractors", "property-owner-portfolios-account-expansion"] },
-  "nfpa-72-nfpa-25-inspection-cycles-fire-contractors": { image: "tradeLifeSafety", offer: "operations", related: ["fire-alarm-sprinkler-inspection-records-sales-signals", "service-contract-renewal-calendar"] },
+  "nfpa-72-nfpa-25-inspection-cycles-fire-contractors": { image: "tradeLifeSafety", offer: "operations", related: ["service-contract-renewal-calendar", "property-owner-portfolios-account-expansion"] },
   "senior-living-supplier-sales-cms-care-compare": { image: "seniorResidence", offer: "growth", related: ["property-owner-portfolios-account-expansion", "what-a-market-intelligence-partner-does"] },
-  "property-owner-portfolios-account-expansion": { image: "heroFacade", offer: "growth", related: ["public-records-call-list-vs-bought-lead-list", "what-a-market-intelligence-partner-does"] },
+  "property-owner-portfolios-account-expansion": { image: "heroFacade", offer: "growth", related: ["what-a-market-intelligence-partner-does", "your-reps-need-a-reason-to-call"] },
   "low-voltage-structured-cabling-leads-from-permits": { image: "tradeNetwork", offer: "growth", related: ["e-rate-form-470-leads-network-integrators", "copper-pots-line-retirement-sales-reason"] },
   "e-rate-form-470-leads-network-integrators": { image: "patchBlue", offer: "growth", related: ["low-voltage-structured-cabling-leads-from-permits", "copper-pots-line-retirement-sales-reason"] },
-  "copper-pots-line-retirement-sales-reason": { image: "telephonePole", offer: "growth", related: ["low-voltage-structured-cabling-leads-from-permits", "elevator-inspection-certificate-expiry-sales-signal"] },
+  "copper-pots-line-retirement-sales-reason": { image: "telephonePole", offer: "growth", related: ["elevator-inspection-certificate-expiry-sales-signal", "nfpa-72-nfpa-25-inspection-cycles-fire-contractors"] },
   "usaspending-sam-gov-federal-contracts-building-services": { image: "govColumns", offer: "growth", related: ["capital-budgets-cip-leads-building-services", "elevator-modernization-leads-from-public-records"] },
   "capital-budgets-cip-leads-building-services": { image: "cityHall", offer: "growth", related: ["usaspending-sam-gov-federal-contracts-building-services", "public-records-that-show-a-building-is-about-to-buy"] },
   "gpr-concrete-scanning-leads-permits-filed-plans": { image: "tradeConcretePour", offer: "growth", related: ["low-voltage-structured-cabling-leads-from-permits", "public-records-call-list-vs-bought-lead-list"] },
   "service-contract-renewal-calendar": { image: "boilerValves", offer: "operations", related: ["nfpa-72-nfpa-25-inspection-cycles-fire-contractors", "15-questions-that-show-where-your-week-goes"] },
   "answer-engines-geo-aeo-building-service-companies": { image: "towersUp", offer: "growth", related: ["local-seo-commercial-building-service-companies", "what-a-market-intelligence-partner-does"] },
-  "local-seo-commercial-building-service-companies": { image: "mainStreet", offer: "growth", related: ["answer-engines-geo-aeo-building-service-companies", "public-records-call-list-vs-bought-lead-list"] },
+  "local-seo-commercial-building-service-companies": { image: "mainStreet", offer: "growth", related: ["answer-engines-geo-aeo-building-service-companies", "what-a-market-intelligence-partner-does"] },
   "public-records-call-list-vs-bought-lead-list": { image: "buildCrew", offer: "growth", related: ["your-reps-need-a-reason-to-call", "what-a-market-intelligence-partner-does"] },
-  "what-a-market-intelligence-partner-does": { image: "siteFormwork", offer: "growth", related: ["public-records-call-list-vs-bought-lead-list", "public-records-that-show-a-building-is-about-to-buy"] },
+  "what-a-market-intelligence-partner-does": { image: "siteFormwork", offer: "growth", related: ["your-reps-need-a-reason-to-call", "property-owner-portfolios-account-expansion"] },
 };
 
 export function articleMeta(slug: string) {
-  return ARTICLE_META[slug] ?? { image: "recordsFileCabinet" as ImgKey, offer: "growth" as const, related: [] };
+  return ARTICLE_META[slug] ?? { image: "heroFacade" as ImgKey, offer: "growth" as const, related: [] };
 }

@@ -50,29 +50,28 @@ export const STORY_HOME = {
   /** BRIEF.md:70-72; CALL_OVERVIEW.md:157; ARCHITECTURE.md:182 */
   uses: "Since August 2026 their team has used a private Simpl portal, under their own brand, to decide which buildings and practices to call next across a six-state market.",
   /** NOOVIS_PLAYBOOK.md:65-74 (sources), :96 (a federal inspection citation); RELEASE_NEXT.md row 129 (CMS citations on the call list); OUTAGES_SOURCES.md:38 (buildings and practices kept as separate lists) */
-  from: "It is built from public records: federal inspection citations, state licensing, permits from ten county offices, property sales and more.",
+  from: "It tracks inspection citations, licensed facilities, new construction across ten counties, buildings changing hands and more.",
   /** CALL_SHEET.md:185; CALL_ERIC_2026-11-18.md:56 */
-  linked: "Every finding opens the record it came from, so a rep can check it before the call.",
+  linked: "Every finding carries its proof, so a rep can check it before the call.",
 } as const;
 
 /** Counts of public records in the system, and checks we ran. Each with its source. */
 export const STORY_FACTS = [
   { value: "5,045", label: "organizations found across six states", src: "NOOVIS_PLAYBOOK.md:61" },
   { value: "55,000+", label: "commercial and electrical permits tracked", src: "NOOVIS_PLAYBOOK.md:71" },
-  { value: "17,509", label: "scored accounts re-checked, line by line, against the record behind each score", src: "RELEASE_2026-10-16.md:34" },
-  { value: "352", label: "facts on the top 50 accounts re-checked against live government records, with zero mismatches", src: "outbound/DEMO_2026-10-09.md:41-42" },
+  { value: "17,509", label: "scored accounts re-checked, line by line, against the proof behind each score", src: "RELEASE_2026-10-16.md:34" },
+  { value: "352", label: "facts on the top 50 accounts re-checked against the live originals, with zero mismatches", src: "outbound/DEMO_2026-10-09.md:41-42" },
 ] as const;
 
 /** The public sources the system reads. NOOVIS_PLAYBOOK.md:65-74. */
 export const STORY_SOURCES = [
-  "CMS federal facility data for certified nursing and senior care facilities",
-  "HUD multifamily records for apartment and senior housing properties",
-  "Maryland state licensing records for assisted living",
-  "The Maryland property assessment roll, including every recorded sale",
-  "Commercial and electrical permits from ten county permit offices",
-  "The Baltimore Metropolitan Council permit system",
-  "Google business listings and public reviews",
-  "Each company's own website",
+  "Nursing and senior care facilities, with their inspection citations",
+  "Apartment and senior housing properties",
+  "Licensed assisted living communities",
+  "Every commercial property sale",
+  "New commercial and electrical construction across ten counties",
+  "Reviews and business listings",
+  "What each company says about itself",
 ] as const;
 
 /**
@@ -80,14 +79,14 @@ export const STORY_SOURCES = [
  * team now" (lines 45-86) and section 4 "Turned on today" (lines 88-103).
  */
 export const STORY_LIVE = [
-  { title: "A call list with a reason on every row", text: "Every account carries a dated reason to call and a link to the record behind it, so a rep opens with a fact, not a pitch." },
+  { title: "A call list with a reason on every row", text: "Every account carries a dated reason to call and the proof behind it, so a rep opens with a fact, not a pitch." },
   { title: "An account page built for the call", text: "One card on top and tabs for why to call, the proof, reviews, the building and its systems, the people, and the history." },
   { title: "Call prep on one page", text: "Who decides, how to open, questions to ask, likely objections and the next move, printable as a one-page Word brief." },
   { title: "Calls and follow-ups logged in one tap", text: "After a call, the rep logs how it went and the next follow-up date. Every call shows in the account's history." },
   { title: "A building report for meetings", text: "One page on a building, saved as a PDF: permits, contracts, phone lines, elevators, outages and who runs it." },
-  { title: "Timing", text: "Contracts ending, phone lines on a carrier's retirement notice, budget season and the next federal inspection, each with its record." },
+  { title: "Timing", text: "Contracts ending, phone lines on a carrier's retirement date, budget season and the next inspection, each with its date." },
   { title: "One map with layers", text: "Permits, contracts, outages, phone lines and public complaints on one map of the six-state market, for planning a day of visits." },
-  { title: "Reviews on the account", text: "What guests and residents say in public about Wi-Fi, TV, security and elevators, quoted and linked, from Google and Tripadvisor." },
+  { title: "Reviews on the account", text: "What guests and residents say in public about Wi-Fi, TV, security and elevators, quoted and linked." },
 ] as const;
 
 /** Built, not live yet (said plainly). CALL_ERIC_2026-11-18.md:79,170; CRM_RUNBOOK.md:23-26. */
@@ -100,5 +99,5 @@ export const STORY_NOT_YET = [
 export const STORY_HOW = [
   { title: "Requests become releases", text: "When the team asks for something, it goes into the next weekly release. In one October round the team asked for five changes to the app and its printouts, and all five shipped in the October 16 release: among them, the app opens on the dashboard, the call list folds closed until it is wanted, and printed briefs lead with the summary." },
   { title: "Their brand, not ours", text: "Printed account briefs carry Noovis' logo, colors and section order, copied from a page the team marked up themselves." },
-  { title: "Nothing to take on faith", text: "The full scoring guide downloads as a Word file from inside the system: every source, how often it is read, and how a score is built." },
+  { title: "Nothing to take on faith", text: "The full scoring guide downloads as a Word file from inside the system: what it tracks, how often it refreshes, and how a score is built." },
 ] as const;

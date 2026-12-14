@@ -20,7 +20,7 @@ type Step = { n: string; short: string; title: string; text: string; k: ImgKey; 
 const STEPS: Step[] = [
   {
     n: "01", short: "Map", title: "We map your market",
-    text: "We read the public records for your trade and your state, and map every building that could buy from you.",
+    text: "We map every building in your trade and territory that could buy from you, and find the ones with a reason to buy now.",
     k: "surveyorLevel", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"], from: { x: -40, y: 0 },
   },
   {
@@ -73,7 +73,7 @@ export default function WhatWeDo() {
         <div className="w-grain" aria-hidden="true" />
         <div className="os-wrap w-head">
           <span className="x-pill">What we do for you</span>
-          <h2 id="w-h" className="os-h2">From a public record to a signed contract, <span className="x-hl">our team runs every step</span>.</h2>
+          <h2 id="w-h" className="os-h2">From the first signal to a signed contract, <span className="x-hl">our team runs every step</span>.</h2>
         </div>
 
         <div ref={track} className="w-track">

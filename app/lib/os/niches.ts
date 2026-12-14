@@ -14,7 +14,7 @@
 export const HERO_TERMS = ["commercial building services", "elevator contractors", "fire and life safety", "low-voltage integrators"] as const;
 
 export const NICHES = [
-  { term: "commercial building services", audience: "Commercial building service companies", name: "Commercial building services", watch: "Every public record that says a building is about to buy." },
+  { term: "commercial building services", audience: "Commercial building service companies", name: "Commercial building services", watch: "Every dated sign that a building is about to buy." },
   { term: "elevator contractors", audience: "Elevator service and modernization contractors", name: "Elevator service and modernization", watch: "Inspections, funded modernizations and contracts ending." },
   { term: "fire and life safety", audience: "Fire protection and life safety contractors", name: "Fire and life safety", watch: "New construction, ownership changes and inspection findings." },
   { term: "low-voltage integrators", audience: "IT, network and low-voltage integrators", name: "IT, network and low voltage", watch: "Permits, contract renewals and phone lines on a retirement notice." },
@@ -22,5 +22,5 @@ export const NICHES = [
   { term: "security and access control", audience: "Security and access control integrators", name: "Security and access control", watch: "Build-outs, new owners and permits that call for cameras and card readers." },
   { term: "HVAC and mechanical", audience: "HVAC and mechanical contractors", name: "HVAC and mechanical", watch: "Capital budgets and mechanical permits, before the bid goes out." },
   { term: "concrete scanning and GPR", audience: "Concrete scanning and GPR companies", name: "Concrete scanning and GPR", watch: "Filed plans and permits, before the first core is drilled." },
-  { term: "senior living suppliers", audience: "Suppliers to senior living communities", name: "Suppliers to senior living", watch: "Federal facility data, new communities and new owners." },
+  { term: "senior living suppliers", audience: "Suppliers to senior living communities", name: "Suppliers to senior living", watch: "Inspection citations, new communities and new owners." },
 ] as const;

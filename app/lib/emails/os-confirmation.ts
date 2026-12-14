@@ -63,7 +63,7 @@ export function osConfirmationEmailHtml(params: {
     wants.includes("report")
       ? step(
           "Your report opened on your screen.",
-          "It was built from public records and a read of your website at the moment you asked. We do not keep a copy, so print it or save it as a PDF from the page if you want one.",
+          "It was built from what our team tracks in your market and a read of your website at the moment you asked. We do not keep a copy, so print it or save it as a PDF from the page if you want one.",
         ) +
         step(
           "See your own company's working demo, live.",

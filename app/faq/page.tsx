@@ -11,7 +11,7 @@ import { FAQS, FAQ_GROUPS, faqLd, faqsIn } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
 
 const PATH = "/faq";
-const TITLE = "Simpl FAQ: Public-Record Sales Intelligence, Answered";
+const TITLE = "Simpl FAQ: Sales Intelligence for Building Services, Answered";
 const DESCRIPTION =
   "Straight answers about Simpl: what it does, where the data comes from and how it is checked, setup and your CRM, contract terms, support, cost and data security.";
 

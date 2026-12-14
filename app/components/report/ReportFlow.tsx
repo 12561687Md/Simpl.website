@@ -18,7 +18,7 @@ import ReportView from "./ReportView";
  *   1. The gate. One short form. The server validates it again, checks the
  *      honeypot, rate-limits by IP and saves the lead exactly where every other
  *      lead lands (/api/contact, sourcePage "/report"), with every field.
- *   2. The report opens at once. The public-record section is ready the moment
+ *   2. The report opens at once. The market section is ready the moment
  *      it opens; the site scan (the production scanner, POST /scan/full,
  *      unchanged) and our read of the homepage (/api/report/site) fill in as
  *      they finish. If either fails, that section says so and the rest stands.

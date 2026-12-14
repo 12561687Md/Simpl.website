@@ -378,9 +378,8 @@ export default function PrivacyPage() {
             <p style={paragraph}>
               We research businesses and buildings to help our clients find
               companies that may need their services, and to find clients for
-              Simpl. Our sources are public records (such as inspection, permit,
-              licensing and government filings), company websites, news, and
-              business data services.
+              Simpl. We use publicly available information, company websites,
+              news, and business data services.
             </p>
             <p style={paragraph}>
               From these sources we keep business contact details: name, job
@@ -466,7 +465,7 @@ export default function PrivacyPage() {
               <Item label="ElevenLabs.">Provides the phone assistant&apos;s voice, through Retell.</Item>
               <Item label="Anthropic and Google (Gemini).">
                 Process text inside our research, portal and content tools, such
-                as summarizing public records.
+                as summarizing long documents.
               </Item>
               <Item label="DataForSEO.">
                 Search ranking data for scans. It receives business names and

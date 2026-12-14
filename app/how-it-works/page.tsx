@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 /* No timing claim in the headline: "weeks, not quarters" waits for Matt. */
 const STEPS = [
   { name: "The audit (free)", text: "Six questions on the site, then a call with the same fifteen questions we ask every company. You get a one-page build plan and a flat quote." },
-  { name: "The build", text: "We research the public records that drive your sales, connect your systems, and build your first workflow on your real files." },
+  { name: "The build", text: "We research what drives your sales, connect your systems, and build your first workflow on your real files." },
   { name: "Launch", text: "Your people sign in with an emailed code and take a short guided tour of what is there. Nobody installs anything." },
   { name: "Weekly releases", text: "One bundle of improvements a week, with plain notes. Fixes ship the day we find them, and the layout never moves without notice." },
   { name: "Monthly review", text: "What your team did with the system, what it is worth to you, and what we build next." },
@@ -38,10 +38,10 @@ const STEPS = [
 const FAQ = faqsById("what-does-team-do", "how-long", "change-crm", "improvements", "cost", "cancel");
 
 const HOOD = [
-  { title: "Public records, read on a schedule", text: "Inspections, permits, property sales, public contracts and budgets, re-read from hourly to monthly depending on the source." },
+  { title: "Your market, kept current", text: "Inspections, new construction, buildings changing hands, contracts ending and funded projects, refreshed from hourly to monthly depending on how fast each one changes." },
   { title: "Software we wrote for your trade", text: "Not a general tool with your logo on it. The scoring, the reasons and the reports are built for how your trade buys." },
-  { title: "Software that reads and drafts fast", text: "It reads long records and writes first drafts for our team. It does not make the call, and nothing reaches your screen without a source." },
-  { title: "A person on everything that leaves", text: "Anything that goes to your customer is checked by a person first. Every fact carries the record it came from." },
+  { title: "Software that reads and drafts fast", text: "It reads long documents and writes first drafts for our team. It does not make the call, and nothing reaches your screen without proof." },
+  { title: "A person on everything that leaves", text: "Anything that goes to your customer is checked by a person first. Every fact carries its proof." },
 ];
 
 export default function HowItWorksPage() {

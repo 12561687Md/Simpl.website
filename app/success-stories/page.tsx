@@ -36,7 +36,7 @@ const STORIES: Story[] = [
     date: STORY.updated,
     glance: [
       { k: "The challenge", v: "Sales cycles of six to eighteen months across six states, won through relationships, referrals and public bids." },
-      { k: "What we built", v: "A private portal under their own brand, at their own address, read from public records." },
+      { k: "What we built", v: "A private portal under their own brand, at their own address, refreshed every hour." },
       { k: "Running today", v: "A call list with a dated reason on every row, call prep on one page, and a release every week." },
       { k: "Checked", v: `${STORY_FACTS[3].value} ${STORY_FACTS[3].label}.` },
     ],
@@ -81,7 +81,7 @@ export default function SuccessStoriesHub() {
               <Crumbs items={crumbs} />
               <span className="x-pill">Success stories</span>
               <h1 className="os-h1">What we built, and <span className="x-hl">how our clients use it</span>.</h1>
-              <p className="x-lede">Each story covers one client: what they sell, the records their system reads, and what their team does with it every week.</p>
+              <p className="x-lede">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</p>
             </div>
           </div>
         </section>

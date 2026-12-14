@@ -1,6 +1,14 @@
 /**
- * THE FREE MARKET REPORT: the public-record catalog behind "Your market on the
- * public record".
+ * THE FREE MARKET REPORT: the internal catalog behind the report's "Who is
+ * ready to buy in your market" section.
+ *
+ * HARD RULE (Matt, 2026-12-14): public content never says how we get our
+ * information. Only `signal` (and the trade/state labels) may ever be
+ * rendered on the site, in emails, metadata or JSON-LD. `agency`, `dataset`,
+ * `shows`, `url`, `access`, `updates`, `note` and ACCESS_LABEL are internal
+ * and must NEVER be rendered publicly. Every `signal` says what a buyer gets
+ * (the reason a building buys), never where it comes from. Sources are only
+ * revealed once someone works with us.
  *
  * Where every row comes from (Simpl.master repo, not public):
  *   - docs/standards/RECORDS_REQUESTS.md, sections 1 and 2. Each agency page was
@@ -132,7 +140,7 @@ export const CATALOG: CatalogRow[] = [
     id: "us-erate", state: "US", trades: ["lowvoltage"],
     agency: "Universal Service Administrative Company (FCC E-Rate)", dataset: "E-Rate FCC Form 470 filings",
     shows: "Schools and libraries asking vendors to bid on Wi-Fi, switches and cabling.",
-    signal: "A Form 470 is a public request for bids with a date on it.",
+    signal: "A school or library asking for network bids, with a date on it.",
     access: "download", updates: "Daily", url: "https://opendata.usac.org/",
   },
 
@@ -204,14 +212,14 @@ export const CATALOG: CatalogRow[] = [
     id: "va-arlington-permits", state: "VA", trades: ["lowvoltage", "fire", "elevator", "other"],
     agency: "Arlington County", dataset: "Building and electrical permits (DataHub)",
     shows: "Commercial building and electrical permits with the licensed contractor.",
-    signal: "A filed permit dates the work at one address, and the contractor field shows who holds the job.",
+    signal: "A filed permit dates the work at one address, and shows who holds the job.",
     access: "download", updates: "Daily", url: "https://data.arlingtonva.us/",
   },
   {
     id: "va-ffx-elev", state: "VA", trades: ["elevator"],
     agency: "Fairfax County Land Development Services", dataset: "County elevator program records",
     shows: UNIT_FIELDS,
-    signal: "Virginia keeps no statewide elevator list, and Fairfax is its largest county program.",
+    signal: "A certificate coming due or a cited defect is service and replacement work.",
     access: "request", note: "Virginia law only guarantees records access to its own residents.",
     updates: ON_REQUEST, url: "https://www.fairfaxcounty.gov/landdevelopment/lds-public-records/lds-vfoia-records-request",
   },
@@ -309,7 +317,7 @@ export const CATALOG: CatalogRow[] = [
     id: "ma-opsi", state: "MA", trades: ["elevator", "hvac"],
     agency: "Massachusetts Office of Public Safety and Inspections", dataset: "Elevator certificate expiration lists",
     shows: "Units past certificate expiration, with the owner and the maintenance company of record.",
-    signal: "The maintenance company field shows who holds each account today.",
+    signal: "Every unit shows which service company holds the account today.",
     access: "download", note: "The public lists stop at January 2024 and cover only units without a renewal. A current export is a records request.",
     updates: "Not updated since January 2024", url: "https://www.mass.gov/lists/elevator-certificate-expiration-dates",
   },
@@ -341,7 +349,7 @@ export const CATALOG: CatalogRow[] = [
     id: "nc-ral-fire", state: "NC", trades: ["fire"],
     agency: "City of Raleigh Fire Department", dataset: "Fire protection inspection, testing and maintenance reports (The Compliance Engine)",
     shows: "Each system's report date and result (compliant, deficient, impaired), deficiencies, contractor and next due date.",
-    signal: "A deficient system is a repair job, and the contractor field shows the incumbent.",
+    signal: "A deficient system is a repair job, and we can see who holds it today.",
     access: "request", updates: ON_REQUEST, url: "https://raleighnc.gov/safety/compliance-engine",
   },
   {
@@ -356,7 +364,7 @@ export const CATALOG: CatalogRow[] = [
     id: "nc-dhsr", state: "NC", trades: ["lifesafety", "fire"],
     agency: "North Carolina Division of Health Service Regulation, Construction Section", dataset: "Adult care home life safety inspections",
     shows: "Facility, inspection date and type, each deficiency cited and its correction date.",
-    signal: "State life safety inspections of adult care homes sit outside the federal CMS data.",
+    signal: "A cited life safety deficiency at an adult care home has to be corrected, with a date.",
     access: "request", updates: ON_REQUEST, url: "https://info.ncdhhs.gov/dhsr/const/staff.html",
   },
   {
@@ -387,7 +395,7 @@ export const CATALOG: CatalogRow[] = [
     id: "ga-hfr", state: "GA", trades: ["lifesafety", "fire"],
     agency: "Georgia Department of Community Health, Healthcare Facility Regulation", dataset: "State life safety and fire inspections of licensed facilities",
     shows: "Facility, inspection date and type, each deficiency cited and its correction date.",
-    signal: "State-licensed facilities are not in the federal CMS data; each deficiency is a fix.",
+    signal: "Each deficiency cited at a state-licensed facility is a fix it has to buy.",
     access: "lookup", note: "Survey reports appear one facility at a time on GaMap2Care.",
     updates: NOT_STATED, url: "https://dch.georgia.gov/open-records",
   },
@@ -404,7 +412,7 @@ export const CATALOG: CatalogRow[] = [
     id: "fl-sirs", state: "FL", trades: ["concrete", "other"],
     agency: "Florida Division of Condominiums, Timeshares and Mobile Homes", dataset: "Structural integrity reserve study (SIRS) submissions",
     shows: "Condominium associations' reserve study filings.",
-    signal: "Required structural work shows up in the reserve study before the repair contract.",
+    signal: "Required structural work is known before the repair contract goes out.",
     access: "download", note: "Milestone inspection results are not published; they are a records request.",
     updates: NOT_STATED, url: "https://www2.myfloridalicense.com/condominiums/condominiums-and-cooperatives-sirs-reporting/",
   },
@@ -436,14 +444,14 @@ export const CATALOG: CatalogRow[] = [
     id: "tx-aus-fire", state: "TX", trades: ["fire"],
     agency: "City of Austin, Austin Fire Department", dataset: "Fire protection inspection, testing and maintenance reports (The Compliance Engine), including kitchen hoods",
     shows: "Each system's report date and result (compliant, deficient, impaired), deficiencies, contractor and next due date.",
-    signal: "A deficient system is a repair job, and the contractor field shows the incumbent.",
+    signal: "A deficient system is a repair job, and we can see who holds it today.",
     access: "request", updates: ON_REQUEST, url: "https://www.austintexas.gov/services/submit-public-information-request",
   },
   {
     id: "tx-ftw-fire", state: "TX", trades: ["fire"],
     agency: "City of Fort Worth Fire Department", dataset: "Fire protection reports and deficiencies (The Compliance Engine)",
     shows: "Each system's report date and result, typed deficiencies since December 2024, contractor and next due date.",
-    signal: "A typed deficiency is a ready list of systems needing repair.",
+    signal: "Each cited deficiency names a system that needs repair.",
     access: "request", updates: ON_REQUEST, url: "https://www.fortworthtexas.gov/departments/communications/records",
   },
   {
@@ -488,13 +496,37 @@ export const CATALOG: CatalogRow[] = [
     access: "request", note: "Ohio's online lookup is one unit at a time; a statewide export is a records request.",
     updates: ON_REQUEST, url: "https://com.ohio.gov/about-us/media-center/public-records-request",
   },
+  /* 12-14: in our elevator store (Simpl.master products/elevator-intel,
+     markets.yaml OH and IA). Internal fields only; signals are what renders. */
+  {
+    id: "oh-elev-store", state: "OH", trades: ["elevator"],
+    agency: "Ohio Department of Commerce, Division of Industrial Compliance", dataset: "Statewide registered elevator list",
+    shows: "Each device's registered maintenance company, certificate expiration and out of service status.",
+    signal: "An elevator out of service is a building that needs a repair now, and we can see who services it today.",
+    access: "download", updates: NOT_STATED, url: "https://com.ohio.gov/",
+  },
+  /* ── Iowa ─────────────────────────────────────────────────────────────── */
+  {
+    id: "ia-elev-permits", state: "IA", trades: ["elevator"],
+    agency: "Iowa Department of Inspections, Appeals and Licensing", dataset: "Elevator and conveyance permits",
+    shows: "Each permitted conveyance, its status, open safety orders, lockouts and who ran the last annual safety test.",
+    signal: "An open safety order is a repair the building has to buy, and we can see who ran the last safety test.",
+    access: "download", updates: "Weekly", url: "https://idh-be.iowa.gov/api/v1/datasets/630/rows.csv",
+  },
+  {
+    id: "ia-elev-lockout", state: "IA", trades: ["elevator"],
+    agency: "Iowa Department of Inspections, Appeals and Licensing", dataset: "Elevator and conveyance permits",
+    shows: "Units locked out of service.",
+    signal: "A locked-out elevator is out of service until a company repairs it.",
+    access: "download", updates: "Weekly", url: "https://idh-be.iowa.gov/api/v1/datasets/630/rows.csv",
+  },
 
   /* ── Delaware ─────────────────────────────────────────────────────────── */
   {
     id: "de-boiler", state: "DE", trades: ["hvac"],
     agency: "Delaware DNREC, Boiler Safety Program", dataset: "Boilers and Pressure Vessels (open data)",
     shows: "Location, owner ID, state tag and equipment type. No inspection or certificate dates.",
-    signal: "The dates that turn it into a due list are a records request.",
+    signal: "Every registered boiler and pressure vessel needs regular inspection and service.",
     access: "download", updates: NOT_STATED, url: "https://data.delaware.gov/Energy-and-Environment/Boilers-and-Pressure-Vessels/5ifs-apni",
   },
 
@@ -503,7 +535,7 @@ export const CATALOG: CatalogRow[] = [
     id: "ca-sd-fire", state: "CA", trades: ["fire"],
     agency: "City of San Diego Fire-Rescue Department", dataset: "Fire protection reports and deficiencies (The Compliance Engine)",
     shows: "Each system's report date and result, deficiencies, contractor and next due date, since April 2020.",
-    signal: "A deficient system is a repair job, and the contractor field shows the incumbent.",
+    signal: "A deficient system is a repair job, and we can see who holds it today.",
     access: "request", updates: ON_REQUEST, url: "https://www.sandiego.gov/fire/compliance-engine",
   },
   {
@@ -525,6 +557,15 @@ export function catalogFor(trade: TradeId, state: string): { local: CatalogRow[]
     local: CATALOG.filter((r) => r.state === state && fits(r)).sort(sort),
     national: CATALOG.filter((r) => r.state === "US" && fits(r)).sort(sort),
   };
+}
+
+/** The reasons to buy we watch for one trade and one state, deduped, state
+ *  first. This is the ONLY catalog output the report renders (12-14 rule). */
+export function signalsFor(trade: TradeId, state: string): { local: string[]; national: string[] } {
+  const { local, national } = catalogFor(trade, state);
+  const l = [...new Set(local.map((r) => r.signal))];
+  const n = [...new Set(national.map((r) => r.signal))].filter((x) => !l.includes(x));
+  return { local: l, national: n };
 }
 
 /** States with at least one row for this trade, for the "where we have read" line. */

@@ -19,7 +19,7 @@ const TITLE = "Simpl Growth: Find Buyers First for Building Services | Simpl";
 const DESCRIPTION =
   "Simpl Growth finds the commercial buildings about to buy before your competitors hear about it, then runs the call lists and follow-up for your sales team.";
 const ANSWER =
-  "Simpl Growth helps commercial building service companies generate and capture more revenue. We map every building in your territory from public records for your trade, spot the ones with a dated reason to buy, and put a short, ranked call list with a brief on each account in front of your team every morning.";
+  "Simpl Growth helps commercial building service companies generate and capture more revenue. We map every building in your territory that fits your trade, spot the ones with a dated reason to buy, and put a short, ranked call list with a brief on each account in front of your team every morning.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
-const FAQ = faqsById("what-is-market-intelligence", "lead-list-vs-simpl", "where-does-data-come-from", "right-contact", "how-current", "competitor-same-data");
+const FAQ = faqsById("what-is-market-intelligence", "lead-list-vs-simpl", "what-we-know", "right-contact", "how-current", "competitor-same-data");
 const MODS = modulesFor("growth");
 
 const STEPS = [
   { title: "The consultation", text: "One call. We learn what you sell, where, and which signals start a buying cycle in your trade." },
-  { title: "The build", text: "Our team builds your market from the public records for your trade and state, and checks it by hand." },
+  { title: "The build", text: "Our team builds your market for your trade and state, and checks it by hand." },
   { title: "Every morning", text: "Your reps open a short, ranked list with the reason and a brief on each account. We improve it every week." },
 ];
 
@@ -91,8 +91,8 @@ export default function GrowthPage() {
         <section className="o-sec" aria-labelledby="trades-h">
           <div className="os-wrap">
             <Arrive from="right" className="o-head">
-              <h2 id="trades-h" className="os-h2">Find your trade, and <span className="x-hl">the records we watch for it</span>.</h2>
-              <p>Every trade buys on a different signal. Each one links to how we read the records for yours.</p>
+              <h2 id="trades-h" className="os-h2">Find your trade, and <span className="x-hl">the signals we watch for it</span>.</h2>
+              <p>Every trade buys on a different signal. Where we have a page or a guide for yours, it links there.</p>
             </Arrive>
             <TradeGrid />
           </div>
@@ -141,7 +141,7 @@ export default function GrowthPage() {
 
         <section className="o-sec">
           <div className="os-wrap">
-            <RelatedArticles heading="Read before your first call" slugs={["public-records-that-show-a-building-is-about-to-buy", "624-failed-elevators-montgomery-county", "your-reps-need-a-reason-to-call"]} three />
+            <RelatedArticles heading="Read before your first call" slugs={["your-reps-need-a-reason-to-call", "elevator-inspection-certificate-expiry-sales-signal", "what-a-market-intelligence-partner-does"]} three />
           </div>
         </section>
       </main>

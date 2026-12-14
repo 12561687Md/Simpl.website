@@ -35,7 +35,7 @@ export const FAQS: Faq[] = [
     id: "what-is-simpl",
     group: "what-simpl-does",
     q: "What is Simpl?",
-    a: "Simpl is the market intelligence partner for commercial building services companies. We build and run one private system for your company: it reads public records to find the buildings about to buy from you, and it takes the reports, calls and follow-ups off your team. You get the system and the people who keep it right.",
+    a: "Simpl is the market intelligence partner for commercial building services companies. We build and run one private system for your company: it finds the buildings about to buy from you, and it takes the reports, calls and follow-ups off your team. You get the system and the people who keep it right.",
     links: [{ href: "/how-it-works", label: "How it works" }],
   },
   {
@@ -49,10 +49,9 @@ export const FAQS: Faq[] = [
     id: "what-is-market-intelligence",
     group: "what-simpl-does",
     q: "What is market intelligence for a building services company?",
-    a: "Market intelligence is knowing which buildings in your territory need your service now, and why, before a bid request goes out. For an elevator, fire, low-voltage or concrete scanning company it comes from public records: failed inspections, funded capital projects, signed contracts, property sales and permits. Each one is a dated reason to call one specific building.",
+    a: "Market intelligence is knowing which buildings in your territory need your service now, and why, before a bid request goes out. For an elevator, fire, low-voltage or concrete scanning company it means failed inspections, funded capital projects, contracts ending, buildings changing hands and new construction. Each one is a dated reason to call one specific building.",
     links: [
       { href: "/growth", label: "Simpl Growth" },
-      { href: "/resources/public-records-that-show-a-building-is-about-to-buy", label: "The five records worth reading" },
     ],
   },
   {
@@ -66,7 +65,7 @@ export const FAQS: Faq[] = [
     id: "growth-vs-operations",
     group: "what-simpl-does",
     q: "What is the difference between Simpl Growth, Operations and Enterprise?",
-    a: "Simpl Growth brings in revenue, Simpl Operations gives back hours, and Simpl Enterprise is both under your brand. Growth is a private call list for your sales team: who to call, why now, and the record behind the reason. Operations takes repeat work off your people, such as field reports, after-hours calls, morning briefs and renewal dates.",
+    a: "Simpl Growth brings in revenue, Simpl Operations gives back hours, and Simpl Enterprise is both under your brand. Growth is a private call list for your sales team: who to call, why now, and the proof behind the reason. Operations takes repeat work off your people, such as field reports, after-hours calls, morning briefs and renewal dates.",
     links: [
       { href: "/growth", label: "Simpl Growth" },
       { href: "/operations", label: "Simpl Operations" },
@@ -77,7 +76,7 @@ export const FAQS: Faq[] = [
     id: "lead-list-vs-simpl",
     group: "what-simpl-does",
     q: "How is this different from buying a lead list?",
-    a: "A lead list tells you who exists; Simpl tells you who has a reason to buy this month. Bought lists are names and phone numbers, often stale. Every account Simpl shows carries a dated fact, such as a failed inspection or a funded project, and the public record it came from, so a rep opens the call with something true.",
+    a: "A lead list tells you who exists; Simpl tells you who has a reason to buy this month. Bought lists are names and phone numbers, often stale. Every account Simpl shows carries a dated fact, such as a failed inspection or a funded project, checked by our team, so a rep opens the call with something true.",
     links: [{ href: "/resources/your-reps-need-a-reason-to-call", label: "Why a reason beats a list" }],
   },
 
@@ -93,7 +92,7 @@ export const FAQS: Faq[] = [
     id: "how-long",
     group: "working-with-simpl",
     q: "How long does setup take?",
-    a: "If your trade's records are already built, your team can be working in the system within the first week. A new trade or a new state takes a few weeks of research first, because we read that state's own records before anything goes live. Operations workflows start with one, tuned on your real files, then the next.",
+    a: "If your trade and state are already built, your team can be working in the system within the first week. A new trade or a new state takes a few weeks of research first, because we check everything before anything goes live. Operations workflows start with one, tuned on your real files, then the next.",
   },
   {
     id: "what-does-team-do",
@@ -119,47 +118,47 @@ export const FAQS: Faq[] = [
     id: "automation-people",
     group: "working-with-simpl",
     q: "How much of the work is automated, and where do people check it?",
-    a: "Reading records, matching them to buildings and drafting reports and notes is automated; deciding what reaches your customer is not. Our team checks a sample of every new data source by hand before you see it, and anything sent to a customer, such as a field report, waits for a person on your team to approve it.",
+    a: "Matching facts to buildings and drafting reports and notes is automated; deciding what reaches your customer is not. Our team checks a sample of everything new by hand before you see it, and anything sent to a customer, such as a field report, waits for a person on your team to approve it.",
   },
 
   /* ── Data and sources ────────────────────────────────────────────────── */
   {
-    id: "where-does-data-come-from",
+    id: "what-we-know",
     group: "data-and-proof",
-    q: "Where does the information come from?",
-    a: "It comes from public records and the systems you connect. Typical sources are state elevator inspection records, state and county capital budgets, building permits, federal contract awards on USAspending.gov, property sales, and federal facility data such as CMS for senior care. Every reason to call carries the record it came from, so anyone on your team can check it.",
+    q: "What does Simpl know about my market?",
+    a: "The dated moments that make a building ready to buy: inspections failed or coming due, elevators out of service, funded projects, new construction, contracts ending and buildings changing hands, plus what the systems you connect already know. Every reason to call carries its date and the details behind it, so anyone on your team can check it. Once you work with us, we walk you through exactly where each fact comes from.",
     links: [{ href: "/growth", label: "What Simpl Growth reads" }],
   },
   {
     id: "is-any-of-it-made-up",
     group: "data-and-proof",
     q: "Is any of the information estimated or made up?",
-    a: "No. A reason only shows when a public record says it, and our team keeps the record behind every line. Estimates never appear as facts, and a fact that can no longer be found comes off the list. In one check of 352 facts against the live government records, all 352 matched.",
+    a: "No. A reason only shows when we can back it with a date and the details, and our team keeps the proof behind every line. Estimates never appear as facts, and a fact that can no longer be confirmed comes off the list. In one check of 352 facts against the live originals, all 352 matched.",
     links: [{ href: "/success-stories", label: "Read our success stories" }],
   },
   {
     id: "how-current",
     group: "data-and-proof",
     q: "How current is the data?",
-    a: "Sources are re-read on a schedule set per source, from hourly to monthly, so the list is never last quarter's. Fast-moving sources such as permits can be re-read every hour. A reason that stops being true is taken off, and a new one goes on with its date and its record.",
+    a: "It refreshes on a schedule, from hourly to monthly depending on how fast each kind of fact changes, so the list is never last quarter's. Fast-moving facts such as new construction can refresh every hour. A reason that stops being true is taken off, and a new one goes on with its date.",
   },
   {
     id: "right-contact",
     group: "data-and-proof",
     q: "How do you know the contact is the right person?",
-    a: "A person is named only when a current record ties them to the role that decides. If we cannot prove who decides, we show the company and say so, rather than guess. That rule costs some names, but it means your reps do not open a call by asking for someone who left two years ago.",
+    a: "A person is named only when we can confirm they hold the role that decides today. If we cannot prove who decides, we show the company and say so, rather than guess. That rule costs some names, but it means your reps do not open a call by asking for someone who left two years ago.",
   },
   {
     id: "see-grading",
     group: "data-and-proof",
     q: "Can we see how accounts are scored?",
-    a: "Yes. We write down how your system scores accounts in plain words: every source we read and how often, how records are matched to one building, how a score is built, which reasons rank highest, and what rules an account out. Your team can ask about any score and get the reason behind it.",
+    a: "Yes. We write down how your system scores accounts in plain words: what we track and how often, how facts are matched to one building, how a score is built, which reasons rank highest, and what rules an account out. Your team can ask about any score and get the reason behind it.",
   },
   {
     id: "which-states",
     group: "data-and-proof",
     q: "Which states and trades do you cover?",
-    a: "We build for any US state, and we read each state's own records before anything goes live. Our elevator records already cover New Jersey, Ohio, Maryland, Iowa and Virginia, and our senior living data covers communities across the country from federal CMS records. If your trade or state is not built yet, we say so and build it during setup.",
+    a: "We build for any US state, and we check everything before anything goes live. For elevator companies we already cover New Jersey, Ohio, Maryland, Iowa and Virginia, and for senior living suppliers we cover communities across the country. If your trade or state is not built yet, we say so and build it during setup.",
   },
 
   /* ── Simpl Growth ────────────────────────────────────────────────────── */
@@ -174,27 +173,27 @@ export const FAQS: Faq[] = [
     id: "elevator-leads",
     group: "growth",
     q: "How do elevator companies find modernization and service leads?",
-    a: "The strongest elevator leads come from state inspection records and public budgets. A unit that failed its latest inspection, a certificate about to lapse, or a modernization funded in a state or county capital plan each gives a dated reason to call. Simpl Growth reads those records for your territory and puts the buildings on a short, ranked list.",
-    links: [{ href: "/resources/624-failed-elevators-montgomery-county", label: "What one county's list shows" }],
+    a: "The strongest elevator leads are dated moments. A unit that failed its latest inspection, a certificate about to lapse, an elevator out of service, or a modernization that just got funded each gives a dated reason to call. Simpl Growth finds those buildings in your territory and puts them on a short, ranked list.",
+    links: [{ href: "/industries/elevator", label: "Simpl for elevator companies" }],
   },
   {
     id: "fire-low-voltage-leads",
     group: "growth",
-    q: "How do fire, low-voltage and concrete scanning companies use public records to sell?",
-    a: "They read filed plans and permits before the work starts. New construction and renovation permits show where fire alarm, sprinkler, cabling and scanning work is about to happen, often months before a bid. Ownership changes and contracts ending add more reasons to call. Simpl Growth turns those records into a morning call list for your reps.",
+    q: "How do fire, low-voltage and concrete scanning companies find work before the bid?",
+    a: "They get to the building before the work starts. New construction and renovations show where fire alarm, sprinkler, cabling and scanning work is about to happen, often months before a bid. Ownership changes and contracts ending add more reasons to call. Simpl Growth turns those moments into a morning call list for your reps.",
   },
   {
     id: "call-list-each-morning",
     group: "growth",
     q: "What does a sales rep see each morning?",
-    a: "A short call list they can finish, ranked by how ready each building is, with a one-page brief on every account: why now, what is in the building and who runs it. Briefs print or export to Word under your company's name, and the list changes when the records do.",
+    a: "A short call list they can finish, ranked by how ready each building is, with a one-page brief on every account: why now, what is in the building and who runs it. Briefs print or export to Word under your company's name, and the list changes the day the facts do.",
     links: [{ href: "/growth/call-lists", label: "Call lists and account briefs" }],
   },
   {
     id: "competitor-same-data",
     group: "growth",
     q: "Will a competitor in my area get the same data?",
-    a: "Public records are public, so we do not sell territory lockouts, and we say so before you sign. What stays yours is everything your team adds to the system: your accounts, notes, call history and lists are private to your company and are never shown to anyone else, including other Simpl clients in your trade.",
+    a: "We do not sell territory lockouts, and we say so before you sign. What stays yours is everything your team adds to the system: your accounts, notes, call history and lists are private to your company and are never shown to anyone else, including other Simpl clients in your trade.",
   },
 
   /* ── Simpl Operations ────────────────────────────────────────────────── */
@@ -267,7 +266,7 @@ export const FAQS: Faq[] = [
     id: "data-safe",
     group: "terms-and-security",
     q: "Is our data safe?",
-    a: "Yes. Each company gets its own service and its own database, never mixed with another company's. People sign in with an emailed one-time code, and we never sell your information. Only public records, and referrals a company has approved, are ever shared between companies, and only when both have switched that on.",
+    a: "Yes. Each company gets its own service and its own database, never mixed with another company's. People sign in with an emailed one-time code, and we never sell your information. Only market facts anyone could find, and referrals a company has approved, are ever shared between companies, and only when both have switched that on.",
     links: [{ href: "/privacy", label: "Privacy policy" }],
   },
   {

@@ -9,7 +9,7 @@ export const B2B_ARTICLES_3: Article[] = [
     slug: "service-contract-renewal-calendar",
     title: "Service contract renewal calendars: how building service companies stop losing renewals",
     description: "Why renewals slip, which dates to track for every customer, and how to set reminders early enough to renew, re-price or re-bid on your terms.",
-    updated: "2026-12-07",
+    updated: "2026-12-14",
     readMinutes: 5,
     cta: "audit",
     keyFacts: [
@@ -60,7 +60,7 @@ export const B2B_ARTICLES_3: Article[] = [
       {
         heading: "How our team helps",
         paragraphs: [
-          "We build renewal calendars for service companies: every contract, inspection and certificate date gathered from your contracts, your systems and the public record, with reminders early enough to act. It is what we build for you, set up around how your team already works.",
+          "We build renewal calendars for service companies: every contract, inspection and certificate date gathered from your contracts and your systems in one place, with reminders early enough to act. It is what we build for you, set up around how your team already works.",
         ],
       },
     ],
@@ -108,7 +108,7 @@ export const B2B_ARTICLES_3: Article[] = [
       {
         heading: "2. Build pages around real buyer questions",
         paragraphs: [
-          "Facilities directors and property managers ask concrete questions: how often elevators must be inspected, what NFPA 25 requires, what E-Rate covers, what to do when copper lines are retired. A useful article that answers each one well, with your company's experience behind it, is the kind of page answer engines cite.",
+          "Facilities directors and property managers ask concrete questions: how often elevators must be inspected, what NFPA 25 requires, when to start a contract renewal, what to do when copper lines are retired. A useful article that answers each one well, with your company's experience behind it, is the kind of page answer engines cite.",
         ],
       },
       {
@@ -301,37 +301,37 @@ export const B2B_ARTICLES_3: Article[] = [
   {
     slug: "what-a-market-intelligence-partner-does",
     title: "What a market intelligence partner does for a commercial building service company",
-    description: "A plain explanation of market intelligence for building service companies: what gets read, what your team gets every morning, how it connects to your CRM, and what it does not do.",
-    updated: "2026-12-07",
+    description: "A plain explanation of market intelligence for building service companies: what it watches for, what your team gets every morning, how it connects to your CRM, and what it does not do.",
+    updated: "2026-12-14",
     readMinutes: 5,
     cta: "demo",
     keyFacts: [
-      "A market intelligence partner reads the public records for your trade and territory and turns them into a ranked list of buildings with a reason to buy.",
-      "The output is a short daily list with the reason, the record and the account brief behind each building.",
+      "A market intelligence partner finds the buildings in your trade and territory with a dated reason to buy, and ranks them.",
+      "The output is a short daily list with the reason, the date and an account brief behind each building.",
       "The partner builds, runs and improves the system; your team calls.",
     ],
     blocks: [
       {
         paragraphs: [
-          "A market intelligence partner for a commercial building service company reads the public records that matter to your trade and territory, such as inspections, budgets, permits, contracts and ownership changes, and turns them into a short, ranked list of buildings with a dated reason to buy from you. It builds and runs the system, keeps the data current, and hands your sales team the list every morning, along with a brief on each account and the next step in your CRM.",
+          "A market intelligence partner for a commercial building service company watches for the moments that start a buying cycle in your trade and territory, such as inspections coming due, funded projects, new construction, contracts ending and ownership changes, and turns them into a short, ranked list of buildings with a dated reason to buy from you. It builds and runs the system, keeps the list current, and hands your sales team the list every morning, along with a brief on each account and the next step in your CRM.",
         ],
       },
       {
-        heading: "What gets read",
+        heading: "What it watches for",
         list: [
-          "Equipment inspection and certificate records, where the state keeps them.",
-          "State and local capital budgets and capital improvement programs.",
-          "Building permits and filed plans.",
-          "Federal awards and open opportunities.",
-          "Property transfers and ownership changes.",
-          "Trade-specific sources, such as E-Rate filings for network integrators or federal nursing home data for senior living suppliers.",
+          "Equipment inspections and certificates that failed or are coming due.",
+          "Capital projects that just got funded.",
+          "New construction and renovations, before the work starts.",
+          "Government contracts ending and open bids.",
+          "Buildings that changed hands.",
+          "Moments specific to your trade, such as a school network contract ending for an integrator, or a senior living community cited for fire safety for a life safety supplier.",
         ],
       },
       {
         heading: "What your team gets",
         list: [
           "A short list every morning, ranked by how ready each building is.",
-          "The reason written in one sentence, with its date and the record behind it.",
+          "The reason written in one sentence, with its date and the proof behind it.",
           "A one-page brief per account: what the building has, who runs it, what else that owner runs.",
           "Notes, outcomes and next steps kept with the account in your CRM.",
         ],
@@ -346,7 +346,7 @@ export const B2B_ARTICLES_3: Article[] = [
         heading: "How it gets set up",
         list: [
           "One call to agree your trade, your territory and the signals that start a buying cycle for you.",
-          "Our team builds your market from the records and checks a sample by hand.",
+          "Our team builds your market and checks a sample by hand.",
           "Your team signs in to a private portal under your name.",
           "Every week the system gets better, with plain notes on what changed.",
         ],
@@ -360,9 +360,9 @@ export const B2B_ARTICLES_3: Article[] = [
       },
     ],
     faq: [
-      { q: "Is market intelligence the same as a lead list?", a: "No. A lead list gives contacts. Market intelligence gives dated, sourced reasons a building may need you now, ranked by readiness." },
+      { q: "Is market intelligence the same as a lead list?", a: "No. A lead list gives contacts. Market intelligence gives dated, checked reasons a building may need you now, ranked by readiness." },
       { q: "Do we have to change our CRM?", a: "No. The list and its notes connect to the CRM you already use." },
-      { q: "How current is the data?", a: "Sources are read again on a schedule, so reasons that stop being true come off and new ones go on with their date." },
+      { q: "How current is the data?", a: "We refresh it on a schedule, so reasons that stop being true come off and new ones go on with their date." },
     ],
     sources: [],
   },

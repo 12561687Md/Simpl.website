@@ -53,6 +53,21 @@ const MOVED: [string, string][] = [
   // The resources index is the blog index (round 3, 2026-12-07). Only the
   // INDEX moves: every /resources/[slug] article keeps its address.
   ["/resources", "/blog"],
+
+  // Pulled 2026-12-14 (Matt: public content never says how we get our
+  // information). Each source guide goes one hop to the blog index. Keep in
+  // step with PULLED_SLUGS in app/lib/os/articles.ts.
+  ["/resources/public-records-that-show-a-building-is-about-to-buy", "/blog"],
+  ["/resources/624-failed-elevators-montgomery-county", "/blog"],
+  ["/resources/elevator-modernization-leads-from-public-records", "/blog"],
+  ["/resources/fire-alarm-sprinkler-inspection-records-sales-signals", "/blog"],
+  ["/resources/senior-living-supplier-sales-cms-care-compare", "/blog"],
+  ["/resources/low-voltage-structured-cabling-leads-from-permits", "/blog"],
+  ["/resources/e-rate-form-470-leads-network-integrators", "/blog"],
+  ["/resources/usaspending-sam-gov-federal-contracts-building-services", "/blog"],
+  ["/resources/capital-budgets-cip-leads-building-services", "/blog"],
+  ["/resources/gpr-concrete-scanning-leads-permits-filed-plans", "/blog"],
+  ["/resources/public-records-call-list-vs-bought-lead-list", "/blog"],
 ];
 
 const nextConfig: NextConfig = {
