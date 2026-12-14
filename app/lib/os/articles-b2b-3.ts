@@ -288,7 +288,7 @@ export const B2B_ARTICLES_3: Article[] = [
       {
         heading: "How our team helps",
         paragraphs: [
-          "We build and run the short list for you: the buildings in your territory with a dated reason to buy, ranked by readiness, with the reason and the record behind it written out every morning.",
+          "We build and run the short list for you: the buildings in your territory with a dated reason to buy, ranked by readiness, with the reason and the proof behind it written out every morning.",
         ],
       },
     ],

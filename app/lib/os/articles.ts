@@ -148,7 +148,7 @@ const FIRST_ARTICLES: Article[] = [
       {
         heading: "The numbers",
         list: [
-          `${M[0].value} passenger and freight elevators are on the state's active list in Montgomery County, as of November 17, 2026.`,
+          `${M[0].value} passenger and freight elevators in Montgomery County, as of November 17, 2026.`,
           `${M[1].value} of them failed their newest inspection and have not passed since.`,
           `Those elevators sit in ${M[2].value} properties. A property is one street address, so a campus counts once.`,
           `${M[3].value} of the ${M[1].value} failed on two or more separate days this year.`,

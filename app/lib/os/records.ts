@@ -248,7 +248,7 @@ export const INSPECTION_FACTS = {
   url: MD_ELEVATOR_PAGE,
   urlLabel: "The state's public elevator list, by county",
   montgomery: [
-    { value: "5,056", label: "elevators on the state's active list in Montgomery County" },
+    { value: "5,056", label: "elevators in Montgomery County" },
     { value: "624", label: "failed their newest inspection and have not passed since" },
     { value: "353", label: "properties those 624 elevators sit in" },
     { value: "127", label: "of them failed on two or more days this year" },
