@@ -3,16 +3,18 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v3.1, 2026-12-01): a 65 s launch film, silent on purpose (it
- * reads with the sound off; a voiceover script exists for a later cut).
- *   brand.mp4            1920x1080, H.264, no audio, faststart, about 10.6 MB.
+ * THE FILM IS IN (v3.3, 2026-12-14; v3.1 of 2026-12-01 with three lines re-cut so it
+ * never says how we get our information: "5,056 elevators in Montgomery County",
+ * "The proof behind it" twice): a 65 s launch film, silent on purpose (it reads
+ * with the sound off; a voiceover script exists for a later cut).
+ *   brand.mp4            1920x1080, H.264, no audio, faststart, about 10.4 MB.
  *   brand-poster.jpg     its first frame (the $18,587,410 hook).
  *   brand-vertical.mp4   the 9:16 cut, 1080x1920, about 8.2 MB, for phones.
  *   brand-poster-vertical.jpg
  * Act 1 is real Pexels footage (credits in public/video/CREDITS.txt) with the
  * verified numbers from records.ts; Act 2 shows Simpl's own product screens.
  * Frame 0 is the poster; the last frame is the end card, so the loop wraps.
- * Source projects: Desktop/status-video/launch-film/project-v3h and -v3v.
+ * Source projects: Desktop/status-video/launch-film/project-v33h and -v33v.
  *
  * Not made yet, so set to null: a full cut with sound (brand-full.mp4 and its
  * captions file). Fill in `full` and `captions` when it exists.
@@ -45,15 +47,15 @@ export const BRAND_VIDEO = {
     "Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects. All funded this fiscal year.",
     "A funded need, with a date on it.",
     "$8,477,414.05: Fort Detrick, Building 8100. Contract signed July 30, 2026 to modernize elevators 1 through 12.",
-    "5,056 elevators are on the state's active list in Montgomery County. 624 failed their newest inspection and have not passed since. 353 properties hold those 624 elevators. 127 of them failed on two or more days this year.",
-    "Who to call. Why now. The record behind it.",
+    "5,056 elevators in Montgomery County. 624 failed their newest inspection and have not passed since. 353 properties hold those 624 elevators. 127 of them failed on two or more days this year.",
+    "Who to call. Why now. The proof behind it.",
     "Simpl: the #1 automation and intelligence platform businesses use to grow sales, run efficiently and scale cleanly.",
-    "Seven screens of the product: your call list, the record behind it, every building mapped, coming due, sealed by the state, what changed this week, contracts and open bids.",
+    "Seven screens of the product: your call list, the proof behind it, every building mapped, coming due, sealed by the state, what changed this week, contracts and open bids.",
     "Live now for a client team. Your company, powered by Simpl.",
     "Know who's buying first.",
   ],
   /** ISO date the film was published, for example "2026-12-08". */
-  uploadDate: "2026-12-01",
+  uploadDate: "2026-12-14",
   /** Seconds. The loop, then the full cut. */
   loopSeconds: 65,
   fullSeconds: 0,
