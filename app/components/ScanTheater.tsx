@@ -232,7 +232,7 @@ export default function ScanTheater({
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "80vh" }}
             >
-              <div style={{ ...mono, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--fg)", marginBottom: 20 }}>
+              <div style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg)", marginBottom: 20 }}>
                 Locating {place.name}
               </div>
               <div style={{ width: "min(560px, 78vw)", aspectRatio: "4 / 3" }}>
@@ -284,10 +284,10 @@ export default function ScanTheater({
                       style={{ width: 10, height: 10, marginTop: 12, borderRadius: 99, background: "var(--accent)", boxShadow: "0 0 0 5px rgba(137,207,240,0.15)", flexShrink: 0 }}
                     />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: "clamp(28px, 2.6vw, 36px)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>
+                      <div style={{ fontSize: "var(--fs-2)", fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15 }}>
                         {place.name}
                       </div>
-                      <div style={{ ...mono, fontSize: 13.5, color: "var(--muted)", marginTop: 8, lineHeight: 1.6 }}>
+                      <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 8, lineHeight: 1.6 }}>
                         {place.address && <div>{place.address}</div>}
                         {place.phone && <div>{place.phone}</div>}
                       </div>
@@ -320,20 +320,20 @@ export default function ScanTheater({
                         )}
                       </div>
                       <div style={{ padding: "12px 14px 14px" }}>
-                        <div style={{ fontSize: 15.5, fontWeight: 600, color: CARD.ink, lineHeight: 1.25 }}>{place.name}</div>
+                        <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, color: CARD.ink, lineHeight: 1.25 }}>{place.name}</div>
                         {place.rating !== null && (
                           <div style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 5 }}>
-                            <span aria-hidden="true" style={{ color: "#FACC15", fontSize: 12, letterSpacing: 1 }}>
+                            <span aria-hidden="true" style={{ color: "#FACC15", fontSize: "var(--fs-1)", letterSpacing: 1 }}>
                               {"★".repeat(Math.round(place.rating))}
                             </span>
-                            <span style={{ fontSize: 12.5, fontWeight: 600, color: CARD.ink }}>{place.rating.toFixed(1)}</span>
+                            <span style={{ fontSize: "var(--fs-1)", fontWeight: 600, color: CARD.ink }}>{place.rating.toFixed(1)}</span>
                             {place.reviewCount !== null && (
-                              <span style={{ ...mono, fontSize: 10.5, color: CARD.muted }}>({place.reviewCount.toLocaleString()})</span>
+                              <span style={{ ...mono, fontSize: "var(--fs-1)", color: CARD.muted }}>({place.reviewCount.toLocaleString()})</span>
                             )}
                           </div>
                         )}
                         {place.summary && (
-                          <p style={{ margin: "7px 0 0", fontSize: 11.5, lineHeight: 1.45, color: CARD.muted }}>{place.summary}</p>
+                          <p style={{ margin: "7px 0 0", fontSize: "var(--fs-1)", lineHeight: 1.45, color: CARD.muted }}>{place.summary}</p>
                         )}
                       </div>
                     </motion.div>
@@ -362,7 +362,7 @@ export default function ScanTheater({
                             transition={{ duration: 0.3 }}
                             style={{
                               ...mono,
-                              fontSize: 13,
+                              fontSize: "var(--fs-1)",
                               lineHeight: 2,
                               color: "var(--fg)",
                               fontWeight: state === "active" ? 600 : 400,
@@ -406,9 +406,9 @@ export default function ScanTheater({
                         marginBottom: 18,
                       }}
                     >
-                      <span style={{ color: "var(--accent)", fontSize: 17 }} aria-hidden="true">★</span>
-                      <span style={{ fontSize: 16, fontWeight: 600 }}>{place.rating.toFixed(1)}</span>
-                      <span style={{ ...mono, fontSize: 12.5, color: "var(--muted)" }}>
+                      <span style={{ color: "var(--accent)", fontSize: "var(--fs-1)" }} aria-hidden="true">★</span>
+                      <span style={{ fontSize: "var(--fs-1)", fontWeight: 600 }}>{place.rating.toFixed(1)}</span>
+                      <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)" }}>
                         {place.reviewCount.toLocaleString()} review{place.reviewCount === 1 ? "" : "s"}
                       </span>
                     </motion.div>

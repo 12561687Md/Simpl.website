@@ -43,7 +43,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Search
         <AuditFlow />
       </Suspense>
       {/* The report has no site footer, so the legal links live here. */}
-      <nav aria-label="Legal" style={{ padding: "24px 20px 32px", textAlign: "center", fontSize: 12.5, color: "var(--muted)" }}>
+      <nav aria-label="Legal" style={{ padding: "24px 20px 32px", textAlign: "center", fontSize: "var(--fs-1)", color: "var(--muted)" }}>
         <Link href="/privacy" style={{ color: "inherit" }}>Privacy</Link>
         <span aria-hidden="true" style={{ margin: "0 8px" }}>&middot;</span>
         <Link href="/terms" style={{ color: "inherit" }}>Terms</Link>

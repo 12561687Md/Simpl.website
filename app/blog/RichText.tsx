@@ -33,7 +33,7 @@ export function RichText({ text }: { text: string }) {
         <code
           key={k++}
           className="mono"
-          style={{ background: "var(--bg-soft)", border: "1px solid var(--rule)", borderRadius: 4, padding: "1px 6px", fontSize: "0.9em" }}
+          style={{ background: "var(--bg-soft)", border: "1px solid var(--rule)", borderRadius: 4, padding: "1px 6px", fontSize: "inherit" }}
         >
           {m[3]}
         </code>

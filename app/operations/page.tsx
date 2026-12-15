@@ -122,7 +122,6 @@ export default function OperationsPage() {
         <section className="o-sec" aria-labelledby="ofaq-h">
           <div className="os-wrap x-faq-split">
             <div>
-              <span className="o-pill">Common questions</span>
               <h2 id="ofaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.operations.name}</span>.</h2>
               <p className="x-lede">What owners ask before the first call.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

@@ -95,13 +95,12 @@ export default function HomeView() {
         {/* 3. Services: the three offers and what is inside each. */}
         <section id="services" className="x-sec h-svc-sec th-light" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
           <div className="os-wrap">
-            <THead id="offers-h" center ghost="Services" title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede="Three ways to work with us. Most companies start with the one that pays back fastest, then add the next." />
+            <THead id="offers-h" center title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede="Three ways to work with us. Most companies start with the one that pays back fastest, then add the next." />
             <div className="h-svcs">
               {SERVICES.map((s, i) => (
                 <article key={s.offer.href} className={`h-svc os-reveal h-svc--${i}`}>
                   <Link href={s.offer.href} className="h-svc-photo" tabIndex={-1} aria-hidden="true"><BgPhoto k={s.k} sizes="(max-width: 900px) 100vw, 33vw" /></Link>
                   <div className="h-svc-body">
-                    <span className="x-offer-name">{s.offer.name}</span>
                     <h3><Link href={s.offer.href}>{s.title}</Link></h3>
                     <p>{s.text}</p>
                     <ul className="h-svc-mods">
@@ -123,7 +122,6 @@ export default function HomeView() {
           <div className="h-stats-bg" aria-hidden="true" />
           <div className="os-wrap">
             <div className="h-stats-head os-reveal">
-              <span className="x-pill">Proof, in real counts</span>
               <h2 id="stats-h" className="os-h2">The systems we run, <span className="x-hl">by the numbers</span>.</h2>
             </div>
             <ul className="h-stats-grid">
@@ -156,7 +154,6 @@ export default function HomeView() {
           <div className="os-wrap h-story">
             <div className="h-story-photo os-reveal"><BgPhoto k="workSixState" sizes="(max-width: 900px) 100vw, 45vw" /></div>
             <div className="h-story-copy os-reveal">
-              <span className="x-pill">Success stories</span>
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
               <p className="x-lede">A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.</p>
               <Btn href="/success-stories/noovis">Read the success story</Btn>
@@ -168,7 +165,6 @@ export default function HomeView() {
         <section className="x-sec th-light" aria-labelledby="faq-h">
           <div className="os-wrap x-faq-split">
             <div className="os-reveal">
-              <span className="x-pill">Common questions</span>
               <h2 id="faq-h" className="os-h2">Questions owners ask <span className="x-hl">before the first call</span>.</h2>
               <p className="x-lede">Straight answers, first sentence first.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

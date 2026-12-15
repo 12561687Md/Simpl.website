@@ -49,7 +49,6 @@ export default function WhySimplPage() {
           <div className="x-hero-media"><BgPhoto k="cablesRack" priority /></div>
           <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
             <Crumbs items={crumbs} />
-            <span className="x-pill">How we work</span>
             <h1 className="os-h1" style={{ maxWidth: 980 }}>Why {BRAND}: built for building-service companies that have run the same way for twenty years, and <span className="x-hl">want it to run better</span>.</h1>
             <p className="x-lede">{POSITIONING}. Nobody tells you a building in your territory just failed its inspection. That is why we built {BRAND}.</p>
           </div>
@@ -91,7 +90,7 @@ export default function WhySimplPage() {
             </div>
           </div>
           <div className="os-wrap" style={{ marginTop: 56 }}>
-            <h2 className="os-h2" style={{ fontSize: "clamp(24px, 2.4vw, 32px)", marginBottom: 20 }}>Talk to the people who build your system.</h2>
+            <h2 className="os-h2" style={{ fontSize: "var(--fs-2)", marginBottom: 20 }}>Talk to the people who build your system.</h2>
             <ContactOptions />
           </div>
         </section>

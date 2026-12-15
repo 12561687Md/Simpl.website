@@ -56,7 +56,7 @@ export default function FaqPage() {
             ))}
           </div>
           <div className="os-wrap" style={{ marginTop: 56 }}>
-            <h2 className="os-h2" style={{ fontSize: "clamp(24px, 2.4vw, 32px)", marginBottom: 20 }}>Still have a question? Ask a person on our team.</h2>
+            <h2 className="os-h2" style={{ fontSize: "var(--fs-2)", marginBottom: 20 }}>Still have a question? Ask a person on our team.</h2>
             <ContactOptions />
           </div>
         </section>

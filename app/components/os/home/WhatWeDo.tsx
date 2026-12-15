@@ -72,7 +72,6 @@ export default function WhatWeDo() {
         <motion.div className="w-glow" style={{ y: glowY, x: glowX }} aria-hidden="true" />
         <div className="w-grain" aria-hidden="true" />
         <div className="os-wrap w-head">
-          <span className="x-pill">What we do for you</span>
           <h2 id="w-h" className="os-h2">From the first signal to a signed contract, <span className="x-hl">our team runs every step</span>.</h2>
         </div>
 

@@ -55,6 +55,19 @@
 
   --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 40px -28px rgba(0,0,0,0.6);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* THE TYPE SCALE (Kopp pass, 2026-12-15). Three sizes for the whole site,
+     nothing else. Hierarchy below the three comes from weight, width, color
+     and space, never from a fourth size.
+       --fs-1  body, labels, buttons, card titles   16px phone, 18px desktop
+       --fs-2  section headings and inner-page H1s  28px phone, 48px desktop
+       --fs-3  the display line: hero, big numbers  44px phone, 104px desktop */
+  --fs-1: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --fs-2: clamp(1.75rem, 1.1rem + 2.2vw, 3rem);
+  --fs-3: clamp(2.75rem, 1rem + 5.4vw, 6.5rem);
+
+  /* One display face (Archivo, width axis) for every heading. */
+  --font-hero: var(--font-display);
 }
 
 * { box-sizing: border-box; }
@@ -84,7 +97,7 @@ html::before {
 }
 body {
   font-family: var(--font-inter), system-ui, -apple-system, Helvetica, Arial, sans-serif;
-  font-size: 17px;
+  font-size: var(--fs-1);
   line-height: 1.6;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -202,7 +215,7 @@ main, footer, header { position: relative; z-index: 1; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: var(--fs-1); letter-spacing: 0; text-transform: none;
   color: var(--fg-dim);
 }
 .eyebrow::before {
@@ -432,7 +445,7 @@ body { overflow-x: hidden; overflow-x: clip; position: relative; }
 .lead-input:focus { border-bottom-color: var(--accent); }
 
 /* Header nav link hover */
-.nav-link { color: var(--fg); text-decoration: none; font-size: 15px; font-weight: 400; position: relative; padding: 6px 0; transition: color 200ms ease; }
+.nav-link { color: var(--fg); text-decoration: none; font-size: var(--fs-1); font-weight: 400; position: relative; padding: 6px 0; transition: color 200ms ease; }
 .nav-link::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
   background: var(--accent); transform: scaleX(0); transform-origin: left;
@@ -518,9 +531,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   gap: 12px;
   padding: 0 26px;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--fs-1);
+  letter-spacing: 0; text-transform: none;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -567,7 +579,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   justify-content: center;
   min-height: 44px;
   padding: 10px 20px;
-  font-size: 13px;
+  font-size: var(--fs-1);
   border-radius: 3px;
   text-decoration: none;
   white-space: nowrap;
@@ -621,7 +633,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
      the footer); Services, Pricing, and Resources are the ones that need to
      survive on a phone, tightened down so they actually fit one row. */
   .nav-items-row { gap: 0 !important; }
-  .nav-items-row a, .nav-items-row span { padding-left: 6px !important; padding-right: 6px !important; font-size: 12.5px !important; }
+  .nav-items-row a, .nav-items-row span { padding-left: 6px !important; padding-right: 6px !important; font-size: var(--fs-1) !important; }
 
   /* Mega-menu dropdowns were anchored `position:absolute` inside the
      trigger's own narrow wrapper (just the "Services"/"Resources" label),
@@ -955,7 +967,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
    keep all tabs visible, tightened, and allowed to wrap onto a second line. */
 .wg-nav-embed { gap: 15px !important; flex-wrap: wrap; justify-content: flex-end; row-gap: 6px !important; }
 .wg-nav-embed a:not(:last-child):not(:nth-last-child(2)) { display: inline-flex !important; }
-.wg-nav-embed a { font-size: 13px !important; }
+.wg-nav-embed a { font-size: var(--fs-1) !important; }
 
 /* Fix-your-business (/start-now): Owner-style full-screen two-panel. Left = the
    pitch + dashboard + business search; right = the diagnosis/contact form. No
@@ -1130,3 +1142,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .pt-svg { display: none !important; }
   .pt-card { position: static !important; width: 100% !important; min-width: 0 !important; transform: none !important; }
 }
+
+/* NO EYEBROWS (Kopp pass, 2026-12-15). The small label above a headline is
+   gone from every page. This is the safety net for any markup still carrying
+   one of the old label classes (older pages kept in the repo behind redirects). */
+.eyebrow, .x-pill, .x-ghost, .os-cat, .rp-num, .o-pill, .b-tag { display: none !important; }

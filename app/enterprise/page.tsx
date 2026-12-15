@@ -121,7 +121,6 @@ export default function EnterprisePage() {
         <section className="o-sec o-sec--deep" aria-labelledby="efaq-h">
           <div className="os-wrap x-faq-split">
             <div>
-              <span className="o-pill">Common questions</span>
               <h2 id="efaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.enterprise.name}</span>.</h2>
               <p className="x-lede">Terms, data and how the branches fit together.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

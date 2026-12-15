@@ -342,7 +342,7 @@ export default function EfficiencyAudit({ lead, sourcePage = "/get-started" }: {
               <div style={{ display: "grid", gap: 14, paddingTop: 10, borderTop: "1px solid var(--rule)" }}>
                 {sent ? (
                   <div className="os-notice os-notice--ok" role="status" aria-live="polite" style={{ marginTop: 14 }}>
-                    <strong style={{ display: "block", fontSize: 19, marginBottom: 6 }}>Sent. Your build plan comes back by the next business day.</strong>
+                    <strong style={{ display: "block", fontSize: "var(--fs-1)", marginBottom: 6 }}>Sent. Your build plan comes back by the next business day.</strong>
                     It goes to {lead.email}. A real person reads every audit, and the quote follows on a short call.
                   </div>
                 ) : (

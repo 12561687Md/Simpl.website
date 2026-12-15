@@ -84,10 +84,10 @@ function SectionHead({ n, title, lead }: { n?: string; title: string; lead?: str
   return (
     <div style={{ marginBottom: 26 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: lead ? 12 : 0 }}>
-        {n && <span style={{ ...rmono, fontSize: 12, fontWeight: 600, color: "var(--accent-dim, var(--accent))", letterSpacing: "0.1em" }}>{n}</span>}
-        <h2 style={{ ...display, margin: 0, fontSize: "clamp(20px, 2.6vw, 28px)", fontWeight: 600, letterSpacing: "-0.01em" }}>{title}</h2>
+        {n && <span style={{ ...rmono, fontSize: "var(--fs-1)", fontWeight: 600, color: "var(--accent-dim, var(--accent))", letterSpacing: "0.1em" }}>{n}</span>}
+        <h2 style={{ ...display, margin: 0, fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.01em" }}>{title}</h2>
       </div>
-      {lead && <p style={{ ...body, color: "var(--ink-2, var(--muted))", fontSize: 15.5, maxWidth: "64ch", margin: 0, lineHeight: 1.6 }}>{lead}</p>}
+      {lead && <p style={{ ...body, color: "var(--ink-2, var(--muted))", fontSize: "var(--fs-1)", maxWidth: "64ch", margin: 0, lineHeight: 1.6 }}>{lead}</p>}
     </div>
   );
 }
@@ -106,19 +106,19 @@ function SectionFix({ title, points }: { title: string; points: string[] }) {
           justifyContent: "space-between",
           gap: 12,
           padding: "13px 18px",
-          fontSize: 11,
+          fontSize: "var(--fs-1)",
           fontWeight: 600,
           letterSpacing: "0.08em",
-          textTransform: "uppercase",
+          textTransform: "none",
           color: "var(--accent)",
         }}
       >
         {title}
-        <span aria-hidden="true" style={{ fontSize: 15, flexShrink: 0 }}>+</span>
+        <span aria-hidden="true" style={{ fontSize: "var(--fs-1)", flexShrink: 0 }}>+</span>
       </summary>
       <ul style={{ margin: 0, padding: "2px 18px 18px 34px", display: "grid", gap: 8 }}>
         {points.map((p, i) => (
-          <li key={i} style={{ ...body, fontSize: 13.5, lineHeight: 1.55, color: "var(--muted)" }}>
+          <li key={i} style={{ ...body, fontSize: "var(--fs-1)", lineHeight: 1.55, color: "var(--muted)" }}>
             {p}
           </li>
         ))}
@@ -143,11 +143,11 @@ function FindingRow({ f, index }: { f: Finding; index: number }) {
         borderRadius: "0 4px 4px 0",
       }}
     >
-      <div style={{ ...body, fontSize: 14.5, lineHeight: 1.45, fontWeight: 500 }}>{f.title}</div>
+      <div style={{ ...body, fontSize: "var(--fs-1)", lineHeight: 1.45, fontWeight: 500 }}>{f.title}</div>
       {f.fix && (
         <div style={{ marginTop: 6, display: "flex", gap: 7, alignItems: "baseline" }}>
-          <span style={{ ...rmono, fontSize: 9.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", flexShrink: 0 }}>Fix</span>
-          <span style={{ ...body, fontSize: 13, lineHeight: 1.5, color: "var(--muted)" }}>{f.fix}</span>
+          <span style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", flexShrink: 0 }}>Fix</span>
+          <span style={{ ...body, fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--muted)" }}>{f.fix}</span>
         </div>
       )}
     </motion.div>
@@ -165,7 +165,7 @@ function Track({ pct, color }: { pct: number; color: string }) {
 
 function Pill({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <span style={{ ...rmono, display: "inline-flex", alignItems: "center", gap: 7, fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", whiteSpace: "nowrap", color }}>
+    <span style={{ ...rmono, display: "inline-flex", alignItems: "center", gap: 7, fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "0.06em", whiteSpace: "nowrap", color }}>
       <span style={{ width: 7, height: 7, borderRadius: 99, background: color, flexShrink: 0 }} />
       {children}
     </span>
@@ -198,11 +198,11 @@ function SerpBoardRow({ snap }: { snap: SerpSnapshot }) {
           <path fill="#FBBC05" d="M6 14.3a6.6 6.6 0 0 1 0-4.2V7.3H2.3a11 11 0 0 0 0 9.8L6 14.3Z" />
           <path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1A11 11 0 0 0 2.3 7.3L6 10.1c.9-2.6 3.2-4.7 6-4.7Z" />
         </svg>
-        <span style={{ ...display, fontWeight: 600, fontSize: 14.5, flex: "1 1 200px" }}>{snap.keyword}</span>
+        <span style={{ ...display, fontWeight: 600, fontSize: "var(--fs-1)", flex: "1 1 200px" }}>{snap.keyword}</span>
         <span
           style={{
             ...rmono,
-            fontSize: 10.5,
+            fontSize: "var(--fs-1)",
             fontWeight: 600,
             padding: "3px 9px",
             borderRadius: 99,
@@ -214,40 +214,40 @@ function SerpBoardRow({ snap }: { snap: SerpSnapshot }) {
           {youMaps ? `You're #${youMaps} in Maps` : "You're unranked"}
         </span>
         {topMap?.title && (
-          <span style={{ ...rmono, fontSize: 10.5, color: "var(--muted)", whiteSpace: "nowrap" }}>
+          <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", whiteSpace: "nowrap" }}>
             #1: {topMap.title}
           </span>
         )}
-        <span aria-hidden="true" style={{ ...rmono, fontSize: 14, color: "var(--accent)" }}>+</span>
+        <span aria-hidden="true" style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--accent)" }}>+</span>
       </summary>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, padding: "4px 16px 18px" }} className="grid-audit-serp">
         {/* Maps pack, the results that get the clicks */}
         <div>
-          <div style={{ ...rmono, fontSize: 9.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 9 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 9 }}>
             Google Maps · top 3
           </div>
           <div style={{ display: "grid", gap: 7 }}>
             {snap.maps.length > 0 ? snap.maps.map((m, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 13, padding: "6px 9px", borderRadius: 6, background: m.is_you ? "rgba(137,207,240,0.1)" : "transparent", border: m.is_you ? "1px solid var(--accent)" : "1px solid transparent" }}>
-                <span style={{ ...rmono, fontSize: 11, color: "var(--muted)", width: 16 }}>#{m.rank}</span>
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: "var(--fs-1)", padding: "6px 9px", borderRadius: 6, background: m.is_you ? "rgba(137,207,240,0.1)" : "transparent", border: m.is_you ? "1px solid var(--accent)" : "1px solid transparent" }}>
+                <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", width: 16 }}>#{m.rank}</span>
                 <span style={{ flex: 1, fontWeight: m.is_you ? 700 : 500, color: m.is_you ? "var(--accent)" : "var(--fg)" }}>{m.title}{m.is_you ? " (you)" : ""}</span>
-                {m.rating != null && <span style={{ ...rmono, fontSize: 11, color: "#E0A852" }}>★{m.rating.toFixed(1)}</span>}
+                {m.rating != null && <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "#E0A852" }}>★{m.rating.toFixed(1)}</span>}
               </div>
-            )) : <div style={{ fontSize: 12.5, color: "var(--muted)" }}>No local pack for this term.</div>}
+            )) : <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)" }}>No local pack for this term.</div>}
           </div>
         </div>
         {/* Organic, the classic blue links */}
         <div>
-          <div style={{ ...rmono, fontSize: 9.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 9 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 9 }}>
             Google Search · {snap.your_organic_rank ? `you're #${snap.your_organic_rank}` : "you're unranked"}
           </div>
           <div style={{ display: "grid", gap: 7 }}>
             {snap.organic.length > 0 ? snap.organic.slice(0, 5).map((o, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 12.5, padding: "5px 9px", borderRadius: 6, background: o.is_you ? "rgba(137,207,240,0.1)" : "transparent", border: o.is_you ? "1px solid var(--accent)" : "1px solid transparent" }}>
-                <span style={{ ...rmono, fontSize: 11, color: "var(--muted)", width: 16 }}>#{o.rank}</span>
+              <div key={i} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: "var(--fs-1)", padding: "5px 9px", borderRadius: 6, background: o.is_you ? "rgba(137,207,240,0.1)" : "transparent", border: o.is_you ? "1px solid var(--accent)" : "1px solid transparent" }}>
+                <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", width: 16 }}>#{o.rank}</span>
                 <span style={{ flex: 1, color: o.is_you ? "var(--accent)" : "var(--muted)", fontWeight: o.is_you ? 700 : 400 }}>{o.domain}{o.is_you ? " (you)" : ""}</span>
               </div>
-            )) : <div style={{ fontSize: 12.5, color: "var(--muted)" }}>No organic results captured.</div>}
+            )) : <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)" }}>No organic results captured.</div>}
           </div>
         </div>
       </div>
@@ -272,10 +272,10 @@ function SerpBoard({
   if (loading) {
     return (
       <div style={{ border: "1px solid var(--rule)", borderRadius: 10, background: "var(--bg-soft)", padding: "28px 22px", textAlign: "center" }}>
-        <div className="serp-pulse" style={{ ...rmono, fontSize: 12.5, color: "var(--accent)", letterSpacing: "0.04em" }}>
+        <div className="serp-pulse" style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--accent)", letterSpacing: "0.04em" }}>
           Pulling your live search results…
         </div>
-        <div style={{ ...rmono, fontSize: 11, color: "var(--muted)", marginTop: 8 }}>
+        <div style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 8 }}>
           Running your real Google Maps + Search rankings against your competitors, keyword by keyword.
         </div>
       </div>
@@ -284,7 +284,7 @@ function SerpBoard({
   if (snapshots.length === 0) {
     return (
       <div style={{ border: "1px solid var(--rule)", borderRadius: 10, background: "var(--bg-soft)", padding: "20px 22px" }}>
-        <p style={{ fontSize: 13.5, color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>
+        <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>
           No competitive search board yet, this business doesn&apos;t rank for enough non-branded local terms to build one.
           That&apos;s itself the finding: you&apos;re invisible for the searches that bring new customers, only findable if
           someone already knows your name.
@@ -301,26 +301,26 @@ function SerpBoard({
           searcher's exact location, so we say plainly where these were measured
           from. Preempts "these don't match what I see", a customer three towns
           over sees a different pack, and that's expected, not an error. */}
-      <p style={{ ...rmono, fontSize: 10.5, color: "var(--faint, var(--muted))", letterSpacing: "0.02em", marginTop: 12, lineHeight: 1.6 }}>
+      <p style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--faint, var(--muted))", letterSpacing: "0.02em", marginTop: 12, lineHeight: 1.6 }}>
         Live Google Maps + Search results{location ? `, as a customer searching from ${location} sees them` : ""}. Local
         rankings shift with the searcher&apos;s exact location, your own view varies, this is the reference point.
       </p>
       {opportunities.length > 0 && (
         <div style={{ marginTop: 22 }}>
-          <div style={{ ...rmono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 12 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 12 }}>
             Keywords you could own · real Google Keyword Planner volume
           </div>
           <div style={{ border: "1px solid var(--rule)", borderRadius: 10, overflow: "hidden" }}>
-            <div style={{ ...rmono, display: "grid", gridTemplateColumns: "2fr 130px 110px", gap: 12, padding: "11px 16px", fontSize: 9.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)", background: "var(--bg-soft)", borderBottom: "1px solid var(--rule)" }}>
+            <div style={{ ...rmono, display: "grid", gridTemplateColumns: "2fr 130px 110px", gap: 12, padding: "11px 16px", fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", background: "var(--bg-soft)", borderBottom: "1px solid var(--rule)" }}>
               <span>Keyword</span>
               <span>Monthly searches</span>
               <span>Competition</span>
             </div>
             {opportunities.map((o, i) => (
-              <div key={`${o.keyword}-${i}`} style={{ display: "grid", gridTemplateColumns: "2fr 130px 110px", gap: 12, padding: "12px 16px", fontSize: 13.5, borderBottom: i < opportunities.length - 1 ? "1px solid var(--rule)" : "none", alignItems: "center" }}>
+              <div key={`${o.keyword}-${i}`} style={{ display: "grid", gridTemplateColumns: "2fr 130px 110px", gap: 12, padding: "12px 16px", fontSize: "var(--fs-1)", borderBottom: i < opportunities.length - 1 ? "1px solid var(--rule)" : "none", alignItems: "center" }}>
                 <span style={{ ...display, fontWeight: 600 }}>{o.keyword}</span>
                 <span style={{ ...rmono, color: "var(--fg)" }}>{o.search_volume != null ? o.search_volume.toLocaleString() : "—"}</span>
-                <span style={{ ...rmono, fontSize: 11.5, color: o.competition === "HIGH" ? "#E05252" : o.competition === "MEDIUM" ? "#E0A852" : "var(--ok)" }}>
+                <span style={{ ...rmono, fontSize: "var(--fs-1)", color: o.competition === "HIGH" ? "#E05252" : o.competition === "MEDIUM" ? "#E0A852" : "var(--ok)" }}>
                   {o.competition ? o.competition.charAt(0) + o.competition.slice(1).toLowerCase() : "—"}
                 </span>
               </div>
@@ -336,7 +336,7 @@ function Box({ label, hi, children }: { label?: string; hi?: boolean; children: 
   return (
     <div style={{ border: `1px solid ${hi ? "var(--accent)" : "var(--rule)"}`, borderRadius: 10, background: "var(--bg-soft)", padding: "22px 24px" }}>
       {label && (
-        <h3 style={{ ...rmono, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: hi ? "var(--accent)" : "var(--muted)", margin: "0 0 14px" }}>{label}</h3>
+        <h3 style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: hi ? "var(--accent)" : "var(--muted)", margin: "0 0 14px" }}>{label}</h3>
       )}
       {children}
     </div>
@@ -480,7 +480,7 @@ export default function ScanReport({
               just the dot, which read as ". Simpl". Sized up from 24, this
               is the masthead of a document, the logo carries the page. */}
           <SimplWordmark size={34} />
-          <div style={{ ...rmono, fontSize: 10.5, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)", textAlign: "right", lineHeight: 1.9 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", textAlign: "right", lineHeight: 1.9 }}>
             <div><span style={{ color: "var(--fg)" }}>Prepared for</span> {businessName}{place.address ? ` · ${place.address}` : ""}</div>
             <div><span style={{ color: "var(--fg)" }}>Report</span> Digital Presence &amp; Positioning Audit</div>
           </div>
@@ -506,12 +506,12 @@ export default function ScanReport({
           }}
         >
           <div style={{ minWidth: 260, flex: "1 1 340px" }}>
-            <h1 style={{ ...display, fontSize: "clamp(24px, 3.4vw, 36px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.08, margin: 0 }}>
+            <h1 style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.08, margin: 0 }}>
               {totalIssues > 0
                 ? `Fix the ${totalIssues} issue${totalIssues === 1 ? "" : "s"} costing ${businessName} leads.`
                 : `Let's get ${businessName} ranking where your competitors are.`}
             </h1>
-            <p style={{ color: "var(--muted)", fontSize: "clamp(14px, 1.5vw, 16px)", margin: "12px 0 0", lineHeight: 1.5, maxWidth: "52ch" }}>
+            <p style={{ color: "var(--muted)", fontSize: "var(--fs-1)", margin: "12px 0 0", lineHeight: 1.5, maxWidth: "52ch" }}>
               We&apos;ll fix everything in this report in priority order and get you found where customers are searching.
               Start now, or book a free call first, no pitch attached.
             </p>
@@ -519,7 +519,7 @@ export default function ScanReport({
           <a
             href="/start-now"
             className="cta-primary"
-            style={{ display: "inline-flex", alignItems: "center", whiteSpace: "nowrap", color: "var(--accent-ink)", padding: "15px 26px", fontSize: 15, fontWeight: 700, borderRadius: 7, textDecoration: "none", flexShrink: 0 }}
+            style={{ display: "inline-flex", alignItems: "center", whiteSpace: "nowrap", color: "var(--accent-ink)", padding: "15px 26px", fontSize: "var(--fs-1)", fontWeight: 700, borderRadius: 7, textDecoration: "none", flexShrink: 0 }}
           >
             Fix these issues now →
           </a>
@@ -564,22 +564,22 @@ export default function ScanReport({
           have, same as Owner.com leads with them. */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18, marginBottom: 52 }} className="grid-audit-hero">
         <Box hi>
-          <div style={{ ...rmono, fontSize: 12.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 12 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 12 }}>
             Estimated upside
           </div>
           {totalIssues > 0 ? (
             <>
-              <div style={{ ...display, fontSize: "clamp(30px, 4.2vw, 42px)", fontWeight: 700, color: "var(--accent)", lineHeight: 1 }}>
+              <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: "var(--accent)", lineHeight: 1 }}>
                 +~${estimatedMonthlyImpact.toLocaleString()}
-                <span style={{ fontSize: "0.4em", color: "var(--muted)", fontWeight: 600 }}>/mo</span>
+                <span style={{ fontSize: "inherit", color: "var(--muted)", fontWeight: 600 }}>/mo</span>
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))", margin: "10px 0 16px", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", margin: "10px 0 16px", lineHeight: 1.5 }}>
                 You could be winning an extra ~${estimatedMonthlyImpact.toLocaleString()} a month by turning {totalIssues} {totalIssues === 1 ? "opportunity" : "opportunities"} from this scan into wins.
               </p>
               <div style={{ display: "grid", gap: 8 }}>
                 {heroFindings.map((f, i) => (
-                  <div key={`${f.title}-${i}`} style={{ display: "flex", alignItems: "flex-start", gap: 9, fontSize: 13, color: "var(--ink-2, var(--muted))" }}>
-                    <span aria-hidden="true" style={{ color: "var(--accent)", flexShrink: 0, fontSize: 12, marginTop: 1, fontWeight: 700 }}>→</span>
+                  <div key={`${f.title}-${i}`} style={{ display: "flex", alignItems: "flex-start", gap: 9, fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))" }}>
+                    <span aria-hidden="true" style={{ color: "var(--accent)", flexShrink: 0, fontSize: "var(--fs-1)", marginTop: 1, fontWeight: 700 }}>→</span>
                     <span>{f.title}</span>
                   </div>
                 ))}
@@ -587,63 +587,63 @@ export default function ScanReport({
             </>
           ) : (
             <>
-              <div style={{ ...display, fontSize: "clamp(30px, 4.2vw, 42px)", fontWeight: 700, color: "var(--ok)", lineHeight: 1 }}>Ahead of the pack</div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))", margin: "10px 0 0", lineHeight: 1.5 }}>
+              <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: "var(--ok)", lineHeight: 1 }}>Ahead of the pack</div>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", margin: "10px 0 0", lineHeight: 1.5 }}>
                 Nothing critical found on this scan, that&apos;s rare. You&apos;re already ahead of most businesses we scan.
               </p>
             </>
           )}
         </Box>
         <Box hi>
-          <div style={{ ...rmono, fontSize: 12.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 12 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 12 }}>
             Market position
           </div>
           {localCompetitors.length > 0 ? (
             <>
-              <p style={{ fontSize: 15, fontWeight: 600, color: "var(--fg)", margin: "0 0 14px", lineHeight: 1.35 }}>
+              <p style={{ fontSize: "var(--fs-1)", fontWeight: 600, color: "var(--fg)", margin: "0 0 14px", lineHeight: 1.35 }}>
                 You&apos;re ranking below{" "}
                 <span style={{ color: "#E05252" }}>{localCompetitors.length} competitor{localCompetitors.length === 1 ? "" : "s"}</span>{" "}
                 in local search.
               </p>
               <div style={{ display: "grid", gap: 9 }}>
                 {localCompetitors.slice(0, 5).map((c, i) => (
-                  <div key={c.name} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5 }}>
-                    <span style={{ ...rmono, fontSize: 10.5, color: "var(--muted)", width: 26, flexShrink: 0 }}>{ordinal(i + 1)}</span>
+                  <div key={c.name} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "var(--fs-1)" }}>
+                    <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", width: 26, flexShrink: 0 }}>{ordinal(i + 1)}</span>
                     <span style={{ flex: 1, fontWeight: 600, color: "var(--fg)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
                     {c.rating != null && (
-                      <span style={{ ...rmono, fontSize: 12, color: "#E0A852", flexShrink: 0 }}>★ {c.rating.toFixed(1)}</span>
+                      <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "#E0A852", flexShrink: 0 }}>★ {c.rating.toFixed(1)}</span>
                     )}
                   </div>
                 ))}
               </div>
               {localCompetitors.length > 5 && (
-                <div style={{ ...rmono, fontSize: 10.5, color: "var(--muted)", marginTop: 10 }}>
+                <div style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 10 }}>
                   +{localCompetitors.length - 5} more ranking above you
                 </div>
               )}
             </>
           ) : boardLoading ? (
             <>
-              <div className="serp-pulse" style={{ ...rmono, fontSize: 13, color: "var(--accent)", marginBottom: 8 }}>
+              <div className="serp-pulse" style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--accent)", marginBottom: 8 }}>
                 Checking who&apos;s ranking above you…
               </div>
-              <p style={{ fontSize: 13, color: "var(--muted)", margin: 0, lineHeight: 1.5 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: 0, lineHeight: 1.5 }}>
                 Running your local searches against every competitor in your market.
               </p>
             </>
           ) : competitorCount !== null && competitorCount > 0 ? (
             <>
-              <div style={{ ...display, fontSize: "clamp(30px, 4.2vw, 42px)", fontWeight: 700, color: "#E05252", lineHeight: 1 }}>
+              <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: "#E05252", lineHeight: 1 }}>
                 {competitorCount}
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))", margin: "10px 0 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", margin: "10px 0 0", lineHeight: 1.5 }}>
                 other business{competitorCount === 1 ? "" : "es"} are competing for your keywords online, per live search data.
               </p>
             </>
           ) : (
             <>
-              <div style={{ ...display, fontSize: "clamp(30px, 4.2vw, 42px)", fontWeight: 700, color: "var(--ok)", lineHeight: 1 }}>Strong</div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))", margin: "10px 0 0", lineHeight: 1.5 }}>
+              <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: "var(--ok)", lineHeight: 1 }}>Strong</div>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", margin: "10px 0 0", lineHeight: 1.5 }}>
                 No competitor is consistently outranking you in local search right now.
               </p>
             </>
@@ -655,7 +655,7 @@ export default function ScanReport({
       <section style={{ marginBottom: 52 }}>
         <SectionHead n="01" title="Executive summary" />
         {result.total_checks != null && (
-          <p style={{ ...display, fontSize: "clamp(17px, 2.4vw, 21px)", fontWeight: 600, margin: "0 0 20px", lineHeight: 1.35 }}>
+          <p style={{ ...display, fontSize: "var(--fs-1)", fontWeight: 600, margin: "0 0 20px", lineHeight: 1.35 }}>
             {result.total_checks} things reviewed,{" "}
             <span style={{ color: result.findings_count > 0 ? "#E05252" : "var(--ok)" }}>
               {result.findings_count} need{result.findings_count === 1 ? "s" : ""} work
@@ -677,32 +677,32 @@ export default function ScanReport({
           className="grid-audit-gauge"
         >
           <div style={{ textAlign: "center" }}>
-            <div style={{ ...display, fontSize: "clamp(52px, 8vw, 80px)", fontWeight: 700, lineHeight: 0.9, color: gradeColor(result.grade), letterSpacing: "-0.03em" }}>
+            <div style={{ ...display, fontSize: "var(--fs-3)", fontWeight: 700, lineHeight: 0.9, color: gradeColor(result.grade), letterSpacing: "-0.03em" }}>
               {pct}
             </div>
-            <div style={{ ...rmono, fontSize: 11, color: "var(--muted)", marginTop: 6 }}>/ 100</div>
-            <div style={{ ...rmono, fontSize: 9.5, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginTop: 10 }}>
+            <div style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 6 }}>/ 100</div>
+            <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginTop: 10 }}>
               Simpl Score
             </div>
           </div>
           <div style={{ display: "flex", gap: 26, flexWrap: "wrap" }}>
             <div style={{ flex: 1, minWidth: 180 }}>
-              <div style={{ ...rmono, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 8 }}>What&apos;s working</div>
-              <div style={{ ...display, fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", gap: 9 }}>
+              <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 8 }}>What&apos;s working</div>
+              <div style={{ ...display, fontWeight: 600, fontSize: "var(--fs-1)", display: "flex", alignItems: "center", gap: 9 }}>
                 <span style={{ width: 9, height: 9, borderRadius: 99, background: "var(--ok)", flexShrink: 0 }} />
                 {strong.length > 0 ? strong.map((g) => CATEGORY_SHORT[g.name] ?? g.name).join(", ") : "Nothing yet, that's the point"}
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--muted)", margin: "8px 0 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: "8px 0 0", lineHeight: 1.5 }}>
                 {strong.length > 0 ? "These are pulling their weight. Don't touch them." : "Every category needs attention. Start with the worst one."}
               </p>
             </div>
             <div style={{ flex: 1, minWidth: 180 }}>
-              <div style={{ ...rmono, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 8 }}>What&apos;s not</div>
-              <div style={{ ...display, fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", gap: 9 }}>
+              <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 8 }}>What&apos;s not</div>
+              <div style={{ ...display, fontWeight: 600, fontSize: "var(--fs-1)", display: "flex", alignItems: "center", gap: 9 }}>
                 <span style={{ width: 9, height: 9, borderRadius: 99, background: "#E05252", flexShrink: 0 }} />
                 {weak.length > 0 ? weak.map((g) => CATEGORY_SHORT[g.name] ?? g.name).join(", ") : "Nothing critical"}
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--muted)", margin: "8px 0 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: "8px 0 0", lineHeight: 1.5 }}>
                 A customer checking you out today runs into this before they run into anything good.
               </p>
             </div>
@@ -711,20 +711,20 @@ export default function ScanReport({
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14, marginTop: 20 }} className="grid-audit-kpis">
           <div style={{ border: "1px solid var(--rule)", borderRadius: 9, background: "var(--bg-soft)", padding: "18px 18px" }}>
-            <div style={{ ...display, fontSize: "clamp(24px, 3.4vw, 32px)", fontWeight: 700, color: criticalCount > 0 ? "#E05252" : "var(--ok)", lineHeight: 1 }}>{criticalCount}</div>
-            <div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 9, lineHeight: 1.4 }}>
+            <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: criticalCount > 0 ? "#E05252" : "var(--ok)", lineHeight: 1 }}>{criticalCount}</div>
+            <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 9, lineHeight: 1.4 }}>
               {criticalCount > 0
                 ? `critical fix${criticalCount === 1 ? "" : "es"} that would win you leads right now`
                 : "critical issues, none, nothing is actively broken"}
             </div>
           </div>
           <div style={{ border: "1px solid var(--rule)", borderRadius: 9, background: "var(--bg-soft)", padding: "18px 18px" }}>
-            <div style={{ ...display, fontSize: "clamp(24px, 3.4vw, 32px)", fontWeight: 700, color: "#E0A852", lineHeight: 1 }}>{result.warning_count}</div>
-            <div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 9, lineHeight: 1.4 }}>warning{result.warning_count === 1 ? "" : "s"} worth fixing soon</div>
+            <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: "#E0A852", lineHeight: 1 }}>{result.warning_count}</div>
+            <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 9, lineHeight: 1.4 }}>warning{result.warning_count === 1 ? "" : "s"} worth fixing soon</div>
           </div>
           <div style={{ border: "1px solid var(--rule)", borderRadius: 9, background: "var(--bg-soft)", padding: "18px 18px" }}>
-            <div style={{ ...display, fontSize: "clamp(24px, 3.4vw, 32px)", fontWeight: 700, color: "var(--fg)", lineHeight: 1 }}>{result.findings_count}</div>
-            <div style={{ fontSize: 12.5, color: "var(--muted)", marginTop: 9, lineHeight: 1.4 }}>total findings across six categories</div>
+            <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, color: "var(--fg)", lineHeight: 1 }}>{result.findings_count}</div>
+            <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 9, lineHeight: 1.4 }}>total findings across six categories</div>
           </div>
         </div>
         <SectionFix
@@ -756,7 +756,7 @@ export default function ScanReport({
               style={{ display: "grid", gridTemplateColumns: "140px 1fr 40px", gap: 14, alignItems: "center" }}
               className="grid-audit-bar"
             >
-              <span style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))" }}>{CATEGORY_SHORT[g.name] ?? g.name}</span>
+              <span style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))" }}>{CATEGORY_SHORT[g.name] ?? g.name}</span>
               <span style={{ height: 20, background: "var(--bg-elev, var(--bg-soft))", borderRadius: 5, overflow: "hidden", position: "relative" }}>
                 <motion.span
                   initial={{ width: 0 }}
@@ -765,12 +765,12 @@ export default function ScanReport({
                   style={{ position: "absolute", inset: 0, right: "auto", display: "block", borderRadius: 5, background: gradeColor(g.grade) }}
                 />
               </span>
-              <span style={{ ...rmono, fontSize: 12, color: "var(--muted)", textAlign: "right" }}>{g.pct}</span>
+              <span style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--muted)", textAlign: "right" }}>{g.pct}</span>
             </motion.div>
           ))}
           <div style={{ display: "grid", gridTemplateColumns: "140px 1fr 40px", gap: 14, marginTop: 2 }}>
             <span />
-            <span style={{ ...rmono, display: "flex", justifyContent: "space-between", fontSize: 9.5, color: "var(--faint, var(--muted))", letterSpacing: "0.08em" }}>
+            <span style={{ ...rmono, display: "flex", justifyContent: "space-between", fontSize: "var(--fs-1)", color: "var(--faint, var(--muted))", letterSpacing: "0.08em" }}>
               <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
             </span>
             <span />
@@ -821,20 +821,20 @@ export default function ScanReport({
                     listStyle: "none",
                   }}
                 >
-                  <span style={{ ...display, fontWeight: 600, fontSize: 15, display: "flex", alignItems: "center", gap: 10 }}>
+                  <span style={{ ...display, fontWeight: 600, fontSize: "var(--fs-1)", display: "flex", alignItems: "center", gap: 10 }}>
                     {g.name}
                     <Pill color={gradeColor(g.grade)}>{gradeStatusWord(g.grade)}</Pill>
                   </span>
-                  <span style={{ ...rmono, fontSize: 11.5, color: g.findings.length > 0 ? "#E0A852" : "var(--ok)" }}>
+                  <span style={{ ...rmono, fontSize: "var(--fs-1)", color: g.findings.length > 0 ? "#E0A852" : "var(--ok)" }}>
                     {g.findings.length > 0 ? `${g.findings.length} to fix` : "clean"}
                   </span>
-                  <span aria-hidden="true" style={{ ...rmono, fontSize: 14, color: "var(--accent)" }}>+</span>
+                  <span aria-hidden="true" style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--accent)" }}>+</span>
                 </summary>
                 <div style={{ padding: "0 16px 14px", ...(gated ? { filter: "blur(5px)", userSelect: "none" as const, pointerEvents: "none" as const } : {}) }}>
                   {g.findings.length > 0 ? (
                     g.findings.map((f, i) => <FindingRow key={`${g.name}-${f.title}-${i}`} f={f} index={i} />)
                   ) : (
-                    <div style={{ fontSize: 13.5, color: "var(--muted)", padding: "4px 0 6px" }}>
+                    <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)", padding: "4px 0 6px" }}>
                       Nothing wrong here, this channel is doing its job.
                     </div>
                   )}
@@ -844,7 +844,7 @@ export default function ScanReport({
           })}
         </div>
         {teaser && hiddenFindingCount > 0 && (
-          <div style={{ ...rmono, fontSize: 12, fontWeight: 600, color: "var(--accent)", textAlign: "center", marginTop: 14 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", fontWeight: 600, color: "var(--accent)", textAlign: "center", marginTop: 14 }}>
             +{hiddenFindingCount} more issue{hiddenFindingCount === 1 ? "" : "s"} unlock with your report
           </div>
         )}
@@ -877,19 +877,19 @@ export default function ScanReport({
               grades the listing, right shows what's on it. */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22, alignItems: "stretch" }} className="grid-audit-gbp">
             <Box>
-              <div style={{ ...display, fontSize: "clamp(24px, 3.2vw, 34px)", fontWeight: 700, lineHeight: 1, color: place.reviewCount && place.reviewCount >= 25 ? "var(--ok)" : "#E05252", letterSpacing: "-0.02em" }}>
-                {place.reviewCount ?? 0} <span style={{ fontSize: "0.42em", fontWeight: 600, color: "var(--muted)", letterSpacing: "0.02em" }}>reviews</span>
+              <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, lineHeight: 1, color: place.reviewCount && place.reviewCount >= 25 ? "var(--ok)" : "#E05252", letterSpacing: "-0.02em" }}>
+                {place.reviewCount ?? 0} <span style={{ fontSize: "inherit", fontWeight: 600, color: "var(--muted)", letterSpacing: "0.02em" }}>reviews</span>
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))", margin: "11px 0 0", lineHeight: 1.4 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", margin: "11px 0 0", lineHeight: 1.4 }}>
                 {place.rating ? `At a ${place.rating.toFixed(1)}-star average, this is` : "This is"} the entire public reputation you carry on Google.
               </p>
               <div style={{ borderTop: "1px solid var(--rule)", margin: "16px 0 12px" }} />
-              <div style={{ ...rmono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 10 }}>
+              <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 10 }}>
                 Profile completeness
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3px 20px" }} className="grid-gbp-checks">
                 {gbpChecks.map(([label, ok]) => (
-                  <div key={label} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 12.5, padding: "3px 0" }}>
+                  <div key={label} style={{ display: "flex", alignItems: "center", gap: 9, fontSize: "var(--fs-1)", padding: "3px 0" }}>
                     <span style={{ ...rmono, fontWeight: 700, width: 13, textAlign: "center", color: ok ? "var(--ok)" : "#E05252", flexShrink: 0 }}>{ok ? "✓" : "×"}</span>
                     <span style={{ color: ok ? "var(--ink-2, var(--muted))" : "var(--fg)" }}>{label}</span>
                   </div>
@@ -902,10 +902,10 @@ export default function ScanReport({
                   status, then the same divider and uppercase sublabel, then the
                   content. Real Places data throughout, the customer's-eye view
                   of the listing. */}
-              <div style={{ ...display, fontSize: "clamp(24px, 3.2vw, 34px)", fontWeight: 700, lineHeight: 1, letterSpacing: "-0.02em", color: profile?.primaryType ? "var(--fg)" : "#E0A852" }}>
+              <div style={{ ...display, fontSize: "var(--fs-2)", fontWeight: 700, lineHeight: 1, letterSpacing: "-0.02em", color: profile?.primaryType ? "var(--fg)" : "#E0A852" }}>
                 {profile?.primaryType ?? "No category set"}
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--ink-2, var(--muted))", margin: "11px 0 0", lineHeight: 1.4 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", margin: "11px 0 0", lineHeight: 1.4 }}>
                 {profile?.openNow != null && (
                   <span style={{ color: profile.openNow ? "var(--ok)" : "#E0A852", fontWeight: 600 }}>{profile.openNow ? "Open now" : "Closed now"}</span>
                 )}
@@ -915,11 +915,11 @@ export default function ScanReport({
                 How your listing is categorized, and what a customer sees at a glance.
               </p>
               <div style={{ borderTop: "1px solid var(--rule)", margin: "16px 0 12px" }} />
-              <div style={{ ...rmono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 10 }}>
+              <div style={{ ...rmono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 10 }}>
                 Opening hours
               </div>
               {profile?.hours && profile.hours.length > 0 ? (
-                <div style={{ ...rmono, fontSize: 11.5, color: "var(--ink-2, var(--muted))", lineHeight: 1.9 }}>
+                <div style={{ ...rmono, fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", lineHeight: 1.9 }}>
                   {profile.hours.map((h) => {
                     const [day, ...rest] = h.split(": ");
                     return (
@@ -931,14 +931,14 @@ export default function ScanReport({
                   })}
                 </div>
               ) : (
-                <p style={{ fontSize: 13, color: "#E05252", margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: "var(--fs-1)", color: "#E05252", margin: 0, lineHeight: 1.5 }}>
                   No hours on your listing. A customer sees &ldquo;Hours not available&rdquo; and assumes you might be closed, so they call the competitor whose hours are right there.
                 </p>
               )}
               {profile?.attributes && profile.attributes.length > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 14 }}>
                   {profile.attributes.map((a) => (
-                    <span key={a} style={{ fontSize: 11, color: "var(--ink-2, var(--muted))", background: "var(--bg-elev, var(--bg))", border: "1px solid var(--rule)", borderRadius: 5, padding: "3px 8px" }}>{a}</span>
+                    <span key={a} style={{ fontSize: "var(--fs-1)", color: "var(--ink-2, var(--muted))", background: "var(--bg-elev, var(--bg))", border: "1px solid var(--rule)", borderRadius: 5, padding: "3px 8px" }}>{a}</span>
                   ))}
                 </div>
               )}
@@ -1014,14 +1014,14 @@ export default function ScanReport({
             <div style={{ display: "grid", gridTemplateColumns: reviews.length > 1 ? "1fr 1fr" : "1fr", gap: 18 }} className="grid-audit-proof">
               {reviews.map((rv, i) => (
                 <Box key={i} label={rv.author ?? "Verified customer"}>
-                  <div style={{ color: "#E0A852", fontSize: 13, marginBottom: 10 }}>{"★".repeat(Math.round(rv.rating ?? 5))}</div>
-                  <p style={{ fontSize: 14, color: "var(--fg)", lineHeight: 1.55, margin: 0 }}>&ldquo;{rv.text}&rdquo;</p>
+                  <div style={{ color: "#E0A852", fontSize: "var(--fs-1)", marginBottom: 10 }}>{"★".repeat(Math.round(rv.rating ?? 5))}</div>
+                  <p style={{ fontSize: "var(--fs-1)", color: "var(--fg)", lineHeight: 1.55, margin: 0 }}>&ldquo;{rv.text}&rdquo;</p>
                 </Box>
               ))}
             </div>
           ) : (
             <Box>
-              <p style={{ fontSize: 14, color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: 0, lineHeight: 1.55 }}>
                 No published reviews to pull proof from yet, which is the finding. A customer with no visible reviews is
                 being asked to take the first risk, and most won&apos;t.
               </p>
@@ -1052,7 +1052,7 @@ export default function ScanReport({
             lead="The real local businesses ranking above you when a customer searches, how strong their reputation is, and how many of your keywords they're taking."
           />
           <div style={{ border: "1px solid var(--rule)", borderRadius: 10, overflow: "hidden" }}>
-            <div style={{ ...rmono, display: "grid", gridTemplateColumns: "1.6fr 90px 1.2fr", gap: 12, padding: "12px 16px", fontSize: 9.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)", background: "var(--bg-soft)", borderBottom: "1px solid var(--rule)" }}>
+            <div style={{ ...rmono, display: "grid", gridTemplateColumns: "1.6fr 90px 1.2fr", gap: 12, padding: "12px 16px", fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", background: "var(--bg-soft)", borderBottom: "1px solid var(--rule)" }}>
               <span>Competitor</span>
               <span>Rating</span>
               <span>Beats you on</span>
@@ -1065,12 +1065,12 @@ export default function ScanReport({
               }).length;
               const pct = Math.round((beatKeywords / Math.max(boardSnapshots.length, 1)) * 100);
               return (
-                <div key={c.name} style={{ display: "grid", gridTemplateColumns: "1.6fr 90px 1.2fr", gap: 12, padding: "13px 16px", fontSize: 13.5, borderBottom: i < Math.min(localCompetitors.length, 6) - 1 ? "1px solid var(--rule)" : "none", alignItems: "center" }}>
+                <div key={c.name} style={{ display: "grid", gridTemplateColumns: "1.6fr 90px 1.2fr", gap: 12, padding: "13px 16px", fontSize: "var(--fs-1)", borderBottom: i < Math.min(localCompetitors.length, 6) - 1 ? "1px solid var(--rule)" : "none", alignItems: "center" }}>
                   <span style={{ ...display, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
-                  <span style={{ ...rmono, fontSize: 12, color: c.rating != null ? "#E0A852" : "var(--muted)" }}>{c.rating != null ? `★ ${c.rating.toFixed(1)}` : "—"}</span>
+                  <span style={{ ...rmono, fontSize: "var(--fs-1)", color: c.rating != null ? "#E0A852" : "var(--muted)" }}>{c.rating != null ? `★ ${c.rating.toFixed(1)}` : "—"}</span>
                   <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                     <span style={{ flex: 1 }}><Track pct={pct} color="#E05252" /></span>
-                    <span style={{ ...rmono, color: "var(--muted)", fontSize: 11.5, whiteSpace: "nowrap" }}>{beatKeywords}/{boardSnapshots.length}</span>
+                    <span style={{ ...rmono, color: "var(--muted)", fontSize: "var(--fs-1)", whiteSpace: "nowrap" }}>{beatKeywords}/{boardSnapshots.length}</span>
                   </span>
                 </div>
               );
@@ -1110,13 +1110,13 @@ export default function ScanReport({
             textAlign: "center",
           }}
         >
-          <div style={{ ...rmono, fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 14 }}>
+          <div style={{ ...rmono, fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 14 }}>
             {totalIssues > 0 ? `${totalIssues} win${totalIssues === 1 ? "" : "s"} waiting for ${businessName}` : "Your next move"}
           </div>
-          <h2 style={{ ...display, margin: "0 auto", maxWidth: "20ch", fontSize: "clamp(24px, 3.6vw, 38px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.08 }}>
+          <h2 style={{ ...display, margin: "0 auto", maxWidth: "20ch", fontSize: "var(--fs-2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.08 }}>
             Let&apos;s turn these into wins for {businessName}.
           </h2>
-          <p style={{ color: "var(--muted)", fontSize: "clamp(15px, 1.6vw, 17px)", lineHeight: 1.6, margin: "18px auto 0", maxWidth: "58ch" }}>
+          <p style={{ color: "var(--muted)", fontSize: "var(--fs-1)", lineHeight: 1.6, margin: "18px auto 0", maxWidth: "58ch" }}>
             We&apos;ll take this exact report, fix the issues on it in priority order, and get you ranking where your
             competitors are now. Book a free call and we&apos;ll walk it through together, no pitch, no obligation, and
             we&apos;ll tell you honestly if there&apos;s nothing worth paying for.
@@ -1125,13 +1125,13 @@ export default function ScanReport({
             <a
               href="/start-now"
               className="cta-primary"
-              style={{ display: "inline-flex", alignItems: "center", color: "var(--accent-ink)", padding: "15px 30px", fontSize: 15.5, fontWeight: 700, borderRadius: 7, textDecoration: "none" }}
+              style={{ display: "inline-flex", alignItems: "center", color: "var(--accent-ink)", padding: "15px 30px", fontSize: "var(--fs-1)", fontWeight: 700, borderRadius: 7, textDecoration: "none" }}
             >
               Fix these issues now →
             </a>
             <a
               href="tel:+19194289452"
-              style={{ display: "inline-flex", alignItems: "center", color: "var(--fg)", border: "1px solid var(--rule)", padding: "15px 26px", fontSize: 15, fontWeight: 600, borderRadius: 7, textDecoration: "none" }}
+              style={{ display: "inline-flex", alignItems: "center", color: "var(--fg)", border: "1px solid var(--rule)", padding: "15px 26px", fontSize: "var(--fs-1)", fontWeight: 600, borderRadius: 7, textDecoration: "none" }}
             >
               Call (919) 428-9452
             </a>

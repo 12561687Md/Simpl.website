@@ -71,7 +71,6 @@ export default function SuccessStoryPage() {
             <div className="os-wrap x-phero-grid">
               <div className="x-phero-copy">
                 <Crumbs items={crumbs} />
-                <span className="x-pill">Success story</span>
                 <h1 className="os-h1">How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with a private {BRAND} system.</h1>
                 <p className="x-lede">
                   Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.

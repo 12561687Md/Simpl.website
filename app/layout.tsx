@@ -1,45 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded, Bricolage_Grotesque } from "next/font/google";
+import { Archivo, Schibsted_Grotesk, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./os.css";
 import "./os-x.css";
 import "./os-t.css";
+import "./kopp.css";
 import ScrollToTop from "./components/ScrollToTop";
+import MotionLayer from "./components/MotionLayer";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import GoogleTags from "./components/GoogleTags";
 import { CATEGORY_LINE, META_DESCRIPTION, ORGANIZATION_LD, WEBSITE_LD, jsonLd } from "./lib/os/site";
 
-// Geist replaced Inter as the site typeface on 2026-11-30 (the three-offer
-// rebuild). The CSS variable keeps its old name on purpose: every existing page
-// and component reads var(--font-inter), so the whole site changes typeface
-// from this one line and nothing else has to be touched.
-const inter = Geist({
+// TYPE PAIRING (Kopp pass, 2026-12-15). Geist, Unbounded and Bricolage were
+// the default picks every AI-built site lands on. The site now runs on two
+// faces, both self-hosted by next/font:
+//
+// - Display: Archivo, a grotesque from Omnibus-Type with a real width axis
+//   (62 to 125). Set condensed and heavy it reads like the lettering on a
+//   plant-room door or a building directory: engineered, commercial, built for
+//   the trades we sell to. One variable file covers every heading weight.
+// - Body: Schibsted Grotesk, a newsroom grotesk made for long reading at small
+//   sizes, with sturdy, slightly squared forms that sit well under Archivo.
+//
+// The CSS variable names stay the same on purpose (--font-inter is the body,
+// --font-display and --font-hero the headings), so every page changes typeface
+// from these lines and nothing else.
+const inter = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
   variable: "--font-inter",
 });
 
-// The display face (2026-12-01 template pass). Both reference sites set every
-// heading in a wide geometric face, uppercase. Unbounded gives the same
-// engineered feel without borrowing either site's typeface. Loaded as the
-// variable font (round 5) so every H1 can sit at the homepage weight, 470.
-const display = Unbounded({
+const display = Archivo({
   subsets: ["latin"],
   display: "swap",
+  axes: ["wdth"],
   variable: "--font-display",
-});
-
-// The homepage hero face (2026-12-07, Matt's nine hero rules: "pick a font
-// with character"). Bricolage Grotesque has ink traps and a width axis, so the
-// one huge header can run condensed and heavy. Self-hosted by next/font.
-const hero = Bricolage_Grotesque({
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz", "wdth"],
-  variable: "--font-hero",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -132,20 +130,26 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const PRELOAD_GATE = `try{var d=document.documentElement;if(localStorage.getItem("k-pre"))d.classList.add("k-seen");else localStorage.setItem("k-pre","1")}catch(e){document.documentElement.classList.add("k-seen")}`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${display.variable} ${hero.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${inter.variable} ${display.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
       <body>
+        {/* Kopp pass: a repeat visitor skips the homepage preloader. Runs before
+            the first paint so the preloader never flashes for them. */}
+        <script dangerouslySetInnerHTML={{ __html: PRELOAD_GATE }} />
         {/* The one Organization node and the WebSite node, declared once for
             the whole site. Every page's own nodes point at these by @id. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([ORGANIZATION_LD, WEBSITE_LD]) }} />
         <GoogleTags />
         <ServiceWorkerRegister />
         <ScrollToTop />
+        <MotionLayer />
         {children}
         <Analytics />
         <SpeedInsights />

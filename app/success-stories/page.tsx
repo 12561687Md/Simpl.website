@@ -79,7 +79,6 @@ export default function SuccessStoriesHub() {
           <div className="os-wrap">
             <div className="x-phero-copy" style={{ maxWidth: 860 }}>
               <Crumbs items={crumbs} />
-              <span className="x-pill">Success stories</span>
               <h1 className="os-h1">What we built, and <span className="x-hl">how our clients use it</span>.</h1>
               <p className="x-lede">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</p>
             </div>
@@ -91,7 +90,7 @@ export default function SuccessStoriesHub() {
             <Link href={lead.href} className="b-lead">
               <div className="b-lead-photo"><Image src={leadImg.src} alt={leadImg.alt} width={leadImg.w} height={leadImg.h} sizes="(max-width: 900px) 100vw, 55vw" priority /></div>
               <div className="b-lead-body">
-                <span className="b-meta"><span className="b-tag">{lead.tag}</span>Updated {fmt(lead.date)}</span>
+                <span className="b-meta">Updated {fmt(lead.date)}</span>
                 <h2>{lead.title}</h2>
                 <p>{lead.description}</p>
                 {lead.glance ? (
@@ -110,7 +109,7 @@ export default function SuccessStoriesHub() {
                 <li key={s.href}>
                   <Link href={s.href} className="b-card">
                     <div className="b-card-body">
-                      <span className="b-meta"><span className="b-tag">{s.tag}</span>Updated {fmt(s.date)}</span>
+                      <span className="b-meta">Updated {fmt(s.date)}</span>
                       <h3>{s.title}</h3>
                       <p>{s.description}</p>
                     </div>
@@ -120,7 +119,7 @@ export default function SuccessStoriesHub() {
               <li>
                 <Link href={CONSULT.href} className="b-card b-card--next">
                   <div className="b-card-body">
-                    <span className="b-meta"><span className="b-tag">Next story</span></span>
+                    <span className="b-meta"></span>
                     <h3>Your company could be the next story.</h3>
                     <p>Tell us what you sell and where. We will show you which buildings in your market are ready to buy.</p>
                     <span className="b-go">{CONSULT.label}</span>

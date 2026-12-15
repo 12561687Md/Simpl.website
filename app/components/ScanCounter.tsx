@@ -21,7 +21,7 @@ export default function ScanCounter() {
   if (!count) return null;
 
   return (
-    <span className="mono" style={{ fontSize: 36, fontWeight: 300, color: "var(--accent)" }}>
+    <span className="mono" style={{ fontSize: "var(--fs-2)", fontWeight: 300, color: "var(--accent)" }}>
       {count.toLocaleString()}
     </span>
   );

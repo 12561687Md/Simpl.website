@@ -73,7 +73,6 @@ export default function LeadForm() {
       <div className="lf-bg" aria-hidden="true" />
       <div className="os-wrap lf-grid">
         <div className="lf-copy">
-          <span className="x-pill">Talk to our team</span>
           <h2 id="lf-h" className="os-h2">Tell us what you sell. <span className="x-hl">We will show you who is about to buy it.</span></h2>
           <p className="x-lede">Send the form and our team replies within one business day with a time for a 30 minute call. No slides, no pressure.</p>
           <ul className="lf-points">

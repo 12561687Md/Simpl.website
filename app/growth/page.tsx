@@ -130,7 +130,6 @@ export default function GrowthPage() {
         <section className="o-sec o-sec--deep" aria-labelledby="gfaq-h">
           <div className="os-wrap x-faq-split">
             <div>
-              <span className="o-pill">Common questions</span>
               <h2 id="gfaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.growth.name}</span>.</h2>
               <p className="x-lede">The ones sales leads ask before the first call.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

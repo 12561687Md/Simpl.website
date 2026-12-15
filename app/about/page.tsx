@@ -72,9 +72,9 @@ export default function AboutPage() {
             <div
               className="mono"
               style={{
-                fontSize: 11,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
+                fontSize: "var(--fs-1)",
+                letterSpacing: 0,
+                textTransform: "none",
                 color: "var(--muted)",
                 marginBottom: 40,
               }}
@@ -84,7 +84,7 @@ export default function AboutPage() {
             <h1
               style={{
                 margin: 0,
-                fontSize: "clamp(34px, 5.5vw, 56px)",
+                fontSize: "var(--fs-2)",
                 lineHeight: 1.08,
                 letterSpacing: "-0.025em",
                 fontWeight: 500,
@@ -99,7 +99,7 @@ export default function AboutPage() {
               style={{
                 marginTop: 28,
                 maxWidth: 680,
-                fontSize: 19,
+                fontSize: "var(--fs-1)",
                 lineHeight: 1.55,
               }}
             >
@@ -115,9 +115,9 @@ export default function AboutPage() {
           <div
             className="mono"
             style={{
-              fontSize: 11,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
+              fontSize: "var(--fs-1)",
+              letterSpacing: 0,
+              textTransform: "none",
               color: "var(--muted)",
               marginBottom: 32,
             }}
@@ -127,7 +127,7 @@ export default function AboutPage() {
           <h2
             style={{
               margin: 0,
-              fontSize: "clamp(28px, 4vw, 48px)",
+              fontSize: "var(--fs-2)",
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
               fontWeight: 400,
@@ -140,7 +140,7 @@ export default function AboutPage() {
             style={{
               marginTop: 20,
               maxWidth: 640,
-              fontSize: 17,
+              fontSize: "var(--fs-1)",
               lineHeight: 1.55,
               color: "var(--muted)",
             }}
@@ -150,7 +150,7 @@ export default function AboutPage() {
           <p
             style={{
               marginTop: 24,
-              fontSize: 15,
+              fontSize: "var(--fs-1)",
               color: "var(--fg)",
               lineHeight: 1.55,
             }}
@@ -171,9 +171,9 @@ export default function AboutPage() {
             <div
               className="mono"
               style={{
-                fontSize: 11,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
+                fontSize: "var(--fs-1)",
+                letterSpacing: 0,
+                textTransform: "none",
                 color: "var(--muted)",
                 marginBottom: 32,
               }}
@@ -183,7 +183,7 @@ export default function AboutPage() {
             <h2
               style={{
                 margin: 0,
-                fontSize: "clamp(28px, 4vw, 48px)",
+                fontSize: "var(--fs-2)",
                 lineHeight: 1.1,
                 letterSpacing: "-0.02em",
                 fontWeight: 400,
@@ -196,7 +196,7 @@ export default function AboutPage() {
               style={{
                 marginTop: 20,
                 maxWidth: 640,
-                fontSize: 17,
+                fontSize: "var(--fs-1)",
                 lineHeight: 1.55,
                 color: "var(--muted)",
               }}
@@ -206,7 +206,7 @@ export default function AboutPage() {
             <p
               style={{
                 marginTop: 24,
-                fontSize: 15,
+                fontSize: "var(--fs-1)",
                 color: "var(--accent)",
                 lineHeight: 1.55,
               }}
@@ -221,9 +221,9 @@ export default function AboutPage() {
           <div
             className="mono"
             style={{
-              fontSize: 11,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
+              fontSize: "var(--fs-1)",
+              letterSpacing: 0,
+              textTransform: "none",
               color: "var(--muted)",
               marginBottom: 32,
             }}
@@ -233,7 +233,7 @@ export default function AboutPage() {
           <h2
             style={{
               margin: 0,
-              fontSize: "clamp(28px, 4vw, 48px)",
+              fontSize: "var(--fs-2)",
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
               fontWeight: 400,
@@ -246,7 +246,7 @@ export default function AboutPage() {
             style={{
               marginTop: 20,
               maxWidth: 640,
-              fontSize: 17,
+              fontSize: "var(--fs-1)",
               lineHeight: 1.55,
               color: "var(--muted)",
             }}
@@ -257,7 +257,7 @@ export default function AboutPage() {
             style={{
               marginTop: 20,
               maxWidth: 640,
-              fontSize: 17,
+              fontSize: "var(--fs-1)",
               lineHeight: 1.55,
               color: "var(--muted)",
             }}
@@ -267,7 +267,7 @@ export default function AboutPage() {
           <p
             style={{
               marginTop: 24,
-              fontSize: 15,
+              fontSize: "var(--fs-1)",
               color: "var(--fg)",
               lineHeight: 1.55,
             }}
@@ -283,9 +283,9 @@ export default function AboutPage() {
           <div
             className="mono"
             style={{
-              fontSize: 11,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
+              fontSize: "var(--fs-1)",
+              letterSpacing: 0,
+              textTransform: "none",
               color: "var(--muted)",
               marginBottom: 32,
             }}
@@ -315,7 +315,7 @@ export default function AboutPage() {
               >
                 <div
                   style={{
-                    fontSize: 20,
+                    fontSize: "var(--fs-1)",
                     fontWeight: 500,
                     lineHeight: 1.2,
                   }}
@@ -324,7 +324,7 @@ export default function AboutPage() {
                 </div>
                 <div
                   style={{
-                    fontSize: 15,
+                    fontSize: "var(--fs-1)",
                     lineHeight: 1.55,
                     color: "var(--muted)",
                   }}
@@ -350,13 +350,13 @@ export default function AboutPage() {
                 padding: "clamp(32px, 5vw, 56px)",
               }}
             >
-              <div className="mono" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 18 }}>
+              <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 18 }}>
                 See it for yourself
               </div>
               <h2
                 style={{
                   margin: 0,
-                  fontSize: "clamp(28px, 4.5vw, 52px)",
+                  fontSize: "var(--fs-2)",
                   lineHeight: 1.08,
                   letterSpacing: "-0.025em",
                   fontWeight: 500,
