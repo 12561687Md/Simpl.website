@@ -1,0 +1,427 @@
+{
+  "hero-elevator.webp": {
+    "photographer": "Adhitya Sibikumar",
+    "source": "https://unsplash.com/photos/an-elevator-with-a-door-open-in-a-building-SHcQ-AOLI9M",
+    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-07 (download tracked). Graded cool and two wall notices painted out. Also hero-elevator-1200.webp."
+  },
+  "_note": "Every photo here is from Unsplash under the Unsplash License (free, commercial use, no attribution required). Each page was opened and its license checked on 2026-11-30. None of these are Simpl client work, none show a client, and none depict a dashboard, report or result. Credit is given here as a courtesy.",
+  "hero-facade.jpg": {
+    "photographer": "Enes Gundogdu",
+    "source": "https://unsplash.com/photos/modern-office-building-with-many-windows-UCEPI-2-46Y"
+  },
+  "close-office-night.jpg": {
+    "photographer": "Buddy AN",
+    "source": "https://unsplash.com/photos/modern-office-building-with-illuminated-windows-at-night-lD8YO2V9PO0"
+  },
+  "ops-field-tech.jpg": {
+    "photographer": "TECNIC Bioprocess Solutions",
+    "source": "https://unsplash.com/photos/a-worker-repairs-machinery-in-a-factory-setting-UWU_i03dNq4"
+  },
+  "records-file-cabinet.jpg": {
+    "photographer": "Maksym Kaharlytskyi",
+    "source": "https://unsplash.com/photos/file-cabinet-Q9y3LRuuxmg"
+  },
+  "trade-low-voltage.jpg": {
+    "photographer": "Valentin Lacoste",
+    "source": "https://unsplash.com/photos/technician-working-on-server-equipment-with-tools-ufT32_VFS-I"
+  },
+  "trade-life-safety.jpg": {
+    "photographer": "Yahir Espinosa",
+    "source": "https://unsplash.com/photos/a-fire-hydrant-in-the-middle-of-a-concrete-ceiling-RQvroM7VtOo"
+  },
+  "trade-concrete.jpg": {
+    "photographer": "Glenov Brankovic",
+    "source": "https://unsplash.com/photos/a-man-using-a-grinder-on-a-piece-of-concrete-t9eQm2y1tn8"
+  },
+  "trade-senior-living.jpg": {
+    "photographer": "Sebastian Schuster",
+    "source": "https://unsplash.com/photos/modern-apartment-building-exterior-with-balconies-and-windows-3fPZoXU1zH4"
+  },
+  "site-formwork.jpg": {
+    "photographer": "Jan Huber",
+    "source": "https://unsplash.com/photos/a-construction-site-with-a-crane-in-the-background-kO8f82u73Es"
+  },
+  "ops-after-hours.jpg": {
+    "photographer": "Vitaly Gariev",
+    "source": "https://unsplash.com/photos/man-working-late-at-a-dimly-lit-office-desk-l12wb6pAzuQ"
+  },
+  "build-crew.jpg": {
+    "photographer": "Melyna Cote",
+    "source": "https://unsplash.com/photos/a-group-of-construction-workers-working-on-a-building-NxwMP5V57Zg"
+  },
+  "accent-glass-corner.jpg": {
+    "photographer": "Behnam Norouzi",
+    "source": "https://unsplash.com/photos/modern-glass-building-corner-against-clear-blue-sky-r-ADfzns0TA"
+  },
+  "work-noovis-map-layers.jpg": {
+    "source": "A screenshot of the Noovis portal that Simpl built (map screen), taken 2026-11. Cropped above the weekly-update popup. No person, prospect or client site is visible.",
+    "license": "Simpl's own software"
+  },
+  "work-noovis-six-state.jpg": {
+    "source": "A screenshot of the Noovis portal that Simpl built (six-state map). Cropped at the bottom. No person, prospect or client site is visible.",
+    "license": "Simpl's own software"
+  },
+  "tower-daylight.jpg": {
+    "photographer": "Rafael Garcin",
+    "source": "https://unsplash.com/photos/modern-skyscraper-with-glass-facade-against-sky-Lp3L3ZP_y3g",
+    "replaced": "2026-12-01: was a close-up of a man on a phone"
+  },
+  "skyline-dusk.jpg": {
+    "photographer": "Calvin Ma",
+    "source": "https://unsplash.com/photos/a-view-of-a-city-skyline-at-dusk-Vq1lxH5TeQ0",
+    "replaced": "2026-12-01: was a man reading a clipboard"
+  },
+  "trade-network.webp": {
+    "photographer": "Brett Sayles",
+    "source": "https://www.pexels.com/photo/cables-connected-to-fiber-optic-switch-in-building-4497197/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-fire.webp": {
+    "photographer": "Marianna Zuzanna",
+    "source": "https://www.pexels.com/photo/water-protection-fluorescent-pros-poland-overall-double-welding-technique-increased-seams-strength-high-resistance-to-mechanical-damage-16442683/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-elevator-atrium.webp": {
+    "photographer": "Kinga Longa",
+    "source": "https://www.pexels.com/photo/building-interior-empty-of-people-1652542/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-concrete-pour.webp": {
+    "photographer": "Ümit Tektaş",
+    "source": "https://www.pexels.com/photo/construction-worker-pouring-concrete-on-job-site-36847988/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "trade-senior-community.webp": {
+    "photographer": "Alena Darmel",
+    "source": "https://www.pexels.com/photo/group-of-elderly-couple-drinking-wine-together-8153737/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "team-table.webp": {
+    "photographer": "Pavel Danilyuk",
+    "source": "https://www.pexels.com/photo/three-people-working-in-the-office-7654168/",
+    "note": "Pexels License (free, commercial use, no attribution required), fetched through the Pexels API on 2026-12-07. Cropped to 4:5."
+  },
+  "_removed_2026-12-07": "elevator-hall, ent-marble-lobby and trade-elevator-lobby (Aalo Lens, Unsplash) read as 3D renders, and desk-lamp read as AI; all four were removed in round 7.",
+  "elevCabins.webp": {
+    "photographer": "Wolfgang Weiser",
+    "source": "https://www.pexels.com/photo/old-elbe-tunnel-elevators-in-hamburg-30673501/",
+    "pexels_id": 30673501,
+    "original": "6832x5124",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "elevShaftDown.webp": {
+    "photographer": "El Capra",
+    "source": "https://www.pexels.com/photo/industrial-boat-lift-in-operation-with-concrete-structures-32460436/",
+    "pexels_id": 32460436,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "elevShaftRig.webp": {
+    "photographer": "Wolfgang Weiser",
+    "source": "https://www.pexels.com/photo/old-elbe-tunnel-elevators-in-hamburg-30810254/",
+    "pexels_id": 30810254,
+    "original": "8173x5451",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "elevMachine.webp": {
+    "photographer": "Jean-Paul Wettstein",
+    "source": "https://www.pexels.com/photo/engines-in-a-factory-19521860/",
+    "pexels_id": 19521860,
+    "original": "6064x4040",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "elevSheaves.webp": {
+    "photographer": "Miguel Delima",
+    "source": "https://www.pexels.com/photo/a-close-up-of-a-street-sign-with-a-bicycle-wheel-17731035/",
+    "pexels_id": 17731035,
+    "original": "6014x4003",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "elevPanel.webp": {
+    "photographer": "Erik Mclean",
+    "source": "https://www.pexels.com/photo/metal-control-panel-in-elevator-16026075/",
+    "pexels_id": 16026075,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "elevDoorsRed.webp": {
+    "photographer": "Jan van der Wolf",
+    "source": "https://www.pexels.com/photo/modern-elevator-doors-in-vibrant-red-interior-31161354/",
+    "pexels_id": 31161354,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "surveyorLevel.webp": {
+    "photographer": "Mukhtar Shuaib Mukhtar",
+    "source": "https://www.pexels.com/photo/construction-worker-using-survey-equipment-outdoors-30379883/",
+    "pexels_id": 30379883,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "firePumpPanel.webp": {
+    "photographer": "Vladimir Srajber",
+    "source": "https://www.pexels.com/photo/indicators-on-machinery-dashboard-12043589/",
+    "pexels_id": 12043589,
+    "original": "7952x5304",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "techTablet.webp": {
+    "photographer": "Tiger Lily",
+    "source": "https://www.pexels.com/photo/man-holding-digital-tablet-4484155/",
+    "pexels_id": 4484155,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "techControlPanel.webp": {
+    "photographer": "Sergey Sergeev",
+    "source": "https://www.pexels.com/photo/industrial-technician-operating-control-panel-32845663/",
+    "pexels_id": 32845663,
+    "original": "6048x4024",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rebarWorker.webp": {
+    "photographer": "Mohammed Alnaily",
+    "source": "https://www.pexels.com/photo/construction-worker-using-a-drill-on-site-41195808/",
+    "pexels_id": 41195808,
+    "original": "6961x3916",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "hvacRooftopDucts.webp": {
+    "photographer": "Optical Chemist",
+    "source": "https://www.pexels.com/photo/industrial-hvac-system-on-rooftop-in-kuwait-city-36360393/",
+    "pexels_id": 36360393,
+    "original": "7562x4759",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "fireDeptConnection.webp": {
+    "photographer": "Brett Sayles",
+    "source": "https://www.pexels.com/photo/fire-extinguishing-equipment-with-water-distribution-system-7146867/",
+    "pexels_id": 7146867,
+    "original": "6048x4024",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "cardReader.webp": {
+    "photographer": "Susanne Plank",
+    "source": "https://www.pexels.com/photo/man-hand-holding-access-card-over-reader-13657444/",
+    "pexels_id": 13657444,
+    "original": "7360x4912",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "switchPorts.webp": {
+    "photographer": "Vladimir Srajber",
+    "source": "https://www.pexels.com/photo/close-up-of-a-bunch-of-cables-plugged-into-a-device-13963756/",
+    "pexels_id": 13963756,
+    "original": "7169x4779",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "seniorBuilding.webp": {
+    "photographer": "Arlind D",
+    "source": "https://www.pexels.com/photo/elegant-yellow-building-with-green-lawn-31538509/",
+    "pexels_id": 31538509,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "hvacDuctFacade.webp": {
+    "photographer": "Anton Ivanov",
+    "source": "https://www.pexels.com/photo/abstract-industrial-ductwork-on-building-exterior-33430528/",
+    "pexels_id": 33430528,
+    "original": "7709x5804",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "domeCamera.webp": {
+    "photographer": "Thomas VEILLON",
+    "source": "https://www.pexels.com/photo/outdoor-security-camera-on-concrete-wall-29866272/",
+    "pexels_id": 29866272,
+    "original": "6240x4160",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "fireRiser.webp": {
+    "photographer": "David McElwee",
+    "source": "https://www.pexels.com/photo/pipes-in-close-up-11142768/",
+    "pexels_id": 11142768,
+    "original": "4000x6000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "hvacRoofWorker.webp": {
+    "photographer": "Crab Lens",
+    "source": "https://www.pexels.com/photo/grayscale-photo-of-men-walking-on-the-roof-13086370/",
+    "pexels_id": 13086370,
+    "original": "6137x4091",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "fireStandpipe.webp": {
+    "photographer": "Nishino Minase",
+    "source": "https://www.pexels.com/photo/urban-wall-with-hydrants-and-piping-in-alley-28910500/",
+    "pexels_id": 28910500,
+    "original": "6016x4016",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "patchBlue.webp": {
+    "photographer": "Brett Sayles",
+    "source": "https://www.pexels.com/photo/blue-wires-connected-to-server-4716292/",
+    "pexels_id": 4716292,
+    "original": "6048x4024",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "telephonePole.webp": {
+    "photographer": "Joshua Mueller",
+    "source": "https://www.pexels.com/photo/electric-post-and-electric-lines-under-blue-sky-14887794/",
+    "pexels_id": 14887794,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "govColumns.webp": {
+    "photographer": "Matthew Jackson",
+    "source": "https://www.pexels.com/photo/classic-architectural-facade-in-chicago-illinois-38849968/",
+    "pexels_id": 38849968,
+    "original": "9000x5952",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "cityHall.webp": {
+    "photographer": "Michael D Beckwith",
+    "source": "https://www.pexels.com/photo/majestic-stockport-town-hall-in-england-31283302/",
+    "pexels_id": 31283302,
+    "original": "8688x5792",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "boilerValves.webp": {
+    "photographer": "Pavel Danilyuk",
+    "source": "https://www.pexels.com/photo/steel-pipes-with-pressure-gauge-7937300/",
+    "pexels_id": 7937300,
+    "original": "6016x4016",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "towersUp.webp": {
+    "photographer": "Masood Aslami",
+    "source": "https://www.pexels.com/photo/down-below-shot-of-modern-city-buildings-19969240/",
+    "pexels_id": 19969240,
+    "original": "6178x4119",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "mainStreet.webp": {
+    "photographer": "Tom Fisk",
+    "source": "https://www.pexels.com/photo/sunset-on-historic-main-street-in-wabasha-31094777/",
+    "pexels_id": 31094777,
+    "original": "8640x5760",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "accessFingerprint.webp": {
+    "photographer": "panumas nikhomkhai",
+    "source": "https://www.pexels.com/photo/modern-fingerprint-access-control-system-37538043/",
+    "pexels_id": 37538043,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "blueprints.webp": {
+    "photographer": "Ivan S",
+    "source": "https://www.pexels.com/photo/a-photo-of-a-floor-plan-4458205/",
+    "pexels_id": 4458205,
+    "original": "6495x4335",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rpCover.webp": {
+    "photographer": "K",
+    "source": "https://www.pexels.com/photo/panama-city-night-skyline-aerial-view-33803478/",
+    "pexels_id": 33803478,
+    "original": "12288x6912",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rpMarket.webp": {
+    "photographer": "K",
+    "source": "https://www.pexels.com/photo/aerial-view-of-budapest-city-blocks-in-fall-34431069/",
+    "pexels_id": 34431069,
+    "original": "12288x6912",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rpOnline.webp": {
+    "photographer": "Magda Ehlers",
+    "source": "https://www.pexels.com/photo/curved-glass-facade-reflecting-urban-scene-38247895/",
+    "pexels_id": 38247895,
+    "original": "7999x5367",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rpPosition.webp": {
+    "photographer": "Andrew Patrick Photo",
+    "source": "https://www.pexels.com/photo/modern-skyscraper-in-city-skyline-17834841/",
+    "pexels_id": 17834841,
+    "original": "7089x4726",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rpMoves.webp": {
+    "photographer": "Paul Oor",
+    "source": "https://www.pexels.com/photo/scaffolding-on-building-under-construction-41178666/",
+    "pexels_id": 41178666,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "rpSales.webp": {
+    "photographer": "Francesco Ungaro",
+    "source": "https://www.pexels.com/photo/office-building-at-dusk-10349474/",
+    "pexels_id": 10349474,
+    "original": "6240x4160",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "techInCables.webp": {
+    "photographer": "cottonbro studio",
+    "source": "https://www.pexels.com/photo/employee-working-through-the-tangle-of-cables-behind-the-computer-6804585/",
+    "pexels_id": 6804585,
+    "original": "6529x4353",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "cablesBundle.webp": {
+    "photographer": "cnrdmroglu",
+    "source": "https://www.pexels.com/photo/hanging-ethernet-cables-15559037/",
+    "pexels_id": 15559037,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "securityCams.webp": {
+    "photographer": "Scott Webb",
+    "source": "https://www.pexels.com/photo/two-gray-bullet-security-cameras-430208/",
+    "pexels_id": 430208,
+    "original": "6000x4000",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "techAtPanel.webp": {
+    "photographer": "МОБО Модульные Котельные",
+    "source": "https://www.pexels.com/photo/technician-maintaining-heating-system-in-workshop-34938442/",
+    "pexels_id": 34938442,
+    "original": "5712x4284",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "fireHorn.webp": {
+    "photographer": "Caleb Oquendo",
+    "source": "https://www.pexels.com/photo/ceiling-mounted-fire-alarm-system-in-building-39183052/",
+    "pexels_id": 39183052,
+    "original": "8056x5373",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "seniorCampus.webp": {
+    "photographer": "Max Vakhtbovych",
+    "source": "https://www.pexels.com/photo/contemporary-house-in-a-forest-7598375/",
+    "pexels_id": 7598375,
+    "original": "7360x4912",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "cablesRack.webp": {
+    "photographer": "Brett Sayles",
+    "source": "https://www.pexels.com/photo/close-up-photo-of-cables-plugged-into-the-server-2881233/",
+    "pexels_id": 2881233,
+    "original": "6048x4024",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "seniorResidence.webp": {
+    "photographer": "Egor Komarov",
+    "source": "https://www.pexels.com/photo/photo-of-a-modern-apartment-house-behind-trees-and-bushes-12029111/",
+    "pexels_id": 12029111,
+    "original": "6240x4160",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "workerHardHat.webp": {
+    "photographer": "abdo alshreef",
+    "source": "https://www.pexels.com/photo/focused-construction-worker-wearing-hard-hat-37668424/",
+    "pexels_id": 37668424,
+    "original": "7008x4672",
+    "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  }
+}

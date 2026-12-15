@@ -5,9 +5,8 @@ import React from "react";
  * `` `code` `` spans. Deliberately tiny — the blog content is trusted, authored
  * data, so this only needs to handle the two inline forms the posts use.
  *
- * External links get rel="noopener" and open in a new tab: we send readers to
- * Google's docs and Wikipedia on purpose (an AEO trust signal), and we'd rather
- * not lose them off our own tab when we do.
+ * Round 3 (Matt, 2026-12-07): no outbound links anywhere on the site. An
+ * external [label](https://...) renders as its label only; internal links stay.
  */
 export function RichText({ text }: { text: string }) {
   const nodes: React.ReactNode[] = [];
@@ -20,19 +19,15 @@ export function RichText({ text }: { text: string }) {
   while ((m = pattern.exec(text)) !== null) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
     if (m[1] && m[2]) {
-      const internal = m[2].startsWith("/");
-      nodes.push(
-        <a
-          key={k++}
-          href={m[2]}
-          // Internal links (our own /blog and /services pages) stay in-tab and
-          // are followed by crawlers; external citations open in a new tab.
-          {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-          style={{ color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)" }}
-        >
-          {m[1]}
-        </a>
-      );
+      if (m[2].startsWith("/")) {
+        nodes.push(
+          <a key={k++} href={m[2]} style={{ color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)" }}>
+            {m[1]}
+          </a>
+        );
+      } else {
+        nodes.push(m[1]);
+      }
     } else if (m[3]) {
       nodes.push(
         <code

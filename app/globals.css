@@ -279,8 +279,8 @@ main, footer, header { position: relative; z-index: 1; }
 }
 
 h1, h2, h3 { text-wrap: balance; }
-html { overflow-x: hidden; scroll-behavior: auto; }
-body { overflow-x: hidden; position: relative; }
+html { overflow-x: hidden; overflow-x: clip; scroll-behavior: auto; }
+body { overflow-x: hidden; overflow-x: clip; position: relative; }
 
 /* Logos float free: no chip, no box, no border. Hover brings them to full
    colour and lifts them; the strip never stops. */

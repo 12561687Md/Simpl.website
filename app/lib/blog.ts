@@ -493,14 +493,14 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Win the map pack, because plumbing is “near me” by default",
         paragraphs: [
           "Almost nobody plans a plumber in advance. They search “plumber near me” or “emergency plumber [city]” with water on the floor, and they call one of the three businesses in the [Google Maps 3-pack](/blog/how-to-rank-higher-on-google-maps). If you're not in it, you're invisible for the searches that matter most.",
-          "The levers are the same ones Google names for [local ranking](https://support.google.com/business/answer/7091): a complete Google Business Profile with the right primary category (Plumber), your real service area, and a steady flow of recent reviews. Our [local SEO service](/services/local-seo) exists to win exactly this, but the profile work you can start today.",
+          "The levers are the same ones Google names for [local ranking](https://support.google.com/business/answer/7091): a complete Google Business Profile with the right primary category (Plumber), your real service area, and a steady flow of recent reviews. Our local SEO service exists to win exactly this, but the profile work you can start today.",
         ],
       },
       {
         heading: "Use Local Services Ads, they fit plumbing's economics",
         paragraphs: [
           "[Google's Local Services Ads](https://support.google.com/localservices/answer/6224841) (LSAs) sit at the very top of the results with a “Google Guaranteed” badge, and you're charged per lead, not per click. For a trade where a single job can be worth hundreds or thousands of dollars, paying per qualified call is far better math than paying for clicks that may never phone.",
-          "LSAs require a background check and license verification, which is a moat: it keeps the low-effort competition out. Pair them with a small branded-search campaign so a competitor can't buy an ad on your own company name. That's the core of our [paid ads service](/services/paid-ads).",
+          "LSAs require a background check and license verification, which is a moat: it keeps the low-effort competition out. Pair them with a small branded-search campaign so a competitor can't buy an ad on your own company name. That's the core of our paid ads service.",
         ],
       },
       {
@@ -556,7 +556,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Build a page per service, not one “services” page",
         paragraphs: [
           "Google ranks pages, not businesses. A single page listing “lawn care, landscaping, hardscaping, irrigation” ranks for none of them well. A dedicated page for each, targeting how customers actually search (“paver patio [city],” “lawn fertilization program [city]”), is how you show up across the full range of jobs, including the high-margin design and hardscape work.",
-          "This is the compounding side of [long-term organic growth](/services/organic-growth): each service and location page you publish keeps earning traffic for years. Interlink them so a lawn-care visitor discovers you also do drainage and lighting.",
+          "This is the compounding side of long-term organic growth: each service and location page you publish keeps earning traffic for years. Interlink them so a lawn-care visitor discovers you also do drainage and lighting.",
         ],
       },
       {
@@ -619,14 +619,14 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Bid on high-intent keywords, skip the browsers",
         paragraphs: [
           "“Kitchen remodel contractor [city]” and “bathroom renovation near me” are buying searches. “Kitchen design ideas” is a browser who may be years out. Remodelers waste budget bidding on inspiration terms; the money is in the service-plus-location phrases from people ready to hire.",
-          "Because remodeling job values are high, you can afford a higher cost per lead than most trades, which is exactly why competitors are aggressive here. A branded-search campaign that defends your own company name is cheap insurance, we cover why in our [paid ads service](/services/paid-ads).",
+          "Because remodeling job values are high, you can afford a higher cost per lead than most trades, which is exactly why competitors are aggressive here. A branded-search campaign that defends your own company name is cheap insurance, we cover why in our paid ads service.",
         ],
       },
       {
         heading: "The landing page does the selling",
         paragraphs: [
           "The most common remodeler mistake is pointing ads at the homepage. A click on a “bathroom remodel” ad should land on a bathroom-remodel page with real before/after photos, your license and reviews, and one clear quote form. Every extra step or unanswered question is a lost consultation.",
-          "This is where your [website](/services/website-build) and your ads have to work as one system. A great ad pointed at a weak page just pays Google to prove your site can't convert. Fix the [technical leaks](/blog/why-is-my-website-not-showing-up-on-google) first, then send paid traffic to it.",
+          "This is where your website and your ads have to work as one system. A great ad pointed at a weak page just pays Google to prove your site can't convert. Fix the [technical leaks](/blog/why-is-my-website-not-showing-up-on-google) first, then send paid traffic to it.",
         ],
       },
       {
@@ -682,7 +682,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Get found where people search: Maps and Instagram",
         paragraphs: [
           "Detailing customers search “car detailing near me” and “mobile detailing [city],” then judge you on photos and reviews. A complete [Google Business Profile](https://support.google.com/business/answer/7091) with the right category, service area, and fresh photos gets you into the [local 3-pack](/blog/how-to-rank-higher-on-google-maps) where those searches land.",
-          "Instagram and TikTok are effectively a second search engine for detailing, short before/after clips travel. But social proof only converts if the booking path is frictionless, so wire a clear “book now” into your [website](/services/website-build) and profile.",
+          "Instagram and TikTok are effectively a second search engine for detailing, short before/after clips travel. But social proof only converts if the booking path is frictionless, so wire a clear “book now” into your website and profile.",
         ],
       },
       {
@@ -752,14 +752,14 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Lead with trust, because the customer is stressed",
         paragraphs: [
           "Body shops win on reassurance. Reviews are the biggest lever, a shop with 150 recent four- and five-star reviews reads as safe. Make [review-gathering](/blog/how-do-i-get-more-google-reviews) routine at pickup, and reply to every one, especially the tough ones.",
-          "Beyond reviews, display manufacturer certifications, warranties, and clear “we work directly with your insurance” language. These are trust signals a nervous customer scans for, and they belong on your [website](/services/website-build) and profile both.",
+          "Beyond reviews, display manufacturer certifications, warranties, and clear “we work directly with your insurance” language. These are trust signals a nervous customer scans for, and they belong on your website and profile both.",
         ],
       },
       {
         heading: "Build pages for services and the towns you serve",
         paragraphs: [
           "One “services” page can't rank for everything. Separate pages for collision repair, dent and scratch repair, auto painting, and frame work, each targeting how customers search, capture far more traffic. Add a page per city or town in your service area with genuinely local content.",
-          "This service-times-location grid is a core [organic growth](/services/organic-growth) play and it compounds. Shop owners compare local-marketing notes in [r/AutoBodyRepair](https://www.reddit.com/r/AutoBodyRepair/); the recurring theme is that reviews plus a real website beat any lead-buying service.",
+          "This service-times-location grid is a core organic growth play and it compounds. Shop owners compare local-marketing notes in [r/AutoBodyRepair](https://www.reddit.com/r/AutoBodyRepair/); the recurring theme is that reviews plus a real website beat any lead-buying service.",
         ],
       },
     ],
@@ -808,7 +808,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Capture emergency demand with LSAs and the map pack",
         paragraphs: [
           "When someone's heat dies in January, they call one of the first businesses they see. [Google's Local Services Ads](https://support.google.com/localservices/answer/6224841) put you at the very top with a Google Guaranteed badge and charge per lead, ideal for high-value HVAC calls. Below them, the [Maps 3-pack](/blog/how-to-rank-higher-on-google-maps) captures the rest.",
-          "Both reward a complete Google Business Profile and strong reviews. Getting your [local SEO](/services/local-seo) and LSAs running before the season turns is critical, ranking takes time, so you can't start when the heat wave hits.",
+          "Both reward a complete Google Business Profile and strong reviews. Getting your [local SEO](/resources/local-seo-commercial-building-service-companies) and LSAs running before the season turns is critical, ranking takes time, so you can't start when the heat wave hits.",
         ],
       },
       {
@@ -870,8 +870,8 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Rank locally and back it with proof",
         paragraphs: [
-          "Homeowners search “roofer near me,” “roof replacement [city],” and “roof leak repair.” Winning the [Maps 3-pack](/blog/how-to-rank-higher-on-google-maps) and ranking service pages for each of those is the foundation of exclusive lead flow, and it's what our [local SEO service](/services/local-seo) is built to do.",
-          "But roofing is a trust purchase. Back your visibility with a credible [website](/services/website-build): license and insurance details, real project photos, warranties, and a wall of recent [reviews](/blog/how-do-i-get-more-google-reviews). A homeowner spending five figures reads all of it before calling.",
+          "Homeowners search “roofer near me,” “roof replacement [city],” and “roof leak repair.” Winning the [Maps 3-pack](/blog/how-to-rank-higher-on-google-maps) and ranking service pages for each of those is the foundation of exclusive lead flow, and it's what our local SEO service is built to do.",
+          "But roofing is a trust purchase. Back your visibility with a credible website: license and insurance details, real project photos, warranties, and a wall of recent [reviews](/blog/how-do-i-get-more-google-reviews). A homeowner spending five figures reads all of it before calling.",
         ],
       },
       {
@@ -934,20 +934,20 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Win local search for residential service calls",
         paragraphs: [
           "Homeowners search “electrician near me,” “panel upgrade [city],” and “EV charger installation.” These resolve in the [Maps 3-pack](/blog/how-to-rank-higher-on-google-maps), so a complete Google Business Profile with the right category and steady [reviews](/blog/how-do-i-get-more-google-reviews) is your highest-return work.",
-          "[Local Services Ads](https://support.google.com/localservices/answer/6224841) sit above everything with a Google Guaranteed badge and charge per lead, a strong fit for residential electrical calls. This local visibility is exactly what our [local SEO service](/services/local-seo) builds.",
+          "[Local Services Ads](https://support.google.com/localservices/answer/6224841) sit above everything with a Google Guaranteed badge and charge per lead, a strong fit for residential electrical calls. This local visibility is exactly what our local SEO service builds.",
         ],
       },
       {
         heading: "Separate your residential and commercial message",
         paragraphs: [
           "A homeowner and a general contractor want different things. Residential pages should emphasize speed, safety, licensing, and clear pricing; commercial pages should emphasize capacity, scheduling reliability, code compliance, and past project scale. Trying to serve both on one page dilutes both.",
-          "This is a straightforward [organic growth](/services/organic-growth) play: dedicated service and audience pages rank for their own searches and speak to the right buyer. For commercial work especially, referrals and relationships matter, so make your credibility easy to verify online.",
+          "This is a straightforward organic growth play: dedicated service and audience pages rank for their own searches and speak to the right buyer. For commercial work especially, referrals and relationships matter, so make your credibility easy to verify online.",
         ],
       },
       {
         heading: "Lead with licensing, and follow up fast",
         paragraphs: [
-          "Electrical is a safety trade, so licensing and insurance are the trust signals customers scan for. Display your license number, certifications, and insurance prominently on your [website](/services/website-build) and profile.",
+          "Electrical is a safety trade, so licensing and insurance are the trust signals customers scan for. Display your license number, certifications, and insurance prominently on your website and profile.",
           "Then answer quickly. A homeowner with a partial outage or a contractor coordinating a build won't wait, [slow follow-up loses the job](/blog/what-happens-when-you-miss-a-customer-call). Electricians trade marketing and pricing notes in [r/electricians](https://www.reddit.com/r/electricians/); reviews and responsiveness come up as the real differentiators.",
         ],
       },
@@ -999,7 +999,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Start with the rule of thumb, then adjust",
         paragraphs: [
           "The [U.S. Small Business Administration](https://www.sba.gov/) has long suggested small businesses budget around 7-8% of revenue for marketing, and a common working range is 5-10% for established businesses, higher when you're actively pushing for growth or entering a new market.",
-          "Treat that as a starting point, not a law. A business with high margins and ambitious growth goals can justify spending more; one with thin margins in a sleepy market should spend carefully and lean on the compounding, lower-cost channels like [organic growth](/services/organic-growth).",
+          "Treat that as a starting point, not a law. A business with high margins and ambitious growth goals can justify spending more; one with thin margins in a sleepy market should spend carefully and lean on the compounding, lower-cost channels like organic growth.",
         ],
       },
       {
@@ -1048,8 +1048,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readMinutes: 5,
     updated: "2026-07-23",
     image: "/blog/local-services-ads-vs-google-ads.webp",
-    imageAlt: "A laptop showing a Google advertising dashboard",
-    imageCredit: "cottonbro studio / Pexels",
+    imageAlt: "Two hands holding a phone with a map search open",
+    imageCredit: "Ingo Joseph / Pexels",
     keyTakeaways: [
       "Local Services Ads (LSAs) sit at the very top, carry a Google Guaranteed badge, and charge per lead; standard Google Ads sit below them and charge per click.",
       "LSAs require license and background verification, which keeps competition out but limits them to eligible service categories.",
@@ -1069,14 +1069,14 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Which should your trade use?",
         paragraphs: [
           "For emergency and high-value home trades, plumbers, [HVAC](/blog/how-to-get-more-hvac-leads), electricians, [roofers](/blog/how-to-get-more-roofing-leads), LSAs are often the best single channel because paying per lead fits a business where one job is worth hundreds or thousands. If your category is eligible, start there.",
-          "Standard Search Ads shine when you need to target specific services or high-consideration work that LSAs don't cover well, like [remodeling project keywords](/blog/google-ads-for-remodelers), or when you want a click to land on a specific [landing page](/services/website-build) you control. They're also how you run branded-search defense.",
+          "Standard Search Ads shine when you need to target specific services or high-consideration work that LSAs don't cover well, like [remodeling project keywords](/blog/google-ads-for-remodelers), or when you want a click to land on a specific landing page you control. They're also how you run branded-search defense.",
         ],
       },
       {
         heading: "Why most businesses run both",
         paragraphs: [
           "These aren't either/or. LSAs capture the top-of-page, ready-to-call demand at a predictable per-lead cost, while Search Ads capture the searches and services LSAs miss and defend your brand name. Together they cover the full results page.",
-          "Whichever you run, the fundamentals still decide whether the money works: a fast [website](/services/website-build), strong [reviews](/blog/how-do-i-get-more-google-reviews), and [instant follow-up](/blog/what-happens-when-you-miss-a-customer-call). Ads buy the click; those three turn it into a job. This is the core of our [paid ads service](/services/paid-ads).",
+          "Whichever you run, the fundamentals still decide whether the money works: a fast website, strong [reviews](/blog/how-do-i-get-more-google-reviews), and [instant follow-up](/blog/what-happens-when-you-miss-a-customer-call). Ads buy the click; those three turn it into a job. This is the core of our paid ads service.",
         ],
       },
     ],
@@ -1139,7 +1139,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Reminders and reviews close the loop",
         paragraphs: [
           "The same system that captures leads should keep customers coming back: appointment reminders that cut no-shows, and an automatic [review request](/blog/how-do-i-get-more-google-reviews) sent the moment a job is done, when satisfaction is highest. Both run without you touching them.",
-          "This is the [lead-capture layer](/services/quick-wins) that sits under everything else. Winning the [search ranking](/blog/how-to-rank-higher-on-google-maps) fills the top of the funnel; automated follow-up seals the bottom so the traffic you worked for actually turns into booked, repeat revenue.",
+          "This is the lead-capture layer that sits under everything else. Winning the [search ranking](/blog/how-to-rank-higher-on-google-maps) fills the top of the funnel; automated follow-up seals the bottom so the traffic you worked for actually turns into booked, repeat revenue.",
         ],
       },
     ],
@@ -1188,20 +1188,20 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "The conversion essentials (get these first)",
         paragraphs: [
           "Every page needs an obvious way to contact you: a click-to-call phone number in the header (tappable on mobile), a short quote form, and your service area stated clearly. If a visitor has to hunt for how to reach you, you've lost them. Promise-based calls to action (“Get your free estimate”) beat generic ones (“Submit”).",
-          "Speed is a conversion factor, not just an SEO one: a page that takes more than about three seconds to load on a phone loses a large share of visitors before they see anything. Check yours with Google's [PageSpeed Insights](https://pagespeed.web.dev/), most service sites have room to improve, and it's a core part of our [quick wins service](/services/quick-wins).",
+          "Speed is a conversion factor, not just an SEO one: a page that takes more than about three seconds to load on a phone loses a large share of visitors before they see anything. Check yours with Google's [PageSpeed Insights](https://pagespeed.web.dev/), most service sites have room to improve, and it's a core part of our quick wins service.",
         ],
       },
       {
         heading: "Trust signals, because service is a trust purchase",
         paragraphs: [
           "Hiring a contractor is a leap of faith, so your site has to earn it fast. Display recent [reviews](/blog/how-do-i-get-more-google-reviews), your license and insurance details, real project photos (not stock), warranties, and any certifications. These are the things a nervous customer scans for before calling.",
-          "Real photos of your actual work matter more than polished stock imagery, they're proof, and for visual trades they're your strongest sales tool. This is also where a [custom-built website](/services/website-build) beats a template: it's built around your proof and your customers, not a generic layout.",
+          "Real photos of your actual work matter more than polished stock imagery, they're proof, and for visual trades they're your strongest sales tool. This is also where a custom-built website beats a template: it's built around your proof and your customers, not a generic layout.",
         ],
       },
       {
         heading: "Structure for Google and AI: pages and schema",
         paragraphs: [
-          "One page can't rank for everything. Build a dedicated page for each service and each city you serve, targeting how customers actually search, this is the [organic growth](/services/organic-growth) foundation, and it's why a business [doesn't show up on Google](/blog/why-is-my-website-not-showing-up-on-google) when everything's crammed onto one page.",
+          "One page can't rank for everything. Build a dedicated page for each service and each city you serve, targeting how customers actually search, this is the organic growth foundation, and it's why a business [doesn't show up on Google](/blog/why-is-my-website-not-showing-up-on-google) when everything's crammed onto one page.",
           "Add [structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) (schema markup) so machines understand your business, services, service area, hours, and reviews without guessing. It's what helps you appear in rich results and, increasingly, in [AI search recommendations](/blog/how-to-get-your-business-recommended-by-ai). Finish with a sitemap and clean indexing so Google can find every page.",
         ],
       },

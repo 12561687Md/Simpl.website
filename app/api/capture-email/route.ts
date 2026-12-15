@@ -75,7 +75,7 @@ function buildEmailHtml(params: {
   // rehydrates from placeId; without one, the scanner itself is the next best step.
   const reportUrl = placeId
     ? `https://www.simpl.pro/audit?placeId=${encodeURIComponent(placeId)}`
-    : "https://www.simpl.pro/scan";
+    : "https://www.simpl.pro/archive/scan";
 
   // Land them on the form with everything we already know already filled in.
   // A real <form> cannot live in an email (Gmail and Outlook strip <form> and

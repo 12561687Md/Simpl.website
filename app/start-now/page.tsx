@@ -6,7 +6,7 @@ import WildgroveShot from "./WildgroveShot";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 
 export const metadata: Metadata = {
-  title: "Fix your business | Simpl",
+  title: "Start here | Simpl",
   description: "Find your business and start your free demo, or contact us directly. Real people reply the same business day.",
   alternates: { canonical: "https://www.simpl.pro/start-now" },
 };

@@ -1,0 +1,60 @@
+# Type-check and build in GitHub's cloud.
+#
+# Added 2026-11-30 with the three-offer rebuild. The development PC often has
+# too little free memory to run the TypeScript compiler or a Next build, so this
+# runs them here instead and keeps the result on the commit.
+#
+# It only reads the code. It deploys nothing and needs no secrets.
+name: Check
+
+on:
+  push:
+    branches: [simpl-os-site]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Build
+        if: always()
+        run: npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      # Open the built site in a real browser: screenshots of every page at
+      # desktop and phone widths, and a click-through of every control.
+      # Client names are never shown here: they only exist in a local file.
+      - name: Browser check
+        run: |
+          npx next start -p 3000 > next-start.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 1; done
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node .github/scripts/site-check.mjs
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Keep the screenshots and the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check
+          path: site-check
+          retention-days: 14

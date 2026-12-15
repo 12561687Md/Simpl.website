@@ -1,0 +1,18 @@
+Simpl launch film v3.1: sources
+Footage: Pexels only (pexels.com). License as stated on each clip's own page: "Free" (Pexels License, https://www.pexels.com/license/ : commercial use allowed, attribution not required; do not sell unaltered copies or redistribute on stock platforms; no implied endorsement). Checked 2026-12-01. Every clip is trimmed, graded to the brand and overlaid. No paid or AI-generated footage; 0 Higgsfield credits.
+
+Act 1 (0 to 32 s)
+  0.0-5.0   stone colonnade          https://www.pexels.com/video/columns-in-a-building-6534416/                                   K                 src 1.0-6.9 s
+  5.0-11.0  mid-rise towers at night https://www.pexels.com/video/a-city-at-night-with-buildings-and-lights-17499154/            KADO FUETA        src 1.0-7.3 s
+  11.0-13.0 elevator shaft           https://www.pexels.com/video/modern-elevator-shaft-with-purple-neon-lighting-35274695/        Magda Ehlers      src 7.6-9.6 s (also 30.0-31.0, src 10.0-11.0)
+  13.0-15.0 lift shaft looking up    https://www.pexels.com/video/futuristic-tunnel-skyward-view-with-symmetry-32988229/           David Pickup      src 1.0-3.0 s (also 31.0-32.0, src 3.2-4.2)
+  15.0-19.0 floor indicator          https://www.pexels.com/video/an-elevator-going-up-4354919/                                    Ahmet Akpolat     src 0.2-4.2 s
+  19.0-29.0 towers, windows recolored https://www.pexels.com/video/the-city-skyline-at-night-with-lights-on-27635322/            Argenis Matos     src 3.0-13.0 s
+  29.0-30.0 elevator doors opening   https://www.pexels.com/video/elevator-doors-opening-to-underground-garage-34779661/           Stefan            src 2.6-3.6 s
+Act 2 (32 to 65 s)
+  34.8-40.0 looking up between towers https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/      Magda Ehlers      src 2.0-7.2 s
+  59.6-65.0 same clip, later section  (same page)                                                                                  Magda Ehlers      src 9.0-14.4 s
+
+Product screens (40 to 59.6 s): Simpl's own product (an elevator-trade client portal and the Noovis portal map), captured from local test copies. Client branding, people's names, phone numbers and emails are cropped or painted out. Building names, addresses and inspection facts come from Maryland public records.
+
+Numbers in the type: all from Simpl.website app/lib/os/records.ts (checked November 30, 2026).

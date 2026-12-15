@@ -1,17 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded, Bricolage_Grotesque } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
+import "./os.css";
+import "./os-x.css";
+import "./os-t.css";
 import ScrollToTop from "./components/ScrollToTop";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import GoogleTags from "./components/GoogleTags";
+import { CATEGORY_LINE, META_DESCRIPTION, ORGANIZATION_LD, WEBSITE_LD, jsonLd } from "./lib/os/site";
 
-const inter = Inter({
+// Geist replaced Inter as the site typeface on 2026-11-30 (the three-offer
+// rebuild). The CSS variable keeps its old name on purpose: every existing page
+// and component reads var(--font-inter), so the whole site changes typeface
+// from this one line and nothing else has to be touched.
+const inter = Geist({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
   variable: "--font-inter",
+});
+
+// The display face (2026-12-01 template pass). Both reference sites set every
+// heading in a wide geometric face, uppercase. Unbounded gives the same
+// engineered feel without borrowing either site's typeface. Loaded as the
+// variable font (round 5) so every H1 can sit at the homepage weight, 470.
+const display = Unbounded({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
+});
+
+// The homepage hero face (2026-12-07, Matt's nine hero rules: "pick a font
+// with character"). Bricolage Grotesque has ink traps and a width axis, so the
+// one huge header can run condensed and heavy. Self-hosted by next/font.
+const hero = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz", "wdth"],
+  variable: "--font-hero",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -53,11 +81,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Simpl | Your Digital Presence, Handled",
+    default: CATEGORY_LINE,
     template: "%s · Simpl",
   },
-  description:
-    "Simpl monitors your website, Google Business Profile, SEO, and online presence 24/7. Type your URL and get your free Simpl Score in seconds.",
+  description: META_DESCRIPTION,
+  // Large image previews and full snippets: the pattern both reference sites
+  // use (haydn.pro sends max-image-preview:large on every page).
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   /* WWW, AND IT MUST MATCH THE REDIRECT.
    *
    * This was the apex, https://www.simpl.pro, while Vercel 308-redirects the apex
@@ -77,7 +107,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Simpl",
     url: "https://www.simpl.pro",
-    images: [{ url: "/brand/simpl-cover-1200x675.png", width: 1200, height: 675, alt: "Simpl, your digital presence handled" }],
+    images: [{ url: "/brand/simpl-cover-1200x675.png", width: 1200, height: 675, alt: "Simpl, Business Automation and Intelligence" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -108,8 +138,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`dark ${inter.variable} ${display.variable} ${hero.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}>
       <body>
+        {/* The one Organization node and the WebSite node, declared once for
+            the whole site. Every page's own nodes point at these by @id. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([ORGANIZATION_LD, WEBSITE_LD]) }} />
         <GoogleTags />
         <ServiceWorkerRegister />
         <ScrollToTop />

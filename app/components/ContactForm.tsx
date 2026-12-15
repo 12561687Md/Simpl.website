@@ -45,7 +45,7 @@ const inputStyle: React.CSSProperties = {
 const errStyle: React.CSSProperties = { color: "#E05252", fontSize: 13, marginTop: 6 };
 
 export default function ContactForm({
-  ctaLabel = "Fix my business",
+  ctaLabel = "Send my message",
   sourcePage = "/start",
   compact = false,
 }: {

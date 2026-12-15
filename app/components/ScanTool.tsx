@@ -439,7 +439,7 @@ export default function ScanTool({
                   <span style={{ display: "inline-block", width: 9, height: 9, borderRadius: 99, background: "var(--ok)", flexShrink: 0 }} />
                   <div>
                     <div style={{ fontSize: 15, fontWeight: 500, color: "var(--fg)" }}>Check your inbox. Your full report is on its way.</div>
-                    <a href="/results" style={{ ...mono, fontSize: 11, color: "var(--accent)", letterSpacing: "0.06em", display: "inline-block", marginTop: 8 }}>
+                    <a href="/archive/results" style={{ ...mono, fontSize: 11, color: "var(--accent)", letterSpacing: "0.06em", display: "inline-block", marginTop: 8 }}>
                       View full report now →
                     </a>
                   </div>

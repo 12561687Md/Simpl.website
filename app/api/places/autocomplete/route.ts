@@ -47,8 +47,8 @@ interface Suggestion {
  *
  * Why exclusion and not an allowlist (`includedPrimaryTypes`):
  *  - Google caps includedPrimaryTypes at 5. Our niche set is dozens wide.
- *  - There is no `landscaping` type at all; Google files Stone Creek under
- *    `general_contractor` + `service`. An allowlist risks dropping real service
+ *  - There is no `landscaping` type at all; Google files a landscaping company
+ *    we tested under `general_contractor` + `service`. An allowlist risks dropping real service
  *    businesses that Google typed unexpectedly. Exclusion never does: a service
  *    business we didn't anticipate still passes.
  *  - The bias we want: a missed playground costs nothing, a missed contractor
@@ -57,9 +57,9 @@ interface Suggestion {
  * Autocomplete returns `types` per prediction for free, so we filter the
  * response. Verified this drops: universities (`university` /
  * `educational_institution` / `academic_department`), campus facilities
- * (`sports_activity_location`), restaurants (`*_restaurant` / `food`), the "Stone
- * Creek" river (`natural_feature`) and street (`route`), while keeping Stone Creek
- * Landscaping (`general_contractor`).
+ * (`sports_activity_location`), restaurants (`*_restaurant` / `food`), and a river
+ * (`natural_feature`) and street (`route`) sharing a test business's name, while
+ * keeping the landscaping business itself (`general_contractor`).
  */
 const EXCLUDED_TYPES = new Set([
   // Education (universities + K-12 + campus facilities)
@@ -201,7 +201,7 @@ export async function GET(req: Request) {
           // above same-named ones elsewhere. This is a BIAS, not a restriction:
           // a match further out still surfaces, just ranked lower, so a searcher
           // in Raleigh scanning a business a town over is unaffected while a
-          // local listing (e.g. Stone Creek in Apex) gets pulled to the top
+          // local listing (for example, a landscaper in Apex) gets pulled to the top
           // instead of being buried under the river/street/out-of-state matches
           // that were pushing it past the result cap. 50,000 is the hard ceiling
           // the Places API rejects anything above (INVALID_ARGUMENT); 25,000

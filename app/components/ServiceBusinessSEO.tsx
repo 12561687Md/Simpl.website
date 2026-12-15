@@ -81,7 +81,7 @@ export default function ServiceBusinessSEO() {
             {/* CTA */}
             <ScrollReveal>
               <div style={{ marginTop: 44, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
-                <Link href="/scan" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "14px 26px", fontSize: 15, fontWeight: 600, borderRadius: 999 }}>
+                <Link href="/report" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "14px 26px", fontSize: 15, fontWeight: 600, borderRadius: 999 }}>
                   Start with your free audit →
                 </Link>
                 <Link href="/start-now" style={{ color: "var(--fg)", textDecoration: "none", padding: "13px 24px", fontSize: 15, border: "1px solid var(--rule-strong)", borderRadius: 999 }}>
