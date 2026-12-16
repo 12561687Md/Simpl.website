@@ -105,7 +105,10 @@
   clip-path: inset(0 0 0 0 round 0px);
   transition: clip-path 1300ms cubic-bezier(0.76, 0, 0.24, 1);
 }
-.k-media.is-in :is(img, video) { --k-ps: 1; transition: --k-ps 1600ms cubic-bezier(0.16, 1, 0.3, 1); }
+/* Speed pass 12-16: the transition runs on scale itself, not on the --k-ps
+   variable, so the browser can hand it to the GPU instead of restyling the
+   picture on the main thread every frame. Same curve, same 1.6 s, same look. */
+.k-media.is-in :is(img, video) { --k-ps: 1; transition: scale 1600ms cubic-bezier(0.16, 1, 0.3, 1); }
 /* The picture inside keeps its own hover zoom; the entrance uses scale. */
 .k-media :is(img, video), .k-par img { scale: var(--k-ps); }
 
@@ -116,9 +119,12 @@
 
 /* ── SECTION TRANSITIONS: each section rises over the one before it ─────
    Sections overlap by 40px and carry rounded top corners, so one band slides
-   onto the next instead of stacking edge to edge. Where the browser supports
-   scroll timelines, the incoming band also widens from inset to full bleed
-   as it enters (Chrome and Edge; others get the still overlap). */
+   onto the next instead of stacking edge to edge.
+   Speed pass 12-16: the scroll-linked widening (each band animating its
+   clip-path from 4% inset to full bleed) is gone. A clip-path animation
+   repaints the whole band on the main thread every frame it runs, and on the
+   homepage it was the largest single cost found in the scroll traces. The
+   overlap, the rounded top, the hairline and the shadow all stay. */
 .os-main > section ~ :is(section, .lf) {
   position: relative;
   margin-top: -40px;
@@ -128,22 +134,8 @@
 }
 /* The band's leading edge is a hairline in the box shadow, not ::before, so
    the band A grid (app/bands.css) is never painted over. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .os-main > section ~ :is(section, .lf) {
-      animation: k-band linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-@keyframes k-band {
-  from { clip-path: inset(0 4% 0 4% round 64px 64px 0 0); }
-  to { clip-path: inset(0 0 0 0 round 40px 40px 0 0); }
-}
 @media (max-width: 700px) {
   .os-main > section ~ :is(section, .lf) { margin-top: -24px; border-radius: 24px 24px 0 0; clip-path: inset(0 0 0 0 round 24px 24px 0 0); }
-  @keyframes k-band { from { clip-path: inset(0 3% 0 3% round 32px 32px 0 0); } to { clip-path: inset(0 0 0 0 round 24px 24px 0 0); } }
 }
 
 /* ── CURSOR: a soft baby-blue glow behind the pointer (Matt 12-15: no ring).
@@ -184,7 +176,6 @@
   .k-pending, .k-pending.is-in { opacity: 1; translate: none; scale: none; transition: none; }
   .k-media, .k-media.is-in { clip-path: none; transition: none; }
   .k-media :is(img, video), .k-par img { scale: none; translate: none; transition: none; }
-  .os-main > section ~ :is(section, .lf) { animation: none; }
   .k-cursor { display: none; }
   .os-btn:active, .k-cta:active { scale: none; }
 }
