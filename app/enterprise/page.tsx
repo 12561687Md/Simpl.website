@@ -15,9 +15,9 @@ import "../offer.css";
 const PATH = "/enterprise";
 const TITLE = "Simpl Enterprise: One Custom-Branded System for Your Company | Simpl";
 const DESCRIPTION =
-  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors, your web address, with more logins and more of your systems connected.";
+  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors, your web address, with more logins, more of your systems connected, and a new website plus a year of SEO included.";
 const ANSWER =
-  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal, so you can run and grow the whole company from one system. Growth and Operations each run in the Simpl portal. Enterprise is white-labeled to your company: your logo, your colors and your own web address.";
+  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal, so you can run and grow the whole company from one system. Growth and Operations each run in the Simpl portal. Enterprise is white-labeled to your company: your logo, your colors and your own web address. It also includes a new website for your company and your first year of SEO, at no extra cost.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
 const FAQ = faqsById("growth-vs-operations", "data-safe", "competitor-same-data", "terms");
 
 const DIFFERENT = [
+  { title: "A new website and a year of SEO, included", text: "We build your company a new website and run your SEO for the first year at no extra cost, so the buildings your team calls find a company that looks like the leader when they look you up." },
   { title: "Your logo, your colors, your domain", text: `Every screen carries your logo and colors, at your own web address, with "Powered by ${BRAND}" underneath. Printed briefs carry your logo too.` },
   { title: "Room for the whole team", text: "More logins than Growth or Operations alone, so sales, service and management work from the same portal, with a territory and call list for each branch." },
   { title: "More of your systems connected", text: "Your CRM, your field service tool, your ticketing and your phones, working from the same record." },
@@ -51,7 +52,7 @@ export default function EnterprisePage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/elevCabins.webp", audienceOf(FOR_WHO.enterprise)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })) } },
+            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/elevCabins.webp", audienceOf(FOR_WHO.enterprise)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: [...MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })), { "@type": "Offer", price: 0, priceCurrency: "USD", description: "Included with Simpl Enterprise", itemOffered: { "@type": "Service", name: "New company website and first year of SEO", description: "A new website for your company and your SEO run for the first year, included with Simpl Enterprise." } }] } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
@@ -63,7 +64,7 @@ export default function EnterprisePage() {
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.enterprise.name}
           title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}
-          lede="Growth and Operations together in one custom-branded portal: your logo, your colors, your web address. White-labeled to your company."
+          lede="Growth and Operations together in one custom-branded portal: your logo, your colors, your web address. Plus a new website and your first year of SEO, included."
           ghost={{ label: "See what is inside", href: "#modules" }}
           forWho={FOR_WHO.enterprise}
           proof={PROOF_ENTERPRISE}

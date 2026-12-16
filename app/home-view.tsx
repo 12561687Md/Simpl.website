@@ -62,7 +62,7 @@ const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title:
   {
     k: "svcEnterprise", offer: OFFERS.enterprise, title: "Growth and Operations, white-labeled to you",
     text: "Both offers in one custom-branded portal, so the system your team opens every morning carries your company's name.",
-    mods: [{ name: "Growth and Operations together" }, { name: "Your logo and your colors" }, { name: "Your own web address" }, { name: "More logins and connections" }],
+    mods: [{ name: "Growth and Operations together" }, { name: "Your logo, colors and web address" }, { name: "A new website and a year of SEO, included", href: "/enterprise" }, { name: "More logins and connections" }],
   },
 ];
 

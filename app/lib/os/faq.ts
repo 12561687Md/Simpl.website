@@ -224,7 +224,7 @@ export const FAQS: Faq[] = [
     id: "what-is-enterprise",
     group: "enterprise",
     q: "What is Simpl Enterprise?",
-    a: "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors and your own web address, white-labeled to your company. Finding new accounts and running the day happen in one place. Growth and Operations bought separately run in the Simpl portal.",
+    a: "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors and your own web address, white-labeled to your company. Finding new accounts and running the day happen in one place. Enterprise also includes a new website for your company and your first year of SEO, at no extra cost. Growth and Operations bought separately run in the Simpl portal.",
     links: [{ href: "/enterprise", label: "Simpl Enterprise" }],
   },
   {
