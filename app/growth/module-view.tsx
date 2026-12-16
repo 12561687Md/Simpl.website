@@ -2,20 +2,26 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { Btn, JsonLd, TextLink } from "../components/os/ui";
-import { Crumbs } from "../components/os/x";
-import { Arrive, Gets, ModuleGrid, ModuleHero, Steps } from "../components/os/Offer";
-import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
+import { BgPhoto, Crumbs, Photo } from "../components/os/x";
+import { ModuleGrid, ProofLine, Steps } from "../components/os/Offer";
+import { BeforeAfter, UrgentRules, Walkthrough } from "../components/os/ModuleKit";
+import { CONSULT, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { IMG } from "../lib/os/images";
-import { STATUS_LABEL, modulesFor, moduleHref, type Module } from "../lib/os/modules";
+import { modulesFor, moduleHref, type Module } from "../lib/os/modules";
+import { TOURS, URGENT_EXAMPLES } from "../lib/os/module-tours";
 import { FaqList } from "../components/os/Sections";
 import { faqLd, faqsById } from "../lib/os/faq";
 import { FOR_WHO, MODULE_FAQ, PROOF_MODULE, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
+import "../module.css";
 
 /**
  * One module page (/growth/[module] and /operations/[module]). Shared by both
- * routes. The status pill reads straight from lib/os/modules.ts, so a module
- * marked "build" can never be shown as running today.
+ * routes. 12-16 (Matt): the About-page hero on every page, varied per module
+ * (lib/os/module-tours.ts), no status badges, things to click through instead
+ * of flat boxes, and the main button three times: under the first section,
+ * mid-page and in the closing band. A module marked "build" is always written
+ * as what we build for you, never as something already running.
  */
 
 export function moduleMetadata(m: Module): Metadata {
@@ -31,6 +37,17 @@ export function moduleMetadata(m: Module): Metadata {
   };
 }
 
+const HOW: Record<Module["status"], string> = {
+  live: "We set it up for your trade and your territory, and run it for you every week.",
+  pilot: "We set it up on your number with your rules, and review the calls with you every week.",
+  build: "We build it for your company during setup, then run it and improve it every week.",
+};
+
+const MID = {
+  growth: "See it on your own territory, with the buildings in your trade.",
+  operations: "See what we would take off your team's plate first.",
+} as const;
+
 export default function ModuleView({ m }: { m: Module }) {
   const offer = OFFERS[m.offer];
   const href = moduleHref(m);
@@ -39,6 +56,13 @@ export default function ModuleView({ m }: { m: Module }) {
   const live = m.status !== "build";
   const faq = faqsById(...(MODULE_FAQ[m.slug] ?? []));
   const proof = m.status === "live" ? PROOF_MODULE[m.slug] : undefined;
+  const t = TOURS[m.slug];
+  const h = t.hero;
+  // Growth sells accounts (the market call); Operations sells hours back (the efficiency audit).
+  const cta = m.offer === "growth" ? CONSULT : CTA.audit;
+  const support = m.slug === "support-line";
+  // Section tones alternate; the support line has one extra section.
+  const tone = (n: number) => (n % 2 ? " o-sec--deep" : "");
 
   return (
     <div className="os">
@@ -53,59 +77,97 @@ export default function ModuleView({ m }: { m: Module }) {
           ]}
         />
 
-        <ModuleHero m={m} crumbs={<Crumbs items={crumbs} />} offerName={offer.name} forWho={FOR_WHO[m.offer]} proof={proof} />
+        {/* The About-page hero: photo, crumbs, one H1, the H2 that follows it. Nothing else. */}
+        <section className="x-hero x-hero--page mh" data-align={h.align} data-shade={h.shade} data-size={h.size ?? "lg"} data-motion={h.motion}>
+          <div className="x-hero-media mh-media" style={{ "--mh-pos": h.pos ?? "center 45%" } as React.CSSProperties}>
+            <BgPhoto k={h.k} priority />
+          </div>
+          <div className="os-wrap x-hero-in mh-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
+            <div className="mh-copy">
+              <Crumbs items={crumbs} />
+              <h1 className="os-h1 mh-h1">{h.h1} <span className="x-hl">{h.hl}</span></h1>
+              <h2 className="x-lede x-hero-sub mh-sub">{h.lede}</h2>
+            </div>
+          </div>
+        </section>
 
-        <section className="o-sec">
-          <div className="os-wrap">
-            <Arrive from="scale">
-              <div className="x-answer">
-                <h2>{m.name}, in plain words.</h2>
-                <div>
-                  <p>{m.answer}</p>
-                  <p>
-                    {STATUS_LABEL[m.status]}.{" "}
-                    {m.status === "live"
-                      ? "We set it up for your trade and your territory, and run it for you every week."
-                      : m.status === "pilot"
-                        ? "It is running in pilot now; we set it up on your number with your rules."
-                        : "We build it for your company during setup, then run it and improve it every week."}
-                  </p>
-                </div>
+        {/* Directly under the hero (hard rule): what we do for your team. Button 1. */}
+        <section className="o-sec mv-what" aria-labelledby="what-h">
+          <div className="os-wrap mv-what-grid">
+            <div className="mv-what-copy os-reveal">
+              <h2 id="what-h" className="os-h2">What we {t.verb} for your <span className="x-hl">{t.team}</span>.</h2>
+              <p className="mv-answer">{m.answer}</p>
+              <p className="mv-how">{HOW[m.status]}</p>
+              <p className="mv-for">{FOR_WHO[m.offer]}</p>
+              {proof ? <ProofLine p={proof} /> : null}
+              <div className="mv-cta">
+                <Btn href={cta.href}>{cta.label}</Btn>
+                <p className="x-under">{cta.under}</p>
               </div>
-            </Arrive>
+            </div>
+            <Photo k={t.photo ?? m.k} className="mv-what-photo" sizes="(max-width: 900px) 100vw, 38vw" offset />
           </div>
         </section>
 
-        <section id="get" className="o-sec o-sec--deep" aria-labelledby="get-h">
+        {/* The thing to do: one real moment, step by step. */}
+        <section className={`o-sec${tone(1)} mv-tour`} aria-labelledby="tour-h">
           <div className="os-wrap">
-            <Arrive from="left" className="o-head">
-              <h2 id="get-h" className="os-h2">What <span className="x-hl">you get</span>.</h2>
-            </Arrive>
-            <Gets items={m.gets} k={m.k} />
+            <div className="o-head os-reveal">
+              <h2 id="tour-h" className="os-h2">{t.tourTitle} <span className="x-hl">{t.tourHl}</span>.</h2>
+              <p>{t.tourLede}</p>
+            </div>
+            <Walkthrough steps={t.steps} />
           </div>
         </section>
 
-        <section className="o-sec" aria-labelledby="setup-h">
+        {support ? (
+          <section className="o-sec mv-rules" aria-labelledby="rules-h">
+            <div className="os-wrap mv-rules-grid">
+              <div className="o-head os-reveal">
+                <h2 id="rules-h" className="os-h2">You decide <span className="x-hl">what wakes someone up</span>.</h2>
+                <p>Tap a call to change its rule. These are examples. On setup we write your own list with you, and the line follows it every night.</p>
+              </div>
+              <UrgentRules items={URGENT_EXAMPLES} />
+            </div>
+          </section>
+        ) : null}
+
+        {/* What you get, against today: one switch. Then button 2. */}
+        <section id="get" className={`o-sec${tone(support ? 3 : 2)} mv-get`} aria-labelledby="get-h">
           <div className="os-wrap">
-            <Arrive from="right" className="o-head">
+            <div className="mv-get-grid">
+              <div className="o-head os-reveal">
+                <h2 id="get-h" className="os-h2">What <span className="x-hl">you get</span>, next to what you have now.</h2>
+                <p>Flip the switch to compare your week today with your week once we {live ? "run" : "build"} it for you.</p>
+              </div>
+              <BeforeAfter before={t.before} after={m.gets} />
+            </div>
+            <div className="mv-band os-reveal">
+              <p className="mv-band-q">{MID[m.offer]}</p>
+              <Btn href={cta.href}>{cta.label}</Btn>
+            </div>
+          </div>
+        </section>
+
+        <section className={`o-sec${tone(support ? 4 : 3)}`} aria-labelledby="setup-h">
+          <div className="os-wrap">
+            <div className="o-head os-reveal">
               <h2 id="setup-h" className="os-h2">How we <span className="x-hl">set it up</span>.</h2>
               <p>{live ? "Most of the work is ours. Your team gives us one call and a few answers." : "We build it with you. Your team gives us one call, a few examples and a yes at each step."}</p>
-            </Arrive>
+            </div>
             <Steps items={m.steps} />
-            <div className="o-ctas" style={{ marginTop: 36 }}>
-              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+            <div className="o-ctas" style={{ marginTop: 32 }}>
               <TextLink href={offer.href}>Everything in {offer.name}</TextLink>
             </div>
           </div>
         </section>
 
         {faq.length ? (
-          <section className="o-sec o-sec--deep" aria-labelledby="mfaq-h">
+          <section className={`o-sec${tone(support ? 5 : 4)}`} aria-labelledby="mfaq-h">
             <div className="os-wrap x-faq-split">
               <div>
                 <h2 id="mfaq-h" className="os-h2">Before you <span className="x-hl">book the call</span>.</h2>
-                <p className="x-lede">What owners and sales leads ask us about this first.</p>
-                <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+                <p className="x-lede">What owners and managers ask us about this first.</p>
               </div>
               <FaqList items={faq} />
             </div>
@@ -113,15 +175,30 @@ export default function ModuleView({ m }: { m: Module }) {
         ) : null}
 
         {related.length ? (
-          <section className="o-sec" aria-labelledby="rel-h">
+          <section className={`o-sec${tone(support ? 6 : 5)}`} aria-labelledby="rel-h">
             <div className="os-wrap">
-              <Arrive from="left" className="o-head">
+              <div className="o-head os-reveal">
                 <h2 id="rel-h" className="os-h2">More in <span className="x-hl">{offer.name}</span>.</h2>
-              </Arrive>
+              </div>
               <ModuleGrid modules={related} />
             </div>
           </section>
         ) : null}
+
+        {/* Button 3: the closing question. */}
+        <section className="x-close" aria-labelledby="x-close-h">
+          <div className="x-close-media"><BgPhoto k={m.offer === "growth" ? "closeOfficeNight" : "opsReportReview"} /></div>
+          <div className="os-wrap">
+            <div className="x-close-in os-reveal">
+              <h2 id="x-close-h" className="os-h2">{t.close.title}</h2>
+              <p className="x-lede">{t.close.text}</p>
+              <div className="x-hero-ctas">
+                <Btn href={cta.href}>{cta.label}</Btn>
+              </div>
+              <p className="x-under">{cta.under}</p>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

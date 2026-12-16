@@ -4,11 +4,13 @@
  * /operations/[slug].
  *
  * STATUS RULE (Matt, 2026-12-07): only what the framework marks LIVE may be
- * described as running today. Everything else is written as "what we build
- * for you", never as a feature that already runs. No prices anywhere.
+ * described as working for a client. Everything else is written as "what we
+ * build for you", never as a feature that already runs. No prices anywhere.
+ * Matt 12-16: no status badges in copy ("running today", "in pilot" read
+ * robotic). Only "build" modules carry a label, on their grid card.
  *
- *   live   the framework marks it LIVE (running for a client today)
- *   pilot  LIVE in pilot only (no client depends on it yet)
+ *   live   the framework marks it LIVE (working for a client)
+ *   pilot  LIVE in pilot only (no client depends on it yet): never claimed as live
  *   build  BUILT, NOT LIVE or NOT BUILT: described as what we build for you
  */
 import type { ImgKey } from "./images";
@@ -38,8 +40,8 @@ export interface Module {
 }
 
 export const STATUS_LABEL: Record<ModuleStatus, string> = {
-  live: "Running for clients today",
-  pilot: "Running today in pilot",
+  live: "Live for clients",
+  pilot: "Set up on your number",
   build: "What we build for you",
 };
 
@@ -156,7 +158,7 @@ export const MODULES: Module[] = [
     description: "One short email every morning with what moved yesterday, what is due today and what needs a decision, built from your own systems by Simpl.",
   },
   {
-    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "tradeConcrete",
+    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "techTablet",
     name: "Field reports",
     promise: "Photos and notes in, a finished report out, ready for a person to approve.",
     answer: "Field reports are what we build for crews in the field: they send photos, scans and notes from the job, and a numbered, branded report in Word and PDF is drafted for a person to check and send.",
