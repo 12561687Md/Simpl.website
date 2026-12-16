@@ -26,7 +26,7 @@
 /* Shade: where the dark falls, so the text always sits on the darkest part. */
 .os .mh[data-shade="right"] .mh-media::after {
   background:
-    linear-gradient(270deg, rgba(8,13,19,0.93) 0%, rgba(8,13,19,0.74) 48%, rgba(8,13,19,0.2) 100%),
+    linear-gradient(270deg, rgba(8,13,19,0.95) 0%, rgba(8,13,19,0.88) 52%, rgba(8,13,19,0.4) 78%, rgba(8,13,19,0.22) 100%),
     linear-gradient(0deg, rgba(11,12,13,1) 0%, rgba(11,12,13,0) 38%);
 }
 .os .mh[data-shade="bottom"] .mh-media::after {

@@ -91,7 +91,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "buying-signals": {
     verb: "watch", team: "sales team",
     hero: {
-      k: "stepSpot", pos: "center 35%", align: "right", shade: "right", size: "lg", motion: "pan",
+      k: "stepSpot", pos: "center 30%", align: "left", shade: "left", size: "lg", motion: "pan",
       h1: "Buying signals for building service sales teams:",
       hl: "know which buildings are about to buy, and why.",
       lede: "A failed inspection, a funded project, a permit, a contract ending or a new owner. We find the dated reason and put the most ready buildings at the top of your list.",
