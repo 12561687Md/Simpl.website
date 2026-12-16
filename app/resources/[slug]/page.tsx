@@ -8,6 +8,7 @@ import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
 import { RelatedArticles } from "../../components/os/Related";
 import { CTA, OFFERS, ORG_REF, SITE_URL, breadcrumb } from "../../lib/os/site";
 import { ARTICLES, articleMeta, getArticle } from "../../lib/os/articles";
+import { articleExtra } from "../../lib/os/article-refs";
 import { IMG, imgUrl } from "../../lib/os/images";
 
 type Params = Promise<{ slug: string }>;
@@ -46,6 +47,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const url = `${SITE_URL}/resources/${a.slug}`;
   const m = articleMeta(a.slug);
   const offer = OFFERS[m.offer];
+  const ex = articleExtra(a.slug);
   const crumbs = [{ name: "Blog", path: "/blog" }, { name: a.title, path: `/resources/${a.slug}` }];
 
   return (
@@ -71,7 +73,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
               about: { "@id": `${SITE_URL}${offer.href}#service` },
               inLanguage: "en-US",
               wordCount: a.blocks.flatMap((b) => [b.heading ?? "", ...(b.paragraphs ?? []), ...(b.list ?? [])]).join(" ").split(/\s+/).length,
-              ...(a.sources.length ? { citation: a.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.href })) } : {}),
+              ...([...a.sources, ...(ex.refs ?? [])].length ? { citation: [...a.sources, ...(ex.refs ?? [])].map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.href })) } : {}),
             },
             breadcrumb(crumbs),
             ...(a.faq?.length
@@ -133,9 +135,20 @@ export default async function ArticlePage({ params }: { params: Params }) {
                     {m.offer === "growth"
                       ? "Simpl Growth finds the buildings in your trade and territory with a dated reason to buy and puts them on one short list for your team every morning."
                       : "Simpl Operations takes the repeat work this article describes off your team, one workflow at a time, inside the tools you already use."}{" "}
-                    <Link href={offer.href}>See {offer.name}</Link>, or read <Link href="/success-stories/noovis">our success story</Link>.
+                    <Link href={offer.href}>See {offer.name}</Link>
+                    {ex.industry ? <>, see <Link href={ex.industry.href}>{ex.industry.label}</Link></> : null}
+                    , or read <Link href="/success-stories/noovis">our success story</Link>.
                   </p>
                 </div>
+
+                {ex.refs?.length ? (
+                  <div style={{ display: "grid", gap: 12 }}>
+                    <h2>References</h2>
+                    <ul>
+                      {ex.refs.map((r) => <li key={r.href}><a href={r.href} target="_blank" rel="noopener">{r.label}</a></li>)}
+                    </ul>
+                  </div>
+                ) : null}
 
 
                 <div style={{ marginTop: 20, paddingTop: 28, borderTop: "1px solid var(--rule)" }}>

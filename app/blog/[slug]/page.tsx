@@ -7,7 +7,8 @@ import Footer from "../../components/Footer";
 import { BLOG_POSTS, getPost } from "../../lib/blog";
 import { RichText } from "../RichText";
 import { Btn } from "../../components/os/ui";
-import { CONSULT, CTA } from "../../lib/os/site";
+import { CONSULT, CTA, OFFERS } from "../../lib/os/site";
+import { blogFit } from "../../lib/blog-fit";
 
 const mono = { fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace" };
 
@@ -41,6 +42,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   // Cluster interlinking: other posts in the same category, then fill from the
   // rest so there are always sibling links for crawlers to follow.
+  const fit = blogFit(post.slug);
+  const offer = OFFERS[fit.offer];
   const related = [
     ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category),
     ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category),
@@ -71,6 +74,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 isPartOf: { "@id": "https://www.simpl.pro/blog#blog" },
                 articleSection: post.category,
                 inLanguage: "en-US",
+                about: { "@id": `https://www.simpl.pro${offer.href}#service` },
+                ...(fit.refs?.length ? { citation: fit.refs.map((r) => ({ "@type": "CreativeWork", name: r.label, url: r.href })) } : {}),
                 wordCount: [post.intro, ...post.sections.flatMap((s) => s.paragraphs)].join(" ").split(/\s+/).length,
               },
               {
@@ -172,6 +177,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
 
 
+          {/* Where this fits: the service page this post supports, a story and a
+              deeper read (internal links), then official references (external
+              links to standards and reference pages only). lib/blog-fit.ts. */}
+          <section style={{ marginTop: 56 }} aria-labelledby="fit-h">
+            <h2 id="fit-h" style={{ margin: "0 0 12px", fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.015em" }}>
+              Where {offer.name} fits
+            </h2>
+            <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.7 }}>
+              {fit.line}{" "}
+              <Link href={offer.href}>See {offer.name}</Link>
+              {fit.story ? <>, read <Link href={fit.story.href}>{fit.story.label}</Link></> : null}
+              {fit.read ? <>, or go deeper with <Link href={fit.read.href}>{fit.read.label}</Link></> : null}.
+            </p>
+            {fit.refs?.length ? (
+              <>
+                <h3 style={{ margin: "28px 0 10px", fontSize: "var(--fs-1)", fontWeight: 600 }}>References</h3>
+                <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8, fontSize: "var(--fs-1)", lineHeight: 1.55, color: "var(--muted)" }}>
+                  {fit.refs.map((r) => (
+                    <li key={r.href}><a href={r.href} target="_blank" rel="noopener">{r.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </section>
+
           {/* Conversion CTA */}
           <section style={{ marginTop: 56, padding: "32px 30px", borderRadius: 16, border: "1px solid var(--accent-line)", background: "linear-gradient(180deg, var(--bg-soft), var(--bg))" }}>
             <h2 style={{ margin: "0 0 10px", fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.02em" }}>
@@ -182,7 +212,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
-              <Btn href="/growth" variant="ghost" arrow={false}>View our services</Btn>
+              <Btn href={offer.href} variant="ghost" arrow={false}>{`See ${offer.name}`}</Btn>
             </div>
           </section>
 

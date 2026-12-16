@@ -5,11 +5,15 @@ import Footer from "../../components/Footer";
 import { FaqList, Pairs } from "../../components/os/Sections";
 import { Btn, JsonLd, TextLink } from "../../components/os/ui";
 import { Crumbs } from "../../components/os/x";
+import { RelatedArticles } from "../../components/os/Related";
 import { Arrive, OfferHero, Steps } from "../../components/os/Offer";
 import { LABEL, OFFERS, SITE_URL, SLOGAN, TERRITORY, breadcrumb, serviceLd, webPageLd } from "../../lib/os/site";
 import { faqLd, type Faq } from "../../lib/os/faq";
 import { IMG, imgUrl, screensLd, type ImgKey } from "../../lib/os/images";
 import "../../offer.css";
+
+/** Articles for elevator sales and service leads (SEO pass 2026-12-16: industry -> articles). */
+const READ = ["elevator-inspection-certificate-expiry-sales-signal", "copper-pots-line-retirement-sales-reason", "service-contract-renewal-calendar"];
 
 /**
  * The elevator industry page (2026-12-14, for the first Ohio and Iowa cold
@@ -125,7 +129,7 @@ export default function ElevatorIndustryPage() {
     <div className="os">
       <Header />
       <main className="os-main" style={{ paddingTop: 0 }}>
-        <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), service, breadcrumb(crumbs), faqLd(FAQ, PATH), ...screensLd(SHOTS)]} />
+        <JsonLd data={[{ ...webPageLd(PATH, TITLE, DESCRIPTION), significantLink: READ.map((r) => `${SITE_URL}/resources/${r}`) }, service, breadcrumb(crumbs), faqLd(FAQ, PATH), ...screensLd(SHOTS)]} />
 
         <OfferHero
           bg="tradeElevatorAtrium"
@@ -230,6 +234,12 @@ export default function ElevatorIndustryPage() {
               <TextLink href={OFFERS.growth.href}>Everything in {OFFERS.growth.name}</TextLink>
             </div>
             <p className="ind-under">{TERRITORY.under}</p>
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-graphite">
+          <div className="os-wrap">
+            <RelatedArticles heading="Read before your first call" slugs={READ} three />
           </div>
         </section>
 
