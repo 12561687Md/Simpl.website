@@ -2,14 +2,14 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 
 /**
  * THE SITEWIDE MOTION LAYER (Kopp pass, 2026-12-15). Mounted once in the root
  * layout. Everything here is progressive: with JavaScript off, or with
  * prefers-reduced-motion, the site renders complete and still.
  *
- * 1. Smooth scroll (Lenis). Wheel and trackpad only; touch keeps native scroll.
+ * 1. Native scroll (Matt 12-16: Lenis removed, the homepage lagged). Every
+ *    effect below runs on the browser's own scrolling.
  * 2. Scroll reveals. Anything marked .os-reveal (or data-reveal) that starts
  *    BELOW the first screen is hidden on mount and rises in when it reaches
  *    the viewport. Things already on screen are never hidden, so nothing
@@ -37,27 +37,12 @@ let pages = 0;
 export default function MotionLayer() {
   const pathname = usePathname();
 
-  // Lenis: one instance for the life of the page.
-  useEffect(() => {
-    document.documentElement.classList.add("k-ready");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const lenis = new Lenis({ duration: 1.05, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: { offset: -80 } });
-    let raf = 0;
-    const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
-    const lock = (e: Event) => { if ((e as CustomEvent<boolean>).detail) lenis.stop(); else lenis.start(); };
-    window.addEventListener("k-lock", lock);
-    (window as Window & { __lenis?: Lenis }).__lenis = lenis;
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("k-lock", lock); lenis.destroy(); };
-  }, []);
+  useEffect(() => { document.documentElement.classList.add("k-ready"); }, []);
 
   // Per page: reveals, media entrances, parallax. Re-run on every route change.
   useEffect(() => {
     // After the first page, the homepage preloader never plays again.
     if (pages++ > 0) document.documentElement.classList.add("k-seen");
-    const lenis = (window as Window & { __lenis?: Lenis }).__lenis;
-    lenis?.scrollTo(0, { immediate: true, force: true });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) return;
 
@@ -139,14 +124,15 @@ export default function MotionLayer() {
       rx += (x - rx) * 0.2;
       ry += (y - ry) * 0.2;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      raf = requestAnimationFrame(frame);
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.5 ? requestAnimationFrame(frame) : 0;
     };
-    raf = requestAnimationFrame(frame);
+    const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       x = e.clientX; y = e.clientY;
       if (!shown) { shown = true; rx = x; ry = y; ring.classList.add("is-on"); }
+      wake();
       const t = e.target as Element | null;
       ring.classList.toggle("is-hot", !!t?.closest?.(HOT));
       ring.classList.toggle("is-media", !t?.closest?.(HOT) && !!t?.closest?.(MEDIA));
