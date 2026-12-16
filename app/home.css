@@ -143,6 +143,16 @@
 @keyframes h-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 :root.k-seen .h-pre { display: none; }
 @media (prefers-reduced-motion: reduce) { .h-pre { display: none; } }
+/* Phones (Matt, 2026-12-16): the intro is cut to about half a second. The
+   wordmark and line still show, the panel lifts at 0.3 s and the copy starts
+   at 0.45 s instead of 1.05 s. Desktop keeps the full ~1.1 s. */
+@media (max-width: 900px) {
+  .h-hero { --pre: 0.45s; }
+  :root.k-seen .h-hero { --pre: 0.1s; }
+  .h-pre { animation-duration: 260ms; animation-delay: 300ms; }
+  .h-pre-word > span { animation-duration: 280ms; }
+  .h-pre-line { animation-duration: 280ms; animation-delay: 0ms; }
+}
 
 /* THE TEXT REVEAL, right after the preloader: the H1 word by word from
    behind a mask, everything else rising in on a stagger. Expo easing. */
