@@ -1226,6 +1226,564 @@ export const BLOG_POSTS: BlogPost[] = [
       { label: "Google: Improve your local ranking", href: "https://support.google.com/business/answer/7091" },
     ],
   },
+  {
+    slug: "how-to-win-elevator-maintenance-contracts",
+    title: "How to win elevator maintenance contracts before they go out to bid",
+    metaTitle: "How to Win Elevator Maintenance Contracts",
+    description:
+      "Elevator maintenance contracts are decided months before the bid. How inspection dates, certificate renewals and contract terms show you when a building can switch.",
+    question: "How do elevator companies win maintenance contracts before they go to bid?",
+    category: "Industry Guides",
+    readMinutes: 7,
+    updated: "2026-12-16",
+    image: "/img/elevMachine.webp",
+    imageAlt: "A red elevator hoist machine seen from above in its machine room",
+    imageCredit: "Jean-Paul Wettstein / Pexels",
+    keyTakeaways: [
+      "Most elevator maintenance contracts are won before a bid request exists: the building has already picked a favorite by the time the paperwork goes out.",
+      "Three dates tell you when a building can switch: its next inspection, its certificate expiry and the anniversary of its current maintenance contract (with its cancellation notice window).",
+      "A failed inspection is a dated reason to call, not proof the current contractor did bad work, and the best first call teaches the owner something about their own equipment.",
+      "Building a 12-month calendar of switch windows for your territory turns elevator sales from waiting on bids into a steady list of buildings to call each week.",
+    ],
+    intro:
+      "Ask any elevator service sales lead where their best maintenance contracts came from and the answer is rarely “we won the bid.” It is usually “we were already talking to them when the old contract came up.” Elevator maintenance contracts are long, sticky and governed by dates that are easy to miss. This guide covers the dates that decide when a building can actually switch, how to read the contract a building is already on, and how to turn all of it into a calendar your team can work every week.",
+    sections: [
+      {
+        heading: "Why the bid is the worst time to meet a building",
+        paragraphs: [
+          "By the time a property manager sends out a request for elevator maintenance pricing, most of the decision is made. They have a short list in their head, usually the incumbent plus one or two companies they already know. A contractor who first hears about the building from the bid request is competing on price against people who have spent months earning trust. That is a hard way to win and a worse way to keep margin.",
+          "Elevator maintenance contracts also run long. Multi-year terms are common, and many renew on their own unless the owner sends notice inside a set window. So a building that is unhappy with its service in June may not be free to move until a specific date the following year. If you are not in the conversation before that date, the contract quietly renews and the window closes for another term.",
+          "The good news is that the timing is not random. It follows dates you can know in advance, which means you can plan your calls around them instead of waiting for the phone to ring.",
+        ],
+      },
+      {
+        heading: "The three dates that decide when a building can switch",
+        paragraphs: [
+          "The first date is the periodic inspection. In most states, passenger and freight elevators must be inspected on a fixed cycle (annually is common) under the state or local adoption of the ASME A17.1 safety code, and certain tests, like the full-load safety test, come around on a longer multi-year cycle. Inspection season is when owners pay the most attention to their elevators, because a failed item means a correction deadline and sometimes a unit out of service.",
+          "The second date is the certificate of operation. In most jurisdictions an elevator cannot legally run without a current certificate, usually posted in the car or the machine room, and that certificate depends on passing inspection. Say a building's certificate expires in March. The inspection, any corrections and the paperwork all have to land before then, and an owner who is nervous about that date is an owner who will take your call in January.",
+          "The third date is the anniversary of the current maintenance contract, along with its cancellation notice window. Many elevator maintenance agreements require written notice a set number of days before the anniversary, often 60 to 120 days depending on the contract. Miss that window and the contract rolls over. This is the date that matters most, and it is the one most contractors never learn until it is too late.",
+        ],
+      },
+      {
+        heading: "Read the contract the building is already on",
+        paragraphs: [
+          "Not every elevator maintenance contract covers the same work, and knowing the difference lets you have a sharper conversation. A full maintenance contract typically covers scheduled examinations, lubrication, adjustments and the repair or replacement of most parts, with named exclusions. A parts, oil and grease (sometimes called POG) contract covers examinations and lubrication but leaves most repairs as extra billing. Owners on a thin contract are often surprised by repair invoices, and that surprise is a real reason to talk.",
+          "When you meet a property manager, ask plainly: what does your current agreement cover, how long is the term, when is the anniversary, and how much notice does it require to cancel? Many managers do not know the answers offhand. Helping them find out is useful on its own, and it tells you exactly when you can compete. Write the anniversary and the notice deadline down the same day.",
+          "Watch for a few other terms too: automatic price escalators, response time commitments for entrapments and callbacks, and who owns the equipment's maintenance records (the maintenance control program). A contract with weak callback commitments at a busy building is an opening you can speak to directly.",
+        ],
+      },
+      {
+        heading: "What a failed inspection tells you, and what it does not",
+        paragraphs: [
+          "A failed inspection is one of the clearest reasons to call an elevator owner. It comes with a date, a list of items to correct and usually a deadline. The owner has a problem with a clock on it, and the contractor who explains the path to a pass is useful immediately.",
+          "Be careful with what you read into it. A failed inspection is a finding on a date. It does not prove the current contractor did poor work, and it is not a statement about whether the elevator is safe to ride. Items fail for many reasons, including age, code changes and parts that wear out between visits. Open the conversation with the fact and an offer to help, never with criticism of the incumbent. Owners notice the difference, and the incumbent may be the one who gets the correction work anyway.",
+          "Repeated failures across inspections, or a unit that has been out of service for a long stretch, are a stronger signal. Those buildings are often weighing a modernization, which is a much larger job with a longer sales cycle. Our article on [elevator inspections and certificate expiry dates as a sales signal](/resources/elevator-inspection-certificate-expiry-sales-signal) goes deeper on reading those patterns.",
+        ],
+      },
+      {
+        heading: "Build a 12-month calendar of switch windows",
+        paragraphs: [
+          "You can do this yourself with a spreadsheet. List every building in your territory with elevators that fits the work you want. For each one, record the inspection month, the certificate expiry, the current contractor if you know it, the contract anniversary and the notice deadline. Most rows will start mostly blank. That is fine, because every call you make fills in a little more.",
+          "Then sort by the earliest date you can act on. A building whose notice deadline is in 90 days goes to the top. A building whose certificate expires next quarter comes next. A building that just renewed for three years goes to the bottom with a reminder set before its next window. Each week, your team works the top of the list.",
+          "This is the core of [elevator market intelligence](/industries/elevator): every building, every date and the reason it matters, in one place. Done by hand it takes real hours to keep current, which is why most sales teams start strong and let it go stale by spring.",
+        ],
+      },
+      {
+        heading: "What to say on the first call",
+        paragraphs: [
+          "Lead with the building's own date, not your company's history. Something like: “I'm calling because your elevator's certificate comes up for renewal in March, and buildings your size usually want the inspection and any corrections handled by the end of January. Do you know when your maintenance agreement renews and how much notice it needs?” That is a useful call even if they never hire you.",
+          "Ask for the person who signs the maintenance agreement, which is often not the person who answers the phone. In a managed building it may be the property manager, the regional manager or the owner's asset manager. Find out who it is, and when the anniversary is, and you have a real opportunity on your calendar instead of a cold name.",
+          "Follow up on the date you said you would. Most competitors never do, which is exactly why the contractor who calls back in the right month often wins the contract without a price war.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "When do elevator maintenance contracts usually come up for renewal?",
+        a: "On the anniversary of the agreement, which is set by the contract, not the calendar. Many contracts run for several years and renew automatically unless the owner sends written notice inside a set window before the anniversary, often 60 to 120 days. Ask each building for its anniversary and notice terms and record them.",
+      },
+      {
+        q: "Is a failed elevator inspection a good reason to contact a building?",
+        a: "Yes, as long as you treat it as a dated fact and not an accusation. The owner has items to correct and a deadline, so an offer to explain the path to a pass is useful. A failed inspection does not prove the current contractor did poor work or that the elevator is unsafe.",
+      },
+      {
+        q: "What is the difference between a full maintenance and an oil and grease elevator contract?",
+        a: "A full maintenance contract typically covers examinations, lubrication, adjustments and most parts and repairs, with listed exclusions. A parts, oil and grease contract covers examinations and lubrication but bills most repairs separately. Owners on thinner contracts are often more open to a conversation after an expensive repair invoice.",
+      },
+      {
+        q: "How far ahead should we start talking to a building before its elevator contract renews?",
+        a: "Start before the cancellation notice window opens, not before the anniversary. If a contract needs 90 days of notice, the owner has to decide well before that, so a first conversation six to nine months before the anniversary gives you time to build trust and quote properly.",
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: Elevator", href: "https://en.wikipedia.org/wiki/Elevator" },
+      { label: "Wikipedia: Request for proposal", href: "https://en.wikipedia.org/wiki/Request_for_proposal" },
+    ],
+  },
+  {
+    slug: "fire-sprinkler-inspection-leads-nfpa-25-nfpa-72",
+    title: "Fire sprinkler and fire alarm inspection leads: using NFPA 25 and NFPA 72 cycles to find work",
+    metaTitle: "Fire Sprinkler Inspection Leads: NFPA 25 and 72",
+    description:
+      "How fire protection contractors use NFPA 25 and NFPA 72 inspection cycles to find buildings coming due for testing, multi-year work and deficiency repairs.",
+    question: "How do fire protection contractors find buildings coming due for inspection and testing?",
+    category: "Industry Guides",
+    readMinutes: 7,
+    updated: "2026-12-16",
+    image: "/img/firePumpPanel.webp",
+    imageAlt: "A fire pump controller with gauges above red and green piping",
+    imageCredit: "Vladimir Srajber / Pexels",
+    keyTakeaways: [
+      "NFPA 25 (water-based fire protection systems) and NFPA 72 (fire alarm and signaling) set recurring inspection, testing and maintenance tasks on fixed intervals, so the work is predictable years ahead.",
+      "The annual inspection keeps an account; the multi-year tasks (internal pipe assessments, five-year tests, sprinkler replacement at set ages) are where accounts are most often won or lost.",
+      "Deficiencies found during testing turn into repair quotes, and buildings with open deficiencies are often the most ready to hear from a new contractor.",
+      "Knowing which buildings in your territory are coming due, and calling before the owner shops it, is how fire sprinkler inspection leads become signed service agreements.",
+    ],
+    intro:
+      "Fire protection is one of the most predictable service businesses there is. The codes tell every building owner what has to be inspected, tested and maintained, and how often. That predictability is a gift to a fire sprinkler or fire alarm contractor who uses it, because it means the next year of work in your territory is already written down. This guide explains the cycles in NFPA 25 and NFPA 72 in plain terms, which moments make an owner open to a new contractor, and how to turn those moments into a steady flow of inspection and testing work.",
+    sections: [
+      {
+        heading: "What NFPA 25 and NFPA 72 actually require",
+        paragraphs: [
+          "NFPA 25 is the standard for the inspection, testing and maintenance of water-based fire protection systems: sprinklers, standpipes, fire pumps, water storage tanks and the valves and connections that tie them together. NFPA 72, the National Fire Alarm and Signaling Code, covers fire alarm systems, including initiating devices like smoke and heat detectors, notification appliances and the control equipment behind them.",
+          "Both are adopted by state and local jurisdictions, and the authority having jurisdiction (the AHJ, usually the fire marshal) decides which edition applies. That matters, because intervals and requirements change between editions. Always work from the edition in force where the building is.",
+          "The shape of the work is the same everywhere, though. Some tasks come around often, like visual checks of gauges and control valves. Most systems get a yearly round of testing that service agreements are built around. And some tasks only come due every several years, which is where the bigger jobs live.",
+        ],
+      },
+      {
+        heading: "The multi-year tasks that win accounts",
+        paragraphs: [
+          "Under NFPA 25, several tasks run on a five-year cycle, including the internal assessment of sprinkler piping to look for obstructions and corrosion, and certain standpipe tests. Sprinklers themselves must be replaced or have samples tested once they reach a set age: standard-response sprinklers at 50 years, fast-response sprinklers at 20 years and dry sprinklers at 10 years (in recent editions), then on shorter intervals after that. Fire pumps need regular churn tests and an annual flow test.",
+          "Under NFPA 72, most initiating devices are tested annually, and smoke detector sensitivity has to be checked on a set schedule after installation. Batteries, notification appliances and communication paths all have their own intervals.",
+          "The annual inspection keeps an account. The multi-year task is where accounts are often won or lost. It is a bigger, rarer job, the owner is more likely to get a second price and it often uncovers repair work. If you know which buildings are approaching a five-year internal assessment or a sprinkler age milestone, you can be the contractor who raises it first and explains it plainly. Our article on [NFPA 72 and NFPA 25 inspection cycles](/resources/nfpa-72-nfpa-25-inspection-cycles-fire-contractors) walks through how to turn those intervals into a schedule.",
+        ],
+      },
+      {
+        heading: "Deficiencies are the most honest sales reason there is",
+        paragraphs: [
+          "Every inspection and test can produce deficiencies: an impaired valve, a failed detector, a corroded section of pipe, an obstruction in a branch line. The owner then needs a quote, a repair and a retest, usually with the fire marshal watching the timeline.",
+          "A building with open deficiencies is a building with a problem and a clock on it. If their current contractor is slow to quote or slow to schedule the repair, the owner is often open to someone who will move faster. Lead with the fix, not a pitch. Owners remember the contractor who closed their deficiency list before a reinspection.",
+          "Treat a deficiency as what it is: a finding on a date. It does not prove the current contractor did poor work, and it says nothing about the building beyond the item found. The respectful version of this call is the one that gets returned.",
+        ],
+      },
+      {
+        heading: "Other moments when a building is open to a new fire contractor",
+        paragraphs: [
+          "A change of ownership or property manager is one of the strongest. New managers often inherit service agreements they did not choose, and many review every vendor in their first year. A new building is another: someone has to take over inspection, testing and maintenance once the installing contractor's warranty period ends, and that first service agreement is often up for grabs.",
+          "Tenant build-outs and renovations also create work, because sprinkler heads get relocated, alarm devices get added and the system has to be tested and accepted again. And service agreements themselves have end dates. A building whose agreement expires next quarter is far easier to win than one that just signed for three years.",
+          "All of these are dated. That is the point. A fire sprinkler inspection lead is only useful if you know when the building will be deciding.",
+        ],
+      },
+      {
+        heading: "Turn the cycles into a weekly call list",
+        paragraphs: [
+          "Start with the buildings you already serve. For each one, record the date of the last annual test, the last five-year task, the sprinkler install date and any open deficiencies. Compute the next due date for each task from the adopted edition. That alone will show you work you are already owed and may be missing.",
+          "Then do the same for buildings you do not serve yet, as far as you can learn. Rank them by the nearest real date: open deficiencies first, then multi-year tasks coming due, then agreements ending. Each week, your team calls the top of that list with the building's own reason in hand.",
+          "Keep it honest. If you do not know a building's dates, do not guess. A call that opens with a wrong fact loses the account faster than no call at all.",
+        ],
+      },
+      {
+        heading: "What a good first call sounds like",
+        paragraphs: [
+          "Something like: “I'm calling because buildings of your age are often coming up on the five-year internal pipe assessment for the sprinkler system, and it is easier to schedule before the annual test than after. Do you know when yours was last done?” It is specific, it teaches the owner something about their own building, and it is useful even if they say no.",
+          "Ask who signs the fire protection service agreement and when it renews. Write both down. Then follow up on the date you promised. A steady, informed contractor who calls back at the right time wins a surprising share of inspection and testing work without ever cutting price.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What does NFPA 25 require for fire sprinkler systems?",
+        a: "NFPA 25 sets inspection, testing and maintenance tasks for water-based fire protection systems on fixed intervals, from frequent visual checks of gauges and valves to annual tests and multi-year tasks like internal pipe assessments and sprinkler replacement or testing at set ages. The exact intervals depend on the edition your jurisdiction adopted.",
+      },
+      {
+        q: "How often do fire alarm systems need testing under NFPA 72?",
+        a: "Most initiating devices, such as smoke and heat detectors and pull stations, are tested annually, with other components on their own schedules, such as smoke detector sensitivity checks on a set interval after installation. The authority having jurisdiction decides which edition of NFPA 72 applies, so always confirm it locally.",
+      },
+      {
+        q: "How do fire protection contractors get more inspection and testing contracts?",
+        a: "By knowing when buildings will be deciding: multi-year tasks coming due, open deficiencies, new owners or managers, new buildings leaving warranty and service agreements ending. Contractors who call before the owner shops the work, with the building's own date in hand, win more agreements without competing only on price.",
+      },
+      {
+        q: "Is a deficiency on a fire inspection a good reason to call a building?",
+        a: "Yes, if you lead with the fix. The owner needs a quote, a repair and a retest on a deadline, and a contractor who moves quickly is useful. A deficiency is a finding on a date, not proof the current contractor did poor work, so never open with criticism.",
+      },
+    ],
+    sources: [
+      { label: "NFPA 25: Standard development and revision cycle", href: "https://www.nfpa.org/codes-and-standards/nfpa-25-standard-development/25" },
+      { label: "NFPA 72: Code development and revision cycle", href: "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72" },
+      { label: "Wikipedia: Fire sprinkler system", href: "https://en.wikipedia.org/wiki/Fire_sprinkler_system" },
+    ],
+  },
+  {
+    slug: "commercial-hvac-maintenance-agreements-property-managers",
+    title: "How commercial HVAC and boiler contractors win planned maintenance agreements with property managers",
+    metaTitle: "Commercial HVAC Maintenance Agreements: How to Win",
+    description:
+      "How commercial HVAC and boiler contractors win planned maintenance agreements with property managers: budget timing, boiler inspection dates and portfolio selling.",
+    question: "How do commercial HVAC contractors win planned maintenance agreements with property managers?",
+    category: "Industry Guides",
+    readMinutes: 7,
+    updated: "2026-12-16",
+    image: "/img/hvacRoofWorker.webp",
+    imageAlt: "A worker on a commercial rooftop among large HVAC units",
+    imageCredit: "Crab Lens / Pexels",
+    keyTakeaways: [
+      "Property managers set next year's operating budgets months ahead, so the best time to propose a commercial HVAC maintenance agreement is before the budget is locked, not after a breakdown.",
+      "Boiler inspection certificates, seasonal startups and aging equipment are dated reasons to call, and each one points to a specific building and a specific month.",
+      "A planned maintenance agreement sells best as a written scope built on a recognized standard such as ASHRAE/ACCA Standard 180, with a clear list of tasks per visit.",
+      "One property manager often runs many buildings, so winning one well-run agreement is the fastest path to the rest of the portfolio.",
+    ],
+    intro:
+      "Commercial HVAC work splits into two kinds of revenue: emergency calls that pay well but arrive at random, and planned maintenance agreements that pay steadily and keep your techs busy in the slow months. Most mechanical contractors want more of the second kind. The buyer is usually a property manager with a portfolio, a budget and a long list of vendors. This guide covers when property managers actually decide on HVAC maintenance, which dated reasons get your call returned, and how to write an agreement they can say yes to.",
+    sections: [
+      {
+        heading: "Why planned maintenance agreements are worth the chase",
+        paragraphs: [
+          "A planned maintenance agreement turns a customer into a schedule. You know when you will be on site, which equipment you will touch and roughly how many labor hours the year will take. That lets you plan crews, smooth out the gap between heating and cooling seasons and keep good techs on payroll year round.",
+          "It also puts you first in line for the bigger work. The contractor who changes the filters, checks the economizers and logs the boiler readings every quarter is the one the property manager calls when a rooftop unit fails or a chiller needs replacing. Repairs and replacements follow the relationship, and the relationship starts with the agreement.",
+          "For the property manager, a good agreement means fewer tenant complaints, fewer surprise invoices and equipment that lasts longer. That is the value you are selling, and it is worth saying in plain words.",
+        ],
+      },
+      {
+        heading: "Sell into the budget, not into the breakdown",
+        paragraphs: [
+          "Most commercial property managers build next year's operating budget months before the year starts, often in the third and fourth quarters, and get it approved by the owner. Once the budget is set, a new maintenance agreement has to fit inside a line that already exists or wait a year. A proposal that arrives in March for a calendar-year budget is often a proposal for next year.",
+          "So the best time to start the conversation is late spring and summer, when managers are reviewing vendor performance and pricing out the year ahead. Ask directly: when do you build next year's budget, and what do you currently spend on HVAC maintenance across these buildings? Then put a written proposal in their hands before that date.",
+          "Breakdowns still matter. A failed boiler in January or a dead rooftop unit in July is a moment when the manager is unhappy with whoever is responsible. Handle the emergency well, then use the follow-up to talk about a planned agreement for next year. Just do not build your whole pipeline on waiting for things to break.",
+        ],
+      },
+      {
+        heading: "Dated reasons to call a building about HVAC and boilers",
+        paragraphs: [
+          "Boiler inspections are one of the clearest. Many states require periodic inspection and a certificate of operation for boilers and pressure vessels, with intervals that depend on the type (high-pressure boilers are commonly inspected more often than low-pressure heating boilers). An owner with a certificate coming due has a date they cannot ignore, and a contractor who can get the boiler ready for inspection is useful right away.",
+          "Seasonal changeover is another. Cooling startups in spring and heating startups in fall are natural visits, and a building that does them ad hoc is a candidate for an agreement that schedules them. Equipment age is a third: rooftop units and boilers have typical service lives, and buildings with aging equipment need a plan for repair versus replacement, which is easier to make with a contractor who already knows the units.",
+          "Changes at the building count too. A new owner or a new property manager often reviews every vendor in the first year, and a new tenant may change the load on the system. Each of these points to a specific building and a specific month, which is what turns a list of buildings into a list of calls.",
+        ],
+      },
+      {
+        heading: "Write an agreement a property manager can approve",
+        paragraphs: [
+          "Property managers have to justify every line to an owner, so give them a document that does it for them. Start with an equipment list for the building: each rooftop unit, air handler, boiler, chiller and pump, with make, model and approximate age. Then list the tasks per visit and the visit frequency for each piece of equipment.",
+          "ASHRAE/ACCA Standard 180, the standard practice for inspection and maintenance of commercial building HVAC systems, is a useful backbone. It lays out maintenance tasks by equipment type and frequency, and building your scope on a recognized standard tells the manager your plan is not padded. Add what you will report after each visit (readings, findings and recommended repairs) and how you will handle emergency calls, including response times.",
+          "Keep the language plain and the pricing clear. A manager comparing three proposals will lean toward the one that is easiest to understand and defend to the owner. If you include energy savings, keep them grounded: tools like ENERGY STAR's Portfolio Manager let owners benchmark a building's energy use, and well-maintained equipment supports a better score, but never promise a specific number.",
+        ],
+      },
+      {
+        heading: "Win one building, then the portfolio",
+        paragraphs: [
+          "The best part of selling to property managers is that one manager often runs many buildings, sometimes for several owners. A manager who is happy with your work at one property will usually let you quote the next. A manager who is unhappy with their current HVAC vendor at one property is often unhappy across the whole portfolio.",
+          "So when you win a building, map the rest of what that manager and that owner run in your territory. Note which buildings have the same kind of equipment, which have boilers with certificates coming due and which are on agreements ending soon. Then ask for the next one at your first quarterly review, with your visit reports in hand. Our guide to [account expansion for building service companies](/resources/property-owner-portfolios-account-expansion) goes deeper on mapping portfolios.",
+        ],
+      },
+      {
+        heading: "A simple weekly routine",
+        paragraphs: [
+          "Keep one list of target buildings with five columns: equipment type, boiler certificate date, current maintenance vendor, agreement end date and the property manager's budget month. Rank it by the nearest date you can act on. Each week, your sales lead calls the top ten with the building's own reason in hand.",
+          "Most rows will be incomplete at first. Each call fills in a little more, and within a season you will know more about the buildings in your territory than your competitors do. That knowledge is what wins planned maintenance agreements: not the lowest price, but being the contractor who called at the right time with the right reason.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "When is the best time to pitch a commercial HVAC maintenance agreement?",
+        a: "Before the property manager locks next year's operating budget, which for many managers happens in the third and fourth quarters. Start conversations in late spring and summer, ask when they build the budget, and get a written proposal to them before that date.",
+      },
+      {
+        q: "What should a commercial HVAC planned maintenance agreement include?",
+        a: "An equipment list for the building, the tasks and frequency for each piece of equipment, what you report after each visit, how emergency calls are handled with response times, and clear pricing. Building the task list on ASHRAE/ACCA Standard 180 shows the manager the scope is based on a recognized standard.",
+      },
+      {
+        q: "Do boilers need a state inspection certificate?",
+        a: "In many states, yes. Boilers and pressure vessels commonly need periodic inspection and a current certificate of operation, with intervals that vary by boiler type and by state. Check the rules where the building is, because a certificate coming due is a strong, dated reason for an owner to talk to a contractor.",
+      },
+      {
+        q: "How do HVAC contractors get more commercial property management clients?",
+        a: "Win one building with a clear, well-run agreement, then map every other building that manager and owner run in your territory and ask for the next one with your visit reports in hand. Property managers often run many buildings, so one good relationship can open a whole portfolio.",
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: Heating, ventilation, and air conditioning", href: "https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning" },
+      { label: "Wikipedia: Boiler", href: "https://en.wikipedia.org/wiki/Boiler" },
+      { label: "ENERGY STAR: Benchmark your building with Portfolio Manager", href: "https://www.energystar.gov/buildings/benchmark" },
+    ],
+  },
+  {
+    slug: "low-voltage-integrators-public-contracts-rebid",
+    title: "Low-voltage, network and security integrators: how to win public contracts before they are rebid",
+    metaTitle: "Public Contract Leads for Low-Voltage Integrators",
+    description:
+      "How low-voltage, network and security integrators find public contracts that are about to end, prepare months ahead and win the rebid instead of chasing every bid.",
+    question: "How do low-voltage and security integrators win public contracts when they are rebid?",
+    category: "Industry Guides",
+    readMinutes: 7,
+    updated: "2026-12-16",
+    image: "/img/cablesRack.webp",
+    imageAlt: "Network cables plugged into a rack of servers",
+    imageCredit: "Brett Sayles / Pexels",
+    keyTakeaways: [
+      "Public contracts for cabling, networks, access control and cameras run on fixed terms, usually a base period plus option periods, so the date a contract must be rebid can be known well in advance.",
+      "The work of winning a rebid happens before the solicitation is posted: learning the current scope, the pain points with the incumbent and the people who write the requirements.",
+      "Pre-bid meetings, site walks and questions periods are where serious bidders show up, and integrators who arrive prepared stand out.",
+      "Tracking which public contracts in your territory end in the next 12 months turns bid chasing into a planned pipeline.",
+    ],
+    intro:
+      "Public work is attractive to low-voltage, network and security integrators for good reasons: schools, counties, cities, transit systems and state agencies all run structured cabling, Wi-Fi, access control and camera systems that need installing, maintaining and replacing. The challenge is that most integrators meet public work at the worst possible moment, when the solicitation is already posted and the clock is running. This guide explains how public contracts are structured, why the rebid is predictable, and how to prepare months ahead so you compete as a serious contender instead of a name on the bidders list.",
+    sections: [
+      {
+        heading: "Public contracts end on a schedule you can see coming",
+        paragraphs: [
+          "Most public service contracts are written for a fixed term. A common structure is a base period (often one to three years) followed by a number of option periods the agency can exercise one at a time. Once the options run out, the agency generally has to compete the work again. Some contracts end early, some get extended, but the outer limit is set when the contract is signed.",
+          "That means the rebid of a county's access control maintenance contract or a school district's network support contract is not a surprise. It is a date. If a contract was awarded with a base year and four option years, the rebid is due roughly five years after award, and the agency will start drafting the new solicitation months before that.",
+          "Integrators who know those dates can plan their year around them. Integrators who do not end up responding to whatever happens to be posted this week, with two weeks to write a proposal.",
+        ],
+      },
+      {
+        heading: "Why the work happens before the solicitation is posted",
+        paragraphs: [
+          "By the time a request for proposal is public, the requirements are written. The scope, the evaluation criteria, the required certifications and the timeline already reflect what the agency learned from the current contract, and often what it wishes the incumbent did better. The people who shaped those requirements talked to someone. The integrator who was in that conversation has an edge that no amount of proposal polish can match.",
+          "That does not mean lobbying or anything improper. Public procurement has clear rules about contact during an active solicitation, and you should follow them closely. It means doing the legitimate work early: understanding the systems the agency runs, introducing your company's capabilities before a solicitation is open, and learning what matters to the people who will evaluate the bids.",
+          "Many agencies also hold industry days or vendor outreach events. Showing up to those, asking good questions and following up afterward puts your name in front of the buyer before the formal process starts.",
+        ],
+      },
+      {
+        heading: "Learn the current contract inside and out",
+        paragraphs: [
+          "The current contract is the best preview of the next one. Before the rebid, learn as much as you can about it: the scope of work, the systems covered (cabling standards, network hardware, access control platform, camera system), the number of sites, the service levels, the term and the pricing structure. Ask about it at industry days and capability meetings, and listen to the people who use the systems every day.",
+          "Then think about where the incumbent may be struggling. A contract covering dozens of school buildings with a small service team may have slow response times. A camera system several years old may be due for a refresh the agency has not budgeted yet. A cabling contract written before a building expansion may not cover the new wing. Each of these is something your proposal can speak to directly.",
+          "Knowing the incumbent's equipment also tells you whether you are certified to service it. Many access control and camera platforms require manufacturer certification, and finding that out two weeks before the bid is due is too late to fix.",
+        ],
+      },
+      {
+        heading: "Show up where serious bidders show up",
+        paragraphs: [
+          "Once the solicitation is posted, pre-bid meetings and site walks are where the real competition reveals itself. Attend them, even when they are optional. You will see the building, the equipment rooms and the cable pathways yourself, and you will see who else is bidding.",
+          "Use the questions period well. Well-written questions show the agency you understand the work and often clarify scope in ways that help your price. Read every addendum. A surprising number of bids are rejected as non-responsive for missing a signed addendum or a required form.",
+          "Write the proposal to the evaluation criteria, in the order the solicitation lists them. Evaluators score what is in front of them. Make it easy to find your answer to each criterion, and back each answer with a specific example from similar work.",
+        ],
+      },
+      {
+        heading: "Build a 12-month rebid calendar for your territory",
+        paragraphs: [
+          "List the public buyers in your service area that run systems you install or maintain: school districts, counties, cities, housing authorities, transit agencies, hospitals and universities. For each one, note the contracts that cover cabling, networks, Wi-Fi, access control and video surveillance, the incumbent, the award date, the term and the options remaining.",
+          "Sort by the date the work must be rebid. Contracts ending in the next six to twelve months are your active pursuits. Contracts ending in one to two years are relationships to start now. Add each one to your sales calendar with the steps you will take before the solicitation opens.",
+          "This turns public work from a scramble into a pipeline. Instead of reacting to every posting, your team knows which rebids are coming, has already learned the current scope and is ready on day one. It is the same idea behind [buying signals](/growth/buying-signals): a contract ending is a dated reason to act, and dates are what make a sales plan work.",
+        ],
+      },
+      {
+        heading: "Do not forget the private side of the same building",
+        paragraphs: [
+          "Public buildings are not the only ones with contracts that end. Private owners and property managers also sign multi-year agreements for camera monitoring, access control service and network support. The same discipline works there: learn the end dates, call before the window opens and lead with something useful about the owner's own systems. Our article on [what a market intelligence partner does](/resources/what-a-market-intelligence-partner-does) explains how commercial building service companies keep both sides current in one place.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How do low-voltage contractors find public contracts?",
+        a: "By tracking the public buyers in their territory, the contracts those buyers hold for cabling, networks, access control and cameras, and when each contract ends. Public contracts usually run a base period plus options, so the rebid date can be known in advance and the pursuit planned months ahead.",
+      },
+      {
+        q: "When should an integrator start preparing for a public contract rebid?",
+        a: "Six to twelve months before the current contract ends, and earlier for large contracts. That leaves time to learn the current scope, confirm manufacturer certifications, attend industry days and introduce your capabilities before the solicitation opens and contact rules apply.",
+      },
+      {
+        q: "Can I talk to an agency before a public contract is rebid?",
+        a: "Generally yes, before a solicitation is open, through normal channels like industry days, capability introductions and questions about current systems. Once a solicitation is active, most agencies restrict contact to a named procurement officer. Always follow the agency's rules.",
+      },
+      {
+        q: "Why do integrators lose public bids they were qualified for?",
+        a: "Often for preventable reasons: missing a signed addendum or required form, skipping the site walk, not answering each evaluation criterion clearly, or learning too late that the incumbent's platform needs a certification they do not have. Preparing before the solicitation is posted fixes most of these.",
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: Government procurement in the United States", href: "https://en.wikipedia.org/wiki/Government_procurement_in_the_United_States" },
+      { label: "Wikipedia: Request for proposal", href: "https://en.wikipedia.org/wiki/Request_for_proposal" },
+      { label: "Wikipedia: Structured cabling", href: "https://en.wikipedia.org/wiki/Structured_cabling" },
+    ],
+  },
+  {
+    slug: "24-7-support-line-for-multi-site-network-providers",
+    title: "A 24/7 support line for companies that run Wi-Fi, networks and building systems across many sites",
+    metaTitle: "24/7 Support Line for Multi-Site Network Providers",
+    description:
+      "How managed Wi-Fi, network and building systems companies answer every after-hours call, open a ticket and page the right tech, at every site, every hour.",
+    question: "How can a managed network or building systems company answer support calls 24/7 across many sites?",
+    category: "Strategy",
+    readMinutes: 7,
+    updated: "2026-12-16",
+    image: "/img/ops-after-hours.jpg",
+    imageAlt: "One person working late at a desk lamp in an otherwise dark office",
+    imageCredit: "Vitaly Gariev / Unsplash",
+    keyTakeaways: [
+      "Companies that run Wi-Fi, networks or building systems for many properties get calls at every hour, and a voicemail at 2am is where customer trust quietly breaks.",
+      "A good 24/7 support line does three things on every call: answers under your company's name, writes a complete numbered ticket, and pages the right on-call tech only when the problem is urgent.",
+      "Clear triage rules (a whole-property outage versus one guest's laptop) protect your techs' sleep and your response times at the same time.",
+      "The ticket, not the call, is the product: caller, site, callback number, problem, severity and time, written so the morning shift can act without calling anyone back.",
+    ],
+    intro:
+      "If your company runs guest Wi-Fi for hotels, networks for apartment communities, or access control and building systems for a portfolio of properties, your customers do not keep business hours. A resident cannot get online at 11pm. A front desk loses its network on a Sunday. A door controller drops offline at 3am. Each of those calls lands somewhere, and too often it lands in a voicemail box nobody checks until morning. This guide covers what a 24/7 support line for a multi-site company should do, how to set triage rules your team can live with, and what a ticket needs to contain so the next person can act on it.",
+    sections: [
+      {
+        heading: "Why multi-site support breaks after hours",
+        paragraphs: [
+          "During the day, support at a multi-site company usually works fine. Someone answers, someone knows the sites, and the right tech gets the job. After hours, the model changes. Calls go to a cell phone that rotates between techs, or to a voicemail, or to a general line that forwards somewhere nobody is sure of. The more sites you run, the more calls arrive at odd hours, and the harder it is for one on-call person to sort the urgent from the routine.",
+          "The result is predictable. Small problems wake up senior techs. Real outages wait until morning because the voicemail sounded minor. Callers who never get a human voice decide your company is hard to reach, and the property manager hears about it. We wrote about the cost of this in [what happens when you miss a customer call](/blog/what-happens-when-you-miss-a-customer-call); for a multi-site provider the stakes are higher, because one unhappy property can put a whole portfolio contract in question.",
+        ],
+      },
+      {
+        heading: "What a 24/7 support line should do on every call",
+        paragraphs: [
+          "First, answer. Every call, every hour, under your company's name, in a calm and clear voice. The caller should never hear a full mailbox or a generic message that leaves them unsure they reached the right place.",
+          "Second, write it down properly. The support line takes down who is calling, which property and which unit or area, a callback number, what is wrong and when it started. It asks the few questions your team would ask: is it one device or everyone, is it Wi-Fi or wired, is the door locked or unlocked. Then it opens a numbered ticket in your ticket system with all of that written out.",
+          "Third, decide what happens next by your rules. A routine issue gets a ticket and a clear promise of when your team will follow up. An urgent issue gets the ticket and an immediate page to the right on-call tech, with the ticket number and the details, so they can act without calling the customer back to ask the same questions.",
+        ],
+      },
+      {
+        heading: "Triage rules your team can live with",
+        paragraphs: [
+          "The most important work in setting up a 24/7 support line is deciding what counts as urgent. Write it down in plain words before the line goes live. For a managed Wi-Fi or network company, a reasonable starting point is: a whole property or building offline is urgent; a front desk, office or point-of-sale network down is urgent; a single resident or guest device that cannot connect is not urgent overnight.",
+          "For building systems, the rules usually follow safety and security. A door that will not lock or an access control system offline at a secured entrance is urgent. A camera that dropped offline may be urgent at some sites and routine at others. A thermostat schedule question can wait for morning.",
+          "Write the rules per customer when you need to. Your service agreements may promise different response times to different properties, and the support line should follow the same promises. Then review the rules after the first few weeks. You will find calls you did not expect, and the rules get better every time you look at them.",
+        ],
+      },
+      {
+        heading: "Page the right tech, not every tech",
+        paragraphs: [
+          "Multi-site companies often split on-call duty by region, by system type or by customer. The support line should know the rotation. A network outage at a property in the north region pages the network tech on call for the north, not the whole team.",
+          "Each page should carry everything the tech needs: the ticket number, the property, the caller and callback number, the problem in one or two sentences and what the caller already tried. If the first tech does not acknowledge within the time you set, the page goes to the next person on the escalation list. Nobody has to remember to check.",
+          "This protects your techs as much as your customers. Techs who only get woken up for real problems stay on the rotation longer, and they arrive at the problem already knowing what they are walking into.",
+        ],
+      },
+      {
+        heading: "The ticket is the product",
+        paragraphs: [
+          "A support call that does not produce a clear ticket is only half handled. The morning shift should be able to open any overnight ticket and act on it without calling anyone back. That means every ticket carries the same fields: caller name, callback number, property, location within the property, the problem in plain words, when it started, what was tried, the severity under your rules and whether anyone was paged.",
+          "Good tickets also give you something most multi-site companies never have: a clean record of what goes wrong, where and when. After a month you can see which properties call most, which problems repeat and which hours are busiest. That is how you spot a failing access point before the property manager does, or show a customer exactly how their support was handled.",
+          "If you already use a ticket system, the support line should write into it directly so your team works from one queue. If you do not, start with one, even a simple one. Tickets that live in a voicemail inbox or a text thread disappear.",
+        ],
+      },
+      {
+        heading: "How we set up a 24/7 support line",
+        paragraphs: [
+          "Our team starts with a playbook: your most common calls, how you want each one answered, and your rules for urgent ones, per customer when needed. We set up the line on the number your customers already have, or on a new one, and connect it to your ticket system and your on-call rotation. Then we review calls with you every week and improve the answers.",
+          "You can see one of these setups, for a managed network provider's guest hotline, in [the 24/7 support line success story](/success-stories/support-line), and the details of what the module includes on the [24/7 support line page](/operations/support-line). Whether you build it yourself or with us, the principle is the same: every call answered, every call written down and the right person told, at every site and every hour.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a 24/7 support line for a managed network company?",
+        a: "It is a phone line that answers your customers' support calls at any hour under your company's name, writes each call into a numbered ticket with the caller, site and problem, and pages your on-call tech when the issue is urgent under rules you set. Routine issues wait for your team in the morning queue.",
+      },
+      {
+        q: "How do I decide which after-hours support calls are urgent?",
+        a: "Write plain rules before the line goes live. For network and Wi-Fi providers, a whole property offline or a business-critical network down is usually urgent, while one guest device that cannot connect is not. For building systems, safety and security come first, like a door that will not lock. Adjust per customer to match your service agreements.",
+      },
+      {
+        q: "What should a support ticket include?",
+        a: "The caller's name and callback number, the property and the location within it, the problem in plain words, when it started, what the caller already tried, the severity under your rules and whether anyone was paged. The morning shift should be able to act on it without calling anyone back.",
+      },
+      {
+        q: "Can a 24/7 support line use our existing phone number and ticket system?",
+        a: "Yes. A well-run support line answers on the number your customers already have and writes tickets into the system your team already uses, so nobody has to learn a new queue and customers do not need a new number.",
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: Help desk", href: "https://en.wikipedia.org/wiki/Help_desk" },
+      { label: "Wikipedia: Support ticket", href: "https://en.wikipedia.org/wiki/Support_ticket" },
+      { label: "Wikipedia: Service-level agreement", href: "https://en.wikipedia.org/wiki/Service-level_agreement" },
+    ],
+  },
+  {
+    slug: "gpr-concrete-scanning-field-reports-same-day",
+    title: "Concrete scanning and GPR field reports: from job site notes to a clean client report the same day",
+    metaTitle: "GPR Concrete Scanning Reports, Same Day",
+    description:
+      "How concrete scanning and GPR crews go from job site photos and notes to a clean, numbered client report the same day, without typing it up every evening.",
+    question: "How can a concrete scanning company deliver GPR field reports the same day?",
+    category: "Industry Guides",
+    readMinutes: 7,
+    updated: "2026-12-16",
+    image: "/img/rebarWorker.webp",
+    imageAlt: "A worker in a hard hat and safety vest kneeling to tie rebar on a construction deck",
+    imageCredit: "Mohammed Alnaily / Pexels",
+    keyTakeaways: [
+      "On most concrete scanning jobs, the report is what the customer actually buys: it is the record of what was found, where, and what the scan could not see.",
+      "Same-day reports depend on capturing the right things on site (scan images, marked-up photos, measurements and notes) in the same order every time.",
+      "A fixed template with numbered findings, a plain limitations section and a person's sign-off makes reports faster to write and safer to send.",
+      "The goal is simple: the crew captures, a draft is ready when they get back, and someone on your team checks and sends it before the end of the day.",
+    ],
+    intro:
+      "Ask a concrete scanning tech what the worst part of the job is and many will say the same thing: the report. The scanning takes an hour. The cleanup and the drive take another. Then the photos, the scan images and the notes have to become a document the general contractor, engineer or owner can trust, and that usually happens at a kitchen table after dinner. This guide covers what a good GPR concrete scanning report contains, how to capture everything you need on site, and how to set up a workflow that gets a clean, numbered report to the client the same day.",
+    sections: [
+      {
+        heading: "Why the report matters as much as the scan",
+        paragraphs: [
+          "When a crew scans a slab before coring, cutting or anchoring, the marks on the concrete guide the work that day. The report is what lasts. It tells the general contractor and the engineer what was found, where, at what approximate depth and what the scan could not confirm. If something goes wrong later, the report is the record everyone reaches for.",
+          "That makes it a safety document as well as a deliverable. Cutting a post-tensioned tendon or an energized conduit is dangerous and expensive, and a clear report of what was located and what was not helps everyone on the job make good decisions. It also makes the report a sales tool: contractors remember the scanning company whose reports are clear, consistent and on time.",
+          "And it is where many crews lose their evenings. A report that takes an hour to assemble from a camera roll and a notebook, every job, adds up to a part-time job nobody is paid for.",
+        ],
+      },
+      {
+        heading: "What a good GPR concrete scanning report contains",
+        paragraphs: [
+          "Job information first: the client, the site address, the location within the building (level, grid lines, room), the date, the technician and the job number. Then the purpose of the scan, such as locating rebar, post-tension tendons and conduit before coring a set of penetrations.",
+          "Then the findings, numbered. Each scan area gets a number, a photo of the layout marked on the slab, the relevant scan image, what was located (with approximate depth and spacing where it applies) and a clear statement of the recommended safe zones for the planned work. Numbering lets the client refer to “area 3” on a phone call without confusion.",
+          "Then the limitations, in plain words. Ground-penetrating radar has real limits: depth range depends on the antenna and the material, readings can be affected by moisture, dense reinforcement and surface conditions, and some materials are hard to distinguish from each other. A short, honest limitations section protects your company and helps the client understand what the scan can and cannot confirm. Finish with the technician's name and the reviewer's sign-off.",
+        ],
+      },
+      {
+        heading: "Capture it right on site",
+        paragraphs: [
+          "Same-day reports start with consistent capture. Agree on a short checklist your crews follow on every job, in the same order. A practical version: a wide photo showing where the scan area sits in the room, a close photo of the layout marked on the slab with a scale reference, the saved scan images numbered to match the area, and a short note per area with what was found and any concerns.",
+          "Name or number everything at the time it is captured, not afterward. A photo labeled “area 3, layout” is worth ten unlabeled photos when someone is assembling a report later. Voice notes work too, if the crew finds them faster than typing on a phone with gloves on.",
+          "Capture the conditions that affect the scan: slab thickness if known, surface condition, moisture, any obstacles that limited coverage. These go straight into the limitations section and save a call back to the tech.",
+        ],
+      },
+      {
+        heading: "Use one template and number everything",
+        paragraphs: [
+          "Every report should look the same, in your company's format and brand: the same sections, in the same order, with the same numbering. A consistent template makes reports faster to assemble, easier for clients to read and easier to check. It also makes your company look like the established operator it is.",
+          "Keep a running report number by job, and number findings within each report. Store each report where your whole team can find it by client, site and date. When a client calls six months later about a cored hole, someone should be able to pull the right report in under a minute.",
+        ],
+      },
+      {
+        heading: "A person approves every report",
+        paragraphs: [
+          "Speed should never mean skipping review. Every report should be checked by someone on your team before it goes to a client: the findings match the photos and scan images, the numbering is right, the limitations are stated and the safe zones are clear. A reviewer who did not do the scan catches the things the tech is too close to see.",
+          "The trick is making review fast. When the draft arrives already in your template, with photos placed and findings numbered, review is a ten-minute read instead of an hour of assembly. That is what makes same-day delivery realistic on a busy week.",
+        ],
+      },
+      {
+        heading: "What we build for scanning crews",
+        paragraphs: [
+          "This is the workflow our team builds as [field reports](/operations/field-reports): crews send photos, scan images and notes from the job the way they already do, and a numbered, branded report in Word and PDF is drafted in your format for a person on your team to check and send. We start by matching a few of your real reports, set up capture so your crews do not have to learn a new tool, and improve the drafts every week with your feedback.",
+          "Whether you build it yourself or with us, the target is the same: the crew captures on site, a draft is waiting when they get back to the truck, and the client has a clean report before the end of the day. If you want to see where else your team's week goes, our [15 questions that show where your company's week goes](/resources/15-questions-that-show-where-your-week-goes) is a good place to start.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What should a GPR concrete scanning report include?",
+        a: "Job information (client, site, location in the building, date, technician, job number), the purpose of the scan, numbered findings for each scan area with marked-up photos and scan images, approximate depths where relevant, recommended safe zones, a plain limitations section and a reviewer's sign-off.",
+      },
+      {
+        q: "How long should it take to deliver a concrete scanning report?",
+        a: "Many clients want it the same day, because coring and cutting are scheduled around it. That is realistic when crews capture photos, scan images and notes in a consistent order on site and the draft is assembled in a fixed template, so review takes minutes rather than an hour.",
+      },
+      {
+        q: "What are the limitations of ground-penetrating radar on concrete?",
+        a: "Depth range depends on the antenna and the material, and readings can be affected by moisture, dense reinforcement, surface conditions and materials that look similar on a scan. A good report states these limits plainly for each job so the client knows what the scan could and could not confirm.",
+      },
+      {
+        q: "Should someone review a GPR report before it goes to the client?",
+        a: "Yes, always. A second person checks that findings match the photos and scan images, the numbering is right, the safe zones are clear and the limitations are stated. When the draft arrives already in your template, that review is quick enough to keep same-day delivery.",
+      },
+    ],
+    sources: [
+      { label: "Wikipedia: Ground-penetrating radar", href: "https://en.wikipedia.org/wiki/Ground-penetrating_radar" },
+      { label: "Wikipedia: Prestressed concrete", href: "https://en.wikipedia.org/wiki/Prestressed_concrete" },
+    ],
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

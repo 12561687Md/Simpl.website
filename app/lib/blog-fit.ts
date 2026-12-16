@@ -39,6 +39,22 @@ const REF = {
   wcag: { label: "W3C: Web Content Accessibility Guidelines (WCAG) overview", href: "https://www.w3.org/WAI/standards-guidelines/wcag/" },
   vitals: { label: "web.dev: Core Web Vitals", href: "https://web.dev/articles/vitals" },
   sba: { label: "U.S. Small Business Administration: Marketing and sales", href: "https://www.sba.gov/business-guide/manage-your-business/marketing-sales" },
+  /* Trade posts (2026-12-16): standards bodies and reference pages only, each opened and its title checked on 2026-12-16. */
+  nfpa25: { label: "NFPA: NFPA 25, inspection, testing and maintenance of water-based fire protection systems", href: "https://www.nfpa.org/codes-and-standards/nfpa-25-standard-development/25" },
+  nfpa72: { label: "NFPA: NFPA 72, National Fire Alarm and Signaling Code", href: "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72" },
+  sprinkler: { label: "Wikipedia: Fire sprinkler system", href: "https://en.wikipedia.org/wiki/Fire_sprinkler_system" },
+  elevator: { label: "Wikipedia: Elevator", href: "https://en.wikipedia.org/wiki/Elevator" },
+  rfp: { label: "Wikipedia: Request for proposal", href: "https://en.wikipedia.org/wiki/Request_for_proposal" },
+  hvac: { label: "Wikipedia: Heating, ventilation, and air conditioning", href: "https://en.wikipedia.org/wiki/Heating,_ventilation,_and_air_conditioning" },
+  boiler: { label: "Wikipedia: Boiler", href: "https://en.wikipedia.org/wiki/Boiler" },
+  energyStar: { label: "ENERGY STAR: Benchmark your building with Portfolio Manager", href: "https://www.energystar.gov/buildings/benchmark" },
+  govProcurement: { label: "Wikipedia: Government procurement in the United States", href: "https://en.wikipedia.org/wiki/Government_procurement_in_the_United_States" },
+  cabling: { label: "Wikipedia: Structured cabling", href: "https://en.wikipedia.org/wiki/Structured_cabling" },
+  helpDesk: { label: "Wikipedia: Help desk", href: "https://en.wikipedia.org/wiki/Help_desk" },
+  ticket: { label: "Wikipedia: Support ticket", href: "https://en.wikipedia.org/wiki/Support_ticket" },
+  sla: { label: "Wikipedia: Service-level agreement", href: "https://en.wikipedia.org/wiki/Service-level_agreement" },
+  gpr: { label: "Wikipedia: Ground-penetrating radar", href: "https://en.wikipedia.org/wiki/Ground-penetrating_radar" },
+  prestressed: { label: "Wikipedia: Prestressed concrete", href: "https://en.wikipedia.org/wiki/Prestressed_concrete" },
 };
 
 const ENT_SEARCH = "Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up.";
@@ -64,6 +80,13 @@ export const BLOG_FIT: Record<string, BlogFit> = {
   "local-services-ads-vs-google-ads": { offer: "growth", line: GROWTH_TRADE, read: LOCAL_SEO_READ, story: NOOVIS, refs: [REF.lsa, REF.googleAds] },
   "automated-lead-follow-up-for-service-businesses": { offer: "operations", line: OPS_FOLLOW, read: WEEK_READ, story: SUPPORT_LINE },
   "website-checklist-for-service-businesses": { offer: "enterprise", line: ENT_SEARCH, read: LOCAL_SEO_READ, story: NOOVIS, refs: [REF.vitals, REF.wcag] },
+  /* One buyer, one service (2026-12-16). */
+  "how-to-win-elevator-maintenance-contracts": { offer: "growth", line: "Simpl Growth tracks the elevator buildings in your territory with their inspection, certificate and out-of-service dates, scores how ready each one is, and puts the buildings to call this week on your team's list every morning with the reason and who to ask for.", read: { href: "/resources/elevator-inspection-certificate-expiry-sales-signal", label: "Elevator inspections and certificate expiry dates as a sales signal" }, story: NOOVIS, refs: [REF.elevator, REF.rfp] },
+  "fire-sprinkler-inspection-leads-nfpa-25-nfpa-72": { offer: "growth", line: "Simpl Growth tracks the buildings in your territory with a dated reason to need fire and life safety work, like new owners, new buildings and inspection findings, and hands your team a ranked call list every morning with the reason to call and who to ask for.", read: { href: "/resources/nfpa-72-nfpa-25-inspection-cycles-fire-contractors", label: "NFPA 72 and NFPA 25 inspection cycles for fire contractors" }, story: NOOVIS, refs: [REF.nfpa25, REF.nfpa72, REF.sprinkler] },
+  "commercial-hvac-maintenance-agreements-property-managers": { offer: "growth", line: "Simpl Growth maps the commercial buildings in your territory that fit HVAC and mechanical work, flags the ones with a dated reason to buy, and shows every other building an owner or manager runs, so one won agreement points to the next call.", read: { href: "/resources/property-owner-portfolios-account-expansion", label: "Account expansion: every building an owner or manager runs" }, story: NOOVIS, refs: [REF.hvac, REF.boiler, REF.energyStar] },
+  "low-voltage-integrators-public-contracts-rebid": { offer: "growth", line: "Simpl Growth tracks the public contracts for network, cabling, access control and camera work in your territory and when each one ends, so your team starts the rebid months ahead with the reason to call and who to ask for.", read: { href: "/resources/what-a-market-intelligence-partner-does", label: "What a market intelligence partner does" }, story: NOOVIS, refs: [REF.govProcurement, REF.rfp, REF.cabling] },
+  "24-7-support-line-for-multi-site-network-providers": { offer: "operations", line: "Simpl Operations sets up a 24/7 support line that answers every call under your name, turns it into a numbered ticket in your system and pages the right on-call tech when it is urgent under your rules.", read: WEEK_READ, story: SUPPORT_LINE, refs: [REF.helpDesk, REF.ticket, REF.sla] },
+  "gpr-concrete-scanning-field-reports-same-day": { offer: "operations", line: "Simpl Operations builds field reports for scanning crews: photos, scan images and notes go in, and a numbered, branded report in Word and PDF is drafted in your format for a person on your team to approve and send.", read: WEEK_READ, refs: [REF.gpr, REF.prestressed] },
 };
 
 export function blogFit(slug: string): BlogFit {
