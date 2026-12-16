@@ -3,7 +3,18 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * 2026-12-16, v3.6 (Matt: "around the 35 to 40 second mark ... that's why companies choose
+ * 2026-12-16, v3.7 (Matt: "remove the simpl logo reveal at 33 seconds", then cut the client story and
+ * homepage screens, put the why card on handshake footage, and let the outro's heartbeat line run
+ * edge to edge): 54.4 s. The mid-film wordmark beat is gone (the clouds H1 cross-fades in at 32.0),
+ * the "THAT'S WHY COMPANIES CHOOSE" + wordmark card sits on graded Pexels footage of a handshake
+ * (36.2-39.6), two site screens follow (call list, numbers; 39.6-48.0), then the outro. The music
+ * is the same bed re-cut to fit.
+ *   brand.mp4          launch-film/final/simpl-launch-film-v3.7-1920x1080-web.mp4
+ *   brand-vertical.mp4 simpl-launch-film-v3.7-720x1280-web.mp4; posters frame 0 (unchanged opening).
+ * Source projects: launch-film/project-v37h and -v37v, built by tools/brand_reveal/
+ * film_v37_make.py + film_v37.py in the Simpl repo.
+ *
+ * Before that, 2026-12-16, v3.6 (Matt: "around the 35 to 40 second mark ... that's why companies choose
  * Simpl. Just put Simpl and then black ... from 40 to 50 the screenshots need to be better ...
  * make it look premium"; and the outro's ECG line "stops at the P"): v3.5 with a new card at
  * 39.0-42.4 ("THAT'S WHY COMPANIES CHOOSE", then the wordmark alone on black), the eight
@@ -69,7 +80,7 @@ export const BRAND_VIDEO = {
 
   title: `${BRAND}: the Growth & Automation Partner for Commercial Services`,
   description:
-    "A 66-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it, ending on the Simpl wordmark. Music only, no voice; every line is on screen.",
+    "A 54-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it, ending on the Simpl wordmark. Music only, no voice; every line is on screen.",
   /** What is in the poster frame, for anyone who cannot see it. */
   posterAlt:
     "The film's opening frame: a city street seen between stone columns, just before the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects punch in",
@@ -86,13 +97,13 @@ export const BRAND_VIDEO = {
     "Who to call. Why now. The proof behind it.",
     "Simpl: the #1 automation and intelligence platform businesses use to grow sales, run efficiently and scale cleanly.",
     "That's why companies choose Simpl.",
-    "Your call list, every morning. Every building, tracked. Live now: Noovis. Your company, powered by Simpl.",
+    "Your call list, every morning. Every building, tracked.",
     "A heartbeat line spikes into the Simpl wordmark: the Growth & Automation Partner for Commercial Services.",
   ],
   /** ISO date the film was published, for example "2026-12-08". */
   uploadDate: "2026-12-16",
   /** Seconds. The loop, then the full cut. */
-  loopSeconds: 66,
+  loopSeconds: 54.4,
   fullSeconds: 0,
 };
 
