@@ -22,6 +22,11 @@ export const IMG = {
   opsReportReview: { src: "/img/skyline-dusk.jpg", w: 1600, h: 900, alt: "A city skyline at dusk under a pink and violet sky" },
   opsAfterHours: { src: "/img/ops-after-hours.jpg", w: 1600, h: 900, alt: "One person working late at a desk lamp in an otherwise dark office" },
   buildCrew: { src: "/img/build-crew.jpg", w: 1600, h: 1067, alt: "A construction crew in hard hats placing concrete beside a new building" },
+  /* The four homepage steps (2026-12-15, Matt: "a better picture for all 4"). Unsplash License, fetched through the API (download tracked). */
+  stepMap: { src: "/img/step-map.webp", w: 1400, h: 933, alt: "Looking down on a district of office buildings, rooftops and plazas from high above" },
+  stepSpot: { src: "/img/step-spot.webp", w: 1400, h: 903, alt: "A red fire alarm call point on a wall, close up, with the room behind it out of focus" },
+  stepCall: { src: "/img/step-call.webp", w: 1400, h: 933, alt: "A man on a phone call standing at a desk by a bright office window, a laptop open beside him" },
+  stepRun: { src: "/img/step-run.webp", w: 1400, h: 934, alt: "A technician in a hard hat and work gloves servicing an electrical box on a building wall" },
   accentGlass: { src: "/img/accent-glass-corner.jpg", w: 1400, h: 1050, alt: "The corner of a glass building against a teal sky" },
   /* Real screens of the Simpl system built for Noovis (the one client that may
      be named). Cropped so no person, prospect or client site shows. */

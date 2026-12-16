@@ -423,5 +423,25 @@
     "pexels_id": 37668424,
     "original": "7008x4672",
     "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "step-map.webp": {
+    "photographer": "Kate Trysh",
+    "source": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-a-lot-of-tall-buildings-kqYfzvD7was",
+    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  },
+  "step-spot.webp": {
+    "photographer": "iSawRed",
+    "source": "https://unsplash.com/photos/a-close-up-of-a-red-fire-hydrant-PDbrz9VEAFA",
+    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  },
+  "step-call.webp": {
+    "photographer": "Chase Chappell",
+    "source": "https://unsplash.com/photos/man-in-black-polo-shirt-sitting-at-the-table-1n7p6Nan8kk",
+    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  },
+  "step-run.webp": {
+    "photographer": "Emmanuel Ikwuegbu",
+    "source": "https://unsplash.com/photos/man-in-brown-and-white-plaid-dress-shirt-and-yellow-hard-hat-holding-black-and-orange--0-kl1BjvFc",
+    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
   }
 }
