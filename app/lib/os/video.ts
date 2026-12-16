@@ -71,11 +71,17 @@ import { BRAND, SITE_URL } from "./site";
 export const BRAND_VIDEO = {
   ready: true,
 
-  loop: "/video/brand.mp4",
-  poster: "/video/brand-poster.jpg",
-  loopVertical: "/video/brand-vertical.mp4" as string | null,
-  posterVertical: "/video/brand-poster-vertical.jpg" as string | null,
-  full: null as string | null,
+  /**
+   * 2026-12-16 (Matt: "until someone clicks on it i want you to only play the section with the
+   * clouds background"): the muted loop is only the clouds headline (film 32.25-36.15, no audio);
+   * a click plays the full film from the start with sound.
+   */
+  loop: "/video/brand-clouds.mp4",
+  poster: "/video/brand-clouds-poster.jpg",
+  loopVertical: "/video/brand-clouds-vertical.mp4" as string | null,
+  posterVertical: "/video/brand-clouds-poster-vertical.jpg" as string | null,
+  full: "/video/brand.mp4" as string | null,
+  fullVertical: "/video/brand-vertical.mp4" as string | null,
   captions: null as string | null,
 
   title: `${BRAND}: the Growth & Automation Partner for Commercial Services`,
@@ -83,7 +89,7 @@ export const BRAND_VIDEO = {
     "A 54-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it, ending on the Simpl wordmark. Music only, no voice; every line is on screen.",
   /** What is in the poster frame, for anyone who cannot see it. */
   posterAlt:
-    "The film's opening frame: a city street seen between stone columns, just before the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects punch in",
+    "Looking up at skyscrapers into the clouds, under the words Simpl: the #1 automation and intelligence platform businesses use to scale cleanly",
   /**
    * The film's on-screen lines, in order. Its sound is music only, no spoken
    * words, so this is the whole message: shown under the film as its text version
@@ -103,8 +109,8 @@ export const BRAND_VIDEO = {
   /** ISO date the film was published, for example "2026-12-08". */
   uploadDate: "2026-12-16",
   /** Seconds. The loop, then the full cut. */
-  loopSeconds: 54.4,
-  fullSeconds: 0,
+  loopSeconds: 3.9,
+  fullSeconds: 54.4,
 };
 
 function iso8601(seconds: number): string {
