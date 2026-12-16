@@ -59,6 +59,8 @@ export default function Header() {
   const [hidden, setHidden] = React.useState(false);
   const [svc, setSvc] = React.useState(false);
   const [msvc, setMsvc] = React.useState(false);
+  // Phone sticky CTA waits until a quarter of the way down, so it never doubles the hero's own button.
+  const [deep, setDeep] = React.useState(false);
   const svcRef = React.useRef<HTMLDivElement>(null);
 
   // Close the phone menu when the page changes (adjusted during render, the
@@ -83,6 +85,8 @@ export default function Header() {
     const on = () => {
       const y = window.scrollY;
       setSolid(y > 24);
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      setDeep(room > 0 && y > room * 0.25);
       if (!reduce) {
         if (y > last + 6 && y > 320) setHidden(true);
         else if (y < last - 6 || y < 320) setHidden(false);
@@ -242,7 +246,7 @@ export default function Header() {
       {/* Phones (Matt 12-16): the CTA leaves the header and sits as a bar fixed to the bottom of the
           screen. Hidden on the page it leads to and while the menu is open (the menu has its own). */}
       {!pathname.startsWith("/get-started") ? (
-        <div className={`k-sticky${open ? " is-hidden" : ""}`}>
+        <div className={`k-sticky${open || !deep ? " is-hidden" : ""}`}>
           <Link href={CONSULT.href} className="os-btn k-sticky-btn">
             {CONSULT.label}
             <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
