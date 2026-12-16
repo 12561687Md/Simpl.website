@@ -23,7 +23,7 @@ const ANSWER =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("svcOperations"), width: 1600, height: 1000, alt: IMG.svcOperations.alt }] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("svcOperations"), width: 1600, height: 1067, alt: IMG.svcOperations.alt }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("svcOperations")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
