@@ -67,7 +67,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "market-intelligence": {
     verb: "map", team: "sales team",
     hero: {
-      k: "stepMap", pos: "center 60%", align: "left", shade: "left", size: "xl", motion: "zoom",
+      k: "stepMap", pos: "center 60%", align: "left", shade: "left", size: "lg", motion: "zoom",
       h1: "Market intelligence for building service companies:",
       hl: "every building that could buy from you, on one map.",
       lede: "Your whole territory, built for your trade and your state, with the owner behind every building. We build it, keep it current and run it for you.",
@@ -116,7 +116,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "call-lists": {
     verb: "prepare", team: "sales team",
     hero: {
-      k: "stepCall", pos: "center 40%", align: "center", shade: "center", size: "lg", motion: "drift",
+      k: "stepCall", pos: "center 40%", align: "left", shade: "left", size: "lg", motion: "drift",
       h1: "Daily call lists for building service sales reps:",
       hl: "a short list every morning, with what to say.",
       lede: "Ranked by how ready each account is, with a one-page brief on every building: why now, what it has and who runs it.",
@@ -165,7 +165,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "account-expansion": {
     verb: "find", team: "sales team",
     hero: {
-      k: "heroFacade", pos: "center 50%", align: "right", shade: "right", size: "xl", motion: "drift",
+      k: "heroFacade", pos: "center 50%", align: "left", shade: "left", size: "lg", motion: "drift",
       h1: "Account expansion for building service companies:",
       hl: "win one building, see every building that owner runs.",
       lede: "Every building an owner, operator or manager runs in your territory, on one screen, so one won account becomes your next list of calls.",
@@ -191,7 +191,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "morning-briefs": {
     verb: "write", team: "management team",
     hero: {
-      k: "growthRepCall", pos: "center 30%", align: "center", shade: "center", size: "xl", motion: "pan",
+      k: "growthRepCall", pos: "center 30%", align: "left", shade: "left", size: "lg", motion: "pan",
       h1: "Morning briefs for owners and managers:",
       hl: "yesterday, today and what needs you, before 7.",
       lede: "One short email each morning with what moved yesterday, what is due today and what needs a decision, pulled from the tools you already use.",
@@ -241,7 +241,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "support-line": {
     verb: "answer", team: "service team",
     hero: {
-      k: "opsAfterHours", pos: "70% 50%", align: "left", shade: "left", size: "xl", motion: "zoom",
+      k: "opsAfterHours", pos: "70% 50%", align: "left", shade: "left", size: "lg", motion: "zoom",
       h1: "A 24/7 support line for service companies:",
       hl: "every call answered, every call a ticket.",
       lede: "Nights, weekends and holidays, your customers reach a calm, clear voice under your company's name, and your team starts the day with numbered tickets instead of voicemail.",
@@ -266,7 +266,7 @@ export const TOURS: Record<string, ModuleTour> = {
   "renewal-calendars": {
     verb: "track", team: "office team",
     hero: {
-      k: "firePumpPanel", pos: "center 45%", align: "right", shade: "right", size: "lg", motion: "zoom",
+      k: "firePumpPanel", pos: "center 45%", align: "left", shade: "left", size: "lg", motion: "zoom",
       h1: "Renewal calendars for service companies:",
       hl: "every contract and inspection date, with a reminder in time.",
       lede: "Every contract end date, inspection and certificate your company and your customers depend on, in one calendar, with reminders early enough to act.",
