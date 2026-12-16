@@ -120,7 +120,7 @@ export default function SuccessStoriesHub() {
                     <li key={st.href}>
                       <article className="ss-card">
                         <Link href={st.href} className="ss-card-photo" tabIndex={-1} aria-hidden="true">
-                          <Image src={im.src} alt="" width={im.w} height={im.h} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw" priority={i === 0} />
+                          <Image src={im.src} alt="" width={im.w} height={im.h} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw" priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} />
                         </Link>
                         <div className="ss-card-body">
                           <Link href={st.service.href} className="ss-chip">{st.service.name}</Link>
