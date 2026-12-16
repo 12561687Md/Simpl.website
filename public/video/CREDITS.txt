@@ -1,4 +1,4 @@
-Simpl launch film v3.6 (66 s): sources
+Simpl launch film v3.7 (54.4 s): sources
 Footage: Pexels only (pexels.com). License as stated on each clip's own page: "Free" (Pexels License, https://www.pexels.com/license/ : commercial use allowed, attribution not required; do not sell unaltered copies or redistribute on stock platforms; no implied endorsement). Checked 2026-12-01. Every clip is trimmed, graded to the brand and overlaid. No paid or AI-generated footage; 0 Higgsfield credits.
 
 Act 1 (0 to 32 s)
@@ -9,14 +9,14 @@ Act 1 (0 to 32 s)
   15.0-19.0 floor indicator          https://www.pexels.com/video/an-elevator-going-up-4354919/                                    Ahmet Akpolat     src 0.2-4.2 s
   19.0-29.0 towers, windows recolored https://www.pexels.com/video/the-city-skyline-at-night-with-lights-on-27635322/            Argenis Matos     src 3.0-13.0 s
   29.0-30.0 elevator doors opening   https://www.pexels.com/video/elevator-doors-opening-to-underground-garage-34779661/           Stefan            src 2.6-3.6 s
-Act 2 (32 to 59.6 s)
-  34.8-39.0 looking up between towers https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/      Magda Ehlers      src 2.0-6.2 s
-  39.0-42.4 "That's why companies choose", then Simpl's own wordmark on black. No footage.
+Act 2 (32 to 48 s)
+  31.6-36.2 looking up between towers https://www.pexels.com/video/clouds-moves-by-the-wind-over-towering-buildings-2852289/      Magda Ehlers      src 2.0-6.6 s (cross-fades in over the 31.0-32.0 shot)
+  36.2-39.6 two men in suits shaking hands in a glass-walled office https://www.pexels.com/video/men-in-suits-handshaking-14569426/  Max Medyk  src 6.0-9.6 s, graded dark and cool, under "That's why companies choose" and Simpl's own wordmark (the 9:16 cut has its own crop that follows the handshake)
 
-Screens (42.4 to 59.6 s): Simpl's own website, simpl.pro (the homepage's morning call list, the by-the-numbers section and hero, and the Noovis card on /success-stories), captured at 2x from the site's own build. The call list is the site's illustration (no real names). The photo in the Noovis card is the site's trade-low-voltage.jpg: Valentin Lacoste on Unsplash, https://unsplash.com/photos/technician-working-on-server-equipment-with-tools-ufT32_VFS-I (Unsplash License; also in public/img/CREDITS.json).
+Screens (39.6 to 48 s): Simpl's own website, simpl.pro (the homepage's morning call list and its by-the-numbers section), captured at 2x from the site's own build. The call list is the site's illustration (no real names).
 
 Numbers in the type: all from Simpl.website app/lib/os/records.ts (checked November 30, 2026).
 
-Outro (59.6 to 66 s): Simpl's own wordmark (Simpl.website components/ui/simpl-brand.tsx) on black, drawn in code. No footage.
+Outro (48 to 54.4 s): Simpl's own wordmark (Simpl.website components/ui/simpl-brand.tsx) on black, drawn in code. No footage.
 
 Music (whole film): an original instrumental synthesized for this film in code (Simpl repo tools/brand_reveal/music_v35.py: oscillators, filtered noise and a generated reverb, seeded). No samples, no stock or licensed music, no voice, no paid or AI generation. Owned by Simpl.
