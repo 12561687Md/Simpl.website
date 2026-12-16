@@ -212,6 +212,17 @@ export default function Header() {
               </Link>
             </nav>
           </div>
+
+      {/* Phones (Matt 12-16): the CTA leaves the header and sits as a bar fixed to the bottom of the
+          screen. Hidden on the page it leads to and while the menu is open (the menu has its own). */}
+      {!pathname.startsWith("/get-started") ? (
+        <div className={`k-sticky${open ? " is-hidden" : ""}`}>
+          <Link href={CONSULT.href} className="os-btn k-sticky-btn">
+            {CONSULT.label}
+            <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
+          </Link>
+        </div>
+      ) : null}
     </>
   );
 }
