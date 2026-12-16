@@ -6,11 +6,12 @@
    shadow pokes past a rounded edge.
    ───────────────────────────────────────────────────────────────────────── */
 
-/* ── HERO, Kopp pass (2026-12-15) ───────────────────────────────────────
-   Full screen, real media with a media switch, a spread layout (label top
-   left, paragraph top right, slogan huge across the bottom, trade and buttons
-   on the last row), a short CSS preloader and a staggered reveal after it.
-   Three sizes only: the slogan is --fs-3, everything else --fs-1. */
+/* ── HERO, Kopp pass, revised 2026-12-15 (Matt's notes) ─────────────────
+   Full screen, real stock video with a media switch. Everything is anchored
+   to the bottom so the film owns the top: the H1 (the category line, three
+   lines) on the left, one supporting line and the two buttons on the right,
+   and one strip under both with the trade on screen and the scene timer.
+   Three sizes only: the H1 is --fs-3, everything else --fs-1. */
 .h-hero {
   --pre: 1.05s;                   /* when the copy starts to arrive */
   position: relative; isolation: isolate; overflow: hidden;
@@ -23,10 +24,10 @@
 .h-far { position: absolute; z-index: -3; inset: 0; will-change: transform; }
 .h-far-in { position: absolute; inset: -24px; }
 .h-stage { position: absolute; inset: 0 0 -8% 0; overflow: hidden; }
-.h-scene { position: absolute; inset: 0; overflow: hidden; }
-.h-stage-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: brightness(1.05) saturate(1.1); }
+.h-scene, .h-scene-in { position: absolute; inset: 0; overflow: hidden; }
+.h-stage-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: saturate(1.08); }
 .h-video { opacity: 0; transition: opacity 400ms ease; }
-.h-stage.is-playing .h-video { opacity: 1; }
+.h-video[data-playing] { opacity: 1; }
 
 /* THE MEDIA SWITCH. The new scene wipes up over the old one while its picture
    settles from a slight zoom; the old scene stays underneath until the wipe is
@@ -39,64 +40,61 @@
 @media (prefers-reduced-motion: no-preference) {
   .h-scene[data-state="on"] { transition: clip-path 1100ms cubic-bezier(0.76, 0, 0.24, 1); }
   .h-scene[data-state="on"] .h-stage-media { animation: h-settle 1600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  /* A slow push-in on the scene itself, so even a poster that is still
+     waiting for its clip is never a dead frame. */
+  .h-scene[data-state="on"] .h-scene-in { animation: h-push 9s linear both; }
 }
 @keyframes h-settle { from { transform: scale(1.16); } to { transform: scale(1); } }
+@keyframes h-push { from { transform: scale(1); } to { transform: scale(1.06); } }
 
 .h-light { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(70% 30% at 60% 100%, rgba(137, 207, 240, 0.14), transparent 72%); }
 .h-shade {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  /* Dark enough for AA on the brightest frame: top band for the label and
-     paragraph, bottom band for the slogan, buttons and trade line. */
+  /* Dark enough for AA on the brightest frame (daylight sky and glass): a
+     light band under the header, a clear middle, and a deep floor under the
+     copy, heavier on the left where the H1 sits. */
   background:
-    linear-gradient(180deg, rgba(4, 7, 12, 0.78) 0%, rgba(4, 7, 12, 0.34) 30%, rgba(4, 7, 12, 0.18) 46%, rgba(4, 7, 12, 0.55) 70%, rgba(4, 7, 12, 0.9) 100%),
-    linear-gradient(90deg, rgba(4, 7, 12, 0.35) 0%, transparent 60%);
+    linear-gradient(180deg, rgba(4, 7, 12, 0.62) 0%, rgba(4, 7, 12, 0.2) 22%, rgba(4, 7, 12, 0.22) 38%, rgba(4, 7, 12, 0.74) 62%, rgba(4, 7, 12, 0.94) 100%),
+    linear-gradient(90deg, rgba(4, 7, 12, 0.5) 0%, rgba(4, 7, 12, 0.12) 55%, rgba(4, 7, 12, 0.3) 100%);
 }
 
-/* THE SPREAD LAYOUT. h1 is display: contents, so the label and the slogan are
-   placed on their own while staying one heading. */
+/* THE LAYOUT. Two columns on the bottom edge, one strip under them. */
 .h-grid {
   position: relative; z-index: 1; height: 100%;
   /* The bottom padding clears the 40px the next section overlaps the hero by. */
-  padding: calc(var(--os-header-h) + clamp(28px, 6vh, 72px)) clamp(20px, 3.4vw, 56px) calc(40px + clamp(20px, 3.5vh, 40px));
-  display: grid; column-gap: clamp(24px, 5vw, 96px); row-gap: clamp(18px, 2.6vh, 28px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem);
-  grid-template-rows: auto 1fr auto auto;
+  padding: calc(var(--os-header-h) + 24px) clamp(20px, 3.4vw, 56px) calc(40px + clamp(16px, 2.6vh, 28px));
+  display: grid; column-gap: clamp(28px, 4vw, 72px); row-gap: clamp(20px, 3.2vh, 36px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  grid-template-rows: 1fr auto auto;
   grid-template-areas:
-    "label lede"
-    ".     ."
-    "big   big"
-    "meta  ctas";
-}
-.h-h1 { display: contents; }
-.h-label {
-  grid-area: label; align-self: start; max-width: 24ch; margin: 0;
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: var(--fs-1); font-weight: 600; line-height: 1.35; letter-spacing: -0.005em;
-  color: #F7F8F8; text-wrap: balance;
+    ".    ."
+    "big  side"
+    "meta meta";
 }
 .h-big {
   grid-area: big; align-self: end; display: block; margin: 0;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: var(--fs-3); font-weight: 800; font-variation-settings: "wdth" 72;
-  line-height: 0.88; letter-spacing: -0.035em; color: #F7F8F8;
-  text-wrap: balance;
+  line-height: 0.9; letter-spacing: -0.035em; color: #F7F8F8;
 }
-/* Each half of the slogan stays on one line, so the block's height does not
-   change when the display font replaces its fallback (no layout shift). */
-.h-half { white-space: nowrap; }
-@media (max-width: 900px) { .h-half { display: block; } }
+/* Each line is set by hand and never wraps on a wide screen, so the block's
+   height does not change when the display font replaces its fallback. */
+.h-line { display: block; white-space: nowrap; }
 .h-hl {
   background: linear-gradient(100deg, #DFF3FC 0%, #89CFF0 60%, #5FB8E6 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.h-hl-wrap .h-w > span { color: var(--accent); }
-.h-lede {
-  grid-area: lede; align-self: start; justify-self: end; margin: 0; max-width: 34ch;
-  font-size: var(--fs-1); line-height: 1.55; color: #E6EBF0; text-wrap: pretty;
-}
-.h-ctas { grid-area: ctas; align-self: end; justify-self: end; display: flex; flex-wrap: nowrap; gap: 12px; justify-content: flex-end; }
+.h-w--hl > span { color: var(--accent); }
+.h-side { grid-area: side; align-self: end; display: grid; gap: clamp(16px, 2.4vh, 24px); justify-items: start; min-width: 0; padding-bottom: 0.5em; }
+.h-lede { margin: 0; max-width: 34ch; font-size: var(--fs-1); line-height: 1.5; color: #E6EBF0; text-wrap: pretty; }
+.h-lede strong { display: block; margin-bottom: 4px; font-weight: 700; color: #FFFFFF; }
+.h-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .h-ctas .os-btn--ghost { background: rgba(5, 7, 10, 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.h-meta { grid-area: meta; align-self: end; display: grid; gap: 14px; justify-items: start; min-width: 0; }
+/* The strip: the trade on screen on the left, the scene timer on the right. */
+.h-meta {
+  grid-area: meta; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-width: 0;
+  padding-top: clamp(12px, 1.8vh, 18px); border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
 
 /* The trade line, tied to the media switch. */
 .h-for {
@@ -115,7 +113,7 @@
   position: relative; width: 44px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
 }
 .h-dot::before, .h-dot > span { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; border-radius: 2px; }
-.h-dot::before { background: rgba(255, 255, 255, 0.28); transition: background-color 200ms ease; }
+.h-dot::before { background: rgba(255, 255, 255, 0.34); transition: background-color 200ms ease; }
 .h-dot:hover::before { background: rgba(255, 255, 255, 0.6); }
 .h-dot > span { background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .h-dot[data-on] > span { transform: scaleX(1); }
@@ -124,8 +122,8 @@
 }
 @keyframes h-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* THE PRELOADER. ~1.1 s: letters rise (0 to 0.5 s), the line fills (to 0.8 s),
-   the panel lifts away (0.75 to 1.15 s). CSS only, never blocks a script. */
+/* THE PRELOADER. ~1.1 s: the wordmark rises (0 to 0.5 s), the line fills (to
+   0.8 s), the panel lifts away (0.75 to 1.15 s). CSS only, never blocks a script. */
 .h-pre {
   position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
   background: #04070C; pointer-events: none;
@@ -142,38 +140,45 @@
 :root.k-seen .h-pre { display: none; }
 @media (prefers-reduced-motion: reduce) { .h-pre { display: none; } }
 
-/* THE TEXT REVEAL, right after the preloader: the slogan word by word from
+/* THE TEXT REVEAL, right after the preloader: the H1 word by word from
    behind a mask, everything else rising in on a stagger. Expo easing. */
-.h-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.h-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.04em 0.1em 0; margin: -0.04em -0.04em -0.1em 0; }
 .h-w > span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-  .h-w > span { animation: h-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + var(--i) * 80ms); }
-  .h-rise { animation: h-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + var(--i) * 80ms); }
+  .h-w > span { animation: h-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + var(--i) * 70ms); }
+  .h-rise { animation: h-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + var(--i) * 70ms); }
 }
 @keyframes h-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-/* Laptops (1366x768, 1280x720): same layout, tighter rhythm. */
-@media (max-height: 800px) and (min-width: 901px) {
-  .h-grid { padding-top: calc(var(--os-header-h) + 24px); row-gap: 16px; }
-}
-
-/* Tablet and phone: one column, label then the slogan, then the paragraph,
-   buttons and the trade line. Still one full screen. */
-@media (max-width: 900px) {
+/* Tablet and phone: one column, the H1, the supporting line, the buttons,
+   then the strip. Still one full screen. Up to 1100px the H1 and the side
+   column cannot share a row without squeezing the buttons. */
+@media (max-width: 1100px) {
   .h-hero { height: auto; min-height: 100svh; }
   .h-grid {
     min-height: 100svh;
-    padding: calc(var(--os-header-h) + 20px) 20px 52px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto auto auto auto;
-    grid-template-areas: "label" "." "big" "lede" "ctas" "meta";
-    row-gap: 18px;
+    grid-template-rows: 1fr auto auto auto;
+    grid-template-areas: "." "big" "side" "meta";
+    row-gap: 20px;
   }
-  .h-lede { justify-self: start; max-width: 40ch; }
-  .h-ctas { justify-self: stretch; justify-content: stretch; flex-wrap: wrap; }
-  .h-ctas .os-btn { width: 100%; }
-  .h-shade { background: linear-gradient(180deg, rgba(4, 7, 12, 0.72) 0%, rgba(4, 7, 12, 0.3) 24%, rgba(4, 7, 12, 0.5) 46%, rgba(4, 7, 12, 0.88) 70%, #04070C 100%); }
+  .h-side { padding-bottom: 0; }
+  .h-lede { max-width: 44ch; }
+  .h-lede strong { display: inline; margin: 0; }
+}
+@media (max-width: 900px) {
+  .h-grid { padding: calc(var(--os-header-h) + 20px) 20px 56px; }
+  .h-shade { background: linear-gradient(180deg, rgba(4, 7, 12, 0.66) 0%, rgba(4, 7, 12, 0.24) 20%, rgba(4, 7, 12, 0.5) 40%, rgba(4, 7, 12, 0.9) 62%, #04070C 100%); }
   .h-far-in { inset: 0; }
+}
+/* Phones: the last line is too long for one row, so the lines flow as one
+   sentence and balance, and the buttons take the full width. */
+@media (max-width: 640px) {
+  .h-big { text-wrap: balance; }
+  .h-line { display: inline; white-space: normal; }
+  .h-side { justify-items: stretch; }
+  .h-lede strong { display: block; margin-bottom: 4px; }
+  .h-ctas .os-btn { width: 100%; }
 }
 @media (max-width: 359px) { .h-rot-i { white-space: normal; } }
 
@@ -374,7 +379,7 @@
 @media (max-width: 560px) { .tr-list li { height: 36px; padding: 0 11px; font-size: var(--fs-1); } }
 
 /* readable copy over the full-width picture */
-.h-h1, .h-for, .h-lede { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+.h-big, .h-for, .h-lede { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
 
 /* ── 12-15 (Matt's notes) ──────────────────────────────────────────────── */
 /* The trades strip: a wide soft fade at both edges, so the cards slide out of

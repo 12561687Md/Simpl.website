@@ -35,3 +35,11 @@ Matt sent two videos by the designer Kopp: "10 steps to unslop a hero" and "a $2
 - **Lint**: Next 16 dropped `next lint`; added ESLint 9 + `eslint-config-next` and `npm run lint` (0 errors; the React Compiler rules that flag older pages are warnings).
 
 No copy meaning, prices or routes changed. No JSON-LD changed (no content in it moved). No new paid or AI-generated media.
+
+## Hero revision (2026-12-15, Matt's notes)
+
+- **H1** is now the category line, "The #1 Growth & Automation Partner for Commercial Services.", three set lines on wide screens with "Commercial Services." in the accent. The "We're Simpl..." label in the top left and the long top-right paragraph are gone.
+- **Layout**: everything sits on the bottom edge so the film owns the top. H1 left; right of it one supporting line ("Know who's buying first." leads it) and the two buttons; under both, one strip with "Built for [trade]" and the scene timer. One column at 1100px and below.
+- **Scenes**: four, all real Pexels video (8 s, muted, no audio track): glass tower with the drone rising (commercial building services), glass elevator cars in a lit shaft (elevator contractors), welder with sparks on mechanical pipe (HVAC and mechanical contractors), crew rigging a tower crane beside glass towers (commercial contractors). The old eight-shot loop (cable close-ups, control panels, the tablet shot) and the three still photos are removed. `HERO_TERMS` in `app/lib/os/niches.ts` matches the clips.
+- **Loading**: first poster preloaded; first video after page load; each later video one scene ahead of its turn; only the scene on screen plays; all pause off screen or in a hidden tab; reduced motion and Save-Data get the first poster only. Desktop path about 7.7 MB if all four scenes are watched, phones about 4.5 MB. Sources in `public/video/hero/CREDITS.txt`.
+- **Tools row** ("Built on the best tools you trust") removed from the homepage with its JSON-LD list: fewer than four business tools could be proven as connected for a client today (Jira, Excel export and the client's phone system only), so the section went instead of being padded.
