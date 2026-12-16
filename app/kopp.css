@@ -107,11 +107,11 @@
   font-family: inherit; font-variation-settings: normal; font-weight: 400;
   font-size: 1rem; letter-spacing: 0; color: rgba(243, 245, 247, .72);
 }
-.k-m-offer {
-  display: flex; align-items: center; gap: 8px; padding: 8px 0; text-decoration: none;
-  color: var(--accent); font-weight: 600; font-size: 1.05rem;
+.k-mobile .k-m-group .k-m-offer {
+  display: flex; align-items: center; gap: 8px; padding: 10px 0 6px; text-decoration: none;
+  color: var(--accent); font-size: 1.4rem;
 }
-.k-m-offer[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.k-mobile .k-m-group .k-m-offer[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 .k-m-h { margin: 4px 0 2px; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(243, 245, 247, .45); }
 .k-m-login { color: rgba(243, 245, 247, .72); text-decoration: none; font-size: 1.05rem; padding: 4px 0; justify-self: start; }
 .k-m-login[aria-current="page"] { color: var(--accent); }
