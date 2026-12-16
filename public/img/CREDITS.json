@@ -454,14 +454,14 @@
     "source": "https://www.pexels.com/photo/8866764/",
     "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
   },
-  "svc-enterprise.webp": {
-    "photographer": "Pixabay",
-    "source": "https://www.pexels.com/photo/stainless-steel-tubular-tool-164586/",
-    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
-  },
   "../video/hero/*": {
     "photographer": "Tom Fisk (tower), Magda Ehlers (elevator), Usman AbdulrasheedGambo (welder), Sururi Ballidag Director (crew)",
     "source": "https://www.pexels.com/video/drone-footage-of-a-modern-buliding-2426209/ , https://www.pexels.com/video/modern-elevator-shaft-with-purple-neon-lighting-35274695/ , https://www.pexels.com/video/industrial-welding-at-night-with-sparks-32243438/ , https://www.pexels.com/video/construction-workers-on-building-crane-in-cityscape-28750732/",
     "note": "Homepage hero scenes (video). Pexels License, fetched through the Pexels API on 2026-12-15. Full edit notes in public/video/hero/CREDITS.txt."
+  },
+  "svc-enterprise-boardroom.webp": {
+    "photographer": "Vlada Karpovich",
+    "source": "https://www.pexels.com/photo/people-having-a-meeting-7433847/",
+    "note": "Pexels License (free, commercial use), fetched through the Pexels API on 2026-12-15, cropped to 16:10. Replaced the marble lobby photo (Matt: something more familiar)."
   }
 }

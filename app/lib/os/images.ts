@@ -30,7 +30,7 @@ export const IMG = {
   /* The three offer cards on the homepage (2026-12-15): the outcome of each offer. Pexels License. */
   svcGrowth: { src: "/img/svc-growth.webp", w: 1600, h: 1000, alt: "Two men shaking hands by a tall office window with commercial buildings on the street below" },
   svcOperations: { src: "/img/svc-operations.webp", w: 1600, h: 1000, alt: "A coordinator with a tablet checking in with two colleagues in headsets at their screens" },
-  svcEnterprise: { src: "/img/svc-enterprise.webp", w: 1600, h: 1000, alt: "The marble lobby of a corporate office building with a row of entry gates" },
+  svcEnterprise: { src: "/img/svc-enterprise-boardroom.webp", w: 1600, h: 1000, alt: "A leadership team in a meeting around a boardroom table by tall office windows" },
   accentGlass: { src: "/img/accent-glass-corner.jpg", w: 1400, h: 1050, alt: "The corner of a glass building against a teal sky" },
   /* Real screens of the Simpl system built for Noovis (the one client that may
      be named). Cropped so no person, prospect or client site shows. */

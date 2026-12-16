@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, MonitorSmartphone } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import FloatingCTA from "./components/FloatingCTA";
@@ -48,23 +48,20 @@ export const HOME_METADATA: Metadata = {
  * custom-branded portal (your logo, your colors, your web address). Each card
  * has the same shape: headline, one promise, the portal line, four checks.
  */
-const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; portal: string; mods: { name: string; href?: string }[] }[] = [
+const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; mods: { name: string; href?: string }[] }[] = [
   {
     k: "svcGrowth", offer: OFFERS.growth, title: "Win more of the right accounts",
     text: "We find the buildings about to buy and hand your sales team a short, ranked call list every morning, with the reason to call.",
-    portal: `In the ${BRAND} portal: ready-built, so you go live sooner`,
     mods: modulesFor("growth").slice(0, 4).map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
   {
     k: "svcOperations", offer: OFFERS.operations, title: "Get your evenings and Mondays back",
     text: "We take the reports, after-hours calls and follow-ups off your people, one workflow at a time.",
-    portal: `In the ${BRAND} portal: ready-built, so you go live sooner`,
     mods: modulesFor("operations").slice(0, 4).map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
   {
     k: "svcEnterprise", offer: OFFERS.enterprise, title: "Growth and Operations, white-labeled to you",
     text: "Both offers in one custom-branded portal, so the system your team opens every morning carries your company's name.",
-    portal: "In your own portal: your logo, colors and domain",
     mods: [{ name: "Growth and Operations together" }, { name: "Your logo and your colors" }, { name: "Your own web address" }, { name: "More logins and connections" }],
   },
 ];
@@ -111,12 +108,12 @@ export default function HomeView() {
             <THead id="offers-h" center title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede={`Three ways to work with us. Growth and Operations run in the ${BRAND} portal. Enterprise is both, custom-branded to your company.`} />
             <div className="h-svcs">
               {SERVICES.map((s, i) => (
-                <article key={s.offer.href} className={`h-svc os-reveal h-svc--${i}`}>
+                <article key={s.offer.href} className={`h-svc os-reveal h-svc--${i}${i === 1 ? " is-rec" : ""}`}>
                   <Link href={s.offer.href} className="h-svc-photo" tabIndex={-1} aria-hidden="true"><BgPhoto k={s.k} sizes="(max-width: 900px) 100vw, 33vw" /></Link>
+                  {i === 1 ? <p className="h-svc-badge">Recommended</p> : null}
                   <div className="h-svc-body">
                     <h3><Link href={s.offer.href}>{s.title}</Link></h3>
                     <p>{s.text}</p>
-                    <p className="h-svc-portal"><MonitorSmartphone size={18} aria-hidden="true" />{s.portal}</p>
                     <ul className="h-svc-mods">
                       {s.mods.map((m) => <li key={m.name}><Check size={15} aria-hidden="true" />{m.href ? <Link href={m.href}>{m.name}</Link> : m.name}</li>)}
                     </ul>
