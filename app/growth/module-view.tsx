@@ -109,18 +109,6 @@ export default function ModuleView({ m }: { m: Module }) {
           </div>
         </section>
 
-        {/* One real moment, step by step. */}
-        <section className={`o-sec${tone(1)} mv-tour`} aria-labelledby="tour-h">
-          <div className="os-wrap">
-            <div className="o-head os-reveal">
-              <h2 id="tour-h" className="os-h2">{t.tourTitle} <span className="x-hl">{t.tourHl}</span>.</h2>
-              <p>{t.tourLede}</p>
-            </div>
-            {/* Matt 12-16: the sample-screen stepper was too much; the moment reads as four plain steps. */}
-            <Steps items={t.steps.map((x) => ({ title: x.title, text: x.text }))} />
-          </div>
-        </section>
-
         {support ? (
           <section className="o-sec mv-rules" aria-labelledby="rules-h">
             <div className="os-wrap mv-rules-grid">
