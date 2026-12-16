@@ -12,7 +12,7 @@ const STORY = "/success-stories/noovis";
 const READ = "Read the success story";
 
 const fact = (v: string) => {
-  const f = STORY_FACTS.find((x) => x.value === v);
+  const f = STORY_FACTS.find((x) => x.value.replace(/\+$/, "") === v.replace(/\+$/, ""));
   if (!f) throw new Error(`pageproof: no story fact ${v}`);
   return { value: f.value, label: f.label };
 };
