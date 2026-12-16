@@ -45,6 +45,9 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   display: "swap",
+  // Small labels only, never the headline: not preloaded, so its 47 KB stays
+  // off the critical path for LCP (Lighthouse pass, 2026-12-16).
+  preload: false,
   variable: "--font-jetbrains-mono",
 });
 
