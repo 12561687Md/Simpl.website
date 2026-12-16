@@ -23,7 +23,7 @@ export const IMG = {
   opsAfterHours: { src: "/img/ops-after-hours.jpg", w: 1600, h: 900, alt: "One person working late at a desk lamp in an otherwise dark office" },
   buildCrew: { src: "/img/build-crew.jpg", w: 1600, h: 1067, alt: "A construction crew in hard hats placing concrete beside a new building" },
   /* The four homepage steps (2026-12-15, second pass, Matt: a stronger market shot, a real inspection, a call floor, and follow-through instead of wiring). Pexels License. */
-  stepMap: { src: "/img/step-market.webp", w: 1400, h: 933, alt: "A downtown skyline from the air at dusk, office towers lit against a deep blue sky above the highways" },
+  stepMap: { src: "/img/step-skyline.webp", w: 1400, h: 933, alt: "A downtown skyline from the air at dusk, office towers lit against a deep blue sky above the highways" },
   stepSpot: { src: "/img/step-signal.webp", w: 1400, h: 933, alt: "An inspector in a hard hat and safety vest writing on a clipboard inside a commercial building" },
   stepCall: { src: "/img/step-calls.webp", w: 1400, h: 933, alt: "Three people in headsets making calls at a row of desks and monitors in a bright office" },
   stepRun: { src: "/img/step-follow.webp", w: 1400, h: 933, alt: "Three colleagues in suits reviewing accounts together on a pair of desk monitors" },
