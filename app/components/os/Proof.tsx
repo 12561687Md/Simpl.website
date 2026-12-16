@@ -31,35 +31,6 @@ export function ResultsBand() {
   );
 }
 
-/** Tools Simpl really builds on (docs/standards/STACK.md). Official marks from
- *  Simple Icons, labeled plainly; they imply no partnership. */
-const TOOLS = [
-  { file: "googlecloud", name: "Google Cloud" },
-  { file: "vercel", name: "Vercel" },
-  { file: "nextdotjs", name: "Next.js" },
-  { file: "postgresql", name: "PostgreSQL" },
-  { file: "cloudflare", name: "Cloudflare" },
-  { file: "resend", name: "Resend" },
-  { file: "python", name: "Python" },
-] as const;
-
-export function BuiltOn() {
-  return (
-    <div className="t-built" aria-label="Built on">
-      <span className="t-built-label">Built on</span>
-      <ul>
-        {TOOLS.map((t) => (
-          <li key={t.file}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/logos/built/${t.file}.svg`} alt="" width={22} height={22} loading="lazy" />
-            <span>{t.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 /**
  * A real product screen. The capture is the content: no drawn browser bar, no
  * invented address. The frame is a rounded, lit edge with depth, and it holds

@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import { Btn, JsonLd, TextLink } from "../components/os/ui";
 import { BgPhoto, Crumbs, Photo } from "../components/os/x";
 import { ModuleGrid, ProofLine, Steps } from "../components/os/Offer";
-import { BeforeAfter, UrgentRules, Walkthrough } from "../components/os/ModuleKit";
+import { BeforeAfter, UrgentRules } from "../components/os/ModuleKit";
 import { CONSULT, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { IMG } from "../lib/os/images";
 import { modulesFor, moduleHref, type Module } from "../lib/os/modules";
@@ -109,17 +109,6 @@ export default function ModuleView({ m }: { m: Module }) {
           </div>
         </section>
 
-        {/* The thing to do: one real moment, step by step. */}
-        <section className={`o-sec${tone(1)} mv-tour`} aria-labelledby="tour-h">
-          <div className="os-wrap">
-            <div className="o-head os-reveal">
-              <h2 id="tour-h" className="os-h2">{t.tourTitle} <span className="x-hl">{t.tourHl}</span>.</h2>
-              <p>{t.tourLede}</p>
-            </div>
-            <Walkthrough steps={t.steps} />
-          </div>
-        </section>
-
         {support ? (
           <section className="o-sec mv-rules" aria-labelledby="rules-h">
             <div className="os-wrap mv-rules-grid">
@@ -132,13 +121,13 @@ export default function ModuleView({ m }: { m: Module }) {
           </section>
         ) : null}
 
-        {/* What you get, against today: one switch. Then button 2. */}
+        {/* What you get, next to today: a side-by-side chart. Then button 2. */}
         <section id="get" className={`o-sec${tone(support ? 3 : 2)} mv-get`} aria-labelledby="get-h">
           <div className="os-wrap">
             <div className="mv-get-grid">
               <div className="o-head os-reveal">
                 <h2 id="get-h" className="os-h2">What <span className="x-hl">you get</span>, next to what you have now.</h2>
-                <p>Flip the switch to compare your week today with your week once we {live ? "run" : "build"} it for you.</p>
+                <p>Your week today, next to your week once we {live ? "run" : "build"} it for you.</p>
               </div>
               <BeforeAfter before={t.before} after={m.gets} />
             </div>
