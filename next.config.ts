@@ -54,6 +54,10 @@ const MOVED: [string, string][] = [
   // INDEX moves: every /resources/[slug] article keeps its address.
   ["/resources", "/blog"],
 
+  // The sitemap moved to app/sitemap.ts (2026-12-16); next-sitemap wrote an
+  // index plus sitemap-0.xml. Anyone holding the old file lands on the new one.
+  ["/sitemap-0.xml", "/sitemap.xml"],
+
   // Pulled 2026-12-14 (Matt: public content never says how we get our
   // information). Each source guide goes one hop to the blog index. Keep in
   // step with PULLED_SLUGS in app/lib/os/articles.ts.
