@@ -80,11 +80,21 @@ export default function MotionLayer() {
     // Parallax: a few percent of drift on the photos that are on screen.
     const px = Array.from(document.querySelectorAll<HTMLElement>(PARALLAX)).filter((el) => !el.closest(".h-hero"));
     px.forEach((el) => el.classList.add("k-par"));
+    // Speed pass 12-16: only photos near the screen are measured on scroll.
+    const live = new Set<HTMLElement>();
+    let watched = false;
+    const near = new IntersectionObserver((entries) => {
+      watched = true;
+      for (const e of entries) {
+        if (e.isIntersecting) live.add(e.target as HTMLElement); else live.delete(e.target as HTMLElement);
+      }
+    }, { rootMargin: "100px 0px" });
+    px.forEach((el) => near.observe(el));
     let ticking = false;
     const update = () => {
       ticking = false;
       const vh = window.innerHeight;
-      for (const el of px) {
+      for (const el of watched ? live : px) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) continue;
         const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1 .. 1
@@ -99,6 +109,7 @@ export default function MotionLayer() {
     return () => {
       cancelAnimationFrame(t);
       io.disconnect();
+      near.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       marked.forEach((el) => el.classList.remove("k-pending", "k-media", "is-in"));
