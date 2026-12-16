@@ -7,21 +7,21 @@
 
 /* ── Hero: same idea everywhere, a different treatment on each page ─────── */
 .os .mh .mh-media img { object-position: var(--mh-pos, center 45%); transform-origin: 60% 50%; }
-.os .mh-copy { display: grid; gap: 22px; justify-items: start; max-width: 1000px; min-width: 0; }
-.os .mh .mh-h1 { margin: 0; max-width: 22ch; text-wrap: balance; }
-.os .mh[data-size="xl"] .mh-h1 { font-size: clamp(2.1rem, 1rem + 3.6vw, 4.1rem); line-height: 1.04; max-width: 19ch; }
+.os .mh-copy { display: grid; gap: 22px; justify-items: start; max-width: 1180px; min-width: 0; }
+.os .mh .mh-h1 { margin: 0; max-width: 30ch; text-wrap: balance; }
+.os .mh[data-size="xl"] .mh-h1 { font-size: clamp(2.1rem, 1rem + 3.6vw, 4.1rem); line-height: 1.04; max-width: 27ch; }
 .os .mh[data-size="lg"] .mh-h1 { font-size: clamp(1.9rem, 1rem + 2.8vw, 3.4rem); line-height: 1.08; }
-.os .mh .mh-sub { color: #D3D8DD; max-width: 58ch; text-wrap: pretty; }
+.os .mh .mh-sub { color: #D3D8DD; max-width: 68ch; text-wrap: pretty; }
 .os .mh .mh-h1 .x-hl { display: inline; }
 
 /* Alignment of the copy block inside the wrap. */
 .os .mh[data-align="right"] .mh-in { justify-items: end; }
-.os .mh[data-align="right"] .mh-copy { max-width: 760px; }
+.os .mh[data-align="right"] .mh-copy { max-width: 1000px; }
 .os .mh[data-align="center"] { align-items: center; }
 .os .mh[data-align="center"] .mh-in { justify-items: center; }
-.os .mh[data-align="center"] .mh-copy { justify-items: center; text-align: center; max-width: 900px; }
+.os .mh[data-align="center"] .mh-copy { justify-items: center; text-align: center; max-width: 1120px; }
 .os .mh[data-align="center"] .x-crumbs { justify-content: center; }
-.os .mh[data-align="center"] .mh-h1 { max-width: 24ch; }
+.os .mh[data-align="center"] .mh-h1 { max-width: 32ch; }
 
 /* Shade: where the dark falls, so the text always sits on the darkest part. */
 .os .mh[data-shade="right"] .mh-media::after {
