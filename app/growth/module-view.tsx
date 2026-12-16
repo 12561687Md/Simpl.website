@@ -105,7 +105,7 @@ export default function ModuleView({ m }: { m: Module }) {
                 <p className="x-under">{cta.under}</p>
               </div>
             </div>
-            <Photo k={t.photo ?? m.k} className="mv-what-photo" sizes="(max-width: 900px) 100vw, 38vw" offset />
+            <Photo k={t.photo ?? m.k} className="mv-what-photo" sizes="(max-width: 900px) calc(100vw - 40px), 38vw" offset />
           </div>
         </section>
 

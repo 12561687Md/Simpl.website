@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, RESOURCES_MENU } from "../lib/os/site";
@@ -63,7 +62,6 @@ function Roll({ children }: { children: string }) {
 
 export default function Header() {
   const pathname = usePathname() || "/";
-  const reduce = useReducedMotion();
   const [open, setOpen] = React.useState(false);
   const [solid, setSolid] = React.useState(false);
   const [hidden, setHidden] = React.useState(false);
@@ -88,6 +86,7 @@ export default function Header() {
   // Solid after 24px; hide while scrolling down past the first screen.
   React.useEffect(() => {
     let last = window.scrollY;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const on = () => {
       const y = window.scrollY;
       setSolid(y > 24);
@@ -100,7 +99,7 @@ export default function Header() {
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, [reduce]);
+  }, []);
 
   // Lock the page behind the open phone menu; Escape closes it.
   React.useEffect(() => {
@@ -195,27 +194,16 @@ export default function Header() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            className="k-mobile"
+      <div
+            className={`k-mobile${open ? " is-open" : ""}`}
             id="k-mobile-menu"
-            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
-            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: reduce ? 0.15 : 0.55, ease: [0.76, 0, 0.24, 1] }}
           >
             <nav aria-label="Main, mobile">
               <ul>
                 {MOBILE_LINKS.map((l, i) => (
-                  <motion.li
-                    key={l.href}
-                    initial={reduce ? false : { y: 28, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: reduce ? 0 : 0.18 + i * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  >
+                  <li key={l.href} style={{ "--k-mi": i } as React.CSSProperties}>
                     <Link href={l.href} aria-current={current(l.href)}>{l.label}</Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
               <Link href={CONSULT.href} className="os-btn k-mobile-cta">
@@ -223,9 +211,7 @@ export default function Header() {
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
               </Link>
             </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
     </>
   );
 }
