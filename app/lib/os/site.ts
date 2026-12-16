@@ -226,6 +226,8 @@ export const ORGANIZATION_LD = {
   email: TEAM_EMAIL,
   telephone: "+1-919-428-9452",
   alternateName: "Simpl.pro",
+  // State and country only: clears Google's optional "address" flag without a street or PO Box (Matt, 12-08).
+  address: { "@type": "PostalAddress", addressRegion: "NC", addressCountry: "US" },
   contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, telephone: "+1-919-428-9452", contactType: "sales", areaServed: "US", availableLanguage: "English" },
   // Schema pass 12-16: the company's three services, by id (each is declared in full on its own page).
   hasOfferCatalog: {
