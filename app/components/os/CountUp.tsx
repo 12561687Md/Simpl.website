@@ -8,9 +8,14 @@ import { useEffect, useRef, useState } from "react";
  * screen readers and visitors without JavaScript always get the true number;
  * the climb only runs for a number that starts below the screen, and never
  * under prefers-reduced-motion. Keeps the value's own format: "121,035",
- * "5 of 5", "$18,587,410".
+ * "$18,587,410".
+ *
+ * Timing (Matt, 2026-12-15: "a little slower"): 2.8 s by default with a soft
+ * (quadratic) ease-out, so the digits stay readable while they climb and the
+ * last stretch does not crawl.
+ * `delay` holds the start back, for a slight stagger across a row of tiles.
  */
-export default function CountUp({ value, ms = 1600 }: { value: string; ms?: number }) {
+export default function CountUp({ value, ms = 2800, delay = 0 }: { value: string; ms?: number; delay?: number }) {
   const m = value.match(/^(\D*)([\d,]+)(.*)$/);
   const target = m ? Number(m[2].replace(/,/g, "")) : NaN;
   const ref = useRef<HTMLSpanElement>(null);
@@ -26,10 +31,10 @@ export default function CountUp({ value, ms = 1600 }: { value: string; ms?: numb
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      const t0 = performance.now();
+      const t0 = performance.now() + delay;
       const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / ms);
-        const eased = 1 - Math.pow(1 - p, 4);
+        const p = Math.min(1, Math.max(0, (t - t0) / ms));
+        const eased = 1 - Math.pow(1 - p, 2);
         setN(Math.round(target * eased));
         if (p < 1) raf = requestAnimationFrame(tick);
       };
@@ -37,7 +42,7 @@ export default function CountUp({ value, ms = 1600 }: { value: string; ms?: numb
     }, { threshold: 0.4 });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [target, ms]);
+  }, [target, ms, delay]);
 
   if (!m) return <>{value}</>;
   const shown = n === null ? m[2] : n.toLocaleString("en-US");

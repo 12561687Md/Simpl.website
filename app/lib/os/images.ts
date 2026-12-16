@@ -22,11 +22,15 @@ export const IMG = {
   opsReportReview: { src: "/img/skyline-dusk.jpg", w: 1600, h: 900, alt: "A city skyline at dusk under a pink and violet sky" },
   opsAfterHours: { src: "/img/ops-after-hours.jpg", w: 1600, h: 900, alt: "One person working late at a desk lamp in an otherwise dark office" },
   buildCrew: { src: "/img/build-crew.jpg", w: 1600, h: 1067, alt: "A construction crew in hard hats placing concrete beside a new building" },
-  /* The four homepage steps (2026-12-15, Matt: "a better picture for all 4"). Unsplash License, fetched through the API (download tracked). */
-  stepMap: { src: "/img/step-map.webp", w: 1400, h: 933, alt: "Looking down on a district of office buildings, rooftops and plazas from high above" },
-  stepSpot: { src: "/img/step-spot.webp", w: 1400, h: 903, alt: "A red fire alarm call point on a wall, close up, with the room behind it out of focus" },
-  stepCall: { src: "/img/step-call.webp", w: 1400, h: 933, alt: "A man on a phone call standing at a desk by a bright office window, a laptop open beside him" },
-  stepRun: { src: "/img/step-run.webp", w: 1400, h: 934, alt: "A technician in a hard hat and work gloves servicing an electrical box on a building wall" },
+  /* The four homepage steps (2026-12-15, second pass, Matt: a stronger market shot, a real inspection, a call floor, and follow-through instead of wiring). Pexels License. */
+  stepMap: { src: "/img/step-market.webp", w: 1400, h: 933, alt: "A downtown skyline from the air at dusk, office towers lit against a deep blue sky above the highways" },
+  stepSpot: { src: "/img/step-signal.webp", w: 1400, h: 933, alt: "An inspector in a hard hat and safety vest writing on a clipboard inside a commercial building" },
+  stepCall: { src: "/img/step-calls.webp", w: 1400, h: 933, alt: "Three people in headsets making calls at a row of desks and monitors in a bright office" },
+  stepRun: { src: "/img/step-follow.webp", w: 1400, h: 933, alt: "Three colleagues in suits reviewing accounts together on a pair of desk monitors" },
+  /* The three offer cards on the homepage (2026-12-15): the outcome of each offer. Pexels License. */
+  svcGrowth: { src: "/img/svc-growth.webp", w: 1600, h: 1000, alt: "Two men shaking hands by a tall office window with commercial buildings on the street below" },
+  svcOperations: { src: "/img/svc-operations.webp", w: 1600, h: 1000, alt: "A coordinator with a tablet checking in with two colleagues in headsets at their screens" },
+  svcEnterprise: { src: "/img/svc-enterprise.webp", w: 1600, h: 1000, alt: "The marble lobby of a corporate office building with a row of entry gates" },
   accentGlass: { src: "/img/accent-glass-corner.jpg", w: 1400, h: 1050, alt: "The corner of a glass building against a teal sky" },
   /* Real screens of the Simpl system built for Noovis (the one client that may
      be named). Cropped so no person, prospect or client site shows. */

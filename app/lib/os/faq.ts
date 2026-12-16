@@ -65,7 +65,7 @@ export const FAQS: Faq[] = [
     id: "growth-vs-operations",
     group: "what-simpl-does",
     q: "What is the difference between Simpl Growth, Operations and Enterprise?",
-    a: "Simpl Growth brings in revenue, Simpl Operations gives back hours, and Simpl Enterprise is both under your brand. Growth is a private call list for your sales team: who to call, why now, and the proof behind the reason. Operations takes repeat work off your people, such as field reports, after-hours calls, morning briefs and renewal dates.",
+    a: "Simpl Growth brings in revenue, Simpl Operations gives back hours, and Simpl Enterprise is both in one custom-branded portal. Growth is a private call list for your sales team: who to call, why now, and the proof behind the reason. Operations takes repeat work off your people, such as field reports, after-hours calls, morning briefs and renewal dates. Growth and Operations run in the Simpl portal; Enterprise carries your logo, your colors and your own web address.",
     links: [
       { href: "/growth", label: "Simpl Growth" },
       { href: "/operations", label: "Simpl Operations" },
@@ -224,7 +224,7 @@ export const FAQS: Faq[] = [
     id: "what-is-enterprise",
     group: "enterprise",
     q: "What is Simpl Enterprise?",
-    a: "Simpl Enterprise is Simpl Growth and Simpl Operations together in one private portal under your company's own brand. The owner sees the whole company and each branch or office sees its own work, so finding new accounts and running the day happen in one place.",
+    a: "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors and your own web address, white-labeled to your company. Finding new accounts and running the day happen in one place. Growth and Operations bought separately run in the Simpl portal.",
     links: [{ href: "/enterprise", label: "Simpl Enterprise" }],
   },
   {

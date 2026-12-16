@@ -13,11 +13,11 @@ import { FOR_WHO, PROOF_ENTERPRISE, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
 
 const PATH = "/enterprise";
-const TITLE = "Simpl Enterprise: One Branded System for the Whole Company | Simpl";
+const TITLE = "Simpl Enterprise: One Custom-Branded System for Your Company | Simpl";
 const DESCRIPTION =
-  "Simpl Enterprise puts Growth and Operations in one private portal under your own brand, with a view for the owner and every branch, and more of your systems connected.";
+  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors, your web address, with more logins and more of your systems connected.";
 const ANSWER =
-  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one private portal under your company's own brand, so you can run and grow the whole company from one system. The owner sees the whole company and each branch sees its own accounts, tickets and reports.";
+  "Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal, so you can run and grow the whole company from one system. Growth and Operations each run in the Simpl portal. Enterprise is white-labeled to your company: your logo, your colors and your own web address.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
 const FAQ = faqsById("growth-vs-operations", "data-safe", "competitor-same-data", "terms");
 
 const DIFFERENT = [
-  { title: "Your name on it", text: `A private portal in your colors, at your own address, with "Powered by ${BRAND}" underneath. Printed briefs carry your logo.` },
-  { title: "Every branch", text: "One view for the owner and a view for each office, so a branch manager sees their own accounts and their own tickets." },
+  { title: "Your logo, your colors, your domain", text: `Every screen carries your logo and colors, at your own web address, with "Powered by ${BRAND}" underneath. Printed briefs carry your logo too.` },
+  { title: "Room for the whole team", text: "More logins than Growth or Operations alone, so sales, service and management work from the same portal, with a territory and call list for each branch." },
   { title: "More of your systems connected", text: "Your CRM, your field service tool, your ticketing and your phones, working from the same record." },
   { title: "A monthly review", text: "Accounts worked, tickets closed and hours returned on one page, and what we build next." },
 ];
 
 const STEPS = [
   { title: "The consultation", text: "One call with the owner. We map your branches, your sales and your service desk." },
-  { title: "Start where it pays", text: "We build the Growth or Operations piece that pays back fastest first, under your brand." },
+  { title: "Start where it pays", text: "We build the Growth or Operations piece that pays back fastest first, in your custom-branded portal." },
   { title: "Grow into one system", text: "Each month another piece joins the same portal, until the whole company runs from one place." },
 ];
 
@@ -63,7 +63,7 @@ export default function EnterprisePage() {
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.enterprise.name}
           title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}
-          lede="Growth and Operations in one private portal under your own brand. Your name on the door, every branch inside."
+          lede="Growth and Operations together in one custom-branded portal: your logo, your colors, your web address. White-labeled to your company."
           ghost={{ label: "See what is inside", href: "#modules" }}
           forWho={FOR_WHO.enterprise}
           proof={PROOF_ENTERPRISE}
@@ -86,7 +86,7 @@ export default function EnterprisePage() {
         <section className="o-sec o-sec--deep" aria-labelledby="diff-h">
           <div className="os-wrap">
             <Arrive from="left" className="o-head">
-              <h2 id="diff-h" className="os-h2">What changes when it runs <span className="x-hl">under your own brand</span>.</h2>
+              <h2 id="diff-h" className="os-h2">What changes when the portal is <span className="x-hl">custom-branded to you</span>.</h2>
             </Arrive>
             <Pairs items={DIFFERENT} />
           </div>
@@ -122,7 +122,7 @@ export default function EnterprisePage() {
           <div className="os-wrap x-faq-split">
             <div>
               <h2 id="efaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.enterprise.name}</span>.</h2>
-              <p className="x-lede">Terms, data and how the branches fit together.</p>
+              <p className="x-lede">Terms, data and how Growth and Operations fit together.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
             </div>
             <FaqList items={FAQ} />

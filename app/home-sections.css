@@ -1,0 +1,109 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   HOMEPAGE SECTIONS, second pass (Matt, 2026-12-15). Loaded after home.css.
+   Offer cards (the portal line, equal heights, link on the bottom edge),
+   the About + film split with its cut-corner frame, and the number tiles.
+   Three type sizes only. Baby blue is an accent: lines, icons, numerals.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── The three offer cards ───────────────────────────────────────────────
+   Every card is the same height (grid stretch), the body is a column, and
+   the link sits on the bottom edge, so all three line up and none is cut. */
+.h-svcs { --svc-pad: clamp(20px, 2.4vw, 28px); align-items: stretch; }
+.h-svcs .h-svc { height: 100%; }
+.h-svcs .h-svc-body { display: flex; flex-direction: column; gap: 14px; }
+.h-svcs .h-svc-body h3 { text-wrap: balance; }
+.h-svcs .h-svc-body > p { text-wrap: pretty; }
+.h-svcs .h-svc-body > .h-svc-portal {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border-radius: 14px;
+  border: 1px solid rgba(137, 207, 240, 0.24); background: rgba(137, 207, 240, 0.07);
+  color: #E3EEF5; font-size: var(--fs-1); line-height: 1.4;
+}
+.h-svc-portal svg { flex: none; margin-top: 3px; color: var(--accent); }
+.h-svcs .h-svc-mods { margin-top: 0; }
+.h-svcs .h-svc-mods li { min-height: 42px; }
+.h-svcs .h-svc-go { margin-top: auto; padding-top: 6px; align-self: flex-start; }
+/* Where the browser has subgrid, the three cards share their rows: photo,
+   headline, promise, portal line, checks, link. Each part starts on the same
+   line in all three cards, whatever wraps. */
+@supports (grid-template-rows: subgrid) {
+  .h-svcs .h-svc { grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; height: auto; }
+  .h-svcs .h-svc-body { display: contents; }
+  .h-svcs .h-svc-body > * { margin-inline: var(--svc-pad); }
+  .h-svcs .h-svc-body > h3 { margin-top: var(--svc-pad); }
+  .h-svcs .h-svc-body > p { margin-top: 12px; }
+  .h-svcs .h-svc-body > .h-svc-portal { margin-top: 16px; align-self: start; }
+  .h-svcs .h-svc-body > .h-svc-mods { margin-top: 12px; align-self: start; }
+  .h-svcs .h-svc-body > .h-svc-go { margin-top: 10px; margin-bottom: calc(var(--svc-pad) - 6px); padding-top: 0; align-self: end; justify-self: start; }
+}
+
+/* ── About us (left) + the film (right) ─────────────────────────────────── */
+.h-about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.h-about-copy { display: grid; gap: 18px; justify-items: start; min-width: 0; --k-rx: -56px; --k-ry: 0px; }
+.h-about-copy .os-h2 { text-wrap: balance; }
+.h-about-facts { display: grid; gap: 10px; }
+.h-about-facts li { display: flex; align-items: flex-start; gap: 10px; font-size: var(--fs-1); line-height: 1.45; color: #E3E8ED; }
+.h-about-facts svg { flex: none; margin-top: 3px; color: var(--accent); }
+.h-about-note { font-size: var(--fs-1); line-height: 1.5; color: #B4BEC8; max-width: 46ch; }
+.h-about-film { min-width: 0; --k-rx: 56px; --k-ry: 0px; filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 34px rgba(137, 207, 240, 0.14)); }
+
+/* The frame: top-right and bottom-left corners cut on the diagonal. The outer
+   box is the accent edge (1px, it follows the cut); the inner box is a dark
+   bezel. The bezel keeps the film's own corner, and so the player's play
+   button at the bottom left, clear of the cut: with a 10px inset and a 30px
+   cut only a 10px sliver of the picture's corner is trimmed. */
+.h-cut {
+  --cut: 30px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(137, 207, 240, 0.95) 0%, rgba(137, 207, 240, 0.28) 42%, rgba(137, 207, 240, 0.28) 58%, rgba(137, 207, 240, 0.95) 100%);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+.h-cut-in {
+  --cut-in: calc(var(--cut) - 0.6px);
+  padding: 9px;
+  background: linear-gradient(180deg, #0C141D 0%, #070B11 100%);
+  clip-path: polygon(0 0, calc(100% - var(--cut-in)) 0, 100% var(--cut-in), 100% 100%, var(--cut-in) 100%, 0 calc(100% - var(--cut-in)));
+}
+.os .h-cut .os-video.x-film-frame { width: 100%; margin: 0; border: 0; border-radius: 3px; box-shadow: none; }
+
+@media (max-width: 900px) {
+  .h-about { grid-template-columns: minmax(0, 1fr); }
+  .h-about-copy, .h-about-film { --k-rx: 0px; --k-ry: 40px; }
+}
+@media (max-width: 640px) {
+  .h-cut { --cut: 22px; }
+  .h-cut-in { padding: 7px; }
+  /* The phone cut is 9:16: full width, but never taller than the screen. */
+  .h-about-film { width: min(100%, calc((100svh - var(--os-header-h) - 96px) * 9 / 16)); margin-inline: auto; }
+}
+
+/* ── The numbers: four tiles, two by two, big numerals, one short label ─── */
+.h-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.h-nums li {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  min-height: clamp(168px, 17vw, 232px);
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 26px;
+  border: 1px solid rgba(137, 207, 240, 0.18);
+  background: radial-gradient(90% 120% at 100% 0%, rgba(137, 207, 240, 0.12), transparent 60%), linear-gradient(180deg, #0E2236 0%, #0A1928 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 30px 60px -34px rgba(4, 10, 18, 0.9);
+  transition: transform 250ms ease, border-color 250ms ease;
+}
+.h-nums li:hover { transform: translateY(-4px); border-color: rgba(137, 207, 240, 0.5); }
+/* A short accent rule above the label ties the four together. */
+.h-num-label { position: relative; padding-top: 16px; font-size: var(--fs-1); line-height: 1.35; font-weight: 500; color: #D3DCE4; }
+.h-num-label::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 2px; border-radius: 2px; background: #89CFF0; }
+.h-num {
+  font-family: var(--font-hero), sans-serif; font-variation-settings: "wdth" 80, "opsz" 72;
+  font-weight: 800; font-size: var(--fs-3); line-height: 0.92; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+  background: linear-gradient(100deg, #FFFFFF 0%, #D4EEFA 50%, #89CFF0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.h-nums li:nth-child(odd) { --k-rx: -56px; --k-ry: 0px; }
+.h-nums li:nth-child(even) { --k-rx: 56px; --k-ry: 0px; }
+@media (max-width: 560px) {
+  .h-nums { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .h-nums li { min-height: 0; border-radius: 20px; --k-rx: 0px; --k-ry: 32px; }
+}

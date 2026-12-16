@@ -9,7 +9,7 @@ Simpl is built for B2B service companies that sell to commercial buildings and f
 - [Simpl Growth](https://www.simpl.pro/growth): a private call list for a sales team. It finds the buildings in the client's trade and territory with a dated reason to buy (failed inspections, funded projects, contracts ending, new construction, buildings changing hands) and shows which buildings to call, the dated reason, the proof behind it, and who to ask for.
 - [Simpl Operations](https://www.simpl.pro/operations): back-office automation. Field reports drafted on the client's letterhead for a person to approve, an answered after-hours line that turns calls into numbered tickets (built and tested, in pilot), a morning brief for the owner, and deadlines and renewals.
 - [Simpl for elevator companies](https://www.simpl.pro/industries/elevator): Simpl Growth for elevator service, repair and modernization companies in Ohio, Iowa, New Jersey, Maryland and Prince William County, Virginia: buildings with failed inspections, elevators sealed or out of service, certificates past due, contracts ending, and who services each elevator today, ranked into a daily call list.
-- [Simpl Enterprise](https://www.simpl.pro/enterprise): Growth and Operations together in one private portal under the client's own brand, with a view for the owner and each branch.
+- [Simpl Enterprise](https://www.simpl.pro/enterprise): Growth and Operations together in one custom-branded portal: the client's logo, colors and own web address. Growth and Operations bought separately run in the Simpl-branded portal.
 
 ## The Simpl Proof Check
 

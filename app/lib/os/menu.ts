@@ -37,7 +37,7 @@ export const FAQ_GROUPS = [
   { id: "data-and-proof", title: "Data and proof", desc: "What we know about your market and how it is checked." },
   { id: "growth", title: "Simpl Growth", desc: "Market intelligence, buying signals and call lists." },
   { id: "operations", title: "Simpl Operations", desc: "Reports, support lines, briefs and renewals." },
-  { id: "enterprise", title: "Simpl Enterprise", desc: "One system under your brand for every branch." },
+  { id: "enterprise", title: "Simpl Enterprise", desc: "Growth and Operations in your own custom-branded portal." },
   { id: "contracts-and-support", title: "Contracts and support", desc: "Terms, quotes and how we help when something breaks." },
   { id: "terms-and-security", title: "Security and data handling", desc: "Who sees your data and how it is kept private." },
 ] as const;

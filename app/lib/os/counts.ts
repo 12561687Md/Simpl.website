@@ -32,15 +32,27 @@ export const COUNTS = [
  *  - 5,045: clients/noovis/NOOVIS_PLAYBOOK.md:61
  *  - 17,509: clients/noovis/RELEASE_2026-10-16.md:34
  *  - 352 with zero mismatches: clients/noovis/outbound/DEMO_2026-10-09.md:41-42
- *  - 5 of 5: clients/noovis/RELEASE_2026-10-16.md:9-13 (all five requests in
- *    one round shipped in the October 16 release)
  * No sales or revenue result is claimed: none is documented yet.
+ * The "5 of 5" tile was removed for good (Matt, 2026-12-15).
  */
 export const PROOF = [
   { value: "5,045", label: "organizations found for one network integrator across its six-state market" },
   { value: "17,509", label: "scored accounts re-checked, line by line, against the proof behind each score" },
   { value: "352", label: "facts on a client's top 50 accounts checked against the originals, with zero mismatches" },
-  { value: "5 of 5", label: "changes a client asked for in one round, all shipped in the next weekly release" },
+] as const;
+
+/**
+ * THE FOUR NUMBERS ON THE HOMEPAGE (Matt, 2026-12-15: bigger numerals, short
+ * labels, and the "5 of 5" tile gone). Three are the scale of what our systems
+ * track (COUNTS above, same recount), one is what that turned into for a
+ * client (PROOF above, clients/noovis/NOOVIS_PLAYBOOK.md:61). Labels are three
+ * to seven words. Change a value here only together with its source above.
+ */
+export const HOME_STATS = [
+  { value: "121,035", label: "Elevators tracked in five states" },
+  { value: "615,814", label: "Inspection citations tracked" },
+  { value: "99,908", label: "Building permits tracked" },
+  { value: "5,045", label: "Organizations found for one client" },
 ] as const;
 
 export const ELEVATOR_STATES = [

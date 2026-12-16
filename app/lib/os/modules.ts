@@ -58,7 +58,7 @@ export const MODULES: Module[] = [
     steps: [
       { title: "We pick the signals", text: "On the first call we agree which moments move sales in your trade and your state." },
       { title: "We build your market", text: "Our team loads, matches and cleans every building, then checks a sample by hand before you see it." },
-      { title: "You sign in", text: "Your team gets a private portal under your name, and we keep it current every week." },
+      { title: "You sign in", text: "Your team gets a private portal, and we keep it current every week." },
     ],
     title: "Market Intelligence for Commercial Building Services | Simpl",
     description: "Every building in your territory that fits the work you sell, built for your trade and state, kept current and run for you by Simpl.",

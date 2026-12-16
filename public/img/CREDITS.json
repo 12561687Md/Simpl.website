@@ -424,24 +424,39 @@
     "original": "7008x4672",
     "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
   },
-  "step-map.webp": {
-    "photographer": "Kate Trysh",
-    "source": "https://unsplash.com/photos/an-aerial-view-of-a-city-with-a-lot-of-tall-buildings-kqYfzvD7was",
-    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  "step-market.webp": {
+    "photographer": "Jeswin Thomas",
+    "source": "https://www.pexels.com/photo/downtown-at-night-17995530/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
   },
-  "step-spot.webp": {
-    "photographer": "iSawRed",
-    "source": "https://unsplash.com/photos/a-close-up-of-a-red-fire-hydrant-PDbrz9VEAFA",
-    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  "step-signal.webp": {
+    "photographer": "Ihsan Adityawarman",
+    "source": "https://www.pexels.com/photo/construction-supervisor-28196491/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
   },
-  "step-call.webp": {
-    "photographer": "Chase Chappell",
-    "source": "https://unsplash.com/photos/man-in-black-polo-shirt-sitting-at-the-table-1n7p6Nan8kk",
-    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  "step-calls.webp": {
+    "photographer": "Yan Krukov",
+    "source": "https://www.pexels.com/photo/8867249/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
   },
-  "step-run.webp": {
-    "photographer": "Emmanuel Ikwuegbu",
-    "source": "https://unsplash.com/photos/man-in-brown-and-white-plaid-dress-shirt-and-yellow-hard-hat-holding-black-and-orange--0-kl1BjvFc",
-    "note": "Unsplash License, fetched through the Unsplash API on 2026-12-15 (download tracked), sized to 1400px wide."
+  "step-follow.webp": {
+    "photographer": "Kampus Production",
+    "source": "https://www.pexels.com/photo/8353831/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "svc-growth.webp": {
+    "photographer": "MART PRODUCTION",
+    "source": "https://www.pexels.com/photo/men-doing-a-handshake-7256463/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "svc-operations.webp": {
+    "photographer": "Yan Krukov",
+    "source": "https://www.pexels.com/photo/8866764/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "svc-enterprise.webp": {
+    "photographer": "Pixabay",
+    "source": "https://www.pexels.com/photo/stainless-steel-tubular-tool-164586/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
   }
 }
