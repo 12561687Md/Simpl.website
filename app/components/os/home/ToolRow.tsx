@@ -14,7 +14,7 @@ export default function ToolRow() {
         {TOOLS.map((t) => (
           <li key={t.file} className={"wordmark" in t ? "tr-wm" : undefined}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/logos/color/${t.file}.svg`} alt={"wordmark" in t ? t.name : ""} height={20} width={"wordmark" in t ? 92 : 20} loading="lazy" />
+            <img src={`/logos/color/${t.file}.svg`} alt={"wordmark" in t ? t.name : ""} height={24} width={"wordmark" in t ? 92 : 24} loading="lazy" />
             {"wordmark" in t ? null : <span>{t.name}</span>}
           </li>
         ))}
