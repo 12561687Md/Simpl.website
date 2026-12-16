@@ -137,7 +137,11 @@ export default function HomeView() {
                 <li><Check size={18} aria-hidden="true" />Three months, then month to month</li>
               </ul>
               <p className="h-about-note">The film shows how we find the work and take the busywork, in 66 seconds.</p>
-              <TextLink href="/why-simpl">See why owners pick {BRAND}</TextLink>
+              {/* Mid-page CTA 1 (Matt 12-16: one or two spread through the page). */}
+              <div className="h-mid-cta">
+                <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+                <TextLink href="/why-simpl">See why owners pick {BRAND}</TextLink>
+              </div>
             </div>
             <div className="h-about-film os-reveal">
               <div className="h-cut"><div className="h-cut-in"><BrandVideo /></div></div>
@@ -160,6 +164,10 @@ export default function HomeView() {
                 </li>
               ))}
             </ul>
+            {/* Mid-page CTA 2. */}
+            <div className="h-mid-cta h-mid-cta--center os-reveal">
+              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
+            </div>
           </div>
         </section>
 

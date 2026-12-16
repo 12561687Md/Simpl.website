@@ -227,6 +227,7 @@
 .k-sticky { display: none; }
 @media (max-width: 639px) {
   .k-hd .k-cta { display: none; }
+  .os-float { display: none !important; } /* the sticky bar replaces the floating button on phones */
   .k-sticky {
     display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
