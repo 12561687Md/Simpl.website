@@ -3,7 +3,19 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * 2026-12-15 night, v3.5 (Matt: "should just be straight music and no voiceover ...
+ * 2026-12-16, v3.6 (Matt: "around the 35 to 40 second mark ... that's why companies choose
+ * Simpl. Just put Simpl and then black ... from 40 to 50 the screenshots need to be better ...
+ * make it look premium"; and the outro's ECG line "stops at the P"): v3.5 with a new card at
+ * 39.0-42.4 ("THAT'S WHY COMPANIES CHOOSE", then the wordmark alone on black), the eight
+ * dashboard captures replaced by four big screens of this site (captured at 2x, in a dark
+ * browser or phone frame, no tint) from 42.4 to 59.6, and the outro's ECG line now ending
+ * right after the pulse I. Same music, same 66.0 s.
+ *   brand.mp4          launch-film/final/simpl-launch-film-v3.6-1920x1080-web.mp4
+ *   brand-vertical.mp4 simpl-launch-film-v3.6-720x1280-web.mp4; posters frame 0 (unchanged opening).
+ * Source projects: launch-film/project-v36h and -v36v, built by tools/brand_reveal/
+ * film_v36_make.py + film_v36.py in the Simpl repo.
+ *
+ * Before that, 2026-12-15 night, v3.5 (Matt: "should just be straight music and no voiceover ...
  * the subtitles need to be more aggressive ... the simpl outro is also the old one"):
  * a music-only track (synthesized for the film, no voice), every caption uppercase,
  * heavy and punched in word by word, and a new outro: an ECG line spikes into the
@@ -73,12 +85,12 @@ export const BRAND_VIDEO = {
     "5,056 elevators in Montgomery County. 624 failed their newest inspection and have not passed since. 353 properties hold those 624 elevators. 127 of them failed on two or more days this year.",
     "Who to call. Why now. The proof behind it.",
     "Simpl: the #1 automation and intelligence platform businesses use to grow sales, run efficiently and scale cleanly.",
-    "Seven screens of the product: your call list, the proof behind it, every building mapped, coming due, sealed by the state, what changed this week, contracts and open bids.",
-    "Live now for a client team. Your company, powered by Simpl.",
+    "That's why companies choose Simpl.",
+    "Your call list, every morning. Every building, tracked. Live now: Noovis. Your company, powered by Simpl.",
     "A heartbeat line spikes into the Simpl wordmark: the Growth & Automation Partner for Commercial Services.",
   ],
   /** ISO date the film was published, for example "2026-12-08". */
-  uploadDate: "2026-12-15",
+  uploadDate: "2026-12-16",
   /** Seconds. The loop, then the full cut. */
   loopSeconds: 66,
   fullSeconds: 0,
