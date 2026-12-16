@@ -31,6 +31,7 @@ export default function BrandVideo() {
   const v = BRAND_VIDEO;
   const box = useRef<HTMLDivElement>(null);
   const ambient = useRef<HTMLVideoElement>(null);
+  const full = useRef<HTMLVideoElement>(null);
   const [mode, setMode] = useState<"poster" | "ambient" | "full">("poster");
   const [vertical, setVertical] = useState(false);
   // True while the silent loop is actually running.
@@ -73,6 +74,20 @@ export default function BrandVideo() {
   const hasVertical = !!(v.loopVertical && v.posterVertical);
   const poster = vertical && v.posterVertical ? v.posterVertical : v.poster;
   const loopSrc = vertical && v.loopVertical ? v.loopVertical : v.loop;
+  const fullSrc = (vertical && v.fullVertical ? v.fullVertical : v.full) || loopSrc;
+  // The click: the full film from the start, with sound (a user gesture, so the browser allows it).
+  const startFull = () => {
+    ambient.current?.pause();
+    setMoving(false);
+    setMode("full");
+    window.setTimeout(() => {
+      const el = full.current;
+      if (!el) return;
+      el.currentTime = 0;
+      el.muted = false;
+      el.play().catch(() => { /* the controls are there; the visitor can press play */ });
+    }, 30);
+  };
   // The cut with sound when it exists; until then the same cut the box is
   // shaped for (the phone cut on a phone, never the wide one cropped).
   const fullLabel = v.full
@@ -111,29 +126,42 @@ export default function BrandVideo() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="os-video-el" src={v.poster} alt={v.posterAlt} loading="lazy" decoding="async" />
             </picture>
-            {mode !== "poster" ? (
+            {mode === "ambient" ? (
+              // Before a click: only the clouds headline, muted, looping, no controls. Clicking it plays the film.
               <video
                 key="ambient"
                 ref={ambient}
-                className="os-video-el"
+                className="os-video-el os-video-ambient"
                 src={loopSrc}
                 poster={poster}
                 muted
                 loop
                 playsInline
-                controls
-                controlsList="nodownload noremoteplayback"
                 preload="none"
-                aria-label={`${v.title} (film, starts muted)`}
+                aria-hidden="true"
+                tabIndex={-1}
+                onClick={startFull}
                 onPlaying={() => setMoving(true)}
                 onPause={() => setMoving(false)}
               />
             ) : null}
-            {/* A big play button only while nothing is moving (reduced motion,
-                Save-Data, or autoplay refused). Once the loop runs, the button
-                lives under the frame so it never covers the film's own words. */}
-            {!moving && mode === "poster" ? (
-              <button type="button" className="os-btn os-video-play" onClick={() => { setMode("full"); window.setTimeout(() => ambient.current?.play().catch(() => {}), 50); }}>
+            {mode === "full" ? (
+              <video
+                key="full"
+                ref={full}
+                className="os-video-el"
+                src={fullSrc}
+                poster={poster}
+                autoPlay
+                playsInline
+                controls
+                controlsList="nodownload noremoteplayback"
+                preload="auto"
+                aria-label={`${v.title} (film with sound)`}
+              />
+            ) : null}
+            {mode !== "full" ? (
+              <button type="button" className={`os-btn os-video-play${moving ? " os-video-play--corner" : ""}`} onClick={startFull}>
                 <span className="os-btn-arrow" aria-hidden="true"><Play size={16} strokeWidth={1.75} /></span>
                 {fullLabel}
               </button>
