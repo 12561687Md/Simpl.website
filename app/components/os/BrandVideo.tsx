@@ -124,7 +124,7 @@ export default function BrandVideo() {
                 controls
                 controlsList="nodownload noremoteplayback"
                 preload="none"
-                aria-label={`${v.title} (film, no sound)`}
+                aria-label={`${v.title} (film, starts muted)`}
                 onPlaying={() => setMoving(true)}
                 onPause={() => setMoving(false)}
               />

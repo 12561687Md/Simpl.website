@@ -18,7 +18,7 @@ const TITLE = "Simpl Operations: Back-Office Automation for Service Companies | 
 const DESCRIPTION =
   "Simpl Operations takes field reports, after-hours calls, morning numbers and renewal dates off your team, one workflow at a time, inside the tools you already use.";
 const ANSWER =
-  "Simpl Operations helps B2B service companies run more efficiently. We take one piece of repeat work your people do by hand, such as field reports, after-hours calls or the owner's morning numbers, and build the system that does it inside the tools you already use. A person still approves anything a customer sees.";
+  "Simpl Operations helps B2B service companies run more efficiently. We take one piece of repeat work your people do by hand, such as field reports, after-hours calls or the owner's morning numbers, and build the system that does it inside the tools you already use. A person still approves anything a customer sees. Simpl Operations runs in the Simpl portal, ready-built so your team goes live sooner; Simpl Enterprise is the same system custom-branded to your company.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -113,7 +113,7 @@ export default function OperationsPage() {
             <Pairs items={RULES} />
             <div className="o-next">
               <TextLink href={OFFERS.growth.href}>Need more accounts too? See {OFFERS.growth.name}</TextLink>
-              <TextLink href={OFFERS.enterprise.href}>Both, for every branch: {OFFERS.enterprise.name}</TextLink>
+              <TextLink href={OFFERS.enterprise.href}>Both, custom-branded to your company: {OFFERS.enterprise.name}</TextLink>
               <TextLink href={`${OFFERS.growth.href}#compare`}>See how Simpl compares with hiring office help, software or an agency</TextLink>
             </div>
           </div>
@@ -122,7 +122,6 @@ export default function OperationsPage() {
         <section className="o-sec" aria-labelledby="ofaq-h">
           <div className="os-wrap x-faq-split">
             <div>
-              <span className="o-pill">Common questions</span>
               <h2 id="ofaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.operations.name}</span>.</h2>
               <p className="x-lede">What owners ask before the first call.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

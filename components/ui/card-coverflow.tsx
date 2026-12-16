@@ -64,7 +64,7 @@ export default function CardCoverflow({
         ))}
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, paddingTop: 12, minHeight: 22 }}>
-        {caption ? <span style={{ fontSize: 12.5, color: "var(--muted)", marginRight: 4 }}>{caption}</span> : null}
+        {caption ? <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginRight: 4 }}>{caption}</span> : null}
         {slides.map((_, i) => (
           <span
             key={i}

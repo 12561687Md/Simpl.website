@@ -4,17 +4,24 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd } from "../components/os/ui";
+import CountUp from "../components/os/CountUp";
 import { Crumbs } from "../components/os/x";
-import { BRAND, CONSULT, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
+import { BRAND, OFFERS, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOME } from "../lib/os/casestudy";
 import { IMG, imgUrl } from "../lib/os/images";
 import "../blog.css";
+import { SUPPORT_STORY_HEADLINE } from "../lib/os/stories";
+import "./stories.css";
 
 /**
  * SUCCESS STORIES HUB (round 6, 2026-12-07). Laid out like the blog index:
  * one card per story. Noovis is the only story today; add the next one to
  * STORIES and it takes the lead slot or joins the grid. The "your company"
  * card is an invitation, not a story, so it stays out of the ItemList schema.
+ *
+ * Matt 12-16: a modest hero with the story's real counts, then wide story
+ * cards, one per service. The form lives above the footer here; the slim
+ * right-hand form rail is on blog posts and story pages.
  */
 
 const PATH = "/success-stories";
@@ -22,9 +29,10 @@ const TITLE = "Success Stories: Systems We Built for Clients | Simpl";
 const DESCRIPTION =
   "What our team built for clients who sell to commercial buildings, what each system reads, and how their teams use it every week.";
 
-/* Round 8 (playbook C2, NN/g): each story card reads Challenge, What we built,
-   Results, so a buyer can compare stories at a glance. Facts from casestudy.ts. */
-type Story = { href: string; title: string; description: string; img: keyof typeof IMG; tag: string; date: string; glance?: { k: string; v: string }[] };
+/* Matt 12-15: one story per service we sell, so every offer on the services
+   page has proof behind it. Each card names the service it proves. Next in
+   line: the field reports story, once that client is live. */
+type Story = { href: string; title: string; description: string; img: keyof typeof IMG; service: { name: string; href: string }; date: string; glance: { k: string; v: string }[] };
 
 const STORIES: Story[] = [
   {
@@ -32,13 +40,25 @@ const STORIES: Story[] = [
     title: STORY_HEADLINE,
     description: `${STORY_HOME.who} ${STORY_HOME.uses}`,
     img: "tradeLowVoltage",
-    tag: "Network and low-voltage",
+    service: { name: `${OFFERS.growth.name}: market intelligence`, href: OFFERS.growth.href },
     date: STORY.updated,
     glance: [
-      { k: "The challenge", v: "Sales cycles of six to eighteen months across six states, won through relationships, referrals and public bids." },
-      { k: "What we built", v: "A private portal under their own brand, at their own address, refreshed every hour." },
-      { k: "Running today", v: "A call list with a dated reason on every row, call prep on one page, and a release every week." },
+      { k: "Built", v: "A private portal under their own brand, refreshed every hour." },
+      { k: "Running", v: "A call list with a dated reason on every row." },
       { k: "Checked", v: `${STORY_FACTS[3].value} ${STORY_FACTS[3].label}.` },
+    ],
+  },
+  {
+    href: "/success-stories/support-line",
+    title: SUPPORT_STORY_HEADLINE,
+    description: "Guests who could not get online called a hotline nobody answered after hours. Now every call is answered, walked through the fix and filed as a ticket.",
+    img: "opsAfterHours",
+    service: { name: `${OFFERS.operations.name}: 24/7 support line`, href: "/operations/support-line" },
+    date: "2026-12-15",
+    glance: [
+      { k: "Live in", v: "About two hours, on one video call." },
+      { k: "Answers", v: "24/7, on the number guests already have." },
+      { k: "Files", v: "A ticket in the client's own system in about a minute." },
     ],
   },
 ];
@@ -55,8 +75,6 @@ export const metadata: Metadata = {
 
 export default function SuccessStoriesHub() {
   const crumbs = [{ name: "Success Stories", path: PATH }];
-  const [lead, ...rest] = STORIES;
-  const leadImg = IMG[lead.img];
   return (
     <div className="os">
       <Header />
@@ -69,65 +87,57 @@ export default function SuccessStoriesHub() {
               "@type": "ItemList",
               name: `${BRAND} success stories`,
               numberOfItems: STORIES.length,
-              itemListElement: STORIES.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${s.href}`, name: s.title, description: s.glance ? s.glance.map((g) => `${g.k}: ${g.v}`).join(" ") : s.description })),
+              itemListElement: STORIES.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}${s.href}`, name: s.title, description: `${s.service.name}. ${s.glance.map((g) => `${g.k}: ${g.v}`).join(" ")}` })),
             },
             breadcrumb(crumbs),
           ]}
         />
 
-        <section className="x-phero x-panel b-hero">
-          <div className="os-wrap">
-            <div className="x-phero-copy" style={{ maxWidth: 860 }}>
-              <Crumbs items={crumbs} />
-              <span className="x-pill">Success stories</span>
-              <h1 className="os-h1">What we built, and <span className="x-hl">how our clients use it</span>.</h1>
-              <p className="x-lede">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</p>
-            </div>
+        <section className="ss-hero" aria-labelledby="ss-h">
+          <div className="ss-hero-bg" aria-hidden="true" />
+          <div className="os-wrap ss-hero-in">
+            <Crumbs items={crumbs} />
+            <h1 id="ss-h" className="ss-h1">What we built, and <span className="x-hl">how our clients use it</span>.</h1>
+            <p className="ss-lede">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</p>
+            <ul className="ss-stats" aria-label="From the Noovis story">
+              {STORY_FACTS.map((f, i) => (
+                <li key={f.label}>
+                  <span className="ss-num"><CountUp value={f.value} delay={i * 160} /></span>
+                  <span className="ss-num-label">{f.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="x-sec--tight x-tone-ink b-list" aria-label="All success stories">
-          <div className="os-wrap">
-            <Link href={lead.href} className="b-lead">
-              <div className="b-lead-photo"><Image src={leadImg.src} alt={leadImg.alt} width={leadImg.w} height={leadImg.h} sizes="(max-width: 900px) 100vw, 55vw" priority /></div>
-              <div className="b-lead-body">
-                <span className="b-meta"><span className="b-tag">{lead.tag}</span>Updated {fmt(lead.date)}</span>
-                <h2>{lead.title}</h2>
-                <p>{lead.description}</p>
-                {lead.glance ? (
-                  <dl className="b-glance">
-                    {lead.glance.map((g) => (
-                      <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>
-                    ))}
-                  </dl>
-                ) : null}
-                <span className="b-go">Read the story</span>
-              </div>
-            </Link>
+        <section className="ss-body" aria-label="All success stories">
+          <div className="os-wrap ss-split">
+            <div className="ss-main">
+              <ul className="ss-cards">
+                {STORIES.map((st, i) => {
+                  const im = IMG[st.img];
+                  return (
+                    <li key={st.href}>
+                      <article className="ss-card">
+                        <Link href={st.href} className="ss-card-photo" tabIndex={-1} aria-hidden="true">
+                          <Image src={im.src} alt="" width={im.w} height={im.h} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 30vw" priority={i === 0} />
+                        </Link>
+                        <div className="ss-card-body">
+                          <Link href={st.service.href} className="ss-chip">{st.service.name}</Link>
+                          <h2><Link href={st.href}>{st.title}</Link></h2>
+                          <p>{st.description}</p>
+                          <dl className="ss-glance">
+                            {st.glance.map((g) => <div key={g.k}><dt>{g.k}</dt><dd>{g.v}</dd></div>)}
+                          </dl>
+                          <span className="ss-card-foot"><span className="b-meta">Updated {fmt(st.date)}</span><Link href={st.href} className="b-go">Read the story</Link></span>
+                        </div>
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
 
-            <ul className="b-grid">
-              {rest.map((s) => (
-                <li key={s.href}>
-                  <Link href={s.href} className="b-card">
-                    <div className="b-card-body">
-                      <span className="b-meta"><span className="b-tag">{s.tag}</span>Updated {fmt(s.date)}</span>
-                      <h3>{s.title}</h3>
-                      <p>{s.description}</p>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href={CONSULT.href} className="b-card b-card--next">
-                  <div className="b-card-body">
-                    <span className="b-meta"><span className="b-tag">Next story</span></span>
-                    <h3>Your company could be the next story.</h3>
-                    <p>Tell us what you sell and where. We will show you which buildings in your market are ready to buy.</p>
-                    <span className="b-go">{CONSULT.label}</span>
-                  </div>
-                </Link>
-              </li>
-            </ul>
+            </div>
           </div>
         </section>
       </main>

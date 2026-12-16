@@ -92,7 +92,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       {/* Cover */}
       <header className="rp-cover">
         <div className="os-wrap">
-          <p className="os-cat">{BRAND} market report</p>
           <h1 id="rp-h1" className="os-h1 rp-h1">{lead.company}: your market report.</h1>
           <p className="os-lead">
             Prepared for {lead.name}, {lead.role}. {trade.label} in {st}, and what {host} tells a buyer. Built {date} from what our team tracks in your market and a live read of your website.
@@ -120,7 +119,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       {/* 1. Market */}
       <section id="rp-market" className="rp-sec" aria-labelledby="rp-market-h">
         <div className="os-wrap">
-          <p className="rp-num">01</p>
           <h2 id="rp-market-h" className="os-h2">Who is ready to buy in your market.</h2>
           <p className="os-lead">
             {market.local.length
@@ -180,7 +178,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       {/* 2. Online */}
       <section id="rp-online" className="rp-sec" aria-labelledby="rp-online-h">
         <div className="os-wrap">
-          <p className="rp-num">02</p>
           <h2 id="rp-online-h" className="os-h2">Your business online: what a buyer and a search engine see.</h2>
           <p className="os-lead">A property manager checks your website and your Google listing before they return a call. This is what {host} showed us today.</p>
 
@@ -204,7 +201,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       {/* 3. Positioning */}
       <section id="rp-position" className="rp-sec" aria-labelledby="rp-position-h">
         <div className="os-wrap">
-          <p className="rp-num">03</p>
           <h2 id="rp-position-h" className="os-h2">Positioning and marketing audit.</h2>
           <p className="os-lead">Seven questions every buyer asks of a vendor&apos;s homepage, answered from {host} itself. Each answer quotes your page or says exactly where we looked.</p>
           {site.state === "loading" ? <Pending what="Reading your homepage." /> : null}
@@ -227,7 +223,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       {/* 4. Moves */}
       <section id="rp-moves" className="rp-sec rp-sec--accent" aria-labelledby="rp-moves-h">
         <div className="os-wrap">
-          <p className="rp-num">04</p>
           <h2 id="rp-moves-h" className="os-h2">What {BRAND} would do first.</h2>
           <p className="os-lead">Three moves, each taken only from what this report found above.</p>
           {!plan ? <Pending what="Waiting for the scan and the homepage read to finish." /> : (
@@ -246,7 +241,6 @@ export default function ReportView({ lead, scan, site, bookingUrl }: { lead: Rep
       {/* 5. Sales audit */}
       <section id="rp-sales" className="rp-sec rp-noprint-optional" aria-labelledby="rp-sales-h">
         <div className="os-wrap">
-          <p className="rp-num">05</p>
           <h2 id="rp-sales-h" className="os-h2">Sales audit: six questions, your own answers.</h2>
           <p className="os-lead">Optional, about four minutes. The first read is plain arithmetic on the numbers you type, labeled as your answers. Nothing here is measured by us.</p>
           {!showAudit ? (

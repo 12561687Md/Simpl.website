@@ -11,7 +11,11 @@
  */
 /** Round 6 (Matt): the hero rotates through these four only. The full list
  *  lives in the "Built for" strip and the JSON-LD. */
-export const HERO_TERMS = ["commercial building services", "elevator contractors", "fire and life safety", "low-voltage integrators"] as const;
+/** 2026-12-15 (Matt): every hero scene is moving film that literally shows its
+ *  trade, so the four are the ones we have premium footage for: the glass
+ *  tower, the elevator cars, the welder on mechanical pipe, the crew on the
+ *  tower crane. Order matches CLIPS in components/os/home/Hero.tsx. */
+export const HERO_TERMS = ["commercial building services", "elevator contractors", "HVAC and mechanical contractors", "commercial contractors"] as const;
 
 export const NICHES = [
   { term: "commercial building services", audience: "Commercial building service companies", name: "Commercial building services", watch: "Every dated sign that a building is about to buy." },

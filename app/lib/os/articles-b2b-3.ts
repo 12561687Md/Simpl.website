@@ -347,7 +347,7 @@ export const B2B_ARTICLES_3: Article[] = [
         list: [
           "One call to agree your trade, your territory and the signals that start a buying cycle for you.",
           "Our team builds your market and checks a sample by hand.",
-          "Your team signs in to a private portal under your name.",
+          "Your team signs in to a private portal.",
           "Every week the system gets better, with plain notes on what changed.",
         ],
         ordered: true,

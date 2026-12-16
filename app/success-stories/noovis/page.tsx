@@ -6,6 +6,7 @@ import Footer from "../../components/Footer";
 import { JsonLd } from "../../components/os/ui";
 import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
 import { Screen } from "../../components/os/Proof";
+import FormRail from "../../components/os/FormRail";
 import { BRAND, CONSULT, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOW, STORY_LIVE, STORY_NOT_YET, STORY_SOURCES } from "../../lib/os/casestudy";
 import { IMG, imgUrl } from "../../lib/os/images";
@@ -71,11 +72,16 @@ export default function SuccessStoryPage() {
             <div className="os-wrap x-phero-grid">
               <div className="x-phero-copy">
                 <Crumbs items={crumbs} />
-                <span className="x-pill">Success story</span>
                 <h1 className="os-h1">How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with a private {BRAND} system.</h1>
                 <p className="x-lede">
                   Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.
                 </p>
+                <dl className="x-story-meta">
+                  <div><dt>Client</dt><dd>Noovis, LLC</dd></div>
+                  <div><dt>Territory</dt><dd>Six states, from Maryland</dd></div>
+                  <div><dt>Client since</dt><dd>{STORY.signedLabel}</dd></div>
+                  <div><dt>Built on</dt><dd><Link href={OFFERS.growth.href}>{OFFERS.growth.name}</Link></dd></div>
+                </dl>
                 <p className="os-fine">Published December 1, 2026. Written by the {BRAND} team.</p>
               </div>
               <Photo k="techInCables" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="Network and low-voltage work, the trade Noovis sells. Photograph for illustration." />
@@ -114,17 +120,7 @@ export default function SuccessStoryPage() {
           </section>
 
           <section className="x-sec x-tone-graphite">
-            <div className="os-wrap x-story">
-              <aside className="x-story-side os-reveal" aria-label="At a glance">
-                <dl>
-                  <div><dt>Client</dt><dd>Noovis, LLC</dd></div>
-                  <div><dt>What they do</dt><dd>{STORY.who}</dd></div>
-                  <div><dt>Territory</dt><dd>{STORY.territory}</dd></div>
-                  <div><dt>Client since</dt><dd>{STORY.signedLabel}</dd></div>
-                  <div><dt>Built on</dt><dd><Link href={OFFERS.growth.href}>{OFFERS.growth.name}</Link>, under the client&apos;s own brand</dd></div>
-                  <div><dt>Releases</dt><dd>{STORY.cadence}</dd></div>
-                </dl>
-              </aside>
+            <div className="os-wrap x-story has-rail">
 
               <div className="x-story-body">
                 <section aria-labelledby="s-challenge">
@@ -176,6 +172,7 @@ export default function SuccessStoryPage() {
                   <ReportCtas secondary={{ label: "How it works", href: "/how-it-works" }} />
                 </section>
               </div>
+              <FormRail idPrefix="sn" />
             </div>
           </section>
         </article>

@@ -110,7 +110,7 @@ export default function ProcessTimeline({ steps }: { steps: TimelineStep[] }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 12.5,
+                fontSize: "var(--fs-1)",
                 fontWeight: 700,
                 color: "#fff",
                 background: "#0E0F10",
@@ -119,8 +119,8 @@ export default function ProcessTimeline({ steps }: { steps: TimelineStep[] }) {
             >
               {s.n}
             </div>
-            <h3 style={{ margin: "14px 0 10px", fontSize: 18, fontWeight: 700, letterSpacing: "-0.01em", color: "#0E0F10" }}>{s.title}</h3>
-            <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.55, color: "rgba(14,15,16,0.74)" }}>{s.body}</p>
+            <h3 style={{ margin: "14px 0 10px", fontSize: "var(--fs-1)", fontWeight: 700, letterSpacing: "-0.01em", color: "#0E0F10" }}>{s.title}</h3>
+            <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.55, color: "rgba(14,15,16,0.74)" }}>{s.body}</p>
           </motion.div>
         );
       })}

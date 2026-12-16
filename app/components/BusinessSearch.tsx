@@ -202,7 +202,7 @@ export default function BusinessSearch({
             outline: "none",
             background: "transparent",
             padding: "16px 14px",
-            fontSize: "clamp(15px, 3.2vw, 17px)",
+            fontSize: "var(--fs-1)",
             color: "var(--fg)",
             letterSpacing: "-0.01em",
             minHeight: 54,
@@ -245,7 +245,7 @@ export default function BusinessSearch({
             padding: "0 18px",
             background: "var(--bg)",
             color: "var(--accent)",
-            fontSize: 13.5,
+            fontSize: "var(--fs-1)",
             fontWeight: 700,
             letterSpacing: "-0.005em",
             cursor: "pointer",
@@ -253,7 +253,7 @@ export default function BusinessSearch({
           }}
         >
           <span className="business-search-cta-label">Free audit</span>
-          <span aria-hidden="true" style={{ fontSize: 16, lineHeight: 1 }}>↑</span>
+          <span aria-hidden="true" style={{ fontSize: "var(--fs-1)", lineHeight: 1 }}>↑</span>
         </button>
       </div>
 
@@ -329,7 +329,7 @@ export default function BusinessSearch({
                   <span
                     style={{
                       display: "block",
-                      fontSize: 14.5,
+                      fontSize: "var(--fs-1)",
                       color: "var(--fg)",
                       fontWeight: 500,
                       whiteSpace: "nowrap",
@@ -343,7 +343,7 @@ export default function BusinessSearch({
                     style={{
                       ...mono,
                       display: "block",
-                      fontSize: 11,
+                      fontSize: "var(--fs-1)",
                       color: "var(--muted)",
                       marginTop: 2,
                       whiteSpace: "nowrap",
@@ -355,7 +355,7 @@ export default function BusinessSearch({
                   </span>
                 </span>
                 {i === activeIdx && (
-                  <span aria-hidden="true" style={{ ...mono, fontSize: 10, color: "var(--accent)", flexShrink: 0 }}>
+                  <span aria-hidden="true" style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--accent)", flexShrink: 0 }}>
                     ↵
                   </span>
                 )}

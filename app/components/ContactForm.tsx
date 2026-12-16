@@ -23,9 +23,9 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 
 const labelStyle: React.CSSProperties = {
   fontFamily: "var(--font-jetbrains-mono), monospace",
-  fontSize: 11,
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
+  fontSize: "var(--fs-1)",
+  letterSpacing: 0,
+  textTransform: "none",
   color: "var(--muted)",
   display: "block",
   marginBottom: 8,
@@ -38,11 +38,11 @@ const inputStyle: React.CSSProperties = {
   border: 0,
   borderBottom: "1px solid var(--rule-strong)",
   padding: "16px 0",
-  fontSize: 17,
+  fontSize: "var(--fs-1)",
   fontFamily: "inherit",
 };
 
-const errStyle: React.CSSProperties = { color: "#E05252", fontSize: 13, marginTop: 6 };
+const errStyle: React.CSSProperties = { color: "#E05252", fontSize: "var(--fs-1)", marginTop: 6 };
 
 export default function ContactForm({
   ctaLabel = "Send my message",
@@ -126,9 +126,9 @@ export default function ContactForm({
         aria-live="polite"
         style={{ border: "1px solid var(--ok)", background: "var(--bg-soft)", padding: "40px 36px" }}
       >
-        <div className="mono" style={{ fontSize: 11, letterSpacing: "0.18em", color: "var(--ok)", textTransform: "uppercase", marginBottom: 14 }}>Sent</div>
-        <div style={{ fontSize: 22, lineHeight: 1.3 }}>Message sent. We&apos;ll reply within 4 hours.</div>
-        <p style={{ marginTop: 14, marginBottom: 0, fontSize: 15, color: "var(--muted)", lineHeight: 1.55 }}>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, color: "var(--ok)", textTransform: "none", marginBottom: 14 }}>Sent</div>
+        <div style={{ fontSize: "var(--fs-1)", lineHeight: 1.3 }}>Message sent. We&apos;ll reply within 4 hours.</div>
+        <p style={{ marginTop: 14, marginBottom: 0, fontSize: "var(--fs-1)", color: "var(--muted)", lineHeight: 1.55 }}>
           Real people read every one of these. Not a sequence, not a bot.
         </p>
       </motion.div>
@@ -162,13 +162,13 @@ export default function ContactForm({
         </div>
       ))}
 
-      {errors.root && <div role="alert" style={{ ...errStyle, marginTop: 0, fontSize: 14 }}>{errors.root.message}</div>}
+      {errors.root && <div role="alert" style={{ ...errStyle, marginTop: 0, fontSize: "var(--fs-1)" }}>{errors.root.message}</div>}
 
       <button
         type="submit"
         disabled={isSubmitting}
         className="cta-primary"
-        style={{ border: 0, color: "var(--accent-ink)", padding: "18px 28px", fontSize: 15, fontWeight: 600, borderRadius: 2, cursor: isSubmitting ? "wait" : "pointer", justifySelf: "start", opacity: isSubmitting ? 0.7 : 1, minHeight: 44 }}
+        style={{ border: 0, color: "var(--accent-ink)", padding: "18px 28px", fontSize: "var(--fs-1)", fontWeight: 600, borderRadius: 2, cursor: isSubmitting ? "wait" : "pointer", justifySelf: "start", opacity: isSubmitting ? 0.7 : 1, minHeight: 44 }}
       >
         {isSubmitting ? "Sending..." : `${ctaLabel} →`}
       </button>

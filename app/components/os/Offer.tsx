@@ -73,7 +73,6 @@ export function OfferHero({
   bg,
   card,
   crumbs,
-  pill,
   title,
   lede,
   ghost = { label: "See what we build", href: "#modules" },
@@ -85,13 +84,14 @@ export function OfferHero({
   bg: ImgKey;
   card: ImgKey;
   crumbs: React.ReactNode;
-  pill: string;
+  /** Kept for callers; no longer rendered (no eyebrow above the H1, Kopp pass). */
+  pill?: string;
   title: React.ReactNode;
   lede: React.ReactNode;
   ghost?: { label: string; href: string };
   /** The main button. Defaults to the consultation; an industry page can point it at the booking calendar. */
   primary?: { label: string; href: string };
-  /** A small line above the pill (the brand label on industry pages). */
+  /** The brand label, shown as the line under the H1 (industry pages). */
   label?: string;
   forWho?: string;
   proof?: Proof;
@@ -108,9 +108,10 @@ export function OfferHero({
         <div className="os-wrap o-hero-grid">
           <motion.div className="o-hero-copy" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE }}>
             {crumbs}
-            {label ? <p className="o-label">{label}</p> : null}
-            <span className="o-pill">{pill}</span>
             <h1 className="o-h1">{title}</h1>
+            {/* Kopp pass: no eyebrow above the H1. The brand label, where a page
+                carries one, reads as the line under it. */}
+            {label ? <p className="o-label">{label}</p> : null}
             <p className="o-lede">{lede}</p>
             <div className="o-ctas">
               <Link href={primary.href} className="os-btn">
@@ -146,12 +147,11 @@ export function ModuleHero({ m, crumbs, offerName, forWho, proof }: { m: Module;
         <div className="os-wrap o-mhero-grid">
           <motion.div className="o-hero-copy" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE }}>
             {crumbs}
-            <div className="o-pills">
-              <span className="o-pill">{offerName}</span>
-              <span className={`o-status o-status--${m.status}`}>{STATUS_LABEL[m.status]}</span>
-            </div>
             <h1 className="o-h1 o-h1--module">{m.name}</h1>
             <p className="o-lede">{m.promise}</p>
+            <div className="o-pills" aria-label={`${offerName} module status`}>
+              <span className={`o-status o-status--${m.status}`}>{STATUS_LABEL[m.status]}</span>
+            </div>
             <div className="o-ctas">
               <Link href={CONSULT.href} className="os-btn">
                 {CONSULT.label}

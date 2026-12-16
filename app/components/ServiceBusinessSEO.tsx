@@ -62,13 +62,13 @@ export default function ServiceBusinessSEO() {
 
           <div style={{ position: "relative" }}>
             <ScrollReveal>
-              <div className="mono" style={{ fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 20 }}>
+              <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 20 }}>
                 Supporting service-based business growth
               </div>
-              <h2 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 500, maxWidth: 900 }}>
+              <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 500, maxWidth: 900 }}>
                 One proven process. <span style={{ color: "var(--muted)" }}>Custom built for your business, no matter the service.</span>
               </h2>
-              <p style={{ marginTop: 22, maxWidth: 720, fontSize: 17.5, lineHeight: 1.6, color: "var(--muted)" }}>
+              <p style={{ marginTop: 22, maxWidth: 720, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
                 Landscapers, plumbers, HVAC companies, remodelers, roofers, electricians, detailers, whatever the trade, getting more customers online comes down to the same four steps. We run all four for you, so you can stay on the job.
               </p>
             </ScrollReveal>
@@ -81,13 +81,13 @@ export default function ServiceBusinessSEO() {
             {/* CTA */}
             <ScrollReveal>
               <div style={{ marginTop: 44, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 16 }}>
-                <Link href="/report" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "14px 26px", fontSize: 15, fontWeight: 600, borderRadius: 999 }}>
+                <Link href="/report" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "14px 26px", fontSize: "var(--fs-1)", fontWeight: 600, borderRadius: 999 }}>
                   Start with your free audit →
                 </Link>
-                <Link href="/start-now" style={{ color: "var(--fg)", textDecoration: "none", padding: "13px 24px", fontSize: 15, border: "1px solid var(--rule-strong)", borderRadius: 999 }}>
+                <Link href="/start-now" style={{ color: "var(--fg)", textDecoration: "none", padding: "13px 24px", fontSize: "var(--fs-1)", border: "1px solid var(--rule-strong)", borderRadius: 999 }}>
                   Book a strategy call
                 </Link>
-                <span style={{ fontSize: 14, color: "var(--muted)" }}>
+                <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)" }}>
                   Not sure it fits your trade? <Link href="/blog" style={{ color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 1 }}>See the playbook for yours</Link>.
                 </span>
               </div>

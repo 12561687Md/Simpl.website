@@ -1,0 +1,168 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   THE TWO BANDS (Matt, 2026-12-15): "alternate the same 2 blocks back and
+   forth every section for every page on the website".
+
+   Band A: the dark navy panel with the faint square grid (the live site's
+   "Built for companies that sell to commercial buildings" background).
+   Band B: the clean near-black block, #06080B, no grid, one faint baby-blue
+   glow for depth. (It was solid baby blue until Matt, 12-15: "it needs to be
+   dark, probably black".) A = navy + grid, B = black + clean.
+
+   Baby blue #89CFF0 is the accent only: primary buttons, highlighted words,
+   small icons and lines, focus rings. Never a section or panel fill.
+   No plain white or near-white section anywhere. No teal.
+
+   Every page is <main class="os-main"> with one <section> per band; the first
+   section is the page's hero and keeps its own photo or dark ground. From the
+   second section on: A, B, A, B... The lead form above the footer continues
+   the rhythm (it sits after <main>, so :has() reads the last band).
+
+   Contrast (WCAG AA), text on the band itself:
+     A, #0B1C2D: #F3F2ED 15.4:1, #ADACA7 7.6:1, #9AA6B2 7.0:1, accent 10.1:1.
+     B, #06080B: #F3F2ED 17.9:1, #ADACA7 8.8:1, #9AA6B2 8.1:1, accent 11.7:1
+        (at the brightest point of its glow, #10171C: 16.1, 8.0, 7.3, 10.5).
+   Cards on B lift to navy #0F2033 > #0A1624 with a baby-blue hairline; on the
+     lighter stop: #F3F2ED 14.7:1, #C3CCD4 10.1:1, #9AA6B2 6.6:1, accent 9.6:1.
+   Primary button on either band: ink #081420 on #89CFF0, 10.8:1.
+
+   Loaded last (app/layout.tsx). Selectors are deliberately specific so they
+   sit over the older per-page section backgrounds.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --band-a-grid: linear-gradient(rgba(137, 207, 240, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(137, 207, 240, 0.07) 1px, transparent 1px);
+  --band-a: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.14), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%);
+  --band-b: radial-gradient(55% 60% at 12% 0%, rgba(137, 207, 240, 0.075), transparent 65%), radial-gradient(45% 55% at 100% 100%, rgba(137, 207, 240, 0.04), transparent 65%), #06080B;
+  --band-b-card: linear-gradient(180deg, #0F2033 0%, #0A1624 100%);
+}
+
+/* Captions and dates read AA on every dark card (was #78766F, 3.7:1). */
+.os .os-main, .os .lf { --fg-dim: #9AA6B2; }
+
+/* ── Which section gets which band ───────────────────────────────────────── */
+.os .os-main > section:nth-of-type(even),
+.os .os-main > :is(article, .blog-layout),
+.os .os-main:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type) ~ .lf {
+  --band: a;
+  position: relative; isolation: isolate;
+  background: var(--band-a);
+  color: var(--fg);
+}
+.os .os-main > section:nth-of-type(odd):not(:first-of-type),
+.os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf {
+  --band: b;
+  position: relative; isolation: isolate;
+  background: var(--band-b);
+  color: var(--fg);
+}
+
+/* Band A carries the grid, drawn as background layers (not ::before, which
+   older section styles and the band transition used). Band B has none. */
+.os .os-main > section:nth-of-type(even),
+.os .os-main > :is(article, .blog-layout),
+.os .os-main:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type) ~ .lf {
+  background-image: var(--band-a-grid), radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.14), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%);
+  background-size: 64px 64px, 64px 64px, auto, auto;
+  background-position: center top;
+}
+
+/* The old per-section light layers, glows and grids are switched off inside
+   a band; the band itself is the background. */
+.os .os-main > section:not(:first-of-type)::before,
+.os .os-main ~ .lf::before { display: none !important; }
+.os .os-main > section:not(:first-of-type) :is(.h-stats-bg, .o-stats-glow, .o-mhero-glow, .w-glow, .w-grain),
+.os .os-main ~ .lf .lf-bg { display: none !important; }
+
+/* ── Band B: cards lift off the black ────────────────────────────────────
+   Text, links and buttons on B are the site's normal light-on-dark, so they
+   need no overrides. Only the surfaces do: a navy card with a baby-blue
+   hairline, so nothing disappears into the black. */
+:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-mini > div, .t-box, .x-answer, .x-honest, .x-story-side, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .os-faq details, .o-stats-grid li, .h-stats-grid li, .h-states, .tr-list li, .o-trade, .o-steps li, .ind-states > li, .o-gets-list li) {
+  background: var(--band-b-card);
+  border-color: rgba(137, 207, 240, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 50px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* ── Band A: the light-panel leftovers never show (no white anywhere) ───── */
+.os .os-main > section.th-light, .os .os-main > section .th-light { --fg: #F3F2ED; --muted: #ADACA7; --fg-dim: #9AA6B2; }
+
+/* ── The band transition hairline moves off ::before (the grid's old slot)
+   onto the box shadow, so the grid is never painted over. ─────────────── */
+.os-main > section ~ :is(section, .lf)::before { content: none; }
+.os-main ~ .lf { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 -30px 60px -30px rgba(0, 0, 0, 0.6); }
+/* Black rising over navy needs a slightly brighter leading edge to read. */
+.os .os-main > section:nth-of-type(odd):not(:first-of-type),
+.os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf { box-shadow: inset 0 1px 0 rgba(137, 207, 240, 0.3), 0 -30px 60px -30px rgba(0, 0, 0, 0.7); }
+
+/* ── FAQ accordions on either band (Matt 12-15: "follow the theme") ────── */
+.os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details {
+  border-radius: 16px; border-color: rgba(137, 207, 240, 0.14);
+  background: linear-gradient(180deg, rgba(20, 40, 60, 0.72), rgba(10, 24, 38, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+.os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details:hover { border-color: rgba(137, 207, 240, 0.34); }
+.os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details[open] { border-color: rgba(137, 207, 240, 0.5); }
+.os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details[open] > summary { background: transparent; color: #FFFFFF; }
+.os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details[open] > summary svg { color: #89CFF0; }
+.os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details p { padding-top: 0; color: #C3CCD4; }
+.os .os-main > section:not(:first-of-type) .os-faq summary { color: var(--fg); }
+
+/* ── THE LEAD FORM, polished (Matt 12-15: "the form can look a little
+   better"). Works on either band: the card is always the navy island. ─── */
+.os .lf { padding: clamp(72px, 9vw, 128px) 0; }
+.os .lf-points li { color: var(--fg); }
+.os .lf-card {
+  border-radius: 28px; padding: clamp(24px, 3.2vw, 40px);
+  background: linear-gradient(180deg, #102639 0%, #0A1828 100%);
+  border: 1px solid rgba(137, 207, 240, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 40px 80px -36px rgba(4, 10, 18, 0.85);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.os .lf-form { gap: 18px; }
+.os .lf-row { gap: 18px; align-items: end; }
+.os .lf-row:has(select) { grid-template-columns: minmax(0, 1fr); }
+.os .lf-f { gap: 8px; }
+.os .lf-f > span { font-weight: 600; color: #E6EDF3; letter-spacing: -0.005em; }
+.os .lf-f small { color: #9AA6B2; }
+.os .lf-f input, .os .lf-f select, .os .lf-f textarea {
+  min-height: 52px; padding: 13px 16px; border-radius: 14px;
+  border: 1px solid rgba(137, 207, 240, 0.16); background-color: rgba(4, 12, 22, 0.55); color: #F3F5F7;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.os .lf-f input:hover, .os .lf-f select:hover, .os .lf-f textarea:hover { border-color: rgba(137, 207, 240, 0.34); }
+.os .lf-f input:focus, .os .lf-f select:focus, .os .lf-f textarea:focus {
+  outline: none; border-color: #89CFF0; background-color: rgba(137, 207, 240, 0.07);
+  box-shadow: 0 0 0 4px rgba(137, 207, 240, 0.2), inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.os .lf-f input::placeholder, .os .lf-f textarea::placeholder { color: #7D8A97; }
+.os .lf-f :is(input, select) { height: 52px; }
+.os .lf-f select { padding-right: 46px; line-height: 1.2; text-overflow: ellipsis; background-position: calc(100% - 24px) 50%, calc(100% - 19px) 50%; background-size: 5px 5px, 5px 5px; }
+.os .lf-f [aria-invalid="true"] { border-color: #F0A090; box-shadow: 0 0 0 3px rgba(240, 160, 144, 0.16); }
+.os .lf-f textarea { min-height: 110px; }
+.os .lf-submit { justify-self: stretch; justify-content: space-between; margin-top: 4px; background: #89CFF0; color: #081420; }
+.os .lf-submit:hover { background: #A9DCF4; }
+.os .lf-fine { color: #9AA6B2; text-align: center; }
+.os .lf-done p { color: #C3CCD4; }
+
+/* ── Stat cards: always the navy island, on either band ─────────────────── */
+.os .os-main :is(.o-stats-grid, .h-stats-grid) li {
+  background: linear-gradient(180deg, #0E2236 0%, #0A1928 100%);
+  border: 1px solid rgba(137, 207, 240, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 50px -28px rgba(4, 10, 18, 0.8);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.os .os-main .o-stats-grid strong { color: #FFFFFF; }
+.os .os-main .o-stats-grid span { color: #C3CCD4; }
+.os .os-main .h-stats-num { background: linear-gradient(100deg, #FFFFFF 0%, #BFE6F8 55%, #89CFF0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.os .os-main .h-stats-label { color: #C3CCD4; }
+
+/* The first card of a set keeps its accent edge on either band. */
+.os .os-main :is(.o-steps li, .x-mini > div, .t-boxes > li):first-child { border-color: rgba(137, 207, 240, 0.5); }
+
+/* The comparison table turns into cards on phones: solid navy cards, and the
+   group labels between them sit on the band itself. */
+@media (max-width: 860px) {
+  .os .os-main .o-cmp tbody tr:not(.o-cmp-group) { background: var(--band-b-card); }
+  .os .os-main .o-cmp .o-cmp-group th { color: #89CFF0; }
+}

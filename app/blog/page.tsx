@@ -85,7 +85,6 @@ export default function BlogIndex() {
           <div className="os-wrap">
             <div className="x-phero-copy" style={{ maxWidth: 860 }}>
               <Crumbs items={crumbs} />
-              <span className="x-pill">Blog</span>
               <h1 className="os-h1">The {BRAND} blog: <span className="x-hl">win more work and run leaner</span>.</h1>
               <p className="x-lede">{cards.length} plain articles from our team on finding buildings about to buy, follow-up that runs itself, and getting found online.</p>
               <nav className="b-trades" aria-label="Start with your trade">
@@ -103,7 +102,7 @@ export default function BlogIndex() {
             <Link href={lead.href} className="b-lead">
               <div className="b-lead-photo"><Image src={lead.image} alt={lead.alt} width={lead.w} height={lead.h} sizes="(max-width: 900px) 100vw, 55vw" priority /></div>
               <div className="b-lead-body">
-                <span className="b-meta"><span className="b-tag">{lead.tag}</span>{fmt(lead.date)} · {lead.minutes} min read</span>
+                <span className="b-meta">{fmt(lead.date)} · {lead.minutes} min read</span>
                 <h2>{lead.title}</h2>
                 <p>{lead.description}</p>
                 <span className="b-go">Read the article</span>
@@ -116,7 +115,7 @@ export default function BlogIndex() {
                   <Link href={c.href} className="b-card">
                     <div className="b-card-photo"><Image src={c.image} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" loading="lazy" /></div>
                     <div className="b-card-body">
-                      <span className="b-meta"><span className="b-tag">{c.tag}</span>{fmt(c.date)}</span>
+                      <span className="b-meta">{fmt(c.date)}</span>
                       <h3>{c.title}</h3>
                       <p>{c.description}</p>
                     </div>

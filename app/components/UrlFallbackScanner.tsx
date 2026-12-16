@@ -69,7 +69,7 @@ export default function UrlFallbackScanner() {
   return (
     <div>
       <form onSubmit={handleSubmit} style={{ display: "flex", alignItems: "stretch", border: "1px solid var(--rule)", borderRadius: 8, background: "var(--bg-soft)", overflow: "hidden" }}>
-        <span className="hide-mobile" style={{ ...mono, display: "flex", alignItems: "center", paddingLeft: 16, color: "var(--muted)", fontSize: 14, flexShrink: 0 }}>
+        <span className="hide-mobile" style={{ ...mono, display: "flex", alignItems: "center", paddingLeft: 16, color: "var(--muted)", fontSize: "var(--fs-1)", flexShrink: 0 }}>
           https://
         </span>
         <input
@@ -82,13 +82,13 @@ export default function UrlFallbackScanner() {
           autoCapitalize="none"
           spellCheck={false}
           disabled={status === "looking"}
-          style={{ flex: 1, border: 0, outline: "none", background: "transparent", padding: "16px 14px 16px 8px", fontSize: "clamp(15px, 3.2vw, 17px)", color: "var(--fg)", letterSpacing: "-0.01em", minHeight: 54, minWidth: 0 }}
+          style={{ flex: 1, border: 0, outline: "none", background: "transparent", padding: "16px 14px 16px 8px", fontSize: "var(--fs-1)", color: "var(--fg)", letterSpacing: "-0.01em", minHeight: 54, minWidth: 0 }}
         />
         <button
           type="submit"
           disabled={status === "looking"}
           className="cta-primary"
-          style={{ border: 0, color: "var(--accent-ink)", padding: "0 20px", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap", cursor: status === "looking" ? "wait" : "pointer", opacity: status === "looking" ? 0.7 : 1 }}
+          style={{ border: 0, color: "var(--accent-ink)", padding: "0 20px", fontSize: "var(--fs-1)", fontWeight: 600, whiteSpace: "nowrap", cursor: status === "looking" ? "wait" : "pointer", opacity: status === "looking" ? 0.7 : 1 }}
         >
           {status === "looking" ? "Finding your business…" : "Scan →"}
         </button>

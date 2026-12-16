@@ -77,7 +77,7 @@ function LogoChip({ p }: { p: Platform }) {
         <Image src={p.src} alt={p.name} width={190} height={46} style={{ display: "block", objectFit: "contain", height: 46, width: "auto" }} />
       )}
       {"text" in p && p.text && (
-        <span style={{ fontSize: 20, fontWeight: 500, color: "var(--fg)", letterSpacing: "-0.01em" }}>{p.text}</span>
+        <span style={{ fontSize: "var(--fs-1)", fontWeight: 500, color: "var(--fg)", letterSpacing: "-0.01em" }}>{p.text}</span>
       )}
     </div>
   );
@@ -102,7 +102,7 @@ export default function PlatformLogos() {
         style={{
           textAlign: "center",
           margin: "0 0 18px",
-          fontSize: 16,
+          fontSize: "var(--fs-1)",
           fontWeight: 500,
           letterSpacing: "-0.01em",
           color: "var(--muted)",

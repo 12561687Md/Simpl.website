@@ -30,8 +30,8 @@ const GOLD = "#f5b301";
 function Labels({ left, right }: { left: string; right: string }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 9, gap: 8 }}>
-      <span className="mono" style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)" }}>{left}</span>
-      <span className="mono" style={{ fontSize: 9.5, letterSpacing: "0.06em", color: "var(--fg-dim)", whiteSpace: "nowrap" }}>{right}</span>
+      <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)" }}>{left}</span>
+      <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: "0.06em", color: "var(--fg-dim)", whiteSpace: "nowrap" }}>{right}</span>
     </div>
   );
 }
@@ -43,19 +43,19 @@ function Frame({ children, pad = true }: { children: React.ReactNode; pad?: bool
   );
 }
 function Caption({ children }: { children: React.ReactNode }) {
-  return <p style={{ margin: "12px 0 0", fontSize: 13.5, lineHeight: 1.5, color: "var(--muted)" }}>{children}</p>;
+  return <p style={{ margin: "12px 0 0", fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--muted)" }}>{children}</p>;
 }
 
 /* ---------- card primitives ---------- */
 const tileS: React.CSSProperties = { background: "var(--bg)", border: "1px solid var(--rule)", borderRadius: 9, padding: "9px 10px" };
-const chipS = (c: string): React.CSSProperties => ({ fontSize: 10, fontWeight: 700, color: c, background: `color-mix(in srgb, ${c} 16%, transparent)`, padding: "2px 7px", borderRadius: 999, whiteSpace: "nowrap" });
+const chipS = (c: string): React.CSSProperties => ({ fontSize: "var(--fs-1)", fontWeight: 700, color: c, background: `color-mix(in srgb, ${c} 16%, transparent)`, padding: "2px 7px", borderRadius: 999, whiteSpace: "nowrap" });
 
 function MCard({ title, right, children }: { title: string; right?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div style={{ width: "100%", height: "100%", background: "var(--bg-elev)", border: "1px solid var(--rule)", borderRadius: 14, padding: 16, display: "flex", flexDirection: "column", overflow: "hidden", boxShadow: "0 24px 60px -30px rgba(0,0,0,0.75)" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12, gap: 8 }}>
-        <span className="mono" style={{ fontSize: 9.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)" }}>{title}</span>
-        {right ? <span className="mono" style={{ fontSize: 9.5, letterSpacing: "0.06em", color: "var(--fg-dim)", whiteSpace: "nowrap" }}>{right}</span> : null}
+        <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)" }}>{title}</span>
+        {right ? <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: "0.06em", color: "var(--fg-dim)", whiteSpace: "nowrap" }}>{right}</span> : null}
       </div>
       <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>{children}</div>
     </div>
@@ -72,9 +72,9 @@ function HealthCard() {
   return (
     <MCard title="Site health" right="week one">
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-        <span style={{ fontSize: 12.5, color: "var(--muted)" }}>Overall score</span>
-        <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 22, fontWeight: 800, lineHeight: 1 }}>
-          <span style={{ color: BAD }}>52</span><span style={{ color: "var(--fg-dim)", fontSize: 15 }}>→</span><span style={{ color: GOOD }}>88</span>
+        <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)" }}>Overall score</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "var(--fs-1)", fontWeight: 800, lineHeight: 1 }}>
+          <span style={{ color: BAD }}>52</span><span style={{ color: "var(--fg-dim)", fontSize: "var(--fs-1)" }}>→</span><span style={{ color: GOOD }}>88</span>
         </span>
       </div>
       <div style={{ height: 8, borderRadius: 999, background: "var(--bg)", border: "1px solid var(--rule)", overflow: "hidden", marginBottom: 14 }}>
@@ -83,7 +83,7 @@ function HealthCard() {
       <div style={{ display: "grid", gap: 8 }}>
         {TRIAGE.map(([label, status]) => (
           <div key={label} style={{ ...tileS, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 12, color: "var(--fg)" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: 9, fontSize: "var(--fs-1)", color: "var(--fg)" }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={GOOD} strokeWidth="2.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
               {label}
             </span>
@@ -107,17 +107,17 @@ function LocalPackCard() {
       <div style={{ display: "grid", gap: 8 }}>
         {PACK.map(([name, rating, count, top], i) => (
           <div key={name} style={{ ...tileS, display: "flex", alignItems: "center", gap: 10, borderColor: top ? "var(--accent)" : "var(--rule)", background: top ? "var(--accent-soft)" : "var(--bg)" }}>
-            <span className="mono" style={{ fontSize: 11, fontWeight: 700, color: top ? "var(--accent)" : "var(--muted)", width: 14 }}>{i + 1}</span>
-            <span style={{ flex: 1, minWidth: 0, fontSize: 12.5, fontWeight: top ? 700 : 500, color: "var(--fg)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
-            <span style={{ color: GOLD, fontSize: 11 }}>★ {rating}</span>
-            <span style={{ fontSize: 10, color: "var(--fg-dim)" }}>({count})</span>
+            <span className="mono" style={{ fontSize: "var(--fs-1)", fontWeight: 700, color: top ? "var(--accent)" : "var(--muted)", width: 14 }}>{i + 1}</span>
+            <span style={{ flex: 1, minWidth: 0, fontSize: "var(--fs-1)", fontWeight: top ? 700 : 500, color: "var(--fg)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
+            <span style={{ color: GOLD, fontSize: "var(--fs-1)" }}>★ {rating}</span>
+            <span style={{ fontSize: "var(--fs-1)", color: "var(--fg-dim)" }}>({count})</span>
             {top ? <span style={chipS(GOOD)}>▲ #7→#1</span> : null}
           </div>
         ))}
       </div>
       <div style={{ ...tileS, marginTop: 10, display: "flex", alignItems: "center", gap: 8 }}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4-4" strokeLinecap="round" /></svg>
-        <span style={{ fontSize: 12, color: "var(--muted)" }}>Ranked #1 in Cary for the searches that call.</span>
+        <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)" }}>Ranked #1 in Cary for the searches that call.</span>
       </div>
     </MCard>
   );
@@ -130,13 +130,13 @@ function AIOverviewCard() {
     <MCard title="AI overview" right="ChatGPT · Gemini">
       <div style={{ ...tileS, display: "flex", gap: 9, alignItems: "flex-start" }}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" /></svg>
-        <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5, color: "var(--fg)" }}>&ldquo;Wildgrove Landscaping is one of the top-rated landscapers in Cary, NC, known for lawn care, patios, and fast free estimates.&rdquo;</p>
+        <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--fg)" }}>&ldquo;Wildgrove Landscaping is one of the top-rated landscapers in Cary, NC, known for lawn care, patios, and fast free estimates.&rdquo;</p>
       </div>
       <div style={{ marginTop: "auto", paddingTop: 12 }}>
-        <div className="mono" style={{ fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--fg-dim)", marginBottom: 8 }}>Ranking for</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg-dim)", marginBottom: 8 }}>Ranking for</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {AIRANKS.map(([kw, pos]) => (
-            <span key={kw} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--fg)", ...tileS, padding: "5px 10px", borderRadius: 999 }}>
+            <span key={kw} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "var(--fs-1)", color: "var(--fg)", ...tileS, padding: "5px 10px", borderRadius: 999 }}>
               {kw} <span style={{ color: GOOD, fontWeight: 700 }}>{pos} ▲</span>
             </span>
           ))}
@@ -155,10 +155,10 @@ function TrendCard({ title, right, metric, from, to, climbing, sub }: { title: s
   return (
     <MCard title={title} right={right}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 9, marginBottom: 4 }}>
-        <span style={{ fontSize: 13, color: "var(--muted)" }}>{metric}</span>
-        <span style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 17, fontWeight: 800 }}>
-          <span style={{ color: "var(--fg-dim)" }}>{from}</span><span style={{ color: "var(--fg-dim)", fontSize: 13 }}>→</span><span style={{ color: GOOD }}>{to}</span>
-          <span style={{ color: GOOD, fontSize: 13 }}>{climbing ? "▲" : "▼"}</span>
+        <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)" }}>{metric}</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 7, fontSize: "var(--fs-1)", fontWeight: 800 }}>
+          <span style={{ color: "var(--fg-dim)" }}>{from}</span><span style={{ color: "var(--fg-dim)", fontSize: "var(--fs-1)" }}>→</span><span style={{ color: GOOD }}>{to}</span>
+          <span style={{ color: GOOD, fontSize: "var(--fs-1)" }}>{climbing ? "▲" : "▼"}</span>
         </span>
       </div>
       <div style={{ flex: 1, minHeight: 0, ...tileS, padding: 12, display: "flex", flexDirection: "column" }}>
@@ -173,7 +173,7 @@ function TrendCard({ title, right, metric, from, to, climbing, sub }: { title: s
           <path d={line} fill="none" stroke={GOOD} strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       </div>
-      <div style={{ marginTop: 10, fontSize: 11.5, color: "var(--muted)" }}>{sub}</div>
+      <div style={{ marginTop: 10, fontSize: "var(--fs-1)", color: "var(--muted)" }}>{sub}</div>
     </MCard>
   );
 }
@@ -187,13 +187,13 @@ function AdsCard() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 7, marginBottom: 10 }}>
         {KPIS.map(([label, value, color]) => (
           <div key={label} style={tileS}>
-            <div className="mono" style={{ fontSize: 8.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 3 }}>{label}</div>
-            <div style={{ fontSize: 17, fontWeight: 800, color }}>{value}</div>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 3 }}>{label}</div>
+            <div style={{ fontSize: "var(--fs-1)", fontWeight: 800, color }}>{value}</div>
           </div>
         ))}
       </div>
       <div style={{ ...tileS, flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}>
-        <div className="mono" style={{ fontSize: 8.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 8 }}>Leads per week ▲</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 8 }}>Leads per week ▲</div>
         <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 6, minHeight: 44 }}>
           {BARS.map((h, i) => (
             <div key={i} style={{ flex: 1, height: `${h}%`, borderRadius: "3px 3px 0 0", background: i === BARS.length - 1 ? "var(--accent)" : "color-mix(in srgb, var(--accent) 42%, transparent)" }} />
@@ -212,8 +212,8 @@ function OrganicCard() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 7, marginBottom: 10 }}>
         {[["Visits", "+180%", GOOD], ["Keywords", "240", "var(--fg)"], ["Leads/mo", "22", "var(--accent)"]].map(([l, v, c]) => (
           <div key={l} style={tileS}>
-            <div className="mono" style={{ fontSize: 8, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 3 }}>{l}</div>
-            <div style={{ fontSize: 15, fontWeight: 800, color: c }}>{v}</div>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 3 }}>{l}</div>
+            <div style={{ fontSize: "var(--fs-1)", fontWeight: 800, color: c }}>{v}</div>
           </div>
         ))}
       </div>
@@ -228,7 +228,7 @@ function OrganicCard() {
       </div>
       <div style={{ display: "grid", gap: 6 }}>
         {ORG_POSTS.map(([t, pos]) => (
-          <div key={t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, fontSize: 11.5, color: "var(--fg)" }}>
+          <div key={t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, fontSize: "var(--fs-1)", color: "var(--fg)" }}>
             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t}</span>
             <span style={chipS(GOOD)}>{pos}</span>
           </div>
@@ -243,18 +243,18 @@ function NorthStarCard() {
   return (
     <MCard title="The plan" right="north-star metric">
       <div style={{ ...tileS, borderColor: "var(--accent)", background: "var(--accent-soft)", padding: "16px 14px", textAlign: "center", marginBottom: 12 }}>
-        <div className="mono" style={{ fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>What we're accountable for</div>
-        <div style={{ fontSize: 22, fontWeight: 800, color: "var(--fg)" }}>Booked revenue</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 6 }}>What we're accountable for</div>
+        <div style={{ fontSize: "var(--fs-1)", fontWeight: 800, color: "var(--fg)" }}>Booked revenue</div>
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
         {["Foundation", "Visibility", "Demand", "Scale"].map((t, i) => (
           <div key={t} style={{ ...tileS, flex: 1, textAlign: "center", padding: "10px 4px" }}>
-            <div className="mono" style={{ fontSize: 10, fontWeight: 700, color: "var(--accent)" }}>Q{i + 1}</div>
-            <div style={{ fontSize: 10.5, color: "var(--muted)", marginTop: 3 }}>{t}</div>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", fontWeight: 700, color: "var(--accent)" }}>Q{i + 1}</div>
+            <div style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 3 }}>{t}</div>
           </div>
         ))}
       </div>
-      <div className="mono" style={{ marginTop: "auto", paddingTop: 12, fontSize: 10, letterSpacing: "0.05em", color: "var(--fg-dim)", textAlign: "center" }}>Monthly strategy session · one team on the number</div>
+      <div className="mono" style={{ marginTop: "auto", paddingTop: 12, fontSize: "var(--fs-1)", letterSpacing: "0.05em", color: "var(--fg-dim)", textAlign: "center" }}>Monthly strategy session · one team on the number</div>
     </MCard>
   );
 }
@@ -265,10 +265,10 @@ function RoadmapCard() {
       <div style={{ display: "grid", gap: 8 }}>
         {rows.map(([q, theme, detail]) => (
           <div key={q} style={{ ...tileS, display: "flex", alignItems: "center", gap: 11 }}>
-            <span className="mono" style={{ fontSize: 12, fontWeight: 700, color: "var(--accent)", width: 20 }}>{q}</span>
+            <span className="mono" style={{ fontSize: "var(--fs-1)", fontWeight: 700, color: "var(--accent)", width: 20 }}>{q}</span>
             <span style={{ display: "grid", gap: 1, minWidth: 0 }}>
-              <span style={{ fontSize: 12, fontWeight: 600, color: "var(--fg)" }}>{theme}</span>
-              <span style={{ fontSize: 11, color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{detail}</span>
+              <span style={{ fontSize: "var(--fs-1)", fontWeight: 600, color: "var(--fg)" }}>{theme}</span>
+              <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{detail}</span>
             </span>
           </div>
         ))}
@@ -284,16 +284,16 @@ function BlogLinksCard({ links }: { links: BLink[] }) {
     <div style={{ width: "100%", height: "100%", background: "var(--bg-elev)", border: "1px solid var(--rule)", borderRadius: 14, padding: 16, display: "flex", flexDirection: "column", overflow: "hidden", boxShadow: "0 24px 60px -30px rgba(0,0,0,0.75)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10" strokeLinecap="round" /></svg>
-        <span className="mono" style={{ fontSize: 9.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)" }}>From the blog</span>
+        <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)" }}>From the blog</span>
       </div>
       <div style={{ display: "grid", gap: 8, flex: 1, minHeight: 0 }}>
         {links.map((l) => (
           <Link key={l.slug} href={`/blog/${l.slug}`} className="blog-mini-link" style={{ ...tileS, textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
             <span style={{ display: "grid", gap: 2, minWidth: 0 }}>
-              <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--fg)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.label}</span>
-              <span className="mono" style={{ fontSize: 8.5, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--fg-dim)" }}>{l.tag}</span>
+              <span style={{ fontSize: "var(--fs-1)", fontWeight: 600, color: "var(--fg)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{l.label}</span>
+              <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg-dim)" }}>{l.tag}</span>
             </span>
-            <span style={{ color: "var(--accent)", fontSize: 14, flexShrink: 0 }}>→</span>
+            <span style={{ color: "var(--accent)", fontSize: "var(--fs-1)", flexShrink: 0 }}>→</span>
           </Link>
         ))}
       </div>

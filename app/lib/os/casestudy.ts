@@ -57,9 +57,9 @@ export const STORY_HOME = {
 
 /** Counts of public records in the system, and checks we ran. Each with its source. */
 export const STORY_FACTS = [
-  { value: "5,045", label: "organizations found across six states", src: "NOOVIS_PLAYBOOK.md:61" },
+  { value: "5,045+", label: "organizations found across six states", src: "NOOVIS_PLAYBOOK.md:61" },
   { value: "55,000+", label: "commercial and electrical permits tracked", src: "NOOVIS_PLAYBOOK.md:71" },
-  { value: "17,509", label: "scored accounts re-checked, line by line, against the proof behind each score", src: "RELEASE_2026-10-16.md:34" },
+  { value: "17,509+", label: "scored accounts re-checked, line by line, against the proof behind each score", src: "RELEASE_2026-10-16.md:34" },
   { value: "352", label: "facts on the top 50 accounts re-checked against the live originals, with zero mismatches", src: "outbound/DEMO_2026-10-09.md:41-42" },
 ] as const;
 

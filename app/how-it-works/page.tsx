@@ -71,7 +71,6 @@ export default function HowItWorksPage() {
           <div className="os-wrap x-phero-grid">
             <div className="x-phero-copy">
               <Crumbs items={crumbs} />
-              <span className="x-pill">How it works</span>
               <h1 className="os-h1">How {BRAND} works: from a free audit to <span className="x-hl">a system your team uses every day</span>.</h1>
               <p className="x-lede">Five steps. You answer questions and review what we build; we do the rest, and we keep it right after it is live.</p>
               <ReportCtas secondary={CTA.audit} />
@@ -82,7 +81,7 @@ export default function HowItWorksPage() {
 
         <section className="x-sec x-tone-graphite" aria-labelledby="steps-h">
           <div className="os-wrap">
-            <THead id="steps-h" ghost="Process" title={<>The five steps, <span className="x-hl">in order</span>.</>} />
+            <THead id="steps-h" title={<>The five steps, <span className="x-hl">in order</span>.</>} />
             <Boxes cols={5} items={STEPS.map((s) => ({ title: s.name, text: s.text }))} />
             <div style={{ marginTop: 28 }}><ProofLine p={PROOF_OPERATIONS} /></div>
           </div>

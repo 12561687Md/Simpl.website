@@ -91,7 +91,6 @@ const SERVICE_DESCRIPTION =
 export default function ReportPage() {
   const intro = (
     <>
-      <p className="os-cat">Free market report</p>
       <h1 className="os-h1 rp-gate-h1">{H1}</h1>
       <p className="os-lead">
         Tell us your trade and territory. Your report opens on this page as soon as you send the form, built from what our team tracks in your market and a live read of your website.

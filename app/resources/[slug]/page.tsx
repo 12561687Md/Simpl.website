@@ -84,7 +84,6 @@ export default async function ArticlePage({ params }: { params: Params }) {
             <div className="os-wrap os-wrap--narrow">
               <div className="x-phero-copy">
                 <Crumbs items={crumbs} />
-                <span className="x-pill">Blog</span>
                 <h1 className="os-h1">{a.title}</h1>
                 <p className="x-lede">{a.description}</p>
                 <p className="os-fine">Updated {formatDate(a.updated)}. {a.readMinutes} minute read. Written by the {`Simpl`} team.</p>
@@ -115,7 +114,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                     <h2>Common questions</h2>
                     {a.faq.map((f) => (
                       <div key={f.q} style={{ display: "grid", gap: 6 }}>
-                        <h3 style={{ fontSize: 19, fontWeight: 600, lineHeight: 1.35 }}>{f.q}</h3>
+                        <h3 style={{ fontSize: "var(--fs-1)", fontWeight: 600, lineHeight: 1.35 }}>{f.q}</h3>
                         <p>{f.a}</p>
                       </div>
                     ))}

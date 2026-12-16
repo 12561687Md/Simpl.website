@@ -3,7 +3,29 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v3.4, 2026-12-14: v3.3 with the record screen's source heading masked;
+ * 2026-12-15 night, v3.5 (Matt: "should just be straight music and no voiceover ...
+ * the subtitles need to be more aggressive ... the simpl outro is also the old one"):
+ * a music-only track (synthesized for the film, no voice), every caption uppercase,
+ * heavy and punched in word by word, and a new outro: an ECG line spikes into the
+ * pulse I of the current wordmark, the dot lands, then "The Growth & Automation
+ * Partner for Commercial Services". 66.0 s.
+ *   brand.mp4          1920x1080, H.264 + AAC, faststart (launch-film/final/
+ *                      simpl-launch-film-v3.5-1920x1080-web.mp4)
+ *   brand-vertical.mp4 720x1280, the 9:16 cut (simpl-launch-film-v3.5-720x1280-web.mp4)
+ *   posters            frame 0 of each cut (re-exported; the opening shade is darker).
+ * Source projects: Desktop/status-video/launch-film/project-v35h and -v35v, built by
+ * tools/brand_reveal/film_v35_make.py + music_v35.py + film_v35.py in the Simpl repo.
+ *
+ * Before that, 2026-12-15 (Matt: "put the simpl launch video in that section, with all the new
+ * shit"): the site now plays the newest cut, v3.4-reveal, which is v3.4 with the
+ * new radar brand reveal as its ending and the film's sound track (the player
+ * starts muted; sound only plays when the visitor turns it on).
+ *   brand.mp4          1920x1080, H.264 + AAC, faststart, from
+ *                      launch-film/final/simpl-launch-film-v3.4-reveal-1920x1080-master.mp4
+ *   brand-vertical.mp4 the 9:16 reveal cut (720x1280) for phones.
+ * Frame 0 is unchanged, so both posters still match.
+ *
+ * Before that: v3.4, 2026-12-14: v3.3 with the record screen's source heading masked;
  * v3.3 = v3.1 of 2026-12-01 with three lines re-cut so it
  * never says how we get our information: "5,056 elevators in Montgomery County",
  * "The proof behind it" twice): a 65 s launch film, silent on purpose (it reads
@@ -33,15 +55,15 @@ export const BRAND_VIDEO = {
   full: null as string | null,
   captions: null as string | null,
 
-  title: `${BRAND}: know who's buying first`,
+  title: `${BRAND}: the Growth & Automation Partner for Commercial Services`,
   description:
-    "A 65-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it.",
+    "A 66-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it, ending on the Simpl wordmark. Music only, no voice; every line is on screen.",
   /** What is in the poster frame, for anyone who cannot see it. */
   posterAlt:
-    "The film's opening frame: a city street seen between stone columns, with the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects",
+    "The film's opening frame: a city street seen between stone columns, just before the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects punch in",
   /**
-   * The film's on-screen lines, in order. It has no sound and no spoken words,
-   * so this is the whole message: shown under the film as its text version
+   * The film's on-screen lines, in order. Its sound is music only, no spoken
+   * words, so this is the whole message: shown under the film as its text version
    * and written into the VideoObject. Keep it in step with the cut.
    */
   transcript: [
@@ -53,12 +75,12 @@ export const BRAND_VIDEO = {
     "Simpl: the #1 automation and intelligence platform businesses use to grow sales, run efficiently and scale cleanly.",
     "Seven screens of the product: your call list, the proof behind it, every building mapped, coming due, sealed by the state, what changed this week, contracts and open bids.",
     "Live now for a client team. Your company, powered by Simpl.",
-    "Know who's buying first.",
+    "A heartbeat line spikes into the Simpl wordmark: the Growth & Automation Partner for Commercial Services.",
   ],
   /** ISO date the film was published, for example "2026-12-08". */
-  uploadDate: "2026-12-14",
+  uploadDate: "2026-12-15",
   /** Seconds. The loop, then the full cut. */
-  loopSeconds: 65,
+  loopSeconds: 66,
   fullSeconds: 0,
 };
 

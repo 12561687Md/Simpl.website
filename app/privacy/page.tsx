@@ -62,7 +62,7 @@ const SCHEMA = [
 
 const sectionHeading: React.CSSProperties = {
   margin: 0,
-  fontSize: "clamp(22px, 3vw, 32px)",
+  fontSize: "var(--fs-2)",
   lineHeight: 1.15,
   letterSpacing: "-0.015em",
   fontWeight: 500,
@@ -70,14 +70,14 @@ const sectionHeading: React.CSSProperties = {
 };
 
 const subHeading: React.CSSProperties = {
-  fontSize: 19,
+  fontSize: "var(--fs-1)",
   fontWeight: 500,
   margin: "24px 0 12px",
 };
 
 const paragraph: React.CSSProperties = {
   margin: "0 0 16px",
-  fontSize: 17,
+  fontSize: "var(--fs-1)",
   lineHeight: 1.65,
   color: "var(--muted)",
 };
@@ -85,7 +85,7 @@ const paragraph: React.CSSProperties = {
 const list: React.CSSProperties = {
   margin: "0 0 16px",
   paddingLeft: 24,
-  fontSize: 17,
+  fontSize: "var(--fs-1)",
   lineHeight: 1.65,
   color: "var(--muted)",
 };
@@ -145,9 +145,9 @@ export default function PrivacyPage() {
           <div
             className="mono"
             style={{
-              fontSize: 11,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
+              fontSize: "var(--fs-1)",
+              letterSpacing: 0,
+              textTransform: "none",
               color: "var(--muted)",
               marginBottom: 40,
             }}
@@ -157,7 +157,7 @@ export default function PrivacyPage() {
           <h1
             style={{
               margin: 0,
-              fontSize: "clamp(32px, 5vw, 56px)",
+              fontSize: "var(--fs-2)",
               lineHeight: 1.08,
               letterSpacing: "-0.025em",
               fontWeight: 400,
@@ -169,7 +169,7 @@ export default function PrivacyPage() {
           <p
             style={{
               marginTop: 20,
-              fontSize: 15,
+              fontSize: "var(--fs-1)",
               color: "var(--muted)",
               lineHeight: 1.55,
             }}
@@ -596,7 +596,7 @@ export default function PrivacyPage() {
                 background: "var(--bg-soft)",
                 border: "1px solid var(--rule)",
                 padding: "28px 32px",
-                fontSize: 17,
+                fontSize: "var(--fs-1)",
                 lineHeight: 1.65,
               }}
             >

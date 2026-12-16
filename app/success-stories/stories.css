@@ -1,0 +1,86 @@
+/* /success-stories hub (Matt, 2026-12-15): a bigger hero with the story's
+   real counts, then the stories on the left and the lead form in a rail on
+   the right that follows the scroll and comes to rest beside the closing
+   pitch at the bottom. */
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.os .ss-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(40px, 5vw, 72px) 0 clamp(32px, 4vw, 52px); }
+.ss-hero-bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(55% 60% at 78% 18%, rgba(137, 207, 240, 0.22), transparent 70%),
+    radial-gradient(40% 50% at 8% 100%, rgba(137, 207, 240, 0.10), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(180deg, #0B1622 0%, #06080B 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+          mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+.ss-hero-in { display: grid; gap: clamp(18px, 2vw, 26px); justify-items: start; }
+.ss-h1 { max-width: 22ch; font-size: clamp(34px, 4vw, 58px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+.ss-lede { max-width: 56ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; color: #B9C4CF; }
+.ss-stats { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(16px, 3vw, 40px); border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.ss-stats li { display: grid; align-content: start; gap: 8px; padding: 22px clamp(12px, 2vw, 28px) 0 0; }
+.ss-stats li + li { padding-left: clamp(12px, 2vw, 28px); border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.ss-num { font-size: clamp(26px, 2.8vw, 42px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ss-num-label { font-size: 14px; line-height: 1.45; color: #A9B4BF; max-width: 30ch; }
+@media (max-width: 760px) {
+  .ss-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .ss-stats li { padding-bottom: 18px; }
+}
+
+/* ── Stories left, form rail right ─────────────────────────────────────── */
+.os .ss-body { padding: clamp(16px, 3vw, 40px) 0 clamp(56px, 7vw, 96px); }
+.ss-split { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ss-main { display: grid; gap: clamp(24px, 3vw, 36px); align-content: start; min-width: 0; }
+.ss-lead { grid-template-columns: minmax(0, 1fr); }
+.ss-lead .b-lead-photo { aspect-ratio: 16 / 8; min-height: 0; }
+.ss-grid { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ss-rail { position: relative; min-width: 0; }
+.ss-rail-in { position: sticky; top: calc(var(--os-header-h) + 20px); }
+.os .ss-rail .lf-card { padding: clamp(20px, 2vw, 28px); border-radius: 24px; }
+.os .ss-rail .lf-form { gap: 14px; }
+.os .ss-rail .lf-row { gap: 14px; }
+.os .ss-rail .lf-f :is(input, select) { height: 46px; }
+.os .ss-rail .lf-f textarea { min-height: 84px; }
+
+/* The closing pitch: the band the rail comes to rest beside. */
+.ss-end {
+  margin-top: clamp(24px, 4vw, 56px); padding: clamp(28px, 3.4vw, 44px); border-radius: 28px;
+  background: radial-gradient(80% 90% at 0% 0%, rgba(137, 207, 240, 0.12), transparent 70%), #0B141E;
+  border: 1px solid rgba(137, 207, 240, 0.18);
+}
+.ss-end-k { margin: 0 0 14px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.ss-end .lf-copy { display: grid; gap: 18px; }
+
+@media (max-width: 1100px) {
+  .ss-split { grid-template-columns: minmax(0, 1fr); }
+  .ss-rail-in { position: static; }
+}
+@media (max-width: 640px) { .ss-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Story cards: smaller, one per service (Matt 12-15) ─────────────────── */
+.ss-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.ss-card { height: 100%; display: grid; grid-template-rows: auto 1fr; border-radius: 22px; overflow: hidden; border: 1px solid var(--rule-strong); background: var(--bg-elev); transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease; }
+.ss-card-photo { display: block; position: relative; aspect-ratio: 2 / 1; overflow: hidden; }
+.ss-card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+.ss-card-body { display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 2vw, 24px); }
+.ss-chip { align-self: flex-start; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--accent-line); background: rgba(137, 207, 240, 0.08); color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+.ss-chip:hover { background: rgba(137, 207, 240, 0.16); }
+.ss-card-body h2 { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.ss-card-body h2 a { color: var(--fg); text-decoration: none; }
+.ss-card-body h2 a:hover { color: var(--accent); }
+.ss-card-body > p { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.ss-glance { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.ss-glance div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.45; }
+.ss-glance dt { color: var(--fg-dim); font-weight: 600; }
+.ss-glance dd { color: #D6DCE2; margin: 0; }
+.ss-card-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+@media (hover: hover) {
+  .ss-card:hover { transform: translateY(-3px); border-color: var(--accent-line); box-shadow: 0 0 40px -16px rgba(137, 207, 240, 0.45); }
+  .ss-card:hover .ss-card-photo img { transform: scale(1.04); }
+}
+@media (max-width: 700px) { .ss-cards { grid-template-columns: minmax(0, 1fr); } }
+.ss-card-foot .b-meta, .ss-card-foot .b-go { font-size: 14px; }
+.ss-rail-k { margin: 0 0 12px 6px; font-size: 14px; font-weight: 600; color: var(--accent); }

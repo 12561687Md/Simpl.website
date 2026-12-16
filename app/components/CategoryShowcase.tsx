@@ -66,12 +66,12 @@ export default function CategoryShowcase({ categories }: { categories: Category[
               }}
             >
               <span style={{ display: "grid", gap: 3 }}>
-                <span className="mono" style={{ fontSize: 9, letterSpacing: "0.14em", color: "var(--muted)", textTransform: "uppercase" }}>
+                <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, color: "var(--muted)", textTransform: "none" }}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span style={{ fontSize: 15, fontWeight: on ? 500 : 400 }}>{c.name}</span>
+                <span style={{ fontSize: "var(--fs-1)", fontWeight: on ? 500 : 400 }}>{c.name}</span>
               </span>
-              <span className="mono" style={{ fontSize: 10, letterSpacing: "0.08em", color: on ? "var(--accent)" : "var(--muted)", whiteSpace: "nowrap" }}>
+              <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: "0.08em", color: on ? "var(--accent)" : "var(--muted)", whiteSpace: "nowrap" }}>
                 {c.tag}
               </span>
             </button>
@@ -90,10 +90,10 @@ export default function CategoryShowcase({ categories }: { categories: Category[
             exit={reduce ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.24, ease: "easeOut" }}
           >
-            <h3 className="mono" style={{ margin: "0 0 14px", fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--fg)", fontWeight: 400 }}>
+            <h3 className="mono" style={{ margin: "0 0 14px", fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg)", fontWeight: 400 }}>
               {current.name}
             </h3>
-            <p style={{ margin: 0, fontSize: 20, lineHeight: 1.35, fontWeight: 500 }}>{current.hook}</p>
+            <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.35, fontWeight: 500 }}>{current.hook}</p>
 
             {REVEAL_HREFS.has(current.href) ? (
               /* Interactive before/after replaces the description box. Drag to
@@ -103,15 +103,15 @@ export default function CategoryShowcase({ categories }: { categories: Category[
               </div>
             ) : (
               <>
-                <p style={{ margin: "10px 0 0", fontSize: 17, lineHeight: 1.5, color: "var(--fg)" }}>{current.detail}</p>
+                <p style={{ margin: "10px 0 0", fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--fg)" }}>{current.detail}</p>
 
                 {/* "What you get" = the concrete deliverable, our proof this is a
                     real service and not a vague retainer. Word-by-word reveal. */}
                 <div style={{ margin: "22px 0 0" }}>
-                  <div className="mono" style={{ fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 8 }}>
+                  <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 8 }}>
                     What you get
                   </div>
-                  <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--muted)" }}>
+                  <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
                     {reduce
                       ? current.deliverable
                       : current.deliverable.split(" ").map((word, i) => (

@@ -1,140 +1,151 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { Check } from "lucide-react";
 import { IMG, type ImgKey } from "../../../lib/os/images";
 
 /**
- * WHAT WE DO FOR YOU (round 3, 2026-12-07). Replaces "Follow one record".
- * The same 1-2-3-4 scroll idea, rewritten as the work our team does for a
- * client. The stage is sticky while the section scrolls past; a tap on a step
- * scrolls the page to it, so scroll and tap always agree. Each step's picture
- * and its pieces arrive from a different side (one focus at a time, every UI
- * move under 300ms; the picture crossfade is slower on purpose).
+ * WHAT WE DO FOR YOU, four steps (rebuilt 2026-12-15 to match Kopp's
+ * "scroll animations" reference, S4 in docs/KOPP_PASS.md).
+ *
+ * Two columns in one block. Left: a tall rounded photo panel with the section
+ * heading on it, which stays put (position: sticky) while the page scrolls.
+ * Right: four large cards, also sticky, each stopping a little lower than the
+ * one before it, so the next card slides up over the last and the covered
+ * ones peek out at the top like a deck. A small scroll handler shrinks and
+ * dims the covered cards (transform and opacity only) and tells the photo
+ * panel which step is in front, so its photo cross-fades.
+ *
+ * It is ordinary page scroll: nothing is pinned or hijacked, and the section
+ * is only as tall as the four cards. Under prefers-reduced-motion (and on
+ * short phones) the CSS drops the sticky behavior and it reads as a plain
+ * list.
  */
 
-type Step = { n: string; short: string; title: string; text: string; k: ImgKey; chips: string[]; from: { x: number; y: number } };
+type Step = { n: string; title: string; text: string; k: ImgKey; chips: string[] };
 
 const STEPS: Step[] = [
   {
-    n: "01", short: "Map", title: "We map your market",
+    n: "01", title: "We map your market",
     text: "We map every building in your trade and territory that could buy from you, and find the ones with a reason to buy now.",
-    k: "surveyorLevel", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"], from: { x: -40, y: 0 },
+    k: "stepMap", chips: ["Permits", "Inspections", "Capital budgets", "Contracts ending"],
   },
   {
-    n: "02", short: "Spot", title: "We spot who is about to buy",
+    n: "02", title: "We spot who is about to buy",
     text: "Every building gets a dated reason and a readiness score, so the ones about to buy rise to the top before your competitors hear about it.",
-    k: "firePumpPanel", chips: ["Failed inspection", "Funded project", "New owner", "Contract ending"], from: { x: 40, y: 0 },
+    k: "stepSpot", chips: ["Failed inspection", "Funded project", "New owner"],
   },
   {
-    n: "03", short: "Call", title: "We hand your team the calls",
+    n: "03", title: "We hand your team the calls",
     text: "A short list every morning, with a one-page brief on each account: why now, what is in the building, and who runs it.",
-    k: "techTablet", chips: ["Morning call list", "Account briefs", "Branded for you"], from: { x: 0, y: 40 },
+    k: "stepCall", chips: ["Morning call list", "Account briefs", "Branded for you"],
   },
   {
-    n: "04", short: "Run", title: "We run the follow-through",
+    n: "04", title: "We run the follow-through",
     text: "CRM follow-up, renewal calendars, field reports and a 24/7 support line, built around how your team already works.",
-    k: "techControlPanel", chips: ["CRM follow-up", "Renewal calendars", "Field reports", "24/7 support line"], from: { x: 0, y: -40 },
+    k: "stepRun", chips: ["CRM follow-up", "Renewal calendars", "24/7 support line"],
   },
 ];
 
 export default function WhatWeDo() {
-  const track = useRef<HTMLDivElement>(null);
-  const [step, setStep] = useState(0);
-  const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
-  const bar = useSpring(scrollYProgress, { stiffness: 140, damping: 26 });
-  // Depth: the colored light drifts slower than the page.
-  const glowY = useTransform(scrollYProgress, [0, 1], ["-10%", "20%"]);
-  const glowX = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const list = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
 
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const s = Math.min(STEPS.length - 1, Math.max(0, Math.floor(p * STEPS.length * 0.999)));
-    setStep((cur) => (cur === s ? cur : s));
-  });
+  useEffect(() => {
+    const ol = list.current;
+    if (!ol) return;
+    const cards = Array.from(ol.children) as HTMLElement[];
+    const inners = cards.map((c) => c.firstElementChild as HTMLElement);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let tops: number[] = [];
+    let stacking = false;
+    let ticking = false;
+    let current = 0;
 
-  function go(i: number) {
-    const el = track.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const run = el.offsetHeight - window.innerHeight;
-    setStep(i);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: top + run * ((i + 0.5) / STEPS.length), behavior: reduce ? "auto" : "smooth" });
-  }
+    // Every card gets the height of the tallest, so a card always covers the
+    // one under it completely. Read once per resize, never while scrolling.
+    const measure = () => {
+      ol.style.removeProperty("--w-eq");
+      stacking = !reduce.matches && getComputedStyle(cards[0]).position === "sticky";
+      if (stacking) {
+        const tallest = Math.max(...inners.map((el) => el.offsetHeight));
+        ol.style.setProperty("--w-eq", `${Math.ceil(tallest)}px`);
+        tops = cards.map((c) => parseFloat(getComputedStyle(c).top) || 0);
+      } else {
+        inners.forEach((el) => { el.style.removeProperty("--w-s"); el.style.removeProperty("--w-d"); });
+      }
+      update();
+    };
 
-  const s = STEPS[step];
+    const update = () => {
+      ticking = false;
+      if (!stacking) { if (current !== 0) { current = 0; setActive(0); } return; }
+      const rects = cards.map((c) => c.getBoundingClientRect());
+      const h = rects[0].height || 1;
+      // cover[i]: how far card i has slid over the card before it, 0 to 1.
+      const cover = rects.map((r, i) => (i === 0 ? 1 : Math.min(1, Math.max(0, 1 - (r.top - tops[i]) / h))));
+      let front = 0;
+      for (let i = 0; i < cards.length; i++) {
+        if (cover[i] > 0.5) front = i;
+        let depth = 0;
+        for (let j = i + 1; j < cards.length; j++) depth += cover[j];
+        inners[i].style.setProperty("--w-s", (1 - depth * 0.035).toFixed(4));
+        inners[i].style.setProperty("--w-d", Math.min(0.5, depth * 0.22).toFixed(3));
+      }
+      if (front !== current) { current = front; setActive(front); }
+    };
+
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
+    reduce.addEventListener("change", measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      reduce.removeEventListener("change", measure);
+    };
+  }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <section id="what-we-do" className="w-sec" aria-labelledby="w-h">
-        <motion.div className="w-glow" style={{ y: glowY, x: glowX }} aria-hidden="true" />
-        <div className="w-grain" aria-hidden="true" />
-        <div className="os-wrap w-head">
-          <span className="x-pill">What we do for you</span>
-          <h2 id="w-h" className="os-h2">From the first signal to a signed contract, <span className="x-hl">our team runs every step</span>.</h2>
-        </div>
-
-        <div ref={track} className="w-track">
-          <div className="w-sticky">
-            <div className="os-wrap w-grid">
-              <ol className="w-steps" aria-label="Steps">
-                <motion.span className="w-rail" style={{ scaleY: bar }} aria-hidden="true" />
-                {STEPS.map((x, i) => (
-                  <li key={x.n}>
-                    <button type="button" className={`w-step${i === step ? " is-on" : ""}${i < step ? " is-done" : ""}`} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}>
-                      <span className="w-num">{i < step ? <Check size={15} aria-hidden="true" /> : x.n}</span>
-                      <span className="w-txt">
-                        <span className="w-title"><span className="w-short">{x.short}</span><span className="w-long">{x.title}</span></span>
-                        <span className="w-text">{x.text}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="w-stage">
-                <AnimatePresence initial={false}>
-                  <motion.div
-                    key={s.k}
-                    className="w-photo"
-                    initial={{ opacity: 0, scale: 1.06 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <Image src={IMG[s.k].src} alt={IMG[s.k].alt} fill sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: "cover" }} />
-                  </motion.div>
-                </AnimatePresence>
-                <div className="w-stage-shade" aria-hidden="true" />
-                <div className="w-stage-copy" aria-live="polite">
-                  <span className="w-big" aria-hidden="true">{s.n}</span>
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={s.n}
-                      className="w-card"
-                      initial={{ opacity: 0, x: s.from.x, y: s.from.y }}
-                      animate={{ opacity: 1, x: 0, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <p className="w-card-title">{s.title}</p>
-                      <ul className="w-chips">
-                        {s.chips.map((c, i) => (
-                          <motion.li key={c} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, delay: 0.08 + i * 0.05 }}>
-                            <Check size={14} aria-hidden="true" />{c}
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </motion.div>
-                  </AnimatePresence>
+    <section id="what-we-do" className="w-sec" aria-labelledby="w-h">
+      <div className="os-wrap">
+        <div className="w-split">
+          <div className="w-side">
+            <div className="w-panel">
+              {STEPS.map((s, i) => (
+                <div key={s.k} className={`w-panel-ph${i === active ? " is-on" : ""}`} aria-hidden={i !== active}>
+                  <Image src={IMG[s.k].src} alt={IMG[s.k].alt} fill sizes="(max-width: 768px) 100vw, 480px" style={{ objectFit: "cover" }} />
                 </div>
-              </div>
+              ))}
+              <h2 id="w-h" className="os-h2">From the first signal to a signed contract, <span className="x-hl">our team runs every step</span>.</h2>
             </div>
           </div>
+          <ol ref={list} className="w-stack" aria-label="Four steps">
+            {STEPS.map((s, i) => (
+              <li key={s.n} className={`w-card2${i % 2 ? " w-card2--alt" : ""}`} style={{ "--w-i": i } as React.CSSProperties}>
+                <div className="w-card-in">
+                  <div className="w-card-top">
+                    <span className="w-n" aria-hidden="true">{s.n}</span>
+                    <div className="w-thumb">
+                      <Image src={IMG[s.k].src} alt="" fill sizes="(max-width: 768px) 40vw, 240px" style={{ objectFit: "cover" }} />
+                    </div>
+                  </div>
+                  <div className="w-body">
+                    <h3 className="w-t">{s.title}</h3>
+                    <p className="w-p">{s.text}</p>
+                    <ul className="w-chips2">
+                      {s.chips.map((c) => <li key={c}><Check size={16} aria-hidden="true" />{c}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-      </section>
-    </MotionConfig>
+      </div>
+    </section>
   );
 }

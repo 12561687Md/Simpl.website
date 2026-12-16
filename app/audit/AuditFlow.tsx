@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState, useCallback, useRef, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -203,10 +205,10 @@ export default function AuditFlow() {
   if (stage === "error") {
     return (
       <div style={{ maxWidth: 640, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
-        <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 12 }}>
+        <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 12 }}>
           {place?.name ?? predictedName}
         </div>
-        <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--muted)", margin: "0 0 26px" }}>{error}</p>
+        <p style={{ fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)", margin: "0 0 26px" }}>{error}</p>
         <a
           href={place && !place.website ? "/start" : "/"}
           className="cta-primary"
@@ -215,7 +217,7 @@ export default function AuditFlow() {
             alignItems: "center",
             color: "var(--accent-ink)",
             padding: "13px 22px",
-            fontSize: 13.5,
+            fontSize: "var(--fs-1)",
             fontWeight: 600,
             borderRadius: 4,
             textDecoration: "none",
@@ -230,8 +232,8 @@ export default function AuditFlow() {
   if (!placeId) {
     return (
       <div style={{ maxWidth: 640, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
-        <p style={{ ...mono, fontSize: 13, color: "var(--muted)" }}>
-          No business selected. <a href="/" style={{ color: "var(--accent)" }}>Start from the homepage →</a>
+        <p style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)" }}>
+          No business selected. <Link href="/" style={{ color: "var(--accent)" }}>Start from the homepage →</Link>
         </p>
       </div>
     );
@@ -248,8 +250,8 @@ export default function AuditFlow() {
     <div style={{ padding: "64px 32px 96px" }}>
       {stage === "bootstrapping" && (
         <div style={{ maxWidth: 640, margin: "0 auto", padding: "80px 32px", textAlign: "center" }}>
-          <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 10 }}>{predictedName}</div>
-          <p style={{ ...mono, fontSize: 13, color: "var(--muted)" }} role="status">
+          <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.02em", marginBottom: 10 }}>{predictedName}</div>
+          <p style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)" }} role="status">
             Finding your business…
           </p>
         </div>
