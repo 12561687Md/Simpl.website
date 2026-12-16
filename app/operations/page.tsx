@@ -8,7 +8,7 @@ import { RelatedArticles } from "../components/os/Related";
 import { Arrive, ModuleGrid, OfferHero, StatBand, Steps } from "../components/os/Offer";
 import { CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
-import { imgUrl } from "../lib/os/images";
+import { IMG, imgUrl } from "../lib/os/images";
 import { modulesFor } from "../lib/os/modules";
 import { FOR_WHO, PROOF_OPERATIONS, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
@@ -23,8 +23,8 @@ const ANSWER =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("opsFieldTech"), width: 1600, height: 1067, alt: "A technician kneeling to inspect stainless steel equipment in a large plant room" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("opsFieldTech")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("svcOperations"), width: 1600, height: 1000, alt: IMG.svcOperations.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("svcOperations")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -53,7 +53,7 @@ export default function OperationsPage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.operations, ANSWER, "/img/ops-field-tech.jpg", audienceOf(FOR_WHO.operations)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.operations.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/operations/${m.slug}` } })) } },
+            { ...serviceLd(OFFERS.operations, ANSWER, IMG.svcOperations.src, audienceOf(FOR_WHO.operations)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.operations.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/operations/${m.slug}` } })) } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
