@@ -113,45 +113,6 @@ export function OfferHero({
   );
 }
 
-/** The module hero: copy on the left, the photograph on the right. */
-export function ModuleHero({ m, crumbs, offerName, forWho, proof }: { m: Module; crumbs: React.ReactNode; offerName: string; forWho?: string; proof?: Proof }) {
-  const img = IMG[m.k];
-  return (
-    <MotionConfig reducedMotion="user">
-      <section className="o-mhero">
-        <div className="o-mhero-glow" aria-hidden="true" />
-        <div className="os-wrap o-mhero-grid">
-          <motion.div className="o-hero-copy" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-            {crumbs}
-            <h1 className="o-h1 o-h1--module">{m.name}</h1>
-            <p className="o-lede">{m.promise}</p>
-            <div className="o-pills" aria-label={`${offerName} module status`}>
-              {m.status !== "live" ? <span className={`o-status o-status--${m.status}`}>{STATUS_LABEL[m.status]}</span> : null}
-            </div>
-            <div className="o-ctas">
-              <Link href={CONSULT.href} className="os-btn">
-                {CONSULT.label}
-                <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
-              </Link>
-              <a href="#get" className="os-btn os-btn--ghost os-btn--plain">What you get</a>
-            </div>
-            {forWho ? <p className="o-for">{forWho}</p> : null}
-            {proof ? <ProofLine p={proof} /> : null}
-          </motion.div>
-          <motion.figure
-            className="o-mhero-photo"
-            initial={{ opacity: 0, x: 60, scale: 0.97 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
-          >
-            <Image src={img.src} alt={img.alt} width={img.w} height={img.h} sizes="(max-width: 900px) 100vw, 44vw" priority style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          </motion.figure>
-        </div>
-      </section>
-    </MotionConfig>
-  );
-}
-
 const grid: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 const SIDES: From[] = ["left", "up", "right"];
 const cardIn = (i: number): Variants => ({
@@ -173,7 +134,7 @@ export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; 
                   <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
                 </span>
                 <span className="o-mod-body">
-                  {m.status !== "live" ? <span className={`o-status o-status--${m.status}`}>{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span> : null}
+                  {m.status === "build" ? <span className={`o-status o-status--${m.status}`}>{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span> : null}
                   <span className="o-mod-name">{m.name}</span>
                   <span className="o-mod-text">{m.promise}</span>
                   <span className="o-mod-go">Learn more <ArrowRight size={15} aria-hidden="true" /></span>

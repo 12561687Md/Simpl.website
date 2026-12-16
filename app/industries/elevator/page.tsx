@@ -151,7 +151,7 @@ export default function ElevatorIndustryPage() {
                 <h2>What Simpl does for elevator companies</h2>
                 <div>
                   <p>{ANSWER}</p>
-                  <p>It is running today for an elevator service company, under its own brand. Every screen below is that system, shown with Maryland buildings under a sample company name.</p>
+                  <p>An elevator service company works from this system under its own brand. Every screen below is that system, shown with Maryland buildings under a sample company name.</p>
                 </div>
               </div>
             </Arrive>
