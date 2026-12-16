@@ -7,6 +7,7 @@ import "./os.css";
 import "./os-x.css";
 import "./os-t.css";
 import "./kopp.css";
+import "./bands.css";
 import ScrollToTop from "./components/ScrollToTop";
 import MotionLayer from "./components/MotionLayer";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";

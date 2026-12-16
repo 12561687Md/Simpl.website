@@ -121,7 +121,7 @@ export default function MotionLayer() {
     };
   }, [pathname]);
 
-  // Cursor ring and magnetic buttons (fine pointers, motion allowed).
+  // Cursor glow and magnetic buttons (fine pointers, motion allowed).
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
