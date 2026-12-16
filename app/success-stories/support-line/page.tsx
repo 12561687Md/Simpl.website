@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { JsonLd } from "../../components/os/ui";
-import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
+import { BgPhoto, Crumbs, ReportCtas } from "../../components/os/x";
 import FormRail from "../../components/os/FormRail";
 import { BRAND, CONSULT, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../../lib/os/site";
 import { IMG, imgUrl } from "../../lib/os/images";
@@ -68,23 +68,21 @@ export default function SupportLineStory() {
         />
 
         <article>
-          <section className="x-phero x-panel">
-            <div className="os-wrap x-phero-grid">
-              <div className="x-phero-copy">
-                <Crumbs items={crumbs} />
-                <h1 className="os-h1">How a managed network provider put a <span className="x-hl">24/7 support line</span> on its guest hotline in about two hours.</h1>
-                <p className="x-lede">
-                  Guests at the campgrounds this client serves call a number on a Wi-Fi sticker when they cannot get online. After hours, nobody picked up. Now every call is answered, walked through the fix, and turned into a ticket in the client&apos;s own system.
-                </p>
-                <dl className="x-story-meta">
-                  <div><dt>Client</dt><dd>A managed network provider</dd></div>
-                  <div><dt>Live since</dt><dd>December 15, 2026</dd></div>
-                  <div><dt>Setup</dt><dd>One video call</dd></div>
-                  <div><dt>Built on</dt><dd><Link href="/operations/support-line">24/7 support line</Link></dd></div>
-                </dl>
-                <p className="os-fine">Published December 15, 2026. Written by the {BRAND} team.</p>
-              </div>
-              <Photo k="opsAfterHours" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="After hours is when guest calls used to go unanswered. Photograph for illustration." />
+          <section className="x-hero" style={{ minHeight: "min(70svh, 720px)" }}>
+            <div className="x-hero-media"><BgPhoto k="opsAfterHours" priority /></div>
+            <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
+              <Crumbs items={crumbs} />
+              <h1 className="os-h1" style={{ maxWidth: 980 }}>How a managed network provider put a <span className="x-hl">24/7 support line</span> on its guest hotline in about two hours.</h1>
+              <p className="x-lede">
+                Guests at the campgrounds this client serves call a number on a Wi-Fi sticker when they cannot get online. After hours, nobody picked up. Now every call is answered, walked through the fix, and turned into a ticket in the client&apos;s own system.
+              </p>
+              <dl className="x-story-meta">
+                <div><dt>Client</dt><dd>A managed network provider</dd></div>
+                <div><dt>Live since</dt><dd>December 15, 2026</dd></div>
+                <div><dt>Setup</dt><dd>One video call</dd></div>
+                <div><dt>Built on</dt><dd><Link href="/operations/support-line">24/7 support line</Link></dd></div>
+              </dl>
+              <p className="os-fine">Published December 15, 2026. Written by the {BRAND} team.</p>
             </div>
           </section>
 
