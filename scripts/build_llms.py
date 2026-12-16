@@ -12,7 +12,7 @@ SITE = "https://www.simpl.pro"
 UA = {"User-Agent": "Mozilla/5.0 simpl-llms-builder"}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode("utf-8", "ignore")
 
-urls = re.findall(r"<loc>([^<]+)</loc>", get(BASE + "/sitemap-0.xml"))
+urls = re.findall(r"<loc>([^<]+)</loc>", get(BASE + "/sitemap.xml"))
 GROUPS = [("Services", ("/growth", "/operations", "/enterprise", "/industries")), ("Proof", ("/success-stories",)),
           ("Guides", ("/resources",)), ("Blog", ("/blog",)), ("Company", ("/", "/why-simpl", "/how-it-works", "/faq", "/report", "/get-started", "/privacy", "/terms"))]
 
