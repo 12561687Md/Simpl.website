@@ -23,7 +23,6 @@ import { NICHES } from "./lib/os/niches";
 import { modulesFor, moduleHref } from "./lib/os/modules";
 import { HOME_STATS } from "./lib/os/counts";
 import CountUp from "./components/os/CountUp";
-import MorningList from "./components/os/home/MorningList";
 
 // The category line is the title tag (Matt, 2026-11-30). It reads from the same
 // constants as the H1, so the claim slot changes both at once.
@@ -171,7 +170,7 @@ export default function HomeView() {
         {/* 8. Success stories teaser (no client named on the homepage). */}
         <section className="x-sec h-story-sec" aria-labelledby="story-h">
           <div className="os-wrap h-story">
-            <div className="h-story-visual os-reveal"><MorningList /></div>
+            <div className="h-story-photo os-reveal"><BgPhoto k="techInCables" sizes="(max-width: 900px) 100vw, 45vw" /></div>
             <div className="h-story-copy os-reveal">
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
               <p className="x-lede">A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.</p>
