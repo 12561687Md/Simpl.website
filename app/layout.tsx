@@ -28,15 +28,20 @@ import { CATEGORY_LINE, META_DESCRIPTION, ORGANIZATION_LD, WEBSITE_LD, jsonLd } 
 // The CSS variable names stay the same on purpose (--font-inter is the body,
 // --font-display and --font-hero the headings), so every page changes typeface
 // from these lines and nothing else.
+// display "optional" (Matt's yes, 2026-12-16): on production the web fonts held
+// every line of text back one frame or more, so the hero H1 (the LCP element)
+// painted ~400-700 ms after first paint. With "optional" the text paints in the
+// first frame; a slow first visit keeps the fallback face for that visit only,
+// every visit after has the real faces from cache.
 const inter = Schibsted_Grotesk({
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   variable: "--font-inter",
 });
 
 const display = Archivo({
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   axes: ["wdth"],
   variable: "--font-display",
 });
@@ -44,7 +49,7 @@ const display = Archivo({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
-  display: "swap",
+  display: "optional",
   // Small labels only, never the headline: not preloaded, so its 47 KB stays
   // off the critical path for LCP (Lighthouse pass, 2026-12-16).
   preload: false,
