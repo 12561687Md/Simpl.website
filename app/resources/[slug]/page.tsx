@@ -66,6 +66,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
               mainEntityOfPage: url,
               author: ORG_REF,
               publisher: ORG_REF,
+              isPartOf: { "@id": `${SITE_URL}/blog#blog` },
+              articleSection: offer.name,
+              about: { "@id": `${SITE_URL}${offer.href}#service` },
+              inLanguage: "en-US",
+              wordCount: a.blocks.flatMap((b) => [b.heading ?? "", ...(b.paragraphs ?? []), ...(b.list ?? [])]).join(" ").split(/\s+/).length,
+              ...(a.sources.length ? { citation: a.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.href })) } : {}),
             },
             breadcrumb(crumbs),
             ...(a.faq?.length

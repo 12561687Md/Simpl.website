@@ -225,7 +225,14 @@ export const ORGANIZATION_LD = {
   description: META_DESCRIPTION,
   email: TEAM_EMAIL,
   telephone: "+1-919-428-9452",
-  contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, telephone: "+1-919-428-9452", contactType: "sales", areaServed: "US" },
+  alternateName: "Simpl.pro",
+  contactPoint: { "@type": "ContactPoint", email: TEAM_EMAIL, telephone: "+1-919-428-9452", contactType: "sales", areaServed: "US", availableLanguage: "English" },
+  // Schema pass 12-16: the company's three services, by id (each is declared in full on its own page).
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: `${BRAND} services`,
+    itemListElement: ["/growth", "/operations", "/enterprise"].map((p) => ({ "@type": "Offer", itemOffered: { "@id": `${SITE_URL}${p}#service` } })),
+  },
   areaServed: AREA_SERVED,
   knowsAbout: [
     "Market intelligence for commercial building services",
@@ -275,6 +282,9 @@ export function serviceLd(offer: { name: string; promise: string; href: string }
     url: `${SITE_URL}${offer.href}`,
     ...(image ? { image: `${SITE_URL}${image}` } : {}),
     provider: ORG_REF,
+    brand: ORG_REF,
+    category: "Business-to-business services for commercial building service companies",
+    mainEntityOfPage: `${SITE_URL}${offer.href}`,
     areaServed: AREA_SERVED,
     audience: { "@type": "BusinessAudience", audienceType: audience ?? "Commercial building service companies" },
   };
