@@ -9,7 +9,9 @@ import Hero from "./components/os/home/Hero";
 import WhatWeDo from "./components/os/home/WhatWeDo";
 import "./home.css";
 import "./home-sections.css";
+import ToolRow from "./components/os/home/ToolRow";
 import NicheStrip from "./components/os/home/NicheStrip";
+import { TOOLS } from "./lib/os/tools";
 import { FaqList } from "./components/os/Sections";
 import { Btn, JsonLd, TextLink } from "./components/os/ui";
 import { BgPhoto, THead } from "./components/os/x";
@@ -86,6 +88,7 @@ export default function HomeView() {
         <JsonLd data={[
           { ...webPageLd("/", TITLE, DESCRIPTION), audience: audienceLd, significantLink: [`${SITE_URL}/growth`, `${SITE_URL}/operations`, `${SITE_URL}/enterprise`, `${SITE_URL}/success-stories`] },
           servicesLd,
+          { "@context": "https://schema.org", "@type": "ItemList", name: "Tools our systems are built on", itemListElement: TOOLS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name })) },
           faqLd(FAQ_TOP, "/"),
           ...(videoLd ? [videoLd] : []),
         ]} />
@@ -99,6 +102,7 @@ export default function HomeView() {
             <THead id="trades-h" title={<>Built for companies that sell to <span className="x-hl">commercial buildings</span>.</>} lede="Every trade buys on a different signal. We build your system around the ones that move your sales, in your state." />
           </div>
           <NicheStrip />
+          <ToolRow />
         </section>
 
         {/* 3. Services: the three offers and what is inside each. */}
