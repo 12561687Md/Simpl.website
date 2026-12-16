@@ -58,13 +58,12 @@ export default function OutcomePillars() {
     <section style={{ position: "relative", overflow: "hidden" }}>
       <SlideIn from="right" style={{ position: "relative", zIndex: 1, maxWidth: 1120, margin: "0 auto", padding: "104px 32px" }}>
         <ScrollReveal>
-          <div className="eyebrow" style={{ marginBottom: 28 }}>More traffic. More sales. Less stress.</div>
-          <h2 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 600, maxWidth: 760 }}>
+          <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 600, maxWidth: 760 }}>
             You don&apos;t want marketing.
             <br />
             You want <span style={{ color: "var(--accent)" }}>results.</span>
           </h2>
-          <p style={{ marginTop: 20, maxWidth: 620, fontSize: 17, lineHeight: 1.6, color: "var(--muted)" }}>
+          <p style={{ marginTop: 20, maxWidth: 620, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
             Marketing is the work. This is what the work is for. Three outcomes, and everything we do ladders up to one of them.
           </p>
         </ScrollReveal>
@@ -94,11 +93,11 @@ export default function OutcomePillars() {
                   >
                     {p.icon}
                   </WiggleIn>
-                  <div className="mono" style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--fg)", marginBottom: 12 }}>
+                  <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg)", marginBottom: 12 }}>
                     {p.label}
                   </div>
-                  <h3 style={{ margin: "0 0 12px", fontSize: 21, fontWeight: 500, lineHeight: 1.25, letterSpacing: "-0.01em" }}>{p.headline}</h3>
-                  <p style={{ margin: 0, fontSize: 15.5, lineHeight: 1.6, color: "var(--muted)" }}>{p.body}</p>
+                  <h3 style={{ margin: "0 0 12px", fontSize: "var(--fs-1)", fontWeight: 500, lineHeight: 1.25, letterSpacing: "-0.01em" }}>{p.headline}</h3>
+                  <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>{p.body}</p>
                 </div>
               </GlowCard>
             </StaggerItem>

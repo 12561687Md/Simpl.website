@@ -59,9 +59,9 @@ export const CircularTestimonials = ({
   const colorArrowBg = colors.arrowBackground ?? "#141414";
   const colorArrowFg = colors.arrowForeground ?? "#f1f1f7";
   const colorArrowHoverBg = colors.arrowHoverBackground ?? "#00a6fb";
-  const fontSizeName = fontSizes.name ?? "1.5rem";
-  const fontSizeDesignation = fontSizes.designation ?? "0.925rem";
-  const fontSizeQuote = fontSizes.quote ?? "1.125rem";
+  const fontSizeName = fontSizes.name ?? "var(--fs-2)";
+  const fontSizeDesignation = fontSizes.designation ?? "var(--fs-1)";
+  const fontSizeQuote = fontSizes.quote ?? "var(--fs-1)";
 
   // State
   const [activeIndex, setActiveIndex] = useState(0);

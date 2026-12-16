@@ -100,35 +100,35 @@ export default function TierGrid() {
           position: "relative",
         }}>
           {t.highlight && (
-            <div className="mono" style={{ position: "absolute", top: -1, right: 24, background: "var(--accent)", color: "var(--accent-ink)", fontSize: 9, letterSpacing: "0.16em", textTransform: "uppercase", padding: "4px 12px", fontWeight: 600 }}>
+            <div className="mono" style={{ position: "absolute", top: -1, right: 24, background: "var(--accent)", color: "var(--accent-ink)", fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", padding: "4px 12px", fontWeight: 600 }}>
               Best value
             </div>
           )}
 
           {/* Left: name + price */}
           <div>
-            <div className="mono" style={{ fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--fg)", marginBottom: 6, opacity: 0.7 }}>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg)", marginBottom: 6, opacity: 0.7 }}>
               {String(i + 1).padStart(2, "0")}
             </div>
-            <div style={{ fontSize: 18, fontWeight: 500, marginBottom: 4 }}>{t.name}</div>
+            <div style={{ fontSize: "var(--fs-1)", fontWeight: 500, marginBottom: 4 }}>{t.name}</div>
             {t.from && (
-              <div className="mono" style={{ fontSize: 10, color: "var(--muted)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 2 }}>
+              <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", letterSpacing: 0, textTransform: "none", marginBottom: 2 }}>
                 Starting at
               </div>
             )}
             <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-              <span style={{ fontSize: 28, fontWeight: 300 }}>{t.price}</span>
-              {t.cadence && <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>{t.cadence}</span>}
+              <span style={{ fontSize: "var(--fs-2)", fontWeight: 300 }}>{t.price}</span>
+              {t.cadence && <span className="mono" style={{ color: "var(--muted)", fontSize: "var(--fs-1)" }}>{t.cadence}</span>}
             </div>
-            <div className="mono" style={{ fontSize: 10, color: "var(--muted)", marginTop: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>{t.tag}</div>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 6, textTransform: "none", letterSpacing: 0 }}>{t.tag}</div>
           </div>
 
           {/* Middle: description + bullets */}
           <div>
-            <p style={{ fontSize: 15, lineHeight: 1.5, color: "var(--fg)", margin: "0 0 14px" }}>{t.desc}</p>
+            <p style={{ fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--fg)", margin: "0 0 14px" }}>{t.desc}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 20px" }}>
               {t.bullets.map((b) => (
-                <div key={b} style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7 }}>+ {b}</div>
+                <div key={b} style={{ fontSize: "var(--fs-1)", color: "var(--muted)", lineHeight: 1.7 }}>+ {b}</div>
               ))}
             </div>
           </div>

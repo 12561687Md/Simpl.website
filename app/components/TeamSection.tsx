@@ -85,8 +85,8 @@ export default function TeamSection() {
             >
               <SimplMark size={38} style={{ flexShrink: 0 }} />
               <span style={{ display: "grid", gap: 3 }}>
-                <span className={signature.className} style={{ fontSize: 30, color: "#fff", lineHeight: 0.95 }}>Matt DuBois</span>
-                <span className="mono" style={{ fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.72)" }}>
+                <span className={signature.className} style={{ fontSize: "var(--fs-2)", color: "#fff", lineHeight: 0.95 }}>Matt DuBois</span>
+                <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "rgba(255,255,255,0.72)" }}>
                   Founder &amp; CEO
                 </span>
               </span>
@@ -98,8 +98,7 @@ export default function TeamSection() {
             principles. Kept tight so the section doesn't eat the scroll. */}
         <div>
           <ScrollReveal>
-            <div className="eyebrow" style={{ marginBottom: 20 }}>What we stand for</div>
-            <p style={{ margin: 0, maxWidth: 540, fontSize: 17, lineHeight: 1.6, color: "var(--muted)" }}>
+            <p style={{ margin: 0, maxWidth: 540, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
               Simpl was born inside the digital marketing industry, watching owners overpay for services they couldn&apos;t measure and agencies bill for busywork. We built the opposite: one team, one honest number, and an obsession with making it radically simpler. Plain and simpl.
             </p>
           </ScrollReveal>
@@ -107,8 +106,8 @@ export default function TeamSection() {
             {BELIEFS.map((b) => (
               <StaggerItem key={b.title}>
                 <div style={{ padding: "16px 0", borderTop: "1px solid var(--rule)" }}>
-                  <h3 style={{ margin: "0 0 6px", fontSize: 17, fontWeight: 500, letterSpacing: "-0.01em" }}>{b.title}</h3>
-                  <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: "var(--muted)", maxWidth: 560 }}>{b.body}</p>
+                  <h3 style={{ margin: "0 0 6px", fontSize: "var(--fs-1)", fontWeight: 500, letterSpacing: "-0.01em" }}>{b.title}</h3>
+                  <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)", maxWidth: 560 }}>{b.body}</p>
                 </div>
               </StaggerItem>
             ))}

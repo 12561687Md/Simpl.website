@@ -68,7 +68,7 @@ export default function HomeHero() {
         <h1
           style={{
             margin: "0 auto",
-            fontSize: "clamp(36px, 5.6vw, 68px)",
+            fontSize: "var(--fs-2)",
             lineHeight: 1.05,
             letterSpacing: "-0.035em",
             fontWeight: 600,
@@ -114,7 +114,7 @@ export default function HomeHero() {
                         border: 0,
                         padding: 0,
                         font: "inherit",
-                        fontSize: 11,
+                        fontSize: "var(--fs-1)",
                         letterSpacing: "0.06em",
                         cursor: "pointer",
                         textDecoration: "underline",
@@ -139,7 +139,7 @@ export default function HomeHero() {
                     <BusinessSearch onSelect={startAudit} autoFocus />
 
                     {/* Privacy reassurance, desktop only. */}
-                    <div className="mono hidden md:block" style={{ marginTop: 12, fontSize: 11, letterSpacing: "0.06em", color: "var(--muted)", opacity: 0.8 }}>
+                    <div className="mono hidden md:block" style={{ marginTop: 12, fontSize: "var(--fs-1)", letterSpacing: "0.06em", color: "var(--muted)", opacity: 0.8 }}>
                       Your info stays private. We never store or sell your details.
                     </div>
 
@@ -155,7 +155,7 @@ export default function HomeHero() {
                           border: 0,
                           padding: 0,
                           font: "inherit",
-                          fontSize: 11.5,
+                          fontSize: "var(--fs-1)",
                           cursor: "pointer",
                           textDecoration: "none",
                           borderBottom: "1px solid var(--accent)",

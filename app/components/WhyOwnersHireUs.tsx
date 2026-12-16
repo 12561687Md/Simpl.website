@@ -34,20 +34,20 @@ export default function WhyOwnersHireUs() {
           <div>
             <div
               className="mono"
-              style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 20, display: "inline-flex", alignItems: "center", gap: 12 }}
+              style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)", marginBottom: 20, display: "inline-flex", alignItems: "center", gap: 12 }}
             >
               <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--accent)" }} />
               Why owners hire us
             </div>
-            <h2 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 46px)", lineHeight: 1.1, letterSpacing: "-0.025em", fontWeight: 600, maxWidth: 560 }}>
+            <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.1, letterSpacing: "-0.025em", fontWeight: 600, maxWidth: 560 }}>
               You run the business. We run the internet.
             </h2>
 
             <div style={{ marginTop: 36, display: "grid", gap: 26, maxWidth: 560 }}>
               {REASONS.map((r) => (
                 <div key={r.t} style={{ paddingLeft: 18, borderLeft: "2px solid var(--accent)" }}>
-                  <div style={{ fontSize: 17.5, fontWeight: 600, lineHeight: 1.3, marginBottom: 7 }}>{r.t}</div>
-                  <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "var(--muted)" }}>{r.b}</p>
+                  <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, lineHeight: 1.3, marginBottom: 7 }}>{r.t}</div>
+                  <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>{r.b}</p>
                 </div>
               ))}
             </div>
@@ -55,7 +55,7 @@ export default function WhyOwnersHireUs() {
             <div style={{ marginTop: 32 }}>
               <a
                 href="/start-now"
-                style={{ ...mono, fontSize: 13, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 3 }}
+                style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 3 }}
               >
                 See how we fit your business →
               </a>

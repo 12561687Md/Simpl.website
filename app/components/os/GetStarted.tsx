@@ -131,8 +131,7 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
     return (
       <div className="os-start">
         <div className="os-start-head">
-          <p className="os-cat">{BRAND}, {CATEGORY}</p>
-          <h1 className="os-h1" style={{ fontSize: "clamp(32px, 4.2vw, 52px)" }}>Thanks, {first}. Here is what happens next.</h1>
+          <h1 className="os-h1" style={{ fontSize: "var(--fs-2)" }}>Thanks, {first}. Here is what happens next.</h1>
           <p className="os-lead">We have your details. A real person reads every one of these.</p>
         </div>
 
@@ -195,7 +194,6 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
   return (
     <div className="os-start">
       <div className="os-start-head">
-        <p className="os-cat">{BRAND}, {CATEGORY}</p>
         <h1 className="os-h1">Get your free efficiency audit, or a call.</h1>
         <p className="os-lead">
           One short form. Tick what you want: the free efficiency audit, a call, or both. A real person replies by the next business day.

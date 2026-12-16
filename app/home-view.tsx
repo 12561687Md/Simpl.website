@@ -8,19 +8,22 @@ import BrandVideo from "./components/os/BrandVideo";
 import Hero from "./components/os/home/Hero";
 import WhatWeDo from "./components/os/home/WhatWeDo";
 import "./home.css";
+import "./home-sections.css";
 import ToolRow from "./components/os/home/ToolRow";
 import NicheStrip from "./components/os/home/NicheStrip";
 import { TOOLS } from "./lib/os/tools";
 import { FaqList } from "./components/os/Sections";
 import { Btn, JsonLd, TextLink } from "./components/os/ui";
 import { BgPhoto, THead } from "./components/os/x";
-import { BRAND, CATEGORY_LINE, CONSULT, OFFERS, SITE_URL, webPageLd } from "./lib/os/site";
+import { BRAND, CATEGORY_LINE, CONSULT, LABEL_TAIL, OFFERS, SITE_URL, webPageLd } from "./lib/os/site";
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
 import { brandVideoLd } from "./lib/os/video";
 import { IMG, imgUrl, type ImgKey } from "./lib/os/images";
 import { NICHES } from "./lib/os/niches";
 import { modulesFor, moduleHref } from "./lib/os/modules";
-import { COUNTS, ELEVATOR_STATES } from "./lib/os/counts";
+import { HOME_STATS } from "./lib/os/counts";
+import CountUp from "./components/os/CountUp";
+import MorningList from "./components/os/home/MorningList";
 
 // The category line is the title tag (Matt, 2026-11-30). It reads from the same
 // constants as the H1, so the claim slot changes both at once.
@@ -37,22 +40,29 @@ export const HOME_METADATA: Metadata = {
 };
 
 
-/** The three offers (docs/strategy/SIMPL_OS_FRAMEWORK.md section 1). No prices. */
+/**
+ * The three offers (docs/strategy/SIMPL_OS_FRAMEWORK.md section 1). No prices.
+ *
+ * The split, said plainly on every card (Matt, 2026-12-15): Growth and
+ * Operations run in the Simpl-branded portal; Enterprise is both in a
+ * custom-branded portal (your logo, your colors, your web address). Each card
+ * has the same shape: headline, one promise, the portal line, four checks.
+ */
 const SERVICES: { k: ImgKey; offer: (typeof OFFERS)[keyof typeof OFFERS]; title: string; text: string; mods: { name: string; href?: string }[] }[] = [
   {
-    k: "securityCams", offer: OFFERS.growth, title: "Win more of the right accounts",
-    text: "We find the buildings about to buy, rank them, and hand your sales team a short list every morning with the reason to call.",
-    mods: modulesFor("growth").map((m) => ({ name: m.name, href: moduleHref(m) })),
+    k: "svcGrowth", offer: OFFERS.growth, title: "Win more of the right accounts",
+    text: "We find the buildings about to buy and hand your sales team a short, ranked call list every morning, with the reason to call.",
+    mods: modulesFor("growth").slice(0, 4).map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
   {
-    k: "hvacRooftopDucts", offer: OFFERS.operations, title: "Get your evenings and Mondays back",
-    text: "We take the repeat work off your people one workflow at a time, inside the tools you already use.",
-    mods: modulesFor("operations").map((m) => ({ name: m.name, href: moduleHref(m) })),
+    k: "svcOperations", offer: OFFERS.operations, title: "Get your evenings and Mondays back",
+    text: "We take the reports, after-hours calls and follow-ups off your people, one workflow at a time.",
+    mods: modulesFor("operations").slice(0, 4).map((m) => ({ name: m.name, href: moduleHref(m) })),
   },
   {
-    k: "elevShaftDown", offer: OFFERS.enterprise, title: "Run every branch from one system",
-    text: "Growth and Operations together in one private portal under your brand, with a view for the owner and each office.",
-    mods: [{ name: "Everything in Growth and Operations" }, { name: "One portal under your brand" }, { name: "A view for the owner and every branch" }],
+    k: "svcEnterprise", offer: OFFERS.enterprise, title: "Growth and Operations, white-labeled to you",
+    text: "Both offers in one custom-branded portal, so the system your team opens every morning carries your company's name.",
+    mods: [{ name: "Growth and Operations together" }, { name: "Your logo, colors and web address" }, { name: "A new website and a year of SEO, included", href: "/enterprise" }, { name: "More logins and connections" }],
   },
 ];
 
@@ -84,7 +94,7 @@ export default function HomeView() {
         <Hero />
 
         {/* 2. Who we build for, right after the hero. */}
-        <section className="x-sec h-trades-sec th-navy" aria-labelledby="trades-h">
+        <section className="x-sec h-trades-sec" aria-labelledby="trades-h">
           <div className="os-wrap">
             <THead id="trades-h" title={<>Built for companies that sell to <span className="x-hl">commercial buildings</span>.</>} lede="Every trade buys on a different signal. We build your system around the ones that move your sales, in your state." />
           </div>
@@ -93,15 +103,15 @@ export default function HomeView() {
         </section>
 
         {/* 3. Services: the three offers and what is inside each. */}
-        <section id="services" className="x-sec h-svc-sec th-light" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
+        <section id="services" className="x-sec h-svc-sec" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
           <div className="os-wrap">
-            <THead id="offers-h" center ghost="Services" title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede="Three ways to work with us. Most companies start with the one that pays back fastest, then add the next." />
+            <THead id="offers-h" center title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede={`Three ways to work with us. Growth and Operations run in the ${BRAND} portal. Enterprise is both, custom-branded to your company.`} />
             <div className="h-svcs">
               {SERVICES.map((s, i) => (
-                <article key={s.offer.href} className={`h-svc os-reveal h-svc--${i}`}>
+                <article key={s.offer.href} className={`h-svc os-reveal h-svc--${i}${i === 1 ? " is-rec" : ""}`}>
                   <Link href={s.offer.href} className="h-svc-photo" tabIndex={-1} aria-hidden="true"><BgPhoto k={s.k} sizes="(max-width: 900px) 100vw, 33vw" /></Link>
+                  {i === 1 ? <p className="h-svc-badge">Recommended</p> : null}
                   <div className="h-svc-body">
-                    <span className="x-offer-name">{s.offer.name}</span>
                     <h3><Link href={s.offer.href}>{s.title}</Link></h3>
                     <p>{s.text}</p>
                     <ul className="h-svc-mods">
@@ -118,45 +128,51 @@ export default function HomeView() {
         {/* 4. What we do for you, step by step (replaces "Follow one record"). */}
         <WhatWeDo />
 
-        {/* 5. The numbers behind the systems we run. */}
-        <section className="h-stats th-blue" aria-labelledby="stats-h">
-          <div className="h-stats-bg" aria-hidden="true" />
-          <div className="os-wrap">
-            <div className="h-stats-head os-reveal">
-              <span className="x-pill">Proof, in real counts</span>
-              <h2 id="stats-h" className="os-h2">The systems we run, <span className="x-hl">by the numbers</span>.</h2>
+        {/* 5. About us on the left, the film on the right (Matt, 2026-12-15:
+            the film moves up above the numbers, in a frame with two corners
+            cut). Phones: the about text first, then the film at full width. */}
+        <section id="film" className="x-sec h-film-sec" aria-labelledby="film-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
+          <div className="os-wrap h-about">
+            <div className="h-about-copy os-reveal">
+              <h2 id="film-h" className="os-h2">We&apos;re {BRAND}, <span className="x-hl">{LABEL_TAIL}</span>.</h2>
+              <p className="x-lede">Our team builds and runs the system that shows your sales team which commercial buildings to call, why now, and who runs them. Then we take the reports, after-hours calls and follow-ups off your people.</p>
+              <ul className="h-about-facts">
+                <li><Check size={18} aria-hidden="true" />Built and run for you, improved every week</li>
+                <li><Check size={18} aria-hidden="true" />Every reason to call backed by proof we checked</li>
+                <li><Check size={18} aria-hidden="true" />Three months, then month to month</li>
+              </ul>
+              <p className="h-about-note">The film shows how we find the work and take the busywork, in 66 seconds.</p>
+              <TextLink href="/why-simpl">See why owners pick {BRAND}</TextLink>
             </div>
-            <ul className="h-stats-grid">
-              {COUNTS.map((s, i) => (
-                <li key={s.value} className="os-reveal" style={{ ["--i" as string]: i }}>
-                  <span className="h-stats-num">{s.value}</span>
-                  <span className="h-stats-label">{s.label}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="h-states os-reveal">
-              <span className="h-states-label">Elevators in our database, by state</span>
-              <ul>{ELEVATOR_STATES.map((e) => <li key={e.st}><strong>{e.n}</strong><span>{e.st}</span></li>)}</ul>
+            <div className="h-about-film os-reveal">
+              <div className="h-cut"><div className="h-cut-in"><BrandVideo /></div></div>
             </div>
           </div>
         </section>
 
-        {/* 6. The film: no caption, no player chrome. */}
-        <section id="film" className="x-sec h-film-sec" aria-labelledby="film-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
-          <div className="os-wrap t-film">
-            <div className="x-head x-head--center os-reveal">
-              <h2 id="film-h" className="os-h2">See how {BRAND} <span className="x-hl">finds the work and takes the busywork</span>.</h2>
+        {/* 6. The numbers: four real counts, big, each climbing once with a
+            slight stagger. Sources in app/lib/os/counts.ts. */}
+        <section className="h-stats" aria-labelledby="stats-h">
+          <div className="os-wrap">
+            <div className="h-stats-head os-reveal">
+              <h2 id="stats-h" className="os-h2">The systems we run, <span className="x-hl">by the numbers</span>.</h2>
             </div>
-            <BrandVideo />
+            <ul className="h-nums">
+              {HOME_STATS.map((s, i) => (
+                <li key={s.value} className="os-reveal" style={{ ["--i" as string]: i }}>
+                  <span className="h-num"><CountUp value={s.value} delay={i * 160} /></span>
+                  <span className="h-num-label">{s.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* 8. Success stories teaser (no client named on the homepage). */}
-        <section className="x-sec h-story-sec th-navy th-dots" aria-labelledby="story-h">
+        <section className="x-sec h-story-sec" aria-labelledby="story-h">
           <div className="os-wrap h-story">
-            <div className="h-story-photo os-reveal"><BgPhoto k="workSixState" sizes="(max-width: 900px) 100vw, 45vw" /></div>
+            <div className="h-story-visual os-reveal"><MorningList /></div>
             <div className="h-story-copy os-reveal">
-              <span className="x-pill">Success stories</span>
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
               <p className="x-lede">A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.</p>
               <Btn href="/success-stories/noovis">Read the success story</Btn>
@@ -165,10 +181,9 @@ export default function HomeView() {
         </section>
 
         {/* 9. FAQ. */}
-        <section className="x-sec th-light" aria-labelledby="faq-h">
+        <section className="x-sec h-faq-sec" aria-labelledby="faq-h">
           <div className="os-wrap x-faq-split">
             <div className="os-reveal">
-              <span className="x-pill">Common questions</span>
               <h2 id="faq-h" className="os-h2">Questions owners ask <span className="x-hl">before the first call</span>.</h2>
               <p className="x-lede">Straight answers, first sentence first.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

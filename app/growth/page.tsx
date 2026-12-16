@@ -19,7 +19,7 @@ const TITLE = "Simpl Growth: Find Buyers First for Building Services | Simpl";
 const DESCRIPTION =
   "Simpl Growth finds the commercial buildings about to buy before your competitors hear about it, then runs the call lists and follow-up for your sales team.";
 const ANSWER =
-  "Simpl Growth helps commercial building service companies generate and capture more revenue. We map every building in your territory that fits your trade, spot the ones with a dated reason to buy, and put a short, ranked call list with a brief on each account in front of your team every morning.";
+  "Simpl Growth helps commercial building service companies generate and capture more revenue. We map every building in your territory that fits your trade, spot the ones with a dated reason to buy, and put a short, ranked call list with a brief on each account in front of your team every morning. Simpl Growth runs in the Simpl portal, ready-built so your team goes live sooner; Simpl Enterprise is the same system custom-branded to your company.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -108,7 +108,7 @@ export default function GrowthPage() {
             <Steps items={STEPS} />
             <div className="o-next">
               <TextLink href={OFFERS.operations.href}>Want the back office handled too? See {OFFERS.operations.name}</TextLink>
-              <TextLink href={OFFERS.enterprise.href}>Both, under your brand: {OFFERS.enterprise.name}</TextLink>
+              <TextLink href={OFFERS.enterprise.href}>Both, custom-branded to your company: {OFFERS.enterprise.name}</TextLink>
             </div>
           </div>
         </section>
@@ -130,7 +130,6 @@ export default function GrowthPage() {
         <section className="o-sec o-sec--deep" aria-labelledby="gfaq-h">
           <div className="os-wrap x-faq-split">
             <div>
-              <span className="o-pill">Common questions</span>
               <h2 id="gfaq-h" className="os-h2">Questions about <span className="x-hl">{OFFERS.growth.name}</span>.</h2>
               <p className="x-lede">The ones sales leads ask before the first call.</p>
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

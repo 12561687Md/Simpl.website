@@ -72,10 +72,10 @@ function ScoreRing({ grade, percentage, size = 130 }: { grade: string; percentag
         position: "absolute", inset: 0, display: "flex", flexDirection: "column",
         alignItems: "center", justifyContent: "center",
       }}>
-        <span style={{ fontSize: size * 0.35, fontWeight: 200, color, lineHeight: 1, letterSpacing: "-0.04em" }}>
+        <span style={{ fontSize: "var(--fs-2)", fontWeight: 200, color, lineHeight: 1, letterSpacing: "-0.04em" }}>
           {grade}
         </span>
-        <span style={{ ...mono, fontSize: size * 0.1, color: "var(--muted)", marginTop: 2 }}>
+        <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 2 }}>
           {percentage}%
         </span>
       </div>
@@ -196,22 +196,22 @@ export default function ScanTool({
     <div>
       {/* Input */}
       <form onSubmit={run} style={{ display: "flex", alignItems: "stretch", borderBottom: "1px solid var(--fg)", maxWidth: 760, minWidth: 0 }}>
-        <span className="hide-mobile" style={{ ...mono, display: "flex", alignItems: "center", paddingRight: 14, color: "var(--muted)", fontSize: 14, flexShrink: 0 }}>https://</span>
+        <span className="hide-mobile" style={{ ...mono, display: "flex", alignItems: "center", paddingRight: 14, color: "var(--muted)", fontSize: "var(--fs-1)", flexShrink: 0 }}>https://</span>
         <input ref={inputRef} type="text" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="yourbusiness.com"
           autoCorrect="off" autoCapitalize="none" spellCheck={false}
-          style={{ flex: 1, border: 0, outline: "none", background: "transparent", padding: "14px 0", fontSize: "clamp(16px, 4vw, 20px)", color: "var(--fg)", letterSpacing: "-0.01em", minHeight: 48, minWidth: 0 }} />
+          style={{ flex: 1, border: 0, outline: "none", background: "transparent", padding: "14px 0", fontSize: "var(--fs-1)", color: "var(--fg)", letterSpacing: "-0.01em", minHeight: 48, minWidth: 0 }} />
         <button type="submit" disabled={state === "scanning"}
-          style={{ border: 0, background: "var(--fg)", color: "var(--bg)", padding: "0 16px", fontSize: 13, cursor: state === "scanning" ? "wait" : "pointer", opacity: state === "scanning" ? 0.7 : 1, minHeight: 48, flexShrink: 0, whiteSpace: "nowrap" }}>
+          style={{ border: 0, background: "var(--fg)", color: "var(--bg)", padding: "0 16px", fontSize: "var(--fs-1)", cursor: state === "scanning" ? "wait" : "pointer", opacity: state === "scanning" ? 0.7 : 1, minHeight: 48, flexShrink: 0, whiteSpace: "nowrap" }}>
           {state === "scanning" ? "Scanning…" : "Find what's broken"}
         </button>
       </form>
       {state === "idle" && !compact && (
-        <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginTop: 10, letterSpacing: "0.06em", opacity: 0.75 }}>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 10, letterSpacing: "0.06em", opacity: 0.75 }}>
           Your data stays private. We never store credentials or contact your domain.
         </div>
       )}
 
-      {error && <div style={{ marginTop: 16, color: "#E05252", fontSize: 14 }}>{error}</div>}
+      {error && <div style={{ marginTop: 16, color: "#E05252", fontSize: "var(--fs-1)" }}>{error}</div>}
 
       <div style={{ marginTop: 24, minHeight: compact ? 60 : 80 }}>
 
@@ -222,10 +222,10 @@ export default function ScanTool({
               <div style={{ position: "absolute", top: 0, left: 0, height: "100%", background: "var(--accent)", borderRadius: 1, width: `${Math.min(((stepIdx + 1) / SCAN_STEPS.length) * 85 + 10, 95)}%`, transition: "width 600ms cubic-bezier(0.4, 0, 0.2, 1)" }} />
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
-              <div style={{ ...mono, fontSize: 11, color: "var(--fg)", letterSpacing: "0.12em", textTransform: "uppercase" }}>Scanning {url}</div>
-              <div style={{ ...mono, fontSize: 11, color: "var(--muted)" }}>~{Math.max(20 - (stepIdx + 1) * 2, 2)}s</div>
+              <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--fg)", letterSpacing: 0, textTransform: "none" }}>Scanning {url}</div>
+              <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)" }}>~{Math.max(20 - (stepIdx + 1) * 2, 2)}s</div>
             </div>
-            <div style={{ ...mono, color: "var(--muted)", fontSize: 12, lineHeight: 1.8 }}>
+            <div style={{ ...mono, color: "var(--muted)", fontSize: "var(--fs-1)", lineHeight: 1.8 }}>
               {SCAN_STEPS.slice(0, stepIdx + 1).map((s, i) => (
                 <div key={i} style={{ opacity: i === stepIdx ? 1 : 0.4 }}>→ {s}</div>
               ))}
@@ -247,7 +247,7 @@ export default function ScanTool({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              style={{ ...mono, fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--ok)", marginBottom: 14 }}
+              style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--ok)", marginBottom: 14 }}
             >
               Scan complete
             </motion.div>
@@ -267,18 +267,18 @@ export default function ScanTool({
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: 0.25 }}
-                    style={{ fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 500, letterSpacing: "-0.02em", marginBottom: 6, lineHeight: 1.1 }}
+                    style={{ fontSize: "var(--fs-2)", fontWeight: 500, letterSpacing: "-0.02em", marginBottom: 6, lineHeight: 1.1 }}
                   >
                     {result.business.name}
                   </motion.div>
                 )}
-                <div style={{ ...mono, fontSize: 11, color: "var(--muted)", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                   {result.business?.industry && <span>{result.business.industry}</span>}
                   {result.business?.location && <><span style={{ opacity: 0.3 }}>·</span><span>{result.business.location}</span></>}
                   {isValidPhone(result.business?.phone) && <><span style={{ opacity: 0.3 }}>·</span><span>{result.business.phone}</span></>}
                 </div>
                 {result.summary && (
-                  <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--muted)", margin: "10px 0 0", maxWidth: 500 }}>
+                  <p style={{ fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--muted)", margin: "10px 0 0", maxWidth: 500 }}>
                     {result.summary}
                   </p>
                 )}
@@ -293,17 +293,17 @@ export default function ScanTool({
                     {criticalCount > 0 && (
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         <span style={{ display: "inline-block", width: 7, height: 7, borderRadius: 99, background: "#E05252", boxShadow: "0 0 0 3px rgba(224,82,82,0.18)" }} />
-                        <span style={{ ...mono, fontSize: 12, color: "#E05252", fontWeight: 600 }}>{criticalCount} critical</span>
+                        <span style={{ ...mono, fontSize: "var(--fs-1)", color: "#E05252", fontWeight: 600 }}>{criticalCount} critical</span>
                       </div>
                     )}
                     {warningCount > 0 && (
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                         <span style={{ display: "inline-block", width: 7, height: 7, borderRadius: 99, background: "#E0A852" }} />
-                        <span style={{ ...mono, fontSize: 12, color: "#E0A852", fontWeight: 600 }}>{warningCount} warning{warningCount === 1 ? "" : "s"}</span>
+                        <span style={{ ...mono, fontSize: "var(--fs-1)", color: "#E0A852", fontWeight: 600 }}>{warningCount} warning{warningCount === 1 ? "" : "s"}</span>
                       </div>
                     )}
                     {totalIssues > 0 && (
-                      <span style={{ ...mono, fontSize: 11, color: "var(--muted)" }}>· {totalIssues} issue{totalIssues === 1 ? "" : "s"} found</span>
+                      <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)" }}>· {totalIssues} issue{totalIssues === 1 ? "" : "s"} found</span>
                     )}
                   </motion.div>
                 )}
@@ -336,8 +336,8 @@ export default function ScanTool({
                         background: "var(--bg-soft)",
                       }}
                     >
-                      <div style={{ ...mono, fontSize: 10, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 3, whiteSpace: "nowrap", overflow: "hidden" }}>{short}</div>
-                      <div style={{ fontSize: 18, fontWeight: 400, color: gradeColor(data.grade) }}>{data.grade}</div>
+                      <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", textTransform: "none", letterSpacing: 0, marginBottom: 3, whiteSpace: "nowrap", overflow: "hidden" }}>{short}</div>
+                      <div style={{ fontSize: "var(--fs-1)", fontWeight: 400, color: gradeColor(data.grade) }}>{data.grade}</div>
                     </motion.div>
                   );
                 })}
@@ -347,17 +347,17 @@ export default function ScanTool({
             {/* Social Presence */}
             {(result.social_profiles?.length > 0 || result.social_missing?.length > 0) && (
               <div style={{ display: "flex", gap: 16, marginBottom: 20, flexWrap: "wrap", alignItems: "center" }}>
-                <span style={{ ...mono, fontSize: 10, color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.1em" }}>Social</span>
+                <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", textTransform: "none", letterSpacing: 0 }}>Social</span>
                 {result.social_profiles?.map((p) => (
                   <div key={p} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={{ ...mono, fontSize: 11, color: "var(--ok)", fontWeight: 600 }}>✓</span>
-                    <span style={{ ...mono, fontSize: 11, color: "var(--ok)" }}>{p}</span>
+                    <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--ok)", fontWeight: 600 }}>✓</span>
+                    <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--ok)" }}>{p}</span>
                   </div>
                 ))}
                 {result.social_missing?.filter(p => ["Facebook", "Instagram", "LinkedIn", "YouTube", "TikTok"].includes(p)).map((p) => (
                   <div key={p} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={{ ...mono, fontSize: 11, color: "#E05252", fontWeight: 600, opacity: 0.85 }}>✕</span>
-                    <span style={{ ...mono, fontSize: 11, color: "var(--muted)", opacity: 0.8 }}>{p}</span>
+                    <span style={{ ...mono, fontSize: "var(--fs-1)", color: "#E05252", fontWeight: 600, opacity: 0.85 }}>✕</span>
+                    <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", opacity: 0.8 }}>{p}</span>
                   </div>
                 ))}
               </div>
@@ -368,7 +368,7 @@ export default function ScanTool({
               <div style={{ marginBottom: 24 }}>
                 {critical.length > 0 && (
                   <div style={{ marginBottom: 16 }}>
-                    <div style={{ ...mono, fontSize: 10, letterSpacing: "0.14em", color: "#E05252", textTransform: "uppercase", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
+                    <div style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, color: "#E05252", textTransform: "none", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
                       <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: 99, background: "#E05252" }} />
                       Fix now
                     </div>
@@ -381,7 +381,7 @@ export default function ScanTool({
                         transition={{ duration: 0.3, delay: 0.5 + i * 0.05 }}
                         style={{
                           borderLeft: "3px solid #E05252", paddingLeft: 14, paddingTop: 8, paddingBottom: 8,
-                          marginBottom: 8, fontSize: 14, lineHeight: 1.45, color: "var(--fg)",
+                          marginBottom: 8, fontSize: "var(--fs-1)", lineHeight: 1.45, color: "var(--fg)",
                           background: "rgba(224,82,82,0.05)", borderRadius: "0 3px 3px 0",
                         }}
                       >
@@ -392,7 +392,7 @@ export default function ScanTool({
                 )}
                 {warnings.length > 0 && (
                   <div>
-                    <div style={{ ...mono, fontSize: 10, letterSpacing: "0.14em", color: "#E0A852", textTransform: "uppercase", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
+                    <div style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, color: "#E0A852", textTransform: "none", marginBottom: 8, display: "flex", alignItems: "center", gap: 6 }}>
                       <span style={{ display: "inline-block", width: 6, height: 6, borderRadius: 99, background: "#E0A852" }} />
                       Should fix
                     </div>
@@ -405,7 +405,7 @@ export default function ScanTool({
                         transition={{ duration: 0.3, delay: 0.55 + i * 0.05 }}
                         style={{
                           borderLeft: "2px solid #E0A852", paddingLeft: 14, paddingTop: 7, paddingBottom: 7,
-                          marginBottom: 8, fontSize: 14, lineHeight: 1.45, color: "var(--fg)",
+                          marginBottom: 8, fontSize: "var(--fs-1)", lineHeight: 1.45, color: "var(--fg)",
                           borderRadius: "0 3px 3px 0",
                         }}
                       >
@@ -415,7 +415,7 @@ export default function ScanTool({
                   </div>
                 )}
                 {hiddenCount > 0 && (
-                  <div style={{ ...mono, fontSize: 11, color: "var(--muted)", marginTop: 4, paddingLeft: 14 }}>
+                  <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 4, paddingLeft: 14 }}>
                     + {hiddenCount} more issue{hiddenCount === 1 ? "" : "s"} in your full report
                   </div>
                 )}
@@ -438,41 +438,41 @@ export default function ScanTool({
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span style={{ display: "inline-block", width: 9, height: 9, borderRadius: 99, background: "var(--ok)", flexShrink: 0 }} />
                   <div>
-                    <div style={{ fontSize: 15, fontWeight: 500, color: "var(--fg)" }}>Check your inbox. Your full report is on its way.</div>
-                    <a href="/archive/results" style={{ ...mono, fontSize: 11, color: "var(--accent)", letterSpacing: "0.06em", display: "inline-block", marginTop: 8 }}>
+                    <div style={{ fontSize: "var(--fs-1)", fontWeight: 500, color: "var(--fg)" }}>Check your inbox. Your full report is on its way.</div>
+                    <a href="/archive/results" style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--accent)", letterSpacing: "0.06em", display: "inline-block", marginTop: 8 }}>
                       View full report now →
                     </a>
                   </div>
                 </div>
               ) : (
                 <>
-                  <div style={{ ...mono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 8 }}>
+                  <div style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 8 }}>
                     Unlock the full diagnosis
                   </div>
-                  <div style={{ fontSize: 17, fontWeight: 500, marginBottom: 8, lineHeight: 1.35 }}>
+                  <div style={{ fontSize: "var(--fs-1)", fontWeight: 500, marginBottom: 8, lineHeight: 1.35 }}>
                     {totalIssues > result.findings_shown
                       ? `You're seeing ${result.findings_shown} of ${totalIssues} issues we found.`
                       : "Get the complete breakdown sent straight to your inbox."}
                   </div>
-                  <p style={{ fontSize: 13.5, color: "var(--muted)", margin: "0 0 18px", lineHeight: 1.55, maxWidth: 480 }}>
+                  <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: "0 0 18px", lineHeight: 1.55, maxWidth: 480 }}>
                     Your email unlocks every finding, the priority order to fix them in, and the exact category breakdown behind your score. No sales call, no spam, just the report.
                   </p>
                   <form onSubmit={sendReport} style={{ display: "flex", maxWidth: 420, gap: 0 }}>
                     <input type="email" required placeholder="your@email.com" value={reportEmail}
                       onChange={(e) => setReportEmail(e.target.value)}
                       disabled={emailState === "sending"}
-                      style={{ flex: 1, border: "1px solid var(--rule)", borderRight: 0, background: "var(--bg)", color: "var(--fg)", padding: "13px 14px", fontSize: 14, outline: "none", borderRadius: "3px 0 0 3px", minHeight: 46, ...mono }} />
+                      style={{ flex: 1, border: "1px solid var(--rule)", borderRight: 0, background: "var(--bg)", color: "var(--fg)", padding: "13px 14px", fontSize: "var(--fs-1)", outline: "none", borderRadius: "3px 0 0 3px", minHeight: 46, ...mono }} />
                     <button type="submit" disabled={emailState === "sending"} className="cta-primary"
-                      style={{ color: "var(--accent-ink)", padding: "0 20px", fontSize: 13, border: 0, borderRadius: "0 3px 3px 0", whiteSpace: "nowrap", display: "flex", alignItems: "center", fontWeight: 600, cursor: emailState === "sending" ? "wait" : "pointer", opacity: emailState === "sending" ? 0.7 : 1, minHeight: 46 }}>
+                      style={{ color: "var(--accent-ink)", padding: "0 20px", fontSize: "var(--fs-1)", border: 0, borderRadius: "0 3px 3px 0", whiteSpace: "nowrap", display: "flex", alignItems: "center", fontWeight: 600, cursor: emailState === "sending" ? "wait" : "pointer", opacity: emailState === "sending" ? 0.7 : 1, minHeight: 46 }}>
                       {emailState === "sending" ? "Sending…" : "Show me everything →"}
                     </button>
                   </form>
                   {emailState === "error" && emailError && (
-                    <div style={{ fontSize: 12, color: "#E05252", marginTop: 8 }}>{emailError}</div>
+                    <div style={{ fontSize: "var(--fs-1)", color: "#E05252", marginTop: 8 }}>{emailError}</div>
                   )}
                   <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 10 }}>
-                    <span style={{ ...mono, fontSize: 9, color: "var(--accent)" }}>●</span>
-                    <span style={{ ...mono, fontSize: 10.5, color: "var(--muted)", letterSpacing: "0.04em" }}>
+                    <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--accent)" }}>●</span>
+                    <span style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", letterSpacing: "0.04em" }}>
                       Your data stays private. Free. No spam. Delivered in seconds.
                     </span>
                   </div>
@@ -487,10 +487,10 @@ export default function ScanTool({
               transition={{ duration: 0.4, delay: 0.7 }}
               style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}
             >
-              <a href="/start-now" style={{ ...mono, fontSize: 12.5, color: "var(--fg)", letterSpacing: "0.02em", textDecoration: "none", borderBottom: "1px solid var(--rule)", paddingBottom: 2 }}>
+              <a href="/start-now" style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--fg)", letterSpacing: "0.02em", textDecoration: "none", borderBottom: "1px solid var(--rule)", paddingBottom: 2 }}>
                 Or skip ahead — start fixing this with our team →
               </a>
-              <button onClick={reset} style={{ background: "transparent", border: 0, color: "var(--muted)", cursor: "pointer", padding: 0, font: "inherit", fontSize: 12.5, textDecoration: "underline", textUnderlineOffset: 3 }}>
+              <button onClick={reset} style={{ background: "transparent", border: 0, color: "var(--muted)", cursor: "pointer", padding: 0, font: "inherit", fontSize: "var(--fs-1)", textDecoration: "underline", textUnderlineOffset: 3 }}>
                 Try another site
               </button>
             </motion.div>

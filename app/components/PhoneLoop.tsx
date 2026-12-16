@@ -31,7 +31,7 @@ const GREEN = "#34A853";
 function StatusBar() {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "13px 22px 4px", color: "var(--fg)" }}>
-      <span style={{ ...mono, fontSize: 13, fontWeight: 600 }}>9:47</span>
+      <span style={{ ...mono, fontSize: "var(--fs-1)", fontWeight: 600 }}>9:47</span>
       <div style={{ display: "flex", gap: 5, alignItems: "center" }} aria-hidden="true">
         <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect x="0" y="7" width="3" height="4" rx="0.6" fill="currentColor" /><rect x="4.5" y="5" width="3" height="6" rx="0.6" fill="currentColor" /><rect x="9" y="3" width="3" height="8" rx="0.6" fill="currentColor" /><rect x="13" y="0" width="3" height="11" rx="0.6" fill="currentColor" /></svg>
         <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.75" y="0.75" width="19.5" height="10.5" rx="2.5" stroke="currentColor" strokeWidth="1.1" opacity="0.5" /><rect x="2.2" y="2.2" width="15" height="7.6" rx="1.3" fill="currentColor" /></svg>
@@ -68,7 +68,7 @@ function LoadingSplash({ reduce }: { reduce: boolean }) {
         />
         <SimplMark size={52} />
       </div>
-      <div className="mono" style={{ fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: SUB }}>Reading your business</div>
+      <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: SUB }}>Reading your business</div>
     </div>
   );
 }
@@ -80,7 +80,7 @@ function AskBox() {
       <span aria-hidden="true" style={{ display: "flex", color: BLUE }}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 3a9 9 0 0 0-9 9c0 1.6.4 3 1.2 4.3L3 21l4.9-1.2A9 9 0 1 0 12 3Z" strokeLinejoin="round" /></svg>
       </span>
-      <span style={{ fontSize: 12.5, color: DIM }}>Ask Simpl anything...</span>
+      <span style={{ fontSize: "var(--fs-1)", color: DIM }}>Ask Simpl anything...</span>
     </div>
   );
 }
@@ -90,27 +90,27 @@ function HomeScreen() {
   return (
     <div style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: 13 }}>
       <div>
-        <div className="mono" style={{ fontSize: 10, letterSpacing: "0.1em", color: SUB, textTransform: "uppercase" }}>Good morning</div>
-        <div style={{ fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em", marginTop: 3 }}>Wildgrove Landscaping</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, color: SUB, textTransform: "none" }}>Good morning</div>
+        <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.01em", marginTop: 3 }}>Wildgrove Landscaping</div>
       </div>
 
       <AskBox />
 
       <div style={{ background: CARD, border: `1px solid ${LINE}`, borderRadius: 12, padding: "13px 14px", display: "flex", flexDirection: "column", gap: 9 }}>
-        <div className="mono" style={{ fontSize: 9.5, letterSpacing: "0.12em", color: SUB, textTransform: "uppercase" }}>2 new</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, color: SUB, textTransform: "none" }}>2 new</div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ width: 6, height: 6, borderRadius: 99, background: BLUE, flexShrink: 0 }} />
-          <span style={{ fontSize: 12.5, lineHeight: 1.35 }}>3 people searched for you and didn&apos;t call.</span>
+          <span style={{ fontSize: "var(--fs-1)", lineHeight: 1.35 }}>3 people searched for you and didn&apos;t call.</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ width: 6, height: 6, borderRadius: 99, background: GREEN, flexShrink: 0 }} />
-          <span style={{ fontSize: 12.5, lineHeight: 1.35 }}>Your review score went up this week.</span>
+          <span style={{ fontSize: "var(--fs-1)", lineHeight: 1.35 }}>Your review score went up this week.</span>
         </div>
       </div>
 
-      <div style={{ marginTop: 2, background: BLUE, color: INKON, borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", fontWeight: 700, fontSize: 15 }}>
+      <div style={{ marginTop: 2, background: BLUE, color: INKON, borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", fontWeight: 700, fontSize: "var(--fs-1)" }}>
         <span>Fix your business</span>
-        <span aria-hidden="true" style={{ fontSize: 17 }}>→</span>
+        <span aria-hidden="true" style={{ fontSize: "var(--fs-1)" }}>→</span>
       </div>
     </div>
   );
@@ -127,18 +127,18 @@ function FixScreen() {
   return (
     <div style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: 13 }}>
       <div>
-        <div className="mono" style={{ fontSize: 10, letterSpacing: "0.1em", color: SUB, textTransform: "uppercase" }}>Fix your business</div>
-        <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: "-0.01em", marginTop: 4, lineHeight: 1.25 }}>Pick what to fix. We do the rest.</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, color: SUB, textTransform: "none" }}>Fix your business</div>
+        <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.01em", marginTop: 4, lineHeight: 1.25 }}>Pick what to fix. We do the rest.</div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
         {FIXES.map((f) => (
           <div key={f.t} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, background: CARD, border: `1px solid ${LINE}`, borderRadius: 12, padding: "13px 14px" }}>
-            <span style={{ fontSize: 12.5, lineHeight: 1.35, flex: 1 }}>{f.t}</span>
+            <span style={{ fontSize: "var(--fs-1)", lineHeight: 1.35, flex: 1 }}>{f.t}</span>
             <span
               className="mono"
               style={{
-                flexShrink: 0, fontSize: f.kpi === "›" ? 15 : 11.5, fontWeight: 700,
+                flexShrink: 0, fontSize: "var(--fs-1)", fontWeight: 700,
                 color: f.kpi === "›" ? SUB : "#06210f",
                 background: f.kpi === "›" ? "transparent" : GREEN,
                 borderRadius: 7, padding: f.kpi === "›" ? "0 4px" : "4px 9px",
@@ -151,7 +151,7 @@ function FixScreen() {
         ))}
       </div>
 
-      <div className="mono" style={{ fontSize: 10, color: DIM, letterSpacing: "0.04em", textAlign: "center", marginTop: 2 }}>
+      <div className="mono" style={{ fontSize: "var(--fs-1)", color: DIM, letterSpacing: "0.04em", textAlign: "center", marginTop: 2 }}>
         Every win, tracked and measured.
       </div>
     </div>
@@ -163,10 +163,10 @@ function ReportScreen() {
   return (
     <div style={{ padding: "16px 18px", display: "flex", flexDirection: "column", gap: 13 }}>
       <div>
-        <div className="mono" style={{ fontSize: 10, letterSpacing: "0.1em", color: SUB, textTransform: "uppercase" }}>This week</div>
+        <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, color: SUB, textTransform: "none" }}>This week</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 4 }}>
-          <span style={{ fontSize: 34, fontWeight: 700, color: GREEN, letterSpacing: "-0.03em", lineHeight: 1 }}>+23%</span>
-          <span style={{ fontSize: 14, color: SUB }}>more calls than last week</span>
+          <span style={{ fontSize: "var(--fs-2)", fontWeight: 700, color: GREEN, letterSpacing: "-0.03em", lineHeight: 1 }}>+23%</span>
+          <span style={{ fontSize: "var(--fs-1)", color: SUB }}>more calls than last week</span>
         </div>
       </div>
 
@@ -180,14 +180,14 @@ function ReportScreen() {
             <span aria-hidden="true" style={{ width: 16, height: 16, borderRadius: 5, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: r.done ? GREEN : "transparent", border: r.done ? "none" : `1.5px solid ${CARD2}`, color: "#06210f" }}>
               {r.done && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5"><path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" /></svg>}
             </span>
-            <span style={{ fontSize: 12.5, color: r.done ? SUB : INK }}>{r.t}</span>
+            <span style={{ fontSize: "var(--fs-1)", color: r.done ? SUB : INK }}>{r.t}</span>
           </div>
         ))}
       </div>
 
-      <div style={{ background: BLUE, color: INKON, borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", fontWeight: 700, fontSize: 14.5 }}>
+      <div style={{ background: BLUE, color: INKON, borderRadius: 12, padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", fontWeight: 700, fontSize: "var(--fs-1)" }}>
         <span>Fix everything</span>
-        <span aria-hidden="true" style={{ fontSize: 16 }}>→</span>
+        <span aria-hidden="true" style={{ fontSize: "var(--fs-1)" }}>→</span>
       </div>
     </div>
   );
@@ -254,7 +254,7 @@ export default function PhoneLoop() {
         </div>
       </div>
 
-      <div className="mono" style={{ fontSize: 10.5, letterSpacing: "0.06em", color: "var(--fg-dim)", display: "flex", alignItems: "center", gap: 7 }}>
+      <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: "0.06em", color: "var(--fg-dim)", display: "flex", alignItems: "center", gap: 7 }}>
         <span className="pulse-dot" style={{ width: 5, height: 5, borderRadius: 99, background: "var(--accent)" }} />
         The Simpl app. Fix your business in a tap.
       </div>

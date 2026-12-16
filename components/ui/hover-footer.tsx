@@ -36,7 +36,7 @@ export const TextHoverEffect = ({
   }, [cursor]);
 
   const textClass = "font-bold uppercase";
-  const textStyle: React.CSSProperties = { fontSize: 72, fontFamily: "var(--font-inter), Helvetica, Arial, sans-serif", letterSpacing: "-0.02em" };
+  const textStyle: React.CSSProperties = { fontSize: "var(--fs-3)", fontFamily: "var(--font-inter), Helvetica, Arial, sans-serif", letterSpacing: "-0.02em" };
 
   return (
     <svg

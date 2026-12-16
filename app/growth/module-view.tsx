@@ -103,7 +103,6 @@ export default function ModuleView({ m }: { m: Module }) {
           <section className="o-sec o-sec--deep" aria-labelledby="mfaq-h">
             <div className="os-wrap x-faq-split">
               <div>
-                <span className="o-pill">Common questions</span>
                 <h2 id="mfaq-h" className="os-h2">Before you <span className="x-hl">book the call</span>.</h2>
                 <p className="x-lede">What owners and sales leads ask us about this first.</p>
                 <Btn href={CONSULT.href}>{CONSULT.label}</Btn>

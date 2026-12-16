@@ -35,7 +35,7 @@ const CYCLE = 10; // 0-4 reviews (+hold), 5-9 photos (+hold), then loop
 
 function Stars() {
   return (
-    <span aria-hidden="true" style={{ color: GOLD, fontSize: 11, letterSpacing: 1 }}>
+    <span aria-hidden="true" style={{ color: GOLD, fontSize: "var(--fs-1)", letterSpacing: 1 }}>
       {"★★★★★"}
     </span>
   );
@@ -64,7 +64,7 @@ export default function ScanReviewsMobile() {
 
           {/* Scan status */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 20px 10px" }}>
-            <span className="mono" style={{ fontSize: 10.5, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--muted)" }}>
+            <span className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--muted)" }}>
               {phase === "reviews" ? "Reading reviews" : "Scanning photos"}
             </span>
             <span className="pulse-dot" style={{ width: 6, height: 6, borderRadius: 99, background: "var(--accent)" }} aria-hidden="true" />
@@ -91,8 +91,8 @@ export default function ScanReviewsMobile() {
                       style={{ background: "var(--bg-elev)", borderRadius: 14, padding: "13px 15px" }}
                     >
                       <Stars />
-                      <div style={{ fontSize: 13, lineHeight: 1.4, marginTop: 7, color: "var(--fg)" }}>{r.q}</div>
-                      <div className="mono" style={{ fontSize: 10.5, color: "var(--muted)", marginTop: 8 }}>{r.n}</div>
+                      <div style={{ fontSize: "var(--fs-1)", lineHeight: 1.4, marginTop: 7, color: "var(--fg)" }}>{r.q}</div>
+                      <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 8 }}>{r.n}</div>
                     </motion.div>
                   ))}
                 </motion.div>
@@ -123,7 +123,7 @@ export default function ScanReviewsMobile() {
         </div>
       </div>
 
-      <div className="mono" style={{ ...mono, fontSize: 10.5, letterSpacing: "0.06em", color: "var(--fg-dim)", display: "flex", alignItems: "center", gap: 7 }}>
+      <div className="mono" style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: "0.06em", color: "var(--fg-dim)", display: "flex", alignItems: "center", gap: 7 }}>
         <span className="pulse-dot" style={{ width: 5, height: 5, borderRadius: 99, background: "var(--accent)" }} />
         Simpl reads everything customers see.
       </div>

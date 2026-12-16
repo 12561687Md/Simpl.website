@@ -67,9 +67,9 @@ export default function ScanGate({
         <div
           className="mono"
           style={{
-            fontSize: 10,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
+            fontSize: "var(--fs-1)",
+            letterSpacing: 0,
+            textTransform: "none",
             color: "var(--accent)",
             marginBottom: 14,
             display: "inline-flex",
@@ -80,11 +80,11 @@ export default function ScanGate({
           <span style={{ width: 6, height: 6, borderRadius: 99, background: "var(--pulse)" }} />
           Found you
         </div>
-        <div style={{ fontSize: "clamp(22px, 3.6vw, 30px)", fontWeight: 600, letterSpacing: "-0.025em", lineHeight: 1.15 }}>
+        <div style={{ fontSize: "var(--fs-1)", fontWeight: 600, letterSpacing: "-0.025em", lineHeight: 1.15 }}>
           {businessName}
         </div>
         {address && (
-          <div style={{ ...mono, fontSize: 11.5, color: "var(--muted)", marginTop: 7 }}>{address}</div>
+          <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 7 }}>{address}</div>
         )}
       </motion.div>
 
@@ -106,13 +106,13 @@ export default function ScanGate({
               exit={{ opacity: 0, x: reduce ? 0 : -10 }}
               transition={{ duration: 0.22 }}
             >
-              <div style={{ ...mono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--fg)", marginBottom: 10 }}>
+              <div style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg)", marginBottom: 10 }}>
                 Step 1 of 2
               </div>
-              <div style={{ fontSize: 18, fontWeight: 500, marginBottom: 8, lineHeight: 1.35 }}>
+              <div style={{ fontSize: "var(--fs-1)", fontWeight: 500, marginBottom: 8, lineHeight: 1.35 }}>
                 Your report is ready. Unlock it now.
               </div>
-              <p style={{ fontSize: 13.5, color: "var(--muted)", margin: "0 0 18px", lineHeight: 1.55 }}>
+              <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", margin: "0 0 18px", lineHeight: 1.55 }}>
                 Everything unlocks on this page the second you submit. No waiting, no checking your inbox first. We&apos;ll
                 also send you a copy to keep.
               </p>
@@ -135,7 +135,7 @@ export default function ScanGate({
                     background: "var(--bg)",
                     color: "var(--fg)",
                     padding: "13px 14px",
-                    fontSize: 14,
+                    fontSize: "var(--fs-1)",
                     outline: "none",
                     borderRadius: 4,
                     minHeight: 48,
@@ -162,7 +162,7 @@ export default function ScanGate({
                       background: "var(--bg)",
                       color: "var(--fg)",
                       padding: "13px 14px",
-                      fontSize: 14,
+                      fontSize: "var(--fs-1)",
                       outline: "none",
                       borderRadius: "4px 0 0 4px",
                       minHeight: 48,
@@ -175,7 +175,7 @@ export default function ScanGate({
                     style={{
                       color: "var(--accent-ink)",
                       padding: "0 20px",
-                      fontSize: 13,
+                      fontSize: "var(--fs-1)",
                       border: 0,
                       borderRadius: "0 4px 4px 0",
                       whiteSpace: "nowrap",
@@ -197,10 +197,10 @@ export default function ScanGate({
               exit={{ opacity: 0, x: reduce ? 0 : -10 }}
               transition={{ duration: 0.22 }}
             >
-              <div style={{ ...mono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--fg)", marginBottom: 10 }}>
+              <div style={{ ...mono, fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--fg)", marginBottom: 10 }}>
                 Step 2 of 2
               </div>
-              <div style={{ fontSize: 18, fontWeight: 500, marginBottom: 18, lineHeight: 1.35 }}>
+              <div style={{ fontSize: "var(--fs-1)", fontWeight: 500, marginBottom: 18, lineHeight: 1.35 }}>
                 What&apos;s your relationship to {businessName}?
               </div>
 
@@ -218,7 +218,7 @@ export default function ScanGate({
                       border: "1px solid var(--rule)",
                       background: "var(--bg)",
                       color: "var(--fg)",
-                      fontSize: 14.5,
+                      fontSize: "var(--fs-1)",
                       cursor: busy ? "wait" : "pointer",
                       minHeight: 48,
                       opacity: busy ? 0.6 : 1,
@@ -239,17 +239,17 @@ export default function ScanGate({
                   onChange={(e) => setOptIn(e.target.checked)}
                   style={{ marginTop: 3, accentColor: "var(--accent)", width: 15, height: 15, flexShrink: 0 }}
                 />
-                <span style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>
+                <span style={{ fontSize: "var(--fs-1)", color: "var(--muted)", lineHeight: 1.5 }}>
                   Keep watching my score and my competitors. Email me when something changes.
                 </span>
               </label>
 
               {busy && (
-                <div style={{ ...mono, fontSize: 11.5, color: "var(--fg)", marginTop: 14 }} role="status">
+                <div style={{ ...mono, fontSize: "var(--fs-1)", color: "var(--fg)", marginTop: 14 }} role="status">
                   Unlocking your report…
                 </div>
               )}
-              {err && <div style={{ fontSize: 12.5, color: "#E05252", marginTop: 12 }}>{err}</div>}
+              {err && <div style={{ fontSize: "var(--fs-1)", color: "#E05252", marginTop: 12 }}>{err}</div>}
             </motion.div>
           )}
         </AnimatePresence>

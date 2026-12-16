@@ -423,5 +423,45 @@
     "pexels_id": 37668424,
     "original": "7008x4672",
     "note": "Pexels License, fetched through the Pexels API on 2026-12-07, cropped and sized to its slot."
+  },
+  "step-skyline.webp": {
+    "photographer": "Jeswin Thomas",
+    "source": "https://www.pexels.com/photo/downtown-at-night-17995530/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "step-signal.webp": {
+    "photographer": "Ihsan Adityawarman",
+    "source": "https://www.pexels.com/photo/construction-supervisor-28196491/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "step-calls.webp": {
+    "photographer": "Yan Krukov",
+    "source": "https://www.pexels.com/photo/8867249/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "step-follow.webp": {
+    "photographer": "Kampus Production",
+    "source": "https://www.pexels.com/photo/8353831/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "svc-growth.webp": {
+    "photographer": "MART PRODUCTION",
+    "source": "https://www.pexels.com/photo/men-doing-a-handshake-7256463/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "svc-operations.webp": {
+    "photographer": "Yan Krukov",
+    "source": "https://www.pexels.com/photo/8866764/",
+    "note": "Pexels License (free, commercial use), downloaded from Pexels on 2026-12-15, cropped and sized to its slot."
+  },
+  "../video/hero/*": {
+    "photographer": "Tom Fisk (tower), Magda Ehlers (elevator), Usman AbdulrasheedGambo (welder), Sururi Ballidag Director (crew)",
+    "source": "https://www.pexels.com/video/drone-footage-of-a-modern-buliding-2426209/ , https://www.pexels.com/video/modern-elevator-shaft-with-purple-neon-lighting-35274695/ , https://www.pexels.com/video/industrial-welding-at-night-with-sparks-32243438/ , https://www.pexels.com/video/construction-workers-on-building-crane-in-cityscape-28750732/",
+    "note": "Homepage hero scenes (video). Pexels License, fetched through the Pexels API on 2026-12-15. Full edit notes in public/video/hero/CREDITS.txt."
+  },
+  "svc-enterprise-boardroom.webp": {
+    "photographer": "Vlada Karpovich",
+    "source": "https://www.pexels.com/photo/people-having-a-meeting-7433847/",
+    "note": "Pexels License (free, commercial use), fetched through the Pexels API on 2026-12-15, cropped to 16:10. Replaced the marble lobby photo (Matt: something more familiar)."
   }
 }

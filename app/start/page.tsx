@@ -76,7 +76,7 @@ const FAQS = [
   },
 ];
 
-const label = { fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase" as const, color: "var(--muted)" };
+const label = { fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none" as const, color: "var(--muted)" };
 
 export default function StartPage() {
   return (
@@ -133,11 +133,11 @@ export default function StartPage() {
         {/* Hero */}
         <section style={{ maxWidth: 1120, margin: "0 auto", padding: "120px 32px 64px" }}>
           <div className="mono" style={{ ...label, marginBottom: 40 }}>Pricing</div>
-          <h1 style={{ margin: 0, fontSize: "clamp(32px, 5vw, 56px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 400, maxWidth: 900 }}>
+          <h1 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 400, maxWidth: 900 }}>
             More leads.<br />
             <span style={{ color: "var(--muted)" }}>Fewer Saturdays.</span>
           </h1>
-          <p style={{ marginTop: 28, maxWidth: 640, fontSize: 17, lineHeight: 1.55 }}>
+          <p style={{ marginTop: 28, maxWidth: 640, fontSize: "var(--fs-1)", lineHeight: 1.55 }}>
             You didn&apos;t start your business to write meta descriptions and argue with Google. Pick what you need, add to it once it&apos;s working. Every price below is where it starts, because no two businesses need the same thing.
           </p>
         </section>
@@ -149,7 +149,7 @@ export default function StartPage() {
 
             <TierGrid />
 
-            <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginTop: 24, textAlign: "center", letterSpacing: "0.06em" }}>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 24, textAlign: "center", letterSpacing: "0.06em" }}>
               Every engagement starts with a conversation, not a checkout page.
             </div>
           </div>
@@ -162,10 +162,10 @@ export default function StartPage() {
           </div>
           <div className="grid-contact" style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(220px, 1fr)", gap: 56, alignItems: "start" }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 620 }}>
+              <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 620 }}>
                 Ads are quoted on your account, not on a menu.
               </h2>
-              <p style={{ marginTop: 24, maxWidth: 620, fontSize: 16, lineHeight: 1.6, color: "var(--muted)" }}>
+              <p style={{ marginTop: 24, maxWidth: 620, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
                 A lawn crew filling next week&apos;s route and a remodeler who needs three kitchen jobs a year do not have the same ad problem, so they should not have the same ad price. We quote it against your account, your market, and what you want to spend. It bolts onto any tier.
               </p>
               <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: "6px 24px" }}>
@@ -175,17 +175,17 @@ export default function StartPage() {
                   "No markup on your ad spend, ever",
                   "One-time setup at half the monthly fee",
                 ].map((b) => (
-                  <div key={b} style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7 }}>+ {b}</div>
+                  <div key={b} style={{ fontSize: "var(--fs-1)", color: "var(--muted)", lineHeight: 1.7 }}>+ {b}</div>
                 ))}
               </div>
             </div>
             <div style={{ border: "1px solid var(--rule)", padding: "28px 24px", background: "var(--bg-soft)" }}>
-              <div className="mono" style={{ fontSize: 10, ...label, marginBottom: 8 }}>Management</div>
+              <div className="mono" style={{ fontSize: "var(--fs-1)", ...label, marginBottom: 8 }}>Management</div>
               <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-                <span style={{ fontSize: 30, fontWeight: 300 }}>from $497</span>
-                <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>/ mo</span>
+                <span style={{ fontSize: "var(--fs-2)", fontWeight: 300 }}>from $497</span>
+                <span className="mono" style={{ color: "var(--muted)", fontSize: "var(--fs-1)" }}>/ mo</span>
               </div>
-              <p style={{ marginTop: 14, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
+              <p style={{ marginTop: 14, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
                 Plus a one-time setup fee at 50% of the monthly management fee. Ad spend is billed by Google or Meta directly to you.
               </p>
             </div>
@@ -201,10 +201,10 @@ export default function StartPage() {
           </div>
           <div className="grid-contact" style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(220px, 1fr)", gap: 56, alignItems: "start" }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 640 }}>
+              <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 640 }}>
                 Pay less up front. Pay more only when leads come in.
               </h2>
-              <p style={{ marginTop: 24, maxWidth: 620, fontSize: 16, lineHeight: 1.6, color: "var(--muted)" }}>
+              <p style={{ marginTop: 24, maxWidth: 620, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
                 On our top tier, you can trade a lower monthly base for a small fee on each qualified lead or booked appointment we send you. Not a cut of your revenue, we never see your books. A fee on the tracked calls, forms, and bookings you and we both watch in the same dashboard. You still pay the lower base each month; if no qualified leads come in, there are simply no per-lead fees on top.
               </p>
               <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: "6px 24px" }}>
@@ -215,17 +215,17 @@ export default function StartPage() {
                   "Spam and your existing customers never count",
                   "Needs call and conversion tracking installed first",
                 ].map((b) => (
-                  <div key={b} style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7 }}>+ {b}</div>
+                  <div key={b} style={{ fontSize: "var(--fs-1)", color: "var(--muted)", lineHeight: 1.7 }}>+ {b}</div>
                 ))}
               </div>
             </div>
             <div style={{ border: "1px solid var(--accent)", padding: "28px 24px", background: "var(--accent-soft)" }}>
-              <div className="mono" style={{ fontSize: 10, ...label, marginBottom: 8 }}>Pro Performance</div>
+              <div className="mono" style={{ fontSize: "var(--fs-1)", ...label, marginBottom: 8 }}>Pro Performance</div>
               <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-                <span style={{ fontSize: 30, fontWeight: 300 }}>from $997</span>
-                <span className="mono" style={{ color: "var(--muted)", fontSize: 12 }}>/ mo</span>
+                <span style={{ fontSize: "var(--fs-2)", fontWeight: 300 }}>from $997</span>
+                <span className="mono" style={{ color: "var(--muted)", fontSize: "var(--fs-1)" }}>/ mo</span>
               </div>
-              <p style={{ marginTop: 14, fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
+              <p style={{ marginTop: 14, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
                 Lower base than flat Pro, plus a per-lead or per-booked-appointment fee quoted for your market. Only available with our ad management and tracking in place.
               </p>
             </div>
@@ -239,27 +239,27 @@ export default function StartPage() {
           <div className="mono" style={{ ...label, marginBottom: 28 }}>
             <span style={{ color: "var(--fg)" }}>Only want one thing?</span> · buy the piece
           </div>
-          <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 660 }}>
+          <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 660 }}>
             Start with one piece. The tiers just cost less than buying them separately.
           </h2>
-          <p style={{ marginTop: 24, maxWidth: 620, fontSize: 16, lineHeight: 1.6, color: "var(--muted)" }}>
+          <p style={{ marginTop: 24, maxWidth: 620, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
             Some owners only want their Google listing fixed. That&apos;s fine, start there. Here&apos;s what each piece costs on its own.
           </p>
 
           <div style={{ marginTop: 44, display: "grid", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)" }}>
             {PARTS.map((p) => (
               <div key={p.name} className="grid-parts" style={{ background: "var(--bg)", padding: "22px 28px" }}>
-                <div style={{ fontSize: 15, fontWeight: 500 }}>{p.name}</div>
+                <div style={{ fontSize: "var(--fs-1)", fontWeight: 500 }}>{p.name}</div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 5 }}>
-                  <span style={{ fontSize: 19, fontWeight: 300 }}>{p.price}</span>
-                  {p.cadence && <span className="mono" style={{ color: "var(--muted)", fontSize: 11 }}>{p.cadence}</span>}
+                  <span style={{ fontSize: "var(--fs-1)", fontWeight: 300 }}>{p.price}</span>
+                  {p.cadence && <span className="mono" style={{ color: "var(--muted)", fontSize: "var(--fs-1)" }}>{p.cadence}</span>}
                 </div>
-                <div style={{ fontSize: 14, lineHeight: 1.55, color: "var(--muted)" }}>{p.desc}</div>
+                <div style={{ fontSize: "var(--fs-1)", lineHeight: 1.55, color: "var(--muted)" }}>{p.desc}</div>
               </div>
             ))}
           </div>
 
-          <p style={{ marginTop: 28, maxWidth: 620, fontSize: 14, lineHeight: 1.6, color: "var(--muted)" }}>
+          <p style={{ marginTop: 28, maxWidth: 620, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>
             Been with us a couple of months and want to lock it in? Annual prepay takes about 25% off. We only offer it once you&apos;ve seen the work, never on day one.
           </p>
         </section>
@@ -270,26 +270,26 @@ export default function StartPage() {
             <div className="mono" style={{ ...label, marginBottom: 28 }}>
               <span style={{ color: "var(--fg)" }}>For comparison</span> · what this costs elsewhere
             </div>
-            <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 660 }}>
+            <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 660 }}>
               The same work, at what the rest of the market charges for it.
             </h2>
 
             <div style={{ marginTop: 44, display: "grid", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)" }}>
-              <div className="mono grid-anchor anchor-head" style={{ background: "var(--bg)", padding: "14px 28px", ...label, fontSize: 10 }}>
+              <div className="mono grid-anchor anchor-head" style={{ background: "var(--bg)", padding: "14px 28px", ...label, fontSize: "var(--fs-1)" }}>
                 <div>What you need</div>
                 <div>Everyone else</div>
                 <div style={{ color: "var(--accent)" }}>Simpl</div>
               </div>
               {ELSEWHERE.map((e) => (
                 <div key={e.what} className="grid-anchor" style={{ background: "var(--bg)", padding: "20px 28px" }}>
-                  <div className="anchor-what" style={{ fontSize: 15 }}>{e.what}</div>
+                  <div className="anchor-what" style={{ fontSize: "var(--fs-1)" }}>{e.what}</div>
                   <div>
-                    <div className="mono anchor-mini" style={{ ...label, fontSize: 9, marginBottom: 3 }}>Everyone else</div>
-                    <div className="mono" style={{ fontSize: 13, color: "var(--muted)", textDecoration: "line-through", textDecorationColor: "var(--muted)" }}>{e.them}</div>
+                    <div className="mono anchor-mini" style={{ ...label, fontSize: "var(--fs-1)", marginBottom: 3 }}>Everyone else</div>
+                    <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", textDecoration: "line-through", textDecorationColor: "var(--muted)" }}>{e.them}</div>
                   </div>
                   <div>
-                    <div className="mono anchor-mini" style={{ ...label, fontSize: 9, marginBottom: 3, color: "var(--accent)" }}>Simpl</div>
-                    <div className="mono" style={{ fontSize: 13, color: "var(--accent)", fontWeight: 500 }}>{e.us}</div>
+                    <div className="mono anchor-mini" style={{ ...label, fontSize: "var(--fs-1)", marginBottom: 3, color: "var(--accent)" }}>Simpl</div>
+                    <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--accent)", fontWeight: 500 }}>{e.us}</div>
                   </div>
                 </div>
               ))}
@@ -297,12 +297,12 @@ export default function StartPage() {
 
             <div style={{ marginTop: 48, maxWidth: 620 }}>
               <div className="mono" style={{ ...label, marginBottom: 12 }}>Why we cost less</div>
-              <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6 }}>
+              <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.6 }}>
                 You&apos;re not paying for an account manager, a sales team, or an office. You work directly with the team doing the work.
               </p>
             </div>
 
-            <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginTop: 32, lineHeight: 1.7 }}>
+            <div className="mono" style={{ fontSize: "var(--fs-1)", color: "var(--muted)", marginTop: 32, lineHeight: 1.7 }}>
               Comparison figures are 2026 published agency rates for one-location local service businesses. Sources: SEOProfy, Arc4, Digital Applied, Tenet.
             </div>
           </div>
@@ -313,17 +313,17 @@ export default function StartPage() {
           <div className="mono" style={{ ...label, marginBottom: 28 }}>
             <span style={{ color: "var(--fg)" }}>Before you ask</span> · the awkward questions
           </div>
-          <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 660, marginBottom: 44 }}>
+          <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 660, marginBottom: 44 }}>
             The things you&apos;re actually wondering.
           </h2>
           <div style={{ display: "grid", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", maxWidth: 860 }}>
             {FAQS.map((f) => (
               <details key={f.q} style={{ background: "var(--bg)", padding: "22px 28px" }}>
-                <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", gap: 24, alignItems: "baseline", fontSize: 16, minHeight: 24 }}>
+                <summary style={{ cursor: "pointer", listStyle: "none", display: "flex", justifyContent: "space-between", gap: 24, alignItems: "baseline", fontSize: "var(--fs-1)", minHeight: 24 }}>
                   {f.q}
-                  <span aria-hidden="true" style={{ color: "var(--accent)", fontSize: 20, lineHeight: 1, flexShrink: 0 }}>+</span>
+                  <span aria-hidden="true" style={{ color: "var(--accent)", fontSize: "var(--fs-1)", lineHeight: 1, flexShrink: 0 }}>+</span>
                 </summary>
-                <p style={{ margin: "14px 0 0", fontSize: 15, lineHeight: 1.6, color: "var(--muted)", maxWidth: 660 }}>{f.a}</p>
+                <p style={{ margin: "14px 0 0", fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)", maxWidth: 660 }}>{f.a}</p>
               </details>
             ))}
           </div>
@@ -336,7 +336,7 @@ export default function StartPage() {
           <div className="mono" style={{ ...label, marginBottom: 28 }}>
             <span style={{ color: "var(--accent)" }}>Start here</span> · free audit
           </div>
-          <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 620 }}>
+          <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 620 }}>
             Type a domain. See what it&apos;s costing you. Decide from there.
           </h2>
           <div style={{ marginTop: 40 }}><ScanTool compact /></div>
@@ -349,7 +349,7 @@ export default function StartPage() {
           <div className="mono" style={{ ...label, marginBottom: 28 }}>
             <span style={{ color: "var(--accent)" }}>Ready?</span> · send a note
           </div>
-          <h2 style={{ margin: 0, fontSize: "clamp(24px, 3.2vw, 36px)", lineHeight: 1.12, fontWeight: 400, maxWidth: 620, marginBottom: 48 }}>
+          <h2 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.12, fontWeight: 400, maxWidth: 620, marginBottom: 48 }}>
             Tell us what you need. Hear back same day.
           </h2>
           <div className="grid-contact" style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(220px, 1fr)", gap: 56, alignItems: "start" }}>
@@ -357,16 +357,16 @@ export default function StartPage() {
             <div style={{ display: "grid", gap: 28 }}>
               <div>
                 <div className="mono" style={{ ...label, marginBottom: 10 }}>Reply window</div>
-                <div style={{ fontSize: 16, lineHeight: 1.5 }}>Same business day, usually within four hours.</div>
+                <div style={{ fontSize: "var(--fs-1)", lineHeight: 1.5 }}>Same business day, usually within four hours.</div>
               </div>
               <div>
                 <div className="mono" style={{ ...label, marginBottom: 10 }}>From</div>
-                <div style={{ fontSize: 16, lineHeight: 1.5 }}>Real people. Not a sequence. Not a calendar link.</div>
+                <div style={{ fontSize: "var(--fs-1)", lineHeight: 1.5 }}>Real people. Not a sequence. Not a calendar link.</div>
               </div>
               <div>
                 <div className="mono" style={{ ...label, marginBottom: 10 }}>Direct</div>
-                <a href="mailto:team@simpl.pro" className="mono" style={{ display: "block", fontSize: 13, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 2, width: "fit-content" }}>team@simpl.pro</a>
-                <a href="tel:+19194289452" className="mono" style={{ display: "block", marginTop: 10, fontSize: 13, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 2, width: "fit-content" }}>Call now: (919) 428-9452</a>
+                <a href="mailto:team@simpl.pro" className="mono" style={{ display: "block", fontSize: "var(--fs-1)", color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 2, width: "fit-content" }}>team@simpl.pro</a>
+                <a href="tel:+19194289452" className="mono" style={{ display: "block", marginTop: 10, fontSize: "var(--fs-1)", color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 2, width: "fit-content" }}>Call now: (919) 428-9452</a>
               </div>
             </div>
           </div>

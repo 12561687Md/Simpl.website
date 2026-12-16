@@ -236,7 +236,6 @@ export default function ElevatorIndustryPage() {
         <section className="o-sec o-sec--deep" aria-labelledby="efaq-h">
           <div className="os-wrap x-faq-split">
             <div>
-              <span className="o-pill">Common questions</span>
               <h2 id="efaq-h" className="os-h2">Before you <span className="x-hl">book the call</span>.</h2>
               <p className="x-lede">What elevator owners and sales leads ask us first.</p>
               <Btn href={TERRITORY.href}>{TERRITORY.label}</Btn>

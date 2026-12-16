@@ -78,7 +78,7 @@ export default function ReviewProfileCards({ reviews, delay = 0, stagger = 2.5 }
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 16,
+                    fontSize: "var(--fs-1)",
                     fontWeight: 700,
                     flexShrink: 0,
                   }}
@@ -86,11 +86,11 @@ export default function ReviewProfileCards({ reviews, delay = 0, stagger = 2.5 }
                   {initials(rv.author)}
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 600, lineHeight: 1.3, color: "#211C14", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  <h3 style={{ margin: 0, fontSize: "var(--fs-1)", fontWeight: 600, lineHeight: 1.3, color: "#211C14", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {rv.author ?? "Verified customer"}
                   </h3>
                   {rv.when && (
-                    <p style={{ ...mono, margin: "3px 0 0", fontSize: 11.5, color: "#6E6553" }}>{rv.when}</p>
+                    <p style={{ ...mono, margin: "3px 0 0", fontSize: "var(--fs-1)", color: "#6E6553" }}>{rv.when}</p>
                   )}
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function ReviewProfileCards({ reviews, delay = 0, stagger = 2.5 }
             </div>
 
             {/* Body */}
-            <p style={{ margin: "16px 0 0", fontSize: 13.5, lineHeight: 1.55, color: "#3F3A2F" }}>
+            <p style={{ margin: "16px 0 0", fontSize: "var(--fs-1)", lineHeight: 1.55, color: "#3F3A2F" }}>
               &ldquo;{rv.text}&rdquo;
             </p>
           </motion.article>

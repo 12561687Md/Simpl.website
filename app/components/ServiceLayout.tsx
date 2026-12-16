@@ -54,16 +54,16 @@ export interface ServiceData {
 }
 
 const eyebrow: React.CSSProperties = {
-  fontSize: 11,
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
+  fontSize: "var(--fs-1)",
+  letterSpacing: 0,
+  textTransform: "none",
   color: "var(--muted)",
   marginBottom: 32,
 };
 
 const h2: React.CSSProperties = {
   margin: "0 0 20px",
-  fontSize: "clamp(24px, 3.5vw, 40px)",
+  fontSize: "var(--fs-2)",
   lineHeight: 1.15,
   letterSpacing: "-0.02em",
   fontWeight: 400,
@@ -84,16 +84,16 @@ export default function ServiceLayout({ data }: { data: ServiceData }) {
             <div className={data.heroImage ? "service-hero-grid" : undefined}>
               <div>
                 <div className="mono" style={{ ...eyebrow, marginBottom: 24 }}>{data.code}</div>
-                <h1 style={{ margin: 0, fontSize: "clamp(34px, 5.2vw, 56px)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 500, maxWidth: 860 }}>
+                <h1 style={{ margin: 0, fontSize: "var(--fs-2)", lineHeight: 1.08, letterSpacing: "-0.025em", fontWeight: 500, maxWidth: 860 }}>
                   {data.title}
                   {data.titleTail && <><br /><span style={{ color: "var(--muted)" }}>{data.titleTail}</span></>}
                 </h1>
-                <p style={{ marginTop: 28, maxWidth: 660, fontSize: 19, lineHeight: 1.55, color: "var(--muted)" }}>{data.heroSub}</p>
+                <p style={{ marginTop: 28, maxWidth: 660, fontSize: "var(--fs-1)", lineHeight: 1.55, color: "var(--muted)" }}>{data.heroSub}</p>
                 <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: 16 }}>
-                  <Link href="/start-now" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "14px 26px", fontSize: 15, fontWeight: 600, borderRadius: 999 }}>
+                  <Link href="/start-now" className="cta-primary" style={{ color: "var(--accent-ink)", textDecoration: "none", padding: "14px 26px", fontSize: "var(--fs-1)", fontWeight: 600, borderRadius: 999 }}>
                     Start here →
                   </Link>
-                  <Link href="/start-now" style={{ color: "var(--fg)", textDecoration: "none", padding: "13px 24px", fontSize: 15, border: "1px solid var(--rule-strong)", borderRadius: 999 }}>
+                  <Link href="/start-now" style={{ color: "var(--fg)", textDecoration: "none", padding: "13px 24px", fontSize: "var(--fs-1)", border: "1px solid var(--rule-strong)", borderRadius: 999 }}>
                     Run the free scan
                   </Link>
                 </div>
@@ -136,7 +136,7 @@ export default function ServiceLayout({ data }: { data: ServiceData }) {
           <StaggerReveal style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
             {data.includes.map((item) => (
               <StaggerItem key={item}>
-                <div className="service-include" style={{ padding: "18px 20px", background: "var(--bg-elev)", border: "1px solid var(--rule)", borderRadius: 10, fontSize: 15, lineHeight: 1.5, height: "100%" }}>
+                <div className="service-include" style={{ padding: "18px 20px", background: "var(--bg-elev)", border: "1px solid var(--rule)", borderRadius: 10, fontSize: "var(--fs-1)", lineHeight: 1.5, height: "100%" }}>
                   {item}
                 </div>
               </StaggerItem>
@@ -152,7 +152,7 @@ export default function ServiceLayout({ data }: { data: ServiceData }) {
             <div style={{ borderLeft: "2px solid var(--accent)", paddingLeft: 32, maxWidth: 760 }}>
               <div className="mono" style={eyebrow}>The compounding effect</div>
               <h2 style={h2}>{data.compoundingHeading}</h2>
-              <p style={{ maxWidth: 640, fontSize: 17, lineHeight: 1.6, color: "var(--muted)", margin: 0 }}>{data.compoundingBody}</p>
+              <p style={{ maxWidth: 640, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)", margin: 0 }}>{data.compoundingBody}</p>
             </div>
           </ScrollReveal>
         </section>
@@ -165,16 +165,16 @@ export default function ServiceLayout({ data }: { data: ServiceData }) {
             <ScrollReveal>
               <div className="mono" style={eyebrow}>{data.next.eyebrow}</div>
               <h2 style={h2}>{data.next.heading}</h2>
-              <p style={{ maxWidth: 640, fontSize: 17, lineHeight: 1.6, color: "var(--muted)", marginBottom: 32 }}>{data.next.body}</p>
+              <p style={{ maxWidth: 640, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)", marginBottom: 32 }}>{data.next.body}</p>
               {data.next.link && (
-                <Link href={data.next.link.href} style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 4, fontSize: 15 }}>
+                <Link href={data.next.link.href} style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid var(--accent)", paddingBottom: 4, fontSize: "var(--fs-1)" }}>
                   {data.next.link.label}<span>→</span>
                 </Link>
               )}
               {data.next.chips && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
                   {data.next.chips.map((c) => (
-                    <Link key={c.href} href={c.href} className="service-chip" style={{ padding: "9px 18px", border: "1px solid var(--rule-strong)", color: "var(--fg)", textDecoration: "none", fontSize: 14, borderRadius: 999 }}>
+                    <Link key={c.href} href={c.href} className="service-chip" style={{ padding: "9px 18px", border: "1px solid var(--rule-strong)", color: "var(--fg)", textDecoration: "none", fontSize: "var(--fs-1)", borderRadius: 999 }}>
                       {c.label}
                     </Link>
                   ))}
@@ -194,8 +194,8 @@ export default function ServiceLayout({ data }: { data: ServiceData }) {
             <div style={{ display: "grid", gap: 1, background: "var(--rule)", border: "1px solid var(--rule)", borderRadius: 8, overflow: "hidden" }}>
               {data.faqs.map((f) => (
                 <div key={f.q} style={{ background: "var(--bg)", padding: "28px 32px" }}>
-                  <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 12px" }}>{f.q}</h3>
-                  <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: "var(--muted)" }}>{f.a}</p>
+                  <h3 style={{ fontSize: "var(--fs-1)", fontWeight: 600, margin: "0 0 12px" }}>{f.q}</h3>
+                  <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)" }}>{f.a}</p>
                 </div>
               ))}
             </div>
@@ -207,11 +207,11 @@ export default function ServiceLayout({ data }: { data: ServiceData }) {
         {/* Closing CTA + scan */}
         <section style={{ maxWidth: 1120, margin: "0 auto", padding: "88px 32px 100px" }}>
           <ScrollReveal>
-            <h2 style={{ margin: "0 0 12px", fontSize: "clamp(26px, 4vw, 44px)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 500 }}>{data.ctaHeading}</h2>
-            <p style={{ maxWidth: 560, fontSize: 17, lineHeight: 1.6, color: "var(--muted)", marginBottom: 32 }}>{data.ctaSub}</p>
-            <p style={{ fontSize: 16, color: "var(--muted)", maxWidth: 620, lineHeight: 1.55, marginBottom: 20 }}>{data.ctaScanPrompt}</p>
+            <h2 style={{ margin: "0 0 12px", fontSize: "var(--fs-2)", lineHeight: 1.1, letterSpacing: "-0.02em", fontWeight: 500 }}>{data.ctaHeading}</h2>
+            <p style={{ maxWidth: 560, fontSize: "var(--fs-1)", lineHeight: 1.6, color: "var(--muted)", marginBottom: 32 }}>{data.ctaSub}</p>
+            <p style={{ fontSize: "var(--fs-1)", color: "var(--muted)", maxWidth: 620, lineHeight: 1.55, marginBottom: 20 }}>{data.ctaScanPrompt}</p>
             <ScanTool compact />
-            <p className="mono" style={{ marginTop: 18, fontSize: 12, letterSpacing: "0.04em", color: "var(--fg-dim)" }}>
+            <p className="mono" style={{ marginTop: 18, fontSize: "var(--fs-1)", letterSpacing: "0.04em", color: "var(--fg-dim)" }}>
               No credit card. Your score in about 60 seconds.
             </p>
           </ScrollReveal>

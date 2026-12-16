@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindAnimate from "tailwindcss-animate";
 
 /**
  * Tailwind on simpl.pro is ADDITIVE, not a rebuild.
@@ -27,6 +28,14 @@ const config: Config = {
     preflight: false,
   },
   theme: {
+    // The three-size type scale (Kopp pass, 2026-12-15). Every Tailwind text
+    // size resolves to one of the three CSS variables in globals.css, so a
+    // pasted component cannot bring a fourth size onto the site.
+    fontSize: {
+      xs: "var(--fs-1)", sm: "var(--fs-1)", base: "var(--fs-1)", lg: "var(--fs-1)",
+      xl: "var(--fs-2)", "2xl": "var(--fs-2)", "3xl": "var(--fs-2)", "4xl": "var(--fs-2)",
+      "5xl": "var(--fs-3)", "6xl": "var(--fs-3)", "7xl": "var(--fs-3)", "8xl": "var(--fs-3)", "9xl": "var(--fs-3)",
+    },
     extend: {
       colors: {
         bg: "var(--bg)",
@@ -81,7 +90,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindAnimate],
 };
 
 export default config;
