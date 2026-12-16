@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "../../components/Header";
+import FormRail from "../../components/os/FormRail";
 import Footer from "../../components/Footer";
 import { BLOG_POSTS, getPost } from "../../lib/blog";
 import { RichText } from "../RichText";
 import { Btn } from "../../components/os/ui";
-import { CONSULT, CTA, OFFERS } from "../../lib/os/site";
+import { CONSULT, CTA } from "../../lib/os/site";
 
 const mono = { fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace" };
 
@@ -89,7 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           }}
         />
 
-        <div className="blog-layout" style={{ maxWidth: 1140, margin: "0 auto", padding: "112px 32px 40px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 320px", gap: 48, alignItems: "start" }}>
+        <div className="blog-layout" style={{ maxWidth: 1240, margin: "0 auto", padding: "112px 32px 40px", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 340px", gap: 48, alignItems: "start" }}>
         <article style={{ maxWidth: 760, margin: 0, padding: 0, minWidth: 0 }}>
           <div style={{ ...mono, fontSize: "var(--fs-1)", marginBottom: 22 }}>
             <Link href="/blog" style={{ color: "var(--muted)", textDecoration: "none" }}>
@@ -201,28 +202,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           )}
         </article>
 
-        {/* Sticky contact rail: rides the scroll the whole way down. Hidden on
-            mobile (the article's own CTAs + the pre-footer form cover it). */}
-        <aside className="blog-rail">
-          <div style={{ position: "sticky", top: 108, display: "grid", gap: 16 }}>
-            <div style={{ border: "1px solid var(--rule)", background: "var(--bg-soft)", borderRadius: 14, padding: "16px 16px" }}>
-              <div className="mono" style={{ fontSize: "var(--fs-1)", letterSpacing: 0, textTransform: "none", color: "var(--accent)", marginBottom: 10 }}>Our services</div>
-              <div style={{ display: "grid", gap: 1 }}>
-                {[OFFERS.growth, OFFERS.operations, OFFERS.enterprise].map((s) => (
-                  <Link key={s.href} href={s.href} className="blog-svc-link" style={{ display: "grid", gap: 2, padding: "10px 6px", borderRadius: 8, textDecoration: "none", color: "var(--fg)", fontSize: "var(--fs-1)", lineHeight: 1.35 }}>
-                    <strong style={{ fontWeight: 600 }}>{s.name}</strong>
-                    <span style={{ color: "var(--muted)", fontSize: "var(--fs-1)" }}>{s.promise}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <div style={{ border: "1px solid var(--accent-line)", borderRadius: 14, background: "linear-gradient(180deg, rgba(137,207,240,0.09), rgba(137,207,240,0.02))", padding: "16px", display: "grid", gap: 12 }}>
-              <div style={{ fontSize: "var(--fs-1)", fontWeight: 600 }}>Talk to our team</div>
-              <p style={{ margin: 0, fontSize: "var(--fs-1)", lineHeight: 1.5, color: "var(--muted)" }}>{CONSULT.under}</p>
-              <Btn href={CONSULT.href} size="sm">{CONSULT.short}</Btn>
-            </div>
-          </div>
-        </aside>
+        {/* The lead form rides the scroll on the right (Matt, 2026-12-16).
+            Hidden under 1100px; the form above the footer covers phones. */}
+        <FormRail idPrefix="bl" />
         </div>
       </main>
       <Footer />

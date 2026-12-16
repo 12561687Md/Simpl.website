@@ -544,3 +544,25 @@
 .os .th-light .os-faq summary svg { color: #3A4450; }
 .os .th-light .os-faq details[open] summary svg { color: var(--accent-ink); }
 .os .th-light .os-btn--ghost { color: var(--fg); border-color: rgba(11, 15, 20, 0.3); }
+
+/* ── Form rail on articles (blog posts, success stories), 2026-12-16 ────── */
+.fr-rail { display: block; min-width: 0; align-self: stretch; background: none; padding: 0; }
+.fr-rail-in { width: 100%; }
+.fr-rail-in { position: sticky; top: calc(var(--os-header-h) + 20px); }
+.fr-rail-k { margin: 0 0 10px 4px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.os.fr-rail .lf-card { padding: 20px; border-radius: 20px; }
+.os.fr-rail .lf-form { gap: 12px; }
+.os.fr-rail .lf-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.os.fr-rail .lf-f :is(input, select) { height: 44px; }
+.os.fr-rail .lf-f textarea { min-height: 72px; }
+.os.fr-rail .lf-fine { font-size: 13px; }
+/* Stories: the article, then the rail at the far right. */
+.x-story.has-rail { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
+.x-story-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; }
+.x-story-meta div { display: grid; gap: 2px; }
+.x-story-meta dt { font-size: 13px; font-weight: 600; color: var(--fg-dim); }
+.x-story-meta dd { margin: 0; font-size: 15px; color: #E3E8ED; }
+@media (max-width: 1100px) {
+  .x-story.has-rail { grid-template-columns: minmax(0, 1fr); }
+  .fr-rail { display: none; }
+}

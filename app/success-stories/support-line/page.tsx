@@ -5,6 +5,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { JsonLd } from "../../components/os/ui";
 import { Crumbs, Photo, ReportCtas } from "../../components/os/x";
+import FormRail from "../../components/os/FormRail";
 import { BRAND, CONSULT, OFFERS, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../../lib/os/site";
 import { IMG, imgUrl } from "../../lib/os/images";
 import { SUPPORT_STORY_FACTS, SUPPORT_STORY_HEADLINE } from "../../lib/os/stories";
@@ -75,6 +76,12 @@ export default function SupportLineStory() {
                 <p className="x-lede">
                   Guests at the campgrounds this client serves call a number on a Wi-Fi sticker when they cannot get online. After hours, nobody picked up. Now every call is answered, walked through the fix, and turned into a ticket in the client&apos;s own system.
                 </p>
+                <dl className="x-story-meta">
+                  <div><dt>Client</dt><dd>A managed network provider</dd></div>
+                  <div><dt>Live since</dt><dd>December 15, 2026</dd></div>
+                  <div><dt>Setup</dt><dd>One video call</dd></div>
+                  <div><dt>Built on</dt><dd><Link href="/operations/support-line">24/7 support line</Link></dd></div>
+                </dl>
                 <p className="os-fine">Published December 15, 2026. Written by the {BRAND} team.</p>
               </div>
               <Photo k="opsAfterHours" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" caption="After hours is when guest calls used to go unanswered. Photograph for illustration." />
@@ -96,15 +103,7 @@ export default function SupportLineStory() {
           </section>
 
           <section className="x-sec x-tone-graphite">
-            <div className="os-wrap x-story">
-              <aside className="x-story-side os-reveal" aria-label="At a glance">
-                <dl>
-                  <div><dt>Client</dt><dd>A managed network provider for campgrounds and senior living</dd></div>
-                  <div><dt>Live since</dt><dd>December 15, 2026</dd></div>
-                  <div><dt>Built on</dt><dd><Link href={OFFERS.operations.href}>{OFFERS.operations.name}</Link>, <Link href="/operations/support-line">24/7 support line</Link></dd></div>
-                  <div><dt>Setup</dt><dd>One video call, no site visit</dd></div>
-                </dl>
-              </aside>
+            <div className="os-wrap x-story has-rail">
 
               <div className="x-story-body">
                 <section aria-labelledby="s-before">
@@ -135,6 +134,7 @@ export default function SupportLineStory() {
                   <ReportCtas secondary={{ label: "See Simpl Operations", href: OFFERS.operations.href }} />
                 </section>
               </div>
+              <FormRail idPrefix="sl" />
             </div>
           </section>
         </article>

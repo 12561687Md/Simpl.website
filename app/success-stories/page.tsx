@@ -5,7 +5,6 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd } from "../components/os/ui";
 import CountUp from "../components/os/CountUp";
-import { LeadFormCard, LeadFormCopy } from "../components/os/LeadForm";
 import { Crumbs } from "../components/os/x";
 import { BRAND, OFFERS, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOME } from "../lib/os/casestudy";
@@ -20,9 +19,9 @@ import "./stories.css";
  * STORIES and it takes the lead slot or joins the grid. The "your company"
  * card is an invitation, not a story, so it stays out of the ItemList schema.
  *
- * Matt 12-15: bigger hero with the story's real counts, and the lead form in
- * a right-hand rail that follows the scroll and lands beside the closing
- * pitch at the bottom (so the footer form is off on this page).
+ * Matt 12-16: a modest hero with the story's real counts, then wide story
+ * cards, one per service. The form lives above the footer here; the slim
+ * right-hand form rail is on blog posts and story pages.
  */
 
 const PATH = "/success-stories";
@@ -138,22 +137,11 @@ export default function SuccessStoriesHub() {
                 })}
               </ul>
 
-              <div className="ss-end">
-                <p className="ss-end-k">Your company could be the next story.</p>
-                <LeadFormCopy headingId="ss-lf-h" />
-              </div>
             </div>
-
-            <aside className="ss-rail" aria-label={`Talk to the ${BRAND} team`}>
-              <div className="ss-rail-in">
-                <p className="ss-rail-k">Talk to our team. We reply within one business day.</p>
-                <LeadFormCard idPrefix="ss" />
-              </div>
-            </aside>
           </div>
         </section>
       </main>
-      <Footer showLeadForm={false} />
+      <Footer />
     </div>
   );
 }
