@@ -76,7 +76,9 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   // Lighthouse 12-16: the three CSS files were render-blocking (~600 ms on slow 4G). Inlining them in the HTML lets
   // the first paint happen without waiting on a second round trip.
-  experimental: { inlineCss: true },
+  // inlineCss is OFF (A/B 2026-12-16): it put ~200 KB of CSS in the HTML AND again in
+  // the RSC payload (745 KB page). Off: 170 KB page, FCP/LCP 1.3 s vs 1.6-1.7 s.
+  experimental: { inlineCss: false },
   // Lighthouse 12-16 (Best Practices, trust and safety): strong HSTS, frame control, origin isolation. A full
   // script CSP / Trusted Types is not here on purpose: Google Analytics and Next's inline scripts would need nonces.
   async headers() {
