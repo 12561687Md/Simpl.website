@@ -3,7 +3,16 @@ import { BRAND, SITE_URL } from "./site";
 /**
  * The brand film slot on the homepage.
  *
- * THE FILM IS IN (v3.4, 2026-12-14: v3.3 with the record screen's source heading masked;
+ * 2026-12-15 (Matt: "put the simpl launch video in that section, with all the new
+ * shit"): the site now plays the newest cut, v3.4-reveal, which is v3.4 with the
+ * new radar brand reveal as its ending and the film's sound track (the player
+ * starts muted; sound only plays when the visitor turns it on).
+ *   brand.mp4          1920x1080, H.264 + AAC, faststart, from
+ *                      launch-film/final/simpl-launch-film-v3.4-reveal-1920x1080-master.mp4
+ *   brand-vertical.mp4 the 9:16 reveal cut (720x1280) for phones.
+ * Frame 0 is unchanged, so both posters still match.
+ *
+ * Before that: v3.4, 2026-12-14: v3.3 with the record screen's source heading masked;
  * v3.3 = v3.1 of 2026-12-01 with three lines re-cut so it
  * never says how we get our information: "5,056 elevators in Montgomery County",
  * "The proof behind it" twice): a 65 s launch film, silent on purpose (it reads
@@ -35,7 +44,7 @@ export const BRAND_VIDEO = {
 
   title: `${BRAND}: know who's buying first`,
   description:
-    "A 65-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it.",
+    "A 66-second film: Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects and 624 Montgomery County elevators failed and have not passed since; then the Simpl system that turns moments like these into who to call, why now, and the proof behind it, ending on the Simpl mark.",
   /** What is in the poster frame, for anyone who cannot see it. */
   posterAlt:
     "The film's opening frame: a city street seen between stone columns, with the words Maryland's FY2027 budget funds $18,587,410 across 8 elevator projects",
@@ -54,11 +63,12 @@ export const BRAND_VIDEO = {
     "Seven screens of the product: your call list, the proof behind it, every building mapped, coming due, sealed by the state, what changed this week, contracts and open bids.",
     "Live now for a client team. Your company, powered by Simpl.",
     "Know who's buying first.",
+    "A radar sweep finds three signals and turns into the Simpl mark: know who's buying first.",
   ],
   /** ISO date the film was published, for example "2026-12-08". */
-  uploadDate: "2026-12-14",
+  uploadDate: "2026-12-15",
   /** Seconds. The loop, then the full cut. */
-  loopSeconds: 65,
+  loopSeconds: 66,
   fullSeconds: 0,
 };
 
