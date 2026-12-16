@@ -40,6 +40,7 @@ export function Photo({
         height={img.h}
         sizes={sizes}
         priority={priority}
+        fetchPriority={priority ? "high" : undefined}
         loading={priority ? undefined : "lazy"}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
       />

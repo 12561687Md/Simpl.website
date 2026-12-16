@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Btn } from "../ui";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import { CLAIM, CONSULT, SLOGAN } from "../../../lib/os/site";
@@ -182,7 +181,11 @@ function Rotator({ i, prev }: { i: number; prev: number }) {
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const farRef = useRef<HTMLDivElement>(null);
+  const farInRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => { setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState(-1);
   const [tick, setTick] = useState(0); // restarts the bar animation on a manual jump
@@ -223,24 +226,46 @@ export default function Hero() {
     return () => window.clearTimeout(t);
   }, [live, run, active, tick, go]);
 
-  // Subtle parallax: the media drifts slower than the page, the copy a touch faster.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const farY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "14%"]);
-  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "-10%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, reduce ? 1 : 0.2]);
-
-  // Cursor: the scene leans away from the pointer, a few pixels.
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 60, damping: 18 });
-  const sy = useSpring(py, { stiffness: 60, damping: 18 });
-  const farX = useTransform(sx, (v) => v * -18);
-  const farYc = useTransform(sy, (v) => v * -12);
+  // Subtle parallax: the media drifts slower than the page, the copy a touch faster and fades.
+  // Cursor: the scene leans away from the pointer, a few pixels, eased. Plain rAF (12-16): no
+  // animation library, so the homepage (and every page that prefetches it) ships less JavaScript.
+  const lean = useRef({ tx: 0, ty: 0, x: 0, y: 0, raf: 0 });
+  useEffect(() => {
+    if (reduce) return;
+    const el = ref.current;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      const p = Math.min(Math.max(-r.top / r.height, 0), 1);
+      if (farRef.current) farRef.current.style.transform = `translate3d(0, ${(p * 14).toFixed(2)}%, 0)`;
+      if (gridRef.current) {
+        gridRef.current.style.transform = `translate3d(0, ${(-p * 10).toFixed(2)}%, 0)`;
+        gridRef.current.style.opacity = String(1 - 0.8 * Math.min(p / 0.7, 1));
+      }
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    window.addEventListener("scroll", on, { passive: true });
+    paint();
+    return () => { window.removeEventListener("scroll", on); if (raf) cancelAnimationFrame(raf); };
+  }, [reduce]);
+  useEffect(() => () => cancelAnimationFrame(lean.current.raf), []);
   function onMove(e: React.PointerEvent) {
     if (reduce || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width - 0.5);
-    py.set((e.clientY - r.top) / r.height - 0.5);
+    const L = lean.current;
+    L.tx = (e.clientX - r.left) / r.width - 0.5;
+    L.ty = (e.clientY - r.top) / r.height - 0.5;
+    if (L.raf) return;
+    const step = () => {
+      L.x += (L.tx - L.x) * 0.08;
+      L.y += (L.ty - L.y) * 0.08;
+      if (farInRef.current) farInRef.current.style.transform = `translate3d(${(L.x * -18).toFixed(2)}px, ${(L.y * -12).toFixed(2)}px, 0)`;
+      L.raf = Math.abs(L.tx - L.x) + Math.abs(L.ty - L.y) > 0.001 ? requestAnimationFrame(step) : 0;
+    };
+    L.raf = requestAnimationFrame(step);
   }
 
   // The H1, in three deliberate lines. CLAIM is the "#1" slot in lib/os/site.ts.
@@ -249,14 +274,14 @@ export default function Hero() {
   return (
     <section ref={ref} className="h-hero" onPointerMove={onMove} aria-labelledby="hero-h">
       <Preloader />
-      <motion.div className="h-far" style={{ y: farY }}>
-        <motion.div className="h-far-in" style={{ x: farX, y: farYc }}>
+      <div className="h-far" ref={farRef}>
+        <div className="h-far-in" ref={farInRef}>
           <Stage active={active} run={run} />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
       <div className="h-shade" aria-hidden="true" />
 
-      <motion.div className="h-grid" style={{ y: copyY, opacity: fade }}>
+      <div className="h-grid" ref={gridRef}>
         <h1 id="hero-h" className="h-big">
           <span className="h-line"><Words text={line1} from={0} /></span>{" "}
           <span className="h-line"><Words text="Automation Partner" from={4} /></span>{" "}
@@ -290,7 +315,7 @@ export default function Hero() {
             ))}
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
