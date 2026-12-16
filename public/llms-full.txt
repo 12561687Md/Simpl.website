@@ -122,12 +122,6 @@ See why owners pick Simpl
 - 615,814+615,814+Inspection citations tracked
 - 99,908+99,908+Building permits tracked
 - 5,045+5,045+Organizations found for one client
-This morning's calls Ready
-- 1Medical office buildingPhone lines on a retirement notice Facilities directorProof attached Call today
-- 2Senior living communityNew inspection citation on file Executive directorProof attached Call today
-- 3Multi-tenant officeTenant build-out permit filed Property managerProof attached This week
-- 4Private school campusNetwork contract ending IT directorProof attached This week
-An illustration of the morning list. Real names, places and dates stay private to the client.
 ### How a network integrator finds its next accounts every morning.
 A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.
 Read the success story
@@ -161,7 +155,7 @@ Home/Simpl Growth
 ## Sales leads for building-service companies: the buildings ready to buy, before your competitors know.
 ### Our team finds them in your territory and hands your reps a short call list every morning, with the reason to call and who to ask for.
 ### What we build for your sales team.
-Anything we build for you during setup, or that runs in pilot today, is marked on its card.
+Anything we build for you during setup is marked on its card.
 - Market intelligenceEvery building in your territory that could buy from you, in one place.Learn more
 - Buying signalsKnow which buildings are about to buy, before your competitors hear about it.Learn more
 - Call lists and account briefsA short list every morning, with what to say on each call.Learn more
@@ -252,10 +246,10 @@ Home/Simpl Operations
 ## Back-office automation for service companies: reports, calls and renewals, handled.
 ### We take the morning numbers, the after-hours calls and the renewal dates off your team, one workflow at a time, so your people get their evenings back.
 ### What we take off your team.
-Anything we build for you during setup, or that runs in pilot today, is marked on its card.
+Anything we build for you during setup is marked on its card.
 - What we build for youMorning briefsWhat happened yesterday and what needs you today, in one email before 7.Learn more
 - What we build for youField reportsPhotos and notes in, a finished report out, ready for a person to approve.Learn more
-- Running today in pilot24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
+- 24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
 - What we build for youRenewal calendarsEvery contract, inspection and certificate date, with a reminder before it lapses.Learn more
 ### What is Simpl Operations?
 Simpl Operations helps B2B service companies run more efficiently. We take one piece of repeat work your people do by hand, such as field reports, after-hours calls or the owner's morning numbers, and build the system that does it inside the tools you already use. A person still approves anything a customer sees. Simpl Operations runs in the Simpl portal, ready-built so your team goes live sooner; Simpl Enterprise is the same system custom-branded to your company.
@@ -320,7 +314,7 @@ Home/Simpl Enterprise
 ## One custom-branded system to run and grow your service company.
 ### Growth and Operations in one portal with your logo, colors and web address, plus a new website and your first year of SEO.
 ### Everything in Growth and Operations, in one portal.
-Anything we build for you during setup, or that runs in pilot today, is marked on its card.
+Anything we build for you during setup is marked on its card.
 - Market intelligenceEvery building in your territory that could buy from you, in one place.Learn more
 - Buying signalsKnow which buildings are about to buy, before your competitors hear about it.Learn more
 - Call lists and account briefsA short list every morning, with what to say on each call.Learn more
@@ -328,7 +322,7 @@ Anything we build for you during setup, or that runs in pilot today, is marked o
 - Account expansionWin one building, then see every other building that owner runs.Learn more
 - Operations · What we build for youMorning briefsWhat happened yesterday and what needs you today, in one email before 7.Learn more
 - Operations · What we build for youField reportsPhotos and notes in, a finished report out, ready for a person to approve.Learn more
-- Operations · Running today in pilot24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
+- 24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
 - Operations · What we build for youRenewal calendarsEvery contract, inspection and certificate date, with a reminder before it lapses.Learn more
 ### What is Simpl Enterprise?
 Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal, so you can run and grow the whole company from one system. Growth and Operations each run in the Simpl portal. Enterprise is white-labeled to your company: your logo, your colors and your own web address. It also includes a new website for your company and your first year of SEO, at no extra cost.
@@ -460,7 +454,7 @@ We're Simpl, the Growth & Automation Partner for Commercial Services.
 ### Failed inspections, elevators out of service, certificates past due, contracts ending. We rank the buildings in your territory with a reason to call and put them in front of your sales team every morning.
 ### What Simpl does for elevator companies
 Simpl Growth for elevator companies finds the buildings in your territory with a dated reason to call you: a failed inspection, an elevator sealed or out of service, a certificate past due, or a contract ending. Our team ranks them and puts them in front of your sales team every morning, with the reason and the date on every row.
-It is running today for an elevator service company, under its own brand. Every screen below is that system, shown with Maryland buildings under a sample company name.
+An elevator service company works from this system under its own brand. Every screen below is that system, shown with Maryland buildings under a sample company name.
 ### The moments that start an elevator sale.
 Each one is dated. Your rep sees the reason and the date before they pick up the phone.
 #### Failed, and failing again
@@ -1034,7 +1028,7 @@ We do not sell territory lockouts, and we say so before you sign. What stays you
 Simpl Operations takes the repeat work your people do by hand, one workflow at a time: field reports drafted from photos and notes, after-hours calls turned into numbered tickets, a morning brief for the owner, and reminders before contracts, inspections and certificates lapse. We build each one around the tools you already use.
 Simpl Operations
 #### How does the 24/7 support line work?
-The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. It runs today in pilot, and we set it up on your number or a new one.
+The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. We set it up on your number or a new one, with your rules for what is urgent.
 24/7 support line
 #### Can you automate our field reports?
 Yes, it is something we build for you. Crews send photos, scans and notes the way they already do, and a numbered report in your template and brand is drafted in Word and PDF. Nothing goes to a customer until someone on your team approves it.
@@ -1266,22 +1260,40 @@ Location: Wilmington, North Carolina
 URL: https://www.simpl.pro/growth/market-intelligence
 
 Home/Simpl Growth/Market intelligence
-## Market intelligence
-Every building in your territory that could buy from you, in one place.
-See who's buying in your market What you get
-Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-Running today: one map of a six-state market, with permits, contracts and outages in layers, for Noovis, a Maryland network integrator.
-Read the success story
-### Market intelligence, in plain words.
+## Market intelligence for building service companies: every building that could buy from you, on one map.
+### Your whole territory, built for your trade and your state, with the owner behind every building. We build it, keep it current and run it for you.
+### What we map for your sales team.
 Market intelligence is a private map and list of every building in your territory that fits the work you sell, built for your trade and your state. We build it, keep it current and run it for you.
-Running for clients today. We set it up for your trade and your territory, and run it for you every week.
-### What you get.
+We set it up for your trade and your territory, and run it for you every week.
+Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
+Noovis, a Maryland network integrator, sees its whole six-state market on one map, with permits, contracts and outages in layers.
+Read the success story
+See who's buying in your market A 30 minute call with our team. No slides, no pressure.
+### From a blank territory to your whole market.
+Click through how we build it. Every screen is a sample.
+01Your tradeWe start with your trade and your state02Every buildingWe load every building that fits03CheckedA person checks it first04This weekIt stays this week's market
+Your trade
+#### We start with your trade and your state
+On the first call we agree which moments move sales in your trade and your state.
+Your setupSample
+Trade
+Elevator service
+State
+Your state
+Signals
+Inspections, permits, contracts
+1 / 4Next: Every building
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we run it for you.
+TodayWith Simpl
 #### Your whole market, mapped
 Every building that fits your trade, by county and ZIP code, with the owner or operator behind it.
 #### Built for your trade
 Elevators, fire and life safety, network and low voltage, concrete scanning, senior living. Each trade buys on different signals.
 #### Kept current for you
 It refreshes on a schedule, so the market you see is this week's, not last year's.
+See it on your own territory, with the buildings in your trade.
+See who's buying in your market
 ### How we set it up.
 Most of the work is ours. Your team gives us one call and a few answers.
 - 01
@@ -1293,10 +1305,9 @@ Our team loads, matches and cleans every building, then checks a sample by hand 
 - 03
 #### You sign in
 Your team gets a private portal, and we keep it current every week.
-See who's buying in your market Everything in Simpl Growth
+Everything in Simpl Growth
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### What does Simpl know about my market?
 The dated moments that make a building ready to buy: inspections failed or coming due, elevators out of service, funded projects, new construction, contracts ending and buildings changing hands, plus what the systems you connect already know. Every reason to call carries its date and the details behind it, so anyone on your team can check it. Once you work with us, we walk you through exactly where each fact comes from.
 What Simpl Growth reads
@@ -1308,6 +1319,10 @@ We build for any US state, and we check everything before anything goes live. Fo
 - Buying signalsKnow which buildings are about to buy, before your competitors hear about it.Learn more
 - Call lists and account briefsA short list every morning, with what to say on each call.Learn more
 - What we build for youCRM follow-upEvery call logged and every follow-up on the calendar, without anyone typing it in.Learn more
+### How many buildings in your territory fit your trade?
+On one 30 minute call we open your market and show you where the work is.
+See who's buying in your market
+A 30 minute call with our team. No slides, no pressure.
 
 
 ---
@@ -1317,22 +1332,40 @@ We build for any US state, and we check everything before anything goes live. Fo
 URL: https://www.simpl.pro/growth/buying-signals
 
 Home/Simpl Growth/Buying signals
-## Buying signals
-Know which buildings are about to buy, before your competitors hear about it.
-See who's buying in your market What you get
-Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-Running today: every account on the call list at Noovis, a Maryland network integrator, carries a dated reason and the proof behind it.
-Read the success story
-### Buying signals, in plain words.
+## Buying signals for building service sales teams: know which buildings are about to buy, and why.
+### A failed inspection, a funded project, a permit, a contract ending or a new owner. We find the dated reason and put the most ready buildings at the top of your list.
+### What we watch for your sales team.
 Buying signals are dated reasons a building is likely to buy soon: a failed inspection, a funded project, a permit, a contract ending or a new owner. We find them and score every building from 0 to 100 on how ready it is.
-Running for clients today. We set it up for your trade and your territory, and run it for you every week.
-### What you get.
+We set it up for your trade and your territory, and run it for you every week.
+Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
+At Noovis, a Maryland network integrator, every account on the call list carries a dated reason and the proof behind it.
+Read the success story
+See who's buying in your market A 30 minute call with our team. No slides, no pressure.
+### One signal, from the building to your rep's first line.
+Step through one buying signal. The screens are samples.
+01The eventSomething changes at a building02The proofThe reason is written out03The scoreIt gets a readiness score04The callYour rep opens with a fact05Kept honestIt comes off when it stops being true
+The event
+#### Something changes at a building
+A failed inspection, a funded project, a permit, a contract ending or a new owner. Each one starts a buying cycle.
+New eventNewSample
+Building
+Sample office tower
+Event
+Failed inspection
+Date
+Dated, never guessed
+1 / 5Next: The proof
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we run it for you.
+TodayWith Simpl
 #### A reason to call, with a date
 Each building carries the reason in plain words, so your rep opens with a fact instead of a pitch.
 #### A readiness score
 Every building is scored 0 to 100, so the most ready ones sit at the top of the list.
 #### Only what is true
 A signal that stops being true comes off the list. We never pad it to look bigger.
+See it on your own territory, with the buildings in your trade.
+See who's buying in your market
 ### How we set it up.
 Most of the work is ours. Your team gives us one call and a few answers.
 - 01
@@ -1344,10 +1377,9 @@ Our system checks on a schedule and flags each new event the day it appears.
 - 03
 #### Your team calls first
 New signals land on your team's list every morning, ranked.
-See who's buying in your market Everything in Simpl Growth
+Everything in Simpl Growth
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### What is a buying signal for commercial building services?
 A buying signal is a dated public event that usually starts a buying cycle: a failed elevator inspection, a capital budget that funds a modernization, a permit for new construction, a contract that ends soon, or a building that changes owners. Simpl Growth finds these signals and ranks every building by how ready it is to buy.
 Buying signals
@@ -1360,6 +1392,10 @@ We do not sell territory lockouts, and we say so before you sign. What stays you
 - Market intelligenceEvery building in your territory that could buy from you, in one place.Learn more
 - Call lists and account briefsA short list every morning, with what to say on each call.Learn more
 - What we build for youCRM follow-upEvery call logged and every follow-up on the calendar, without anyone typing it in.Learn more
+### Which buildings in your territory have a reason to call you this month?
+On one 30 minute call our team shows you the buildings in your market with a dated reason to buy.
+See who's buying in your market
+A 30 minute call with our team. No slides, no pressure.
 
 
 ---
@@ -1369,22 +1405,40 @@ We do not sell territory lockouts, and we say so before you sign. What stays you
 URL: https://www.simpl.pro/growth/call-lists
 
 Home/Simpl Growth/Call lists and account briefs
-## Call lists and account briefs
-A short list every morning, with what to say on each call.
-See who's buying in your market What you get
-Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-Running today: reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.
-Read the success story
-### Call lists and account briefs, in plain words.
+## Daily call lists for building service sales reps: a short list every morning, with what to say.
+### Ranked by how ready each account is, with a one-page brief on every building: why now, what it has and who runs it.
+### What we prepare for your sales team.
 A call list is a short, ranked list of the buildings your reps should call today, each with a one-page brief: why now, what the building has, and who runs it. Briefs print or export to Word, branded for your company.
-Running for clients today. We set it up for your trade and your territory, and run it for you every week.
-### What you get.
+We set it up for your trade and your territory, and run it for you every week.
+Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
+Reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.
+Read the success story
+See who's buying in your market A 30 minute call with our team. No slides, no pressure.
+### One rep's morning, call by call.
+Click through a rep's morning. The screens are samples.
+01First thingThe list is waiting02The briefOne page per account03The callOpen with the reason04The notesNotes stay with the account05Print itBranded for your company
+First thing
+#### The list is waiting
+Short enough to work through before lunch, ranked by how ready each account is.
+Today's callsSample
+Length
+Short enough to finish
+Order
+Most ready first
+Territory
+Your branch only
+1 / 5Next: The brief
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we run it for you.
+TodayWith Simpl
 #### A list you can finish
 Short enough to work through before lunch, ranked by how ready each account is.
 #### A brief on every account
 Why now, what is in the building and who runs it, on one page your rep can read in a minute.
 #### Branded for you
 Print or export any brief to Word under your company's name.
+See it on your own territory, with the buildings in your trade.
+See who's buying in your market
 ### How we set it up.
 Most of the work is ours. Your team gives us one call and a few answers.
 - 01
@@ -1396,10 +1450,9 @@ Every account on the list gets its brief, refreshed when something changes.
 - 03
 #### Your reps call
 One screen each morning. Notes and outcomes stay with the account.
-See who's buying in your market Everything in Simpl Growth
+Everything in Simpl Growth
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### What does a sales rep see each morning?
 A short call list they can finish, ranked by how ready each building is, with a one-page brief on every account: why now, what is in the building and who runs it. Briefs print or export to Word under your company's name, and the list changes the day the facts do.
 Call lists and account briefs
@@ -1412,6 +1465,10 @@ Why a reason beats a list
 - Market intelligenceEvery building in your territory that could buy from you, in one place.Learn more
 - Buying signalsKnow which buildings are about to buy, before your competitors hear about it.Learn more
 - What we build for youCRM follow-upEvery call logged and every follow-up on the calendar, without anyone typing it in.Learn more
+### What would your reps call on tomorrow morning?
+On one 30 minute call we show you the list your team would start with.
+See who's buying in your market
+A 30 minute call with our team. No slides, no pressure.
 
 
 ---
@@ -1421,21 +1478,38 @@ Why a reason beats a list
 URL: https://www.simpl.pro/growth/crm-follow-up
 
 Home/Simpl Growth/CRM follow-up
-## CRM follow-up
-Every call logged and every follow-up on the calendar, without anyone typing it in.
-What we build for you
-See who's buying in your market What you get
-Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-### CRM follow-up, in plain words.
+## CRM follow-up for building service sales teams: every call logged, every next step on the calendar.
+### We connect your call list to the CRM you already use, so accounts, notes and follow-ups land on their own and no account goes quiet.
+### What we build for your sales team.
 CRM follow-up is what we build to connect your call list to your CRM: accounts, notes and next steps flow in on their own, and follow-up tasks are set for your reps so no account goes quiet.
-What we build for you. We build it for your company during setup, then run it and improve it every week.
-### What you get.
+We build it for your company during setup, then run it and improve it every week.
+Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
+See who's buying in your market A 30 minute call with our team. No slides, no pressure.
+### What it looks like once we build it.
+Step through one account after a call. The screens are samples.
+01After the callThe account is already there02Next stepThe follow-up sets itself03WatchedNothing goes quiet04Every weekWe keep it running
+After the call
+#### The account is already there
+New accounts and their reasons land in your CRM with the proof attached.
+New accountSample
+Source
+Your call list
+Reason
+Attached
+Typed in by hand
+No
+1 / 4Next: Next step
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we build it for you.
+TodayWith Simpl
 #### Accounts in your CRM
 New accounts and their reasons land in your CRM with the proof attached.
 #### Follow-ups set for you
 After a call, the next step goes on the rep's calendar with a due date.
 #### Nothing goes quiet
 Accounts with no next step are flagged before they slip.
+See it on your own territory, with the buildings in your trade.
+See who's buying in your market
 ### How we set it up.
 We build it with you. Your team gives us one call, a few examples and a yes at each step.
 - 01
@@ -1447,10 +1521,9 @@ Your stages, your fields, your reps. Nothing about how you sell changes.
 - 03
 #### It runs every day
 We watch it, fix it and improve it every week.
-See who's buying in your market Everything in Simpl Growth
+Everything in Simpl Growth
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### Do we have to change our CRM or other software?
 No. Simpl connects to the tools you already run and does not replace them. Accounts, reasons and call notes can go into your CRM, and reports come out as Word and PDF on your letterhead. If you have no CRM, we set one up inside your system. Each connection is built during setup, and we tell you plainly which ones exist today.
 What we connect to
@@ -1463,6 +1536,10 @@ Privacy policy
 - Market intelligenceEvery building in your territory that could buy from you, in one place.Learn more
 - Buying signalsKnow which buildings are about to buy, before your competitors hear about it.Learn more
 - Call lists and account briefsA short list every morning, with what to say on each call.Learn more
+### How many accounts in your CRM have no next step today?
+On one 30 minute call we look at how your team follows up and what we would connect first.
+See who's buying in your market
+A 30 minute call with our team. No slides, no pressure.
 
 
 ---
@@ -1472,20 +1549,38 @@ Privacy policy
 URL: https://www.simpl.pro/growth/account-expansion
 
 Home/Simpl Growth/Account expansion
-## Account expansion
-Win one building, then see every other building that owner runs.
-See who's buying in your market What you get
-Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-### Account expansion, in plain words.
+## Account expansion for building service companies: win one building, see every building that owner runs.
+### Every building an owner, operator or manager runs in your territory, on one screen, so one won account becomes your next list of calls.
+### What we find for your sales team.
 Account expansion shows every building an owner, operator or manager runs in your territory, so one won account becomes a list of the next ones to call.
-Running for clients today. We set it up for your trade and your territory, and run it for you every week.
-### What you get.
+We set it up for your trade and your territory, and run it for you every week.
+Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
+See who's buying in your market A 30 minute call with our team. No slides, no pressure.
+### From one win to the next list of calls.
+Click through one account opening up. The screens are samples.
+01The winYou win a building02The ownerWe show who owns and runs it03The portfolioEvery building they run, on one screen04The gapsWhere you already work is marked05Next callThe best next building rises to the top
+The win
+#### You win a building
+A new service contract, a repair, a first job. One building, one customer.
+New customerWonSample
+Building
+Sample medical office
+Work
+Service contract
+Owner
+Sample property group
+1 / 5Next: The owner
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we run it for you.
+TodayWith Simpl
 #### The whole portfolio
 Every building that owner or operator runs, on one screen.
 #### Where you already work
 Buildings you serve are marked, so the gaps are easy to see.
 #### The next best call
 The buildings in that portfolio with a reason to buy rise to the top.
+See it on your own territory, with the buildings in your trade.
+See who's buying in your market
 ### How we set it up.
 Most of the work is ours. Your team gives us one call and a few answers.
 - 01
@@ -1497,10 +1592,9 @@ Your current customers are matched in, so you see what is left to win.
 - 03
 #### Your team expands
 Each new win opens the rest of that portfolio.
-See who's buying in your market Everything in Simpl Growth
+Everything in Simpl Growth
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### Do you ever share our customer list?
 No. Your customer list, accounts and notes are private to your company. They are never sold, never shown to another client, and never sent to an outside service that does not need them to run your system.
 #### Who on our side can see what?
@@ -1511,6 +1605,10 @@ It refreshes on a schedule, from hourly to monthly depending on how fast each ki
 - Market intelligenceEvery building in your territory that could buy from you, in one place.Learn more
 - Buying signalsKnow which buildings are about to buy, before your competitors hear about it.Learn more
 - Call lists and account briefsA short list every morning, with what to say on each call.Learn more
+### Which of your customers run buildings you have never been inside?
+On one 30 minute call we show you the portfolios behind the accounts you already have.
+See who's buying in your market
+A 30 minute call with our team. No slides, no pressure.
 
 
 ---
@@ -1520,21 +1618,38 @@ It refreshes on a schedule, from hourly to monthly depending on how fast each ki
 URL: https://www.simpl.pro/operations/morning-briefs
 
 Home/Simpl Operations/Morning briefs
-## Morning briefs
-What happened yesterday and what needs you today, in one email before 7.
-What we build for you
-See who's buying in your market What you get
-Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
-### Morning briefs, in plain words.
+## Morning briefs for owners and managers: yesterday, today and what needs you, before 7.
+### One short email each morning with what moved yesterday, what is due today and what needs a decision, pulled from the tools you already use.
+### What we write for your management team.
 A morning brief is what we build for owners and managers: one short email each morning with what moved yesterday, what is due today and what needs a decision.
-What we build for you. We build it for your company during setup, then run it and improve it every week.
-### What you get.
+We build it for your company during setup, then run it and improve it every week.
+Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
+Get my free efficiency audit Six questions, then a one-page build plan and a quote.
+### Your morning, once it is built.
+Open the sample brief and step through it.
+01Before 7One email lands02YesterdayWhat moved03TodayWhat is due04DecideWhat needs you05Per managerEach branch gets its own
+Before 7
+#### One email lands
+Yesterday's numbers, today's due dates and anything stuck, in plain words.
+Your morning briefNewSample
+From
+Your own systems
+Length
+One short read
+Built by hand
+Never
+1 / 5Next: Yesterday
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we build it for you.
+TodayWith Simpl
 #### One email, before the day starts
 Yesterday's numbers, today's due dates and anything stuck, in plain words.
 #### From your own systems
 Pulled from the tools you already use, so nobody builds a report by hand.
 #### For each manager
 Each branch or department can get its own version.
+See what we would take off your team's plate first.
+Get my free efficiency audit
 ### How we set it up.
 We build it with you. Your team gives us one call, a few examples and a yes at each step.
 - 01
@@ -1546,10 +1661,9 @@ Your CRM, scheduling and accounting tools, read only.
 - 03
 #### It lands every morning
 We tune it with you for the first few weeks.
-See who's buying in your market Everything in Simpl Operations
+Everything in Simpl Operations
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### What can Simpl Operations take off our team?
 Simpl Operations takes the repeat work your people do by hand, one workflow at a time: field reports drafted from photos and notes, after-hours calls turned into numbered tickets, a morning brief for the owner, and reminders before contracts, inspections and certificates lapse. We build each one around the tools you already use.
 Simpl Operations
@@ -1560,8 +1674,12 @@ What we connect to
 If your trade and state are already built, your team can be working in the system within the first week. A new trade or a new state takes a few weeks of research first, because we check everything before anything goes live. Operations workflows start with one, tuned on your real files, then the next.
 ### More in Simpl Operations.
 - What we build for youField reportsPhotos and notes in, a finished report out, ready for a person to approve.Learn more
-- Running today in pilot24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
+- 24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
 - What we build for youRenewal calendarsEvery contract, inspection and certificate date, with a reminder before it lapses.Learn more
+### What would you want to know before 7 every morning?
+Answer six questions and we send back a one-page plan for your brief.
+Get my free efficiency audit
+Six questions, then a one-page build plan and a quote.
 
 
 ---
@@ -1571,21 +1689,38 @@ If your trade and state are already built, your team can be working in the syste
 URL: https://www.simpl.pro/operations/field-reports
 
 Home/Simpl Operations/Field reports
-## Field reports
-Photos and notes in, a finished report out, ready for a person to approve.
-What we build for you
-See who's buying in your market What you get
-Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
-### Field reports, in plain words.
+## Field report automation for service crews: photos and notes in, a finished report out.
+### Crews send photos, scans and notes the way they already do. A numbered report in your template is drafted in Word and PDF, ready for a person to approve.
+### What we draft for your field team.
 Field reports are what we build for crews in the field: they send photos, scans and notes from the job, and a numbered, branded report in Word and PDF is drafted for a person to check and send.
-What we build for you. We build it for your company during setup, then run it and improve it every week.
-### What you get.
+We build it for your company during setup, then run it and improve it every week.
+Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
+Get my free efficiency audit Six questions, then a one-page build plan and a quote.
+### One job, from the site to a signed report.
+Step through one report. The screens are samples.
+01On siteThe crew sends what they have02DraftedA numbered report is drafted03ReviewA person approves04SentThe customer gets it
+On site
+#### The crew sends what they have
+Photos, scans and notes from the job, sent the way they already do.
+From the fieldSample
+Photos
+From the crew's phone
+Notes
+Typed or spoken
+New app to learn
+None
+1 / 4Next: Drafted
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we build it for you.
+TodayWith Simpl
 #### Evenings back
 No more typing reports after the job. The draft is waiting when the crew gets back.
 #### Your format, your brand
 Numbered the way you number them, in your template and your colors.
 #### A person approves
 Nothing goes to a customer until someone on your team signs off.
+See what we would take off your team's plate first.
+Get my free efficiency audit
 ### How we set it up.
 We build it with you. Your team gives us one call, a few examples and a yes at each step.
 - 01
@@ -1597,10 +1732,9 @@ Crews send photos and notes the way they already do.
 - 03
 #### Drafts arrive
 Each job produces a draft for approval, and we improve it every week.
-See who's buying in your market Everything in Simpl Operations
+Everything in Simpl Operations
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### Can you automate our field reports?
 Yes, it is something we build for you. Crews send photos, scans and notes the way they already do, and a numbered report in your template and brand is drafted in Word and PDF. Nothing goes to a customer until someone on your team approves it.
 Field reports
@@ -1610,8 +1744,12 @@ Matching facts to buildings and drafting reports and notes is automated; decidin
 If your trade and state are already built, your team can be working in the system within the first week. A new trade or a new state takes a few weeks of research first, because we check everything before anything goes live. Operations workflows start with one, tuned on your real files, then the next.
 ### More in Simpl Operations.
 - What we build for youMorning briefsWhat happened yesterday and what needs you today, in one email before 7.Learn more
-- Running today in pilot24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
+- 24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
 - What we build for youRenewal calendarsEvery contract, inspection and certificate date, with a reminder before it lapses.Learn more
+### How many evenings does your crew spend on reports each week?
+Answer six questions and we send back a one-page plan for your reports.
+Get my free efficiency audit
+Six questions, then a one-page build plan and a quote.
 
 
 ---
@@ -1621,21 +1759,47 @@ If your trade and state are already built, your team can be working in the syste
 URL: https://www.simpl.pro/operations/support-line
 
 Home/Simpl Operations/24/7 support line
-## 24/7 support line
-Every call answered, day or night, and turned into a numbered ticket.
-Running today in pilot
-See who's buying in your market What you get
-Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
-### 24/7 support line, in plain words.
+## A 24/7 support line for service companies: every call answered, every call a ticket.
+### Nights, weekends and holidays, your customers reach a calm, clear voice under your company's name, and your team starts the day with numbered tickets instead of voicemail.
+### What we answer for your service team.
 The 24/7 support line answers your customers' calls at any hour, takes down the problem, and turns every call into a numbered ticket your team can see in the morning, or sooner when it is urgent.
-Running today in pilot. It is running in pilot now; we set it up on your number with your rules.
-### What you get.
+We set it up on your number with your rules, and review the calls with you every week.
+Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
+Get my free efficiency audit Six questions, then a one-page build plan and a quote.
+### A call at 2 a.m., start to finish.
+Click through one after-hours call. The ticket and the building are samples.
+012:07 a.m.A customer calls after hours022:08 a.m.The line takes it down032:09 a.m.Ticket #1023 opens042:10 a.m.Urgent goes to a person05MorningFixed, and the customer hears it
+2:07 a.m.
+#### A customer calls after hours
+Your office is dark. The line picks up under your company's name, in a calm, clear voice.
+Incoming callAnsweredSample
+Line
+Your company, after hours
+Caller
+A building manager
+Wait
+No hold music
+1 / 5Next: 2:08 a.m.
+### You decide what wakes someone up.
+Tap a call to change its rule. These are examples. On setup we write your own list with you, and the line follows it every night.
+- Someone is stuck in an elevator Wake the on-call tech
+- The fire alarm panel shows a trouble signal Wake the on-call tech
+- No heat in a building in January Wake the on-call tech
+- The front door card reader is down Ticket for the morning
+- A question about an invoice Ticket for the morning
+- A request for a quote Ticket for the morning
+With these rules, 3 of 6 calls wake someone up. The rest are numbered tickets waiting for your team in the morning.
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we run it for you.
+TodayWith Simpl
 #### Every call answered
 Nights, weekends and holidays, in a calm, clear voice under your company's name.
 #### A ticket for every call
 Numbered, with the caller, the building and the problem written out.
 #### Urgent goes to a person
 You decide what counts as urgent and who gets woken up.
+See what we would take off your team's plate first.
+Get my free efficiency audit
 ### How we set it up.
 Most of the work is ours. Your team gives us one call and a few answers.
 - 01
@@ -1647,12 +1811,11 @@ On your number or a new one, connected to your ticket system.
 - 03
 #### We review every week
 Calls are reviewed and the answers improved.
-See who's buying in your market Everything in Simpl Operations
+Everything in Simpl Operations
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### How does the 24/7 support line work?
-The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. It runs today in pilot, and we set it up on your number or a new one.
+The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. We set it up on your number or a new one, with your rules for what is urgent.
 24/7 support line
 #### How much of the work is automated, and where do people check it?
 Matching facts to buildings and drafting reports and notes is automated; deciding what reaches your customer is not. Our team checks a sample of everything new by hand before you see it, and anything sent to a customer, such as a field report, waits for a person on your team to approve it.
@@ -1662,6 +1825,10 @@ You tell us by email, phone or inside your system, and every issue gets a number
 - What we build for youMorning briefsWhat happened yesterday and what needs you today, in one email before 7.Learn more
 - What we build for youField reportsPhotos and notes in, a finished report out, ready for a person to approve.Learn more
 - What we build for youRenewal calendarsEvery contract, inspection and certificate date, with a reminder before it lapses.Learn more
+### What would your customers hear if they called tonight?
+Answer six questions and we send back a one-page plan for your line: your common calls, your urgent rules and your number.
+Get my free efficiency audit
+Six questions, then a one-page build plan and a quote.
 
 
 ---
@@ -1671,21 +1838,38 @@ You tell us by email, phone or inside your system, and every issue gets a number
 URL: https://www.simpl.pro/operations/renewal-calendars
 
 Home/Simpl Operations/Renewal calendars
-## Renewal calendars
-Every contract, inspection and certificate date, with a reminder before it lapses.
-What we build for you
-See who's buying in your market What you get
-Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
-### Renewal calendars, in plain words.
+## Renewal calendars for service companies: every contract and inspection date, with a reminder in time.
+### Every contract end date, inspection and certificate your company and your customers depend on, in one calendar, with reminders early enough to act.
+### What we track for your office team.
 A renewal calendar is what we build to track every contract end date, inspection and certificate your company and your customers depend on, with reminders early enough to act.
-What we build for you. We build it for your company during setup, then run it and improve it every week.
-### What you get.
+We build it for your company during setup, then run it and improve it every week.
+Built for field and building service companies whose office and techs lose hours every week to paperwork, phone tag and chasing dates.
+Get my free efficiency audit Six questions, then a one-page build plan and a quote.
+### One contract, from signed to renewed on time.
+Step through one renewal. The screens are samples.
+01GatheredEvery date in one place02Your rulesYou decide who hears and when03The reminderThe reminder comes early04RenewedThe revenue stays
+Gathered
+#### Every date in one place
+Contracts, inspections, certificates and warranties, by customer and by building.
+Your calendarSample
+Contracts
+End dates
+Inspections
+Due dates
+Certificates
+Expiry dates
+1 / 4Next: Your rules
+### What you get, next to what you have now.
+Flip the switch to compare your week today with your week once we build it for you.
+TodayWith Simpl
 #### Every date in one place
 Contracts, inspections, certificates and warranties, by customer and by building.
 #### Reminders that are early
 Far enough ahead to renew, re-bid or schedule, not the day it lapses.
 #### Revenue you keep
 Renewals that used to slip get handled on time.
+See what we would take off your team's plate first.
+Get my free efficiency audit
 ### How we set it up.
 We build it with you. Your team gives us one call, a few examples and a yes at each step.
 - 01
@@ -1697,10 +1881,9 @@ Who gets reminded, how early, and what happens next.
 - 03
 #### It runs quietly
 Reminders go out on their own, and we keep the dates current.
-See who's buying in your market Everything in Simpl Operations
+Everything in Simpl Operations
 ### Before you book the call.
-What owners and sales leads ask us about this first.
-See who's buying in your market
+What owners and managers ask us about this first.
 #### What can Simpl Operations take off our team?
 Simpl Operations takes the repeat work your people do by hand, one workflow at a time: field reports drafted from photos and notes, after-hours calls turned into numbered tickets, a morning brief for the owner, and reminders before contracts, inspections and certificates lapse. We build each one around the tools you already use.
 Simpl Operations
@@ -1712,7 +1895,11 @@ The system keeps improving every week. Improvements ship in one weekly release w
 ### More in Simpl Operations.
 - What we build for youMorning briefsWhat happened yesterday and what needs you today, in one email before 7.Learn more
 - What we build for youField reportsPhotos and notes in, a finished report out, ready for a person to approve.Learn more
-- Running today in pilot24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
+- 24/7 support lineEvery call answered, day or night, and turned into a numbered ticket.Learn more
+### Which contracts of yours come up for renewal this year?
+Answer six questions and we send back a one-page plan for your calendar.
+Get my free efficiency audit
+Six questions, then a one-page build plan and a quote.
 
 
 ---
