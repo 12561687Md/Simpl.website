@@ -15,7 +15,7 @@ import { IMG, type ImgKey } from "../../lib/os/images";
 export function Photo({
   k,
   className = "",
-  sizes = "(max-width: 900px) 100vw, 50vw",
+  sizes = "(max-width: 900px) calc(100vw - 40px), 50vw",
   priority = false,
   grade = true,
   caption,
@@ -60,6 +60,7 @@ export function BgPhoto({ k, priority = false, sizes = "100vw" }: { k: ImgKey; p
       height={img.h}
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? "high" : undefined}
       loading={priority ? undefined : "lazy"}
       style={{ width: "100%", height: "100%", objectFit: "cover" }}
     />

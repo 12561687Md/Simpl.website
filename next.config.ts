@@ -77,7 +77,9 @@ const MOVED: [string, string][] = [
 const nextConfig: NextConfig = {
   // Photos and product screens are served as AVIF where the browser takes it,
   // WebP otherwise, resized to the slot by next/image.
-  images: { formats: ["image/avif", "image/webp"] },
+  // AVIF first (smallest file for the same look; WebP for older browsers). Extra small widths (12-16) so a phone
+  // gets a file near the size it actually shows instead of jumping to 640/750.
+  images: { formats: ["image/avif", "image/webp"], deviceSizes: [384, 480, 560, 640, 750, 828, 1080, 1200, 1920, 2048, 3840] },
   // Lighthouse 12-16: the three CSS files were render-blocking (~600 ms on slow 4G). Inlining them in the HTML lets
   // the first paint happen without waiting on a second round trip.
   // inlineCss is OFF (A/B 2026-12-16): it put ~200 KB of CSS in the HTML AND again in

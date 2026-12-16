@@ -1,9 +1,6 @@
-"use client";
-
 import { COUNTS } from "../../lib/os/counts";
 import Image from "next/image";
 import Link from "next/link";
-import { MotionConfig, motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { IMG, type ImgKey } from "../../lib/os/images";
 import { CONSULT } from "../../lib/os/site";
@@ -19,31 +16,19 @@ import { STATUS_LABEL, moduleHref, type Module } from "../../lib/os/modules";
  * on every section. Reduced motion: everything is simply there.
  */
 
-const EASE = [0.22, 1, 0.36, 1] as const;
 type From = "left" | "right" | "up" | "scale";
 
-const START: Record<From, { opacity: number; x?: number; y?: number; scale?: number }> = {
-  left: { opacity: 0, x: -48 },
-  right: { opacity: 0, x: 48 },
-  up: { opacity: 0, y: 36 },
-  scale: { opacity: 0, scale: 0.94 },
+/** Where each block starts before MotionLayer reveals it (kopp.css .k-pending). */
+const START: Record<From, React.CSSProperties> = {
+  left: { "--k-rx": "-48px", "--k-ry": "0px" } as React.CSSProperties,
+  right: { "--k-rx": "48px", "--k-ry": "0px" } as React.CSSProperties,
+  up: { "--k-rx": "0px", "--k-ry": "36px" } as React.CSSProperties,
+  scale: { "--k-rx": "0px", "--k-ry": "24px" } as React.CSSProperties,
 };
 
 /** One block that slides in from a side, once, when it reaches the screen. */
-export function Arrive({ from = "up", delay = 0, className, children }: { from?: From; delay?: number; className?: string; children: React.ReactNode }) {
-  return (
-    <MotionConfig reducedMotion="user">
-      <motion.div
-        className={className}
-        initial={START[from]}
-        whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.45, ease: EASE, delay }}
-      >
-        {children}
-      </motion.div>
-    </MotionConfig>
-  );
+export function Arrive({ from = "up", className, children }: { from?: From; delay?: number; className?: string; children: React.ReactNode }) {
+  return <div className={className} data-reveal="" style={START[from]}>{children}</div>;
 }
 
 /**
@@ -113,22 +98,18 @@ export function OfferHero({
   );
 }
 
-const grid: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 const SIDES: From[] = ["left", "up", "right"];
-const cardIn = (i: number): Variants => ({
-  hidden: START[SIDES[i % 3]],
-  show: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: 0.4, ease: EASE } },
-});
+const cardIn = (i: number) => START[SIDES[i % 3]];
 
 /** Photo cards, one per module, each with its honest status. */
 export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; showOffer?: boolean }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.ul className="o-mods" variants={grid} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+    
+      <ul className="o-mods">
         {modules.map((m, i) => {
           const img = IMG[m.k];
           return (
-            <motion.li key={m.slug} variants={cardIn(i)}>
+            <li key={m.slug} data-reveal="" style={cardIn(i)}>
               <Link href={moduleHref(m)} className="o-mod" aria-label={`${m.name}: ${m.promise}`}>
                 <span className="o-mod-photo">
                   <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
@@ -140,11 +121,11 @@ export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; 
                   <span className="o-mod-go">Learn more <ArrowRight size={15} aria-hidden="true" /></span>
                 </span>
               </Link>
-            </motion.li>
+            </li>
           );
         })}
-      </motion.ul>
-    </MotionConfig>
+      </ul>
+    
   );
 }
 
@@ -157,16 +138,16 @@ export function StatBand({ title }: { title: React.ReactNode }) {
       <div className="o-stats-glow" aria-hidden="true" />
       <div className="os-wrap">
         <Arrive from="left"><h2 id="o-stats-h" className="os-h2 o-stats-h">{title}</h2></Arrive>
-        <MotionConfig reducedMotion="user">
-          <motion.ul className="o-stats-grid" variants={grid} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+        
+          <ul className="o-stats-grid">
             {PROOF.map((p, i) => (
-              <motion.li key={p.value} variants={cardIn(i)}>
+              <li key={p.value} data-reveal="" style={cardIn(i)}>
                 <strong>{p.value}</strong>
                 <span>{p.label}</span>
-              </motion.li>
+              </li>
             ))}
-          </motion.ul>
-        </MotionConfig>
+          </ul>
+        
       </div>
     </section>
   );
@@ -175,17 +156,17 @@ export function StatBand({ title }: { title: React.ReactNode }) {
 /** A short numbered 1-2-3, each step arriving from a different side. */
 export function Steps({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <motion.ol className="o-steps" variants={grid} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+    
+      <ol className="o-steps">
         {items.map((s, i) => (
-          <motion.li key={s.title} variants={cardIn(i)}>
+          <li key={s.title} data-reveal="" style={cardIn(i)}>
             <span className="o-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
-          </motion.li>
+          </li>
         ))}
-      </motion.ol>
-    </MotionConfig>
+      </ol>
+    
   );
 }
 
@@ -197,16 +178,16 @@ export function Gets({ items, k }: { items: { title: string; text: string }[]; k
       <Arrive from="left" className="o-gets-photo">
         <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 900px) 100vw, 40vw" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </Arrive>
-      <MotionConfig reducedMotion="user">
-        <motion.ul className="o-gets-list" variants={grid} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+      
+        <ul className="o-gets-list">
           {items.map((g) => (
-            <motion.li key={g.title} variants={{ hidden: START.right, show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: EASE } } }}>
+            <li key={g.title} data-reveal="" style={START.right}>
               <h3>{g.title}</h3>
               <p>{g.text}</p>
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
-      </MotionConfig>
+        </ul>
+      
     </div>
   );
 }
