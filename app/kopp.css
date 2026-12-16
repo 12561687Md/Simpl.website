@@ -261,8 +261,15 @@
   .k-sticky {
     display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(4, 7, 12, 0) 0%, rgba(4, 7, 12, 0.82) 35%, #04070C 100%);
+    /* A solid colour, not a gradient: iOS 26 Safari tints its bottom toolbar from whatever is fixed
+       to the bottom edge. With no solid colour here it took the button's baby blue (Matt 12-16).
+       The soft fade into the page now sits just above the bar, in ::before. */
+    background-color: #04070C;
     transition: transform .3s cubic-bezier(.16, 1, .3, 1), opacity .3s;
+  }
+  .k-sticky::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(4, 7, 12, 0) 0%, #04070C 100%);
   }
   .k-sticky.is-hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
   .k-sticky-btn { width: 100%; justify-content: space-between; box-shadow: 0 10px 30px -10px rgba(137, 207, 240, 0.6); }
