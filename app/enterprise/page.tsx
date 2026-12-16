@@ -7,7 +7,7 @@ import { Crumbs } from "../components/os/x";
 import { Arrive, ModuleGrid, OfferHero, StatBand, Steps } from "../components/os/Offer";
 import { BRAND, CONSULT, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { faqLd, faqsById } from "../lib/os/faq";
-import { imgUrl } from "../lib/os/images";
+import { IMG, imgUrl } from "../lib/os/images";
 import { MODULES, moduleHref } from "../lib/os/modules";
 import { FOR_WHO, PROOF_ENTERPRISE, audienceOf } from "../lib/os/pageproof";
 import "../offer.css";
@@ -22,8 +22,8 @@ const ANSWER =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("elevCabins"), width: 1920, height: 1080, alt: "Two elevator cars standing in an open steel shaft structure" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("elevCabins")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("svcEnterprise"), width: 1600, height: 1000, alt: IMG.svcEnterprise.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("svcEnterprise")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -52,7 +52,7 @@ export default function EnterprisePage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.enterprise, ANSWER, "/img/elevCabins.webp", audienceOf(FOR_WHO.enterprise)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: [...MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })), { "@type": "Offer", price: 0, priceCurrency: "USD", description: "Included with Simpl Enterprise", itemOffered: { "@type": "Service", name: "New company website and first year of SEO", description: "A new website for your company and your SEO run for the first year, included with Simpl Enterprise." } }] } },
+            { ...serviceLd(OFFERS.enterprise, ANSWER, IMG.svcEnterprise.src, audienceOf(FOR_WHO.enterprise)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.enterprise.name}: what is inside`, itemListElement: [...MODULES.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}${moduleHref(m)}` } })), { "@type": "Offer", price: 0, priceCurrency: "USD", description: "Included with Simpl Enterprise", itemOffered: { "@type": "Service", name: "New company website and first year of SEO", description: "A new website for your company and your SEO run for the first year, included with Simpl Enterprise." } }] } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}

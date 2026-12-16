@@ -24,8 +24,8 @@ const ANSWER =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("rebarWorker"), width: 1920, height: 1080, alt: IMG.rebarWorker.alt }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("rebarWorker")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}${PATH}`, images: [{ url: imgUrl("svcGrowth"), width: 1600, height: 1000, alt: IMG.svcGrowth.alt }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("svcGrowth")] },
   alternates: { canonical: `${SITE_URL}${PATH}` },
 };
 
@@ -47,7 +47,7 @@ export default function GrowthPage() {
         <JsonLd
           data={[
             webPageLd(PATH, TITLE, DESCRIPTION),
-            { ...serviceLd(OFFERS.growth, ANSWER, "/img/rebarWorker.webp", audienceOf(FOR_WHO.growth)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.growth.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/growth/${m.slug}` } })) } },
+            { ...serviceLd(OFFERS.growth, ANSWER, IMG.svcGrowth.src, audienceOf(FOR_WHO.growth)), hasOfferCatalog: { "@type": "OfferCatalog", name: `${OFFERS.growth.name} modules`, itemListElement: MODS.map((m) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: m.name, description: m.promise, url: `${SITE_URL}/growth/${m.slug}` } })) } },
             breadcrumb(crumbs),
             faqLd(FAQ, PATH),
           ]}
