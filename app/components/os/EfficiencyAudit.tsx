@@ -32,7 +32,7 @@ const CALL_METHODS = [
 
 const TASKS = [
   { id: "reports", label: "Writing reports after jobs", first: "Field reports", offer: "Operations", state: "Ready now" },
-  { id: "calls", label: "Answering, sorting and logging calls", first: "The front desk and tickets", offer: "Operations", state: "Ready now, in pilot" },
+  { id: "calls", label: "Answering, sorting and logging calls", first: "The front desk and tickets", offer: "Operations", state: "Ready now" },
   { id: "followups", label: "Following up and updating the CRM", first: "Accounts, notes and next tasks pushed into your CRM", offer: "Growth", state: "Ready now" },
   { id: "finding", label: "Working out who to call and why", first: "A morning call list with the reason and the record", offer: "Growth", state: "Ready now" },
   { id: "numbers", label: "Pulling numbers together for the owner", first: "The morning brief", offer: "Operations", state: "Ready now" },

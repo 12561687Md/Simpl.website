@@ -74,7 +74,7 @@ export default function EnterprisePage() {
           <div className="os-wrap">
             <Arrive from="right" className="o-head">
               <h2 id="mods-h" className="os-h2">Everything in Growth and Operations, <span className="x-hl">in one portal</span>.</h2>
-              <p>Anything we build for you during setup, or that runs in pilot today, is marked on its card.</p>
+              <p>Anything we build for you during setup is marked on its card.</p>
             </Arrive>
             <ModuleGrid modules={MODULES} showOffer />
           </div>

@@ -18,7 +18,7 @@ const fact = (v: string) => {
 };
 
 export const PROOF_GROWTH: Proof = {
-  text: "Running today: Noovis, a Maryland network integrator, works a six-state market from a private portal we built and run.",
+  text: "Noovis, a Maryland network integrator, works a six-state market from a private portal we built and run.",
   facts: [fact("5,045"), fact("352")],
   href: STORY,
   label: READ,
@@ -31,16 +31,16 @@ export const PROOF_OPERATIONS: Proof = {
 };
 
 export const PROOF_ENTERPRISE: Proof = {
-  text: "Running today: Noovis, a Maryland network integrator, works from a private portal under its own brand, at its own address, with printed briefs in its own colors.",
+  text: "Noovis, a Maryland network integrator, works from a private portal under its own brand, at its own address, with printed briefs in its own colors.",
   href: STORY,
   label: READ,
 };
 
-/** Live modules only: what the running system does today (casestudy STORY_LIVE). */
+/** Live modules only: what the client system does (casestudy STORY_LIVE). */
 export const PROOF_MODULE: Record<string, Proof> = {
-  "market-intelligence": { text: "Running today: one map of a six-state market, with permits, contracts and outages in layers, for Noovis, a Maryland network integrator.", href: STORY, label: READ },
-  "buying-signals": { text: "Running today: every account on the call list at Noovis, a Maryland network integrator, carries a dated reason and the proof behind it.", href: STORY, label: READ },
-  "call-lists": { text: "Running today: reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
+  "market-intelligence": { text: "Noovis, a Maryland network integrator, sees its whole six-state market on one map, with permits, contracts and outages in layers.", href: STORY, label: READ },
+  "buying-signals": { text: "At Noovis, a Maryland network integrator, every account on the call list carries a dated reason and the proof behind it.", href: STORY, label: READ },
+  "call-lists": { text: "Reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
 };
 
 export const FOR_WHO = {

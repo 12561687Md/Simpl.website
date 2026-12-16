@@ -208,7 +208,7 @@ export const FAQS: Faq[] = [
     id: "support-line",
     group: "operations",
     q: "How does the 24/7 support line work?",
-    a: "The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. It runs today in pilot, and we set it up on your number or a new one.",
+    a: "The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. We set it up on your number or a new one, with your rules for what is urgent.",
     links: [{ href: "/operations/support-line", label: "24/7 support line" }],
   },
   {
