@@ -4,9 +4,10 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, RESOURCES_MENU } from "../lib/os/site";
+import { modulesFor, moduleHref } from "../lib/os/modules";
 
 /**
  * SITE HEADER, Kopp pass (2026-12-15): logo and links, nothing else.
@@ -19,11 +20,19 @@ import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, RESOURCES_MENU
  * Behavior: clear over the hero, solid once the page scrolls, tucks away while
  * scrolling down and comes back on the first scroll up. Links roll their
  * label on hover. Reduced motion keeps the bar in place and skips the rolls.
+ *
+ * Services menu back (Matt, 2026-12-15, for SEO): one Services dropdown with
+ * Growth, Operations and Enterprise, each offer's module pages under it, and
+ * the industry pages. The panel is always in the HTML (hidden until opened)
+ * so crawlers follow every link from every page.
  */
+const SERVICE_COLS = [
+  { offer: OFFERS.growth, items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name })) },
+  { offer: OFFERS.operations, items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name })) },
+  { offer: OFFERS.enterprise, items: INDUSTRIES.map((i) => ({ href: i.href, label: i.short })), heading: "Industries" },
+] as const;
+
 const LINKS = [
-  { href: OFFERS.growth.href, label: "Growth" },
-  { href: OFFERS.operations.href, label: "Operations" },
-  { href: OFFERS.enterprise.href, label: "Enterprise" },
   { href: "/success-stories", label: "Stories" },
   { href: "/blog", label: "Blog" },
   { href: NAV_LINKS.about.href, label: "About" },
@@ -34,6 +43,8 @@ const MOBILE_LINKS = [
   { href: OFFERS.growth.href, label: OFFERS.growth.name },
   { href: OFFERS.operations.href, label: OFFERS.operations.name },
   { href: OFFERS.enterprise.href, label: OFFERS.enterprise.name },
+  ...modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name })),
+  ...modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name })),
   ...INDUSTRIES.map((i) => ({ href: i.href, label: i.short })),
   ...RESOURCES_MENU.map((r) => ({ href: r.href, label: r.label })),
   { href: NAV_LINKS.about.href, label: NAV_LINKS.about.label },
@@ -56,11 +67,23 @@ export default function Header() {
   const [open, setOpen] = React.useState(false);
   const [solid, setSolid] = React.useState(false);
   const [hidden, setHidden] = React.useState(false);
+  const [svc, setSvc] = React.useState(false);
+  const svcRef = React.useRef<HTMLDivElement>(null);
 
   // Close the phone menu when the page changes (adjusted during render, the
   // React-recommended way, instead of an effect).
   const [path, setPath] = React.useState(pathname);
-  if (path !== pathname) { setPath(pathname); setOpen(false); }
+  if (path !== pathname) { setPath(pathname); setOpen(false); setSvc(false); }
+
+  // Services menu: Escape or a click outside closes it.
+  React.useEffect(() => {
+    if (!svc) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSvc(false); };
+    const onDown = (e: PointerEvent) => { if (!svcRef.current?.contains(e.target as Node)) setSvc(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [svc]);
 
   // Solid after 24px; hide while scrolling down past the first screen.
   React.useEffect(() => {
@@ -108,6 +131,40 @@ export default function Header() {
           </Link>
 
           <nav className="k-nav" aria-label="Main">
+            <div
+              ref={svcRef}
+              className={`k-dd${svc ? " is-open" : ""}`}
+              onMouseEnter={() => setSvc(true)}
+              onMouseLeave={() => setSvc(false)}
+              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setSvc(false); }}
+            >
+              <button
+                type="button"
+                className="k-link k-dd-btn"
+                aria-expanded={svc}
+                aria-controls="k-services"
+                onClick={() => setSvc((v) => !v)}
+              >
+                <Roll>Services</Roll>
+                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
+              </button>
+              <div className="k-dd-panel" id="k-services">
+                {SERVICE_COLS.map((c) => (
+                  <div key={c.offer.href} className="k-dd-col">
+                    <Link href={c.offer.href} className="k-dd-offer" aria-current={current(c.offer.href)}>
+                      <strong>{c.offer.name}</strong>
+                      <span>{c.offer.promise}</span>
+                    </Link>
+                    {"heading" in c ? <p className="k-dd-h">{c.heading}</p> : null}
+                    <ul>
+                      {c.items.map((it) => (
+                        <li key={it.href}><Link href={it.href} aria-current={current(it.href)}>{it.label}</Link></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="k-link" aria-current={current(l.href)}>
                 <Roll>{l.label}</Roll>

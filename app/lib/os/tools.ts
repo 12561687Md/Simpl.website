@@ -6,6 +6,7 @@ export const TOOLS = [
   { file: "googleanalytics", name: "Google Analytics" },
   { file: "gmail", name: "Gmail" },
   { file: "jira", name: "Jira" },
-  { file: "quickbooks", name: "QuickBooks" },
   { file: "googlecloud", name: "Google Cloud" },
+  { file: "cloudflare", name: "Cloudflare" },
+  { file: "mercury", name: "Mercury" },
 ] as const;
