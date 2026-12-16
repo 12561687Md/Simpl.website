@@ -148,7 +148,7 @@
 
 /* Round 7 theme rhythm (Matt, 2026-12-07): neighbors never match. Plain
    sections are a deep navy panel with a faint grid, deep ones near-black,
-   and the counts band is the solid baby-blue moment (ink on #89CFF0, 10:1). */
+   and the counts band is near-black (baby blue is the accent only, 12-15). */
 .os .o-sec { isolation: isolate; background: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.13), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%); }
 .os .o-sec::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -158,13 +158,7 @@
 }
 .os .o-sec--deep { background: #05070A; }
 .os .o-sec--deep::before { display: none; }
-.os .o-stats { background: radial-gradient(60% 80% at 100% 100%, rgba(255, 255, 255, 0.35), transparent 60%), #89CFF0; color: #081420; }
 .os .o-stats-glow { display: none; }
-.os .o-stats-h, .os .o-stats-h .x-hl { color: #081420; }
-.os .o-stats-h .x-hl { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
-.os .o-stats-grid li { border-color: rgba(8, 20, 32, 0.14); background: rgba(255, 255, 255, 0.42); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.os .o-stats-grid strong { color: #081420; }
-.os .o-stats-grid span { color: #163246; }
 
 /* ── Round 8 (2026-12-08): proof under the hero, "built for", the comparison
    table and the trade grid. docs/research/SERVICE_PAGE_PLAYBOOK.md. ───────── */
@@ -197,10 +191,10 @@
 .o-cmp-hic { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--rule-strong); background: rgba(255, 255, 255, 0.04); color: #C3CCD5; }
 .o-cmp-hname { display: block; font-size: var(--fs-1); font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
 .o-cmp-hsub { display: block; margin-top: 4px; font-size: var(--fs-1); font-weight: 500; line-height: 1.4; color: #9AA6B2; }
-.o-cmp thead th.o-cmp-ours { background: linear-gradient(180deg, #A4DCF6, #89CFF0); color: #081420; border-bottom-color: #89CFF0; }
-.o-cmp thead th.o-cmp-ours .o-cmp-hic { border-color: rgba(8, 20, 32, 0.25); background: rgba(8, 20, 32, 0.1); color: #081420; }
+.o-cmp thead th.o-cmp-ours { background: linear-gradient(180deg, #17384F, #102A3F); color: #FFFFFF; border-bottom-color: #89CFF0; box-shadow: inset 0 3px 0 #89CFF0, inset 1px 0 0 var(--accent-line), inset -1px 0 0 var(--accent-line); }
+.o-cmp thead th.o-cmp-ours .o-cmp-hic { border-color: rgba(137, 207, 240, 0.45); background: rgba(137, 207, 240, 0.14); color: #89CFF0; }
 .o-cmp thead th.o-cmp-ours .o-cmp-hname { font-size: var(--fs-1); letter-spacing: -0.02em; }
-.o-cmp thead th.o-cmp-ours .o-cmp-hsub { color: #10283A; }
+.o-cmp thead th.o-cmp-ours .o-cmp-hsub { color: #C3CCD5; }
 .o-cmp tbody th { font-weight: 600; color: var(--fg); }
 .o-cmp td { color: #AEB8C2; }
 .o-cmp td.o-cmp-ours {

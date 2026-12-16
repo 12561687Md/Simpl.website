@@ -99,11 +99,9 @@
 .os :is(.x-mini > div, .x-card, .t-box, .x-answer, .x-honest, .x-story-side, .x-band) { border-color: var(--t-line); }
 .os .x-mini > div { background: var(--t-card); border-radius: 12px; }
 .os .x-mini > div:hover, .os .t-box:hover { border-color: var(--accent-line); box-shadow: 0 0 0 1px rgba(137, 207, 240, 0.18), 0 24px 50px -30px rgba(137, 207, 240, 0.45); }
-/* One accent-filled card per grid (Haydn's color device). */
-.os .x-mini > div:first-child, .os .t-boxes > li:first-child {
-  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
-}
-.os .x-mini > div:first-child :is(h3, p, li), .os .t-boxes > li:first-child :is(h3, p, .t-box-n) { color: var(--accent-ink); }
+/* One lit card per grid (Haydn's color device). It was a solid baby-blue fill
+   until Matt, 12-15: no baby-blue panels. Now a dark card with an accent edge. */
+.os .x-mini > div:first-child, .os .t-boxes > li:first-child { background: linear-gradient(180deg, rgba(137, 207, 240, 0.16), rgba(137, 207, 240, 0.04)), #0C1826; border-color: rgba(137, 207, 240, 0.55); }
 .os .x-mini > div:first-child .x-chip { border-color: rgba(8, 20, 32, 0.4); color: var(--accent-ink); background: rgba(8, 20, 32, 0.08); }
 
 /* Numbered process boxes (both sites), the first one filled. */
@@ -208,9 +206,7 @@
 .os .rp-gate-form { border-radius: 12px; }
 .os .rp-inside { gap: 10px; }
 .os .rp-inside > li { padding: 14px 16px; border: 1px solid var(--t-line); border-radius: 10px; background: var(--t-card); }
-.os .rp-inside > li:first-child { background: var(--accent); border-color: var(--accent); }
-.os .rp-inside > li:first-child :is(strong, p) { color: var(--accent-ink); }
-.os .rp-inside > li:first-child > span { background: rgba(8,20,32,0.12); border-color: rgba(8,20,32,0.3); color: var(--accent-ink); }
+.os .rp-inside > li:first-child { background: linear-gradient(180deg, rgba(137, 207, 240, 0.16), rgba(137, 207, 240, 0.04)), #0C1826; border-color: rgba(137, 207, 240, 0.55); }
 
 .os .rp-cover { position: relative; isolation: isolate; overflow: hidden; background: #08090a; }
 .os .rp-cover::before {
@@ -233,11 +229,7 @@
 .os .rp-sec { background: #08090a; }
 .os .rp-sec:nth-of-type(even) { background: #0e1012; }
 .os .rp-verified, .os .rp-rec, .os .rp-stats > div, .os .rp-moves > li { border-radius: 12px; border-color: var(--t-line); background: var(--t-card); }
-.os .rp-stats > div:first-child { background: var(--accent); border-color: var(--accent); }
-.os .rp-stats > div:first-child :is(strong, span) { color: var(--accent-ink); }
-.os .rp-moves > li:first-child { background: var(--accent); border-color: var(--accent); }
-.os .rp-moves > li:first-child :is(h3, p) { color: var(--accent-ink); }
-.os .rp-moves > li:first-child .rp-move-n { background: var(--accent-ink); color: var(--accent); }
+.os .rp-stats > div:first-child, .os .rp-moves > li:first-child { background: linear-gradient(180deg, rgba(137, 207, 240, 0.16), rgba(137, 207, 240, 0.04)), #0C1826; border-color: rgba(137, 207, 240, 0.55); }
 .os .rp-rec-head h4, .os .rp-finding h4 { font-family: var(--t-display); text-transform: none; font-weight: 600; font-size: var(--fs-1); line-height: 1.4; }
 .os .rp-moves h3 { font-family: var(--t-display); text-transform: none; font-weight: 600; font-size: var(--fs-1); }
 .os .rp-book { background: radial-gradient(90% 120% at 15% 0%, rgba(137,207,240,0.12), transparent 55%), #0e1012; }
@@ -329,8 +321,9 @@
 .t-work-sub { margin: clamp(40px, 5vw, 64px) 0 20px; max-width: 46ch; font-family: var(--t-display); font-size: var(--fs-1); line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; color: var(--fg); }
 .t-work-sub + .t-work-note { margin: -8px 0 20px; max-width: 62ch; font-size: var(--fs-1); line-height: 1.55; color: #C9D2DA; }
 .t-work-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.t-work-facts li { display: grid; gap: 6px; padding: 18px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); }
-.t-work-facts li + li { background: var(--t-card); color: var(--fg); border: 1px solid var(--t-line); }
+.t-work-facts li { display: grid; gap: 6px; padding: 18px; border-radius: 12px; background: var(--t-card); color: var(--fg); border: 1px solid var(--t-line); }
+.t-work-facts li:first-child { background: linear-gradient(180deg, rgba(137, 207, 240, 0.16), rgba(137, 207, 240, 0.04)), #0C1826; border-color: rgba(137, 207, 240, 0.55); }
+.t-work-facts li:first-child strong { color: var(--accent); }
 .t-work-facts strong { font-family: var(--t-display); font-size: var(--fs-2); line-height: 1; letter-spacing: -0.02em; }
 .t-work-facts span { font-size: var(--fs-1); line-height: 1.45; }
 @media (max-width: 900px) { .t-work { grid-template-columns: 1fr; } }

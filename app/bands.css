@@ -4,8 +4,12 @@
 
    Band A: the dark navy panel with the faint square grid (the live site's
    "Built for companies that sell to commercial buildings" background).
-   Band B: the solid baby-blue block (the "by the numbers" band).
+   Band B: the clean near-black block, #06080B, no grid, one faint baby-blue
+   glow for depth. (It was solid baby blue until Matt, 12-15: "it needs to be
+   dark, probably black".) A = navy + grid, B = black + clean.
 
+   Baby blue #89CFF0 is the accent only: primary buttons, highlighted words,
+   small icons and lines, focus rings. Never a section or panel fill.
    No plain white or near-white section anywhere. No teal.
 
    Every page is <main class="os-main"> with one <section> per band; the first
@@ -13,19 +17,23 @@
    second section on: A, B, A, B... The lead form above the footer continues
    the rhythm (it sits after <main>, so :has() reads the last band).
 
-   Contrast (WCAG AA): on A, #F3F2ED / #ADACA7 on #0B1C2D (15:1, 7.6:1) and the
-   accent #89CFF0 (9.6:1). On B, ink #081420 on #89CFF0 (10.3:1), #163246
-   (7.4:1), #24465E (5.4:1); the primary button flips to ink with white text
-   (17:1). Cards keep their dark ground on B, so they reset to the A colors.
+   Contrast (WCAG AA), text on the band itself:
+     A, #0B1C2D: #F3F2ED 15.4:1, #ADACA7 7.6:1, #9AA6B2 7.0:1, accent 10.1:1.
+     B, #06080B: #F3F2ED 17.9:1, #ADACA7 8.8:1, #9AA6B2 8.1:1, accent 11.7:1
+        (at the brightest point of its glow, #10171C: 16.1, 8.0, 7.3, 10.5).
+   Cards on B lift to navy #0F2033 > #0A1624 with a baby-blue hairline; on the
+     lighter stop: #F3F2ED 14.7:1, #C3CCD4 10.1:1, #9AA6B2 6.6:1, accent 9.6:1.
+   Primary button on either band: ink #081420 on #89CFF0, 10.8:1.
 
    Loaded last (app/layout.tsx). Selectors are deliberately specific so they
    sit over the older per-page section backgrounds.
    ───────────────────────────────────────────────────────────────────────── */
 
 :root {
-  --band-a: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.14), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%);
   --band-a-grid: linear-gradient(rgba(137, 207, 240, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(137, 207, 240, 0.07) 1px, transparent 1px);
-  --band-b: radial-gradient(60% 80% at 100% 100%, rgba(255, 255, 255, 0.32), transparent 60%), radial-gradient(50% 70% at 0% 0%, rgba(255, 255, 255, 0.18), transparent 60%), #89CFF0;
+  --band-a: radial-gradient(70% 80% at 85% 0%, rgba(137, 207, 240, 0.14), transparent 60%), linear-gradient(180deg, #0B1C2D 0%, #08131F 100%);
+  --band-b: radial-gradient(55% 60% at 12% 0%, rgba(137, 207, 240, 0.075), transparent 65%), radial-gradient(45% 55% at 100% 100%, rgba(137, 207, 240, 0.04), transparent 65%), #06080B;
+  --band-b-card: linear-gradient(180deg, #0F2033 0%, #0A1624 100%);
 }
 
 /* Captions and dates read AA on every dark card (was #78766F, 3.7:1). */
@@ -44,17 +52,12 @@
 .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf {
   --band: b;
   position: relative; isolation: isolate;
-  --fg: #081420; --muted: #163246; --fg-dim: #24465E;
-  --accent: #081420; --accent-ink: #FFFFFF; --accent-line: rgba(8, 20, 32, 0.3);
-  --rule: rgba(8, 20, 32, 0.16); --rule-strong: rgba(8, 20, 32, 0.32);
-  --x-line: rgba(8, 20, 32, 0.14); --x-line-strong: rgba(8, 20, 32, 0.24); --t-line: rgba(8, 20, 32, 0.16);
   background: var(--band-b);
   color: var(--fg);
 }
 
-/* Band A carries the grid. It is drawn on a layer of its own (not ::before,
-   which older section styles and the band transition used), and fades out
-   toward the bottom of tall sections the way the live site's does. */
+/* Band A carries the grid, drawn as background layers (not ::before, which
+   older section styles and the band transition used). Band B has none. */
 .os .os-main > section:nth-of-type(even),
 .os .os-main > :is(article, .blog-layout),
 .os .os-main:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type) ~ .lf {
@@ -70,46 +73,15 @@
 .os .os-main > section:not(:first-of-type) :is(.h-stats-bg, .o-stats-glow, .o-mhero-glow, .w-glow, .w-grain),
 .os .os-main ~ .lf .lf-bg { display: none !important; }
 
-/* ── Band B: everything loose on the blue reads in ink ──────────────────── */
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(h1, h2, h3, h4, .os-h2, .x-display, .x-lede, .x-kicker, .x-under, .tr-label) { color: var(--fg); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-lede, .x-under, .tr-label) { color: var(--muted); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type)) .x-hl,
-.os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf .x-hl {
-  color: #081420; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; text-decoration-color: rgba(8, 20, 32, 0.32); text-decoration-skip-ink: auto;
+/* ── Band B: cards lift off the black ────────────────────────────────────
+   Text, links and buttons on B are the site's normal light-on-dark, so they
+   need no overrides. Only the surfaces do: a navy card with a baby-blue
+   hairline, so nothing disappears into the black. */
+:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-mini > div, .t-box, .x-answer, .x-honest, .x-story-side, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .os-faq details, .o-stats-grid li, .h-stats-grid li, .h-states, .tr-list li, .o-trade, .o-steps li, .ind-states > li, .o-gets-list li) {
+  background: var(--band-b-card);
+  border-color: rgba(137, 207, 240, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 50px -28px rgba(0, 0, 0, 0.9);
 }
-/* Buttons on blue: ink with white text, a soft ink glow on hover. */
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) .os-btn:not(.os-btn--ghost) { background: #081420; color: #FFFFFF; }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) a.os-btn:not(.os-btn--ghost) { color: #FFFFFF; }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) .os-btn:not(.os-btn--ghost):hover { background: #12304A; box-shadow: 0 0 0 4px rgba(8, 20, 32, 0.12), 0 14px 34px -12px rgba(8, 20, 32, 0.6); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) .os-btn:not(.os-btn--ghost) .os-btn-arrow { background: rgba(255, 255, 255, 0.14); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) .os-btn--ghost { color: #081420; border-color: rgba(8, 20, 32, 0.4); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) .os-btn--ghost:hover { background: rgba(255, 255, 255, 0.3); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) .os-textlink { color: #081420; text-decoration-color: rgba(8, 20, 32, 0.45); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(a, button, summary, input, select, textarea):focus-visible { outline-color: #081420; }
-
-/* Cards keep their dark ground on blue: an ink island with the A colors. */
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(
-  .x-card, .x-mini > div, .t-box, .x-answer, .x-honest, .x-story-side, .x-band, .t-service, .o-mod, .x-offer,
-  .b-card, .b-lead, .ns-card, .h-svc, .h-call, .os-faq details, .lf-card, .x-trade, .o-trade, .x-photo, .os-story, .os-article-card,
-  .x-records, .x-case-facts, .o-stats-grid li, .o-cmp-wrap, .o-steps li, .ind-states > li, .o-gets-list li, .h-stats-grid li, .h-states, .w-card2, .x-film-frame, .os-video, .tr-list li, .x-compare, .o-table, .o-faq-item
-) {
-  --fg: #F3F2ED; --muted: #C3CCD4; --fg-dim: #9AA6B2;
-  --accent: #89CFF0; --accent-ink: #081420; --accent-line: rgba(137, 207, 240, 0.34);
-  --rule: #262829; --rule-strong: #3A3E41;
-  --x-line: rgba(255, 255, 255, 0.09); --x-line-strong: rgba(255, 255, 255, 0.16); --t-line: rgba(255, 255, 255, 0.1);
-  color: var(--fg);
-}
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-mini > div, .t-box, .x-answer, .x-honest, .x-story-side, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .os-faq details, .lf-card, .o-stats-grid li, .h-stats-grid li, .h-states, .tr-list li, .o-trade, .o-steps li, .ind-states > li, .o-gets-list li) {
-  background: linear-gradient(180deg, #0E2236 0%, #0A1928 100%);
-  border-color: rgba(8, 20, 32, 0.5);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 50px -28px rgba(8, 20, 32, 0.75);
-}
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-mini > div, .t-box, .x-answer, .x-honest, .x-story-side, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .os-faq details, .lf-card, .o-stats-grid li, .h-stats-grid li, .h-states, .w-card2) .x-hl {
-  color: #89CFF0; text-decoration: none;
-}
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-mini > div, .t-box, .x-answer, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .os-faq details, .lf-card) .os-btn:not(.os-btn--ghost) { background: #89CFF0; color: #081420; }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-mini > div, .t-box, .x-answer, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .os-faq details, .lf-card) .os-btn:not(.os-btn--ghost) .os-btn-arrow { background: rgba(8, 20, 32, 0.12); }
-:is(.os .os-main > section:nth-of-type(odd):not(:first-of-type), .os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf) :is(.x-card, .x-band, .t-service, .o-mod, .x-offer, .b-card, .b-lead, .h-svc, .lf-card) .os-textlink { color: var(--fg); }
 
 /* ── Band A: the light-panel leftovers never show (no white anywhere) ───── */
 .os .os-main > section.th-light, .os .os-main > section .th-light { --fg: #F3F2ED; --muted: #ADACA7; --fg-dim: #9AA6B2; }
@@ -118,6 +90,9 @@
    onto the box shadow, so the grid is never painted over. ─────────────── */
 .os-main > section ~ :is(section, .lf)::before { content: none; }
 .os-main ~ .lf { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 -30px 60px -30px rgba(0, 0, 0, 0.6); }
+/* Black rising over navy needs a slightly brighter leading edge to read. */
+.os .os-main > section:nth-of-type(odd):not(:first-of-type),
+.os .os-main:not(:has(> section:nth-of-type(odd):not(:first-of-type):last-of-type)) ~ .lf { box-shadow: inset 0 1px 0 rgba(137, 207, 240, 0.3), 0 -30px 60px -30px rgba(0, 0, 0, 0.7); }
 
 /* ── FAQ accordions on either band (Matt 12-15: "follow the theme") ────── */
 .os .os-main > section:not(:first-of-type) :is(.x-faq-split, .x-faq-boxed) .os-faq details {
@@ -134,7 +109,7 @@
 .os .os-main > section:not(:first-of-type) .os-faq summary { color: var(--fg); }
 
 /* ── THE LEAD FORM, polished (Matt 12-15: "the form can look a little
-   better"). Works on either band: the card is always the dark island. ─── */
+   better"). Works on either band: the card is always the navy island. ─── */
 .os .lf { padding: clamp(72px, 9vw, 128px) 0; }
 .os .lf-points li { color: var(--fg); }
 .os .lf-card {
@@ -170,7 +145,7 @@
 .os .lf-fine { color: #9AA6B2; text-align: center; }
 .os .lf-done p { color: #C3CCD4; }
 
-/* ── Stat cards: always the dark island, on either band ─────────────────── */
+/* ── Stat cards: always the navy island, on either band ─────────────────── */
 .os .os-main :is(.o-stats-grid, .h-stats-grid) li {
   background: linear-gradient(180deg, #0E2236 0%, #0A1928 100%);
   border: 1px solid rgba(137, 207, 240, 0.16);
@@ -182,16 +157,12 @@
 .os .os-main .h-stats-num { background: linear-gradient(100deg, #FFFFFF 0%, #BFE6F8 55%, #89CFF0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .os .os-main .h-stats-label { color: #C3CCD4; }
 
-/* Offer-page stat heading was written for blue; on band A it reads light. */
-.os .os-main > section:nth-of-type(even) .o-stats-h { color: var(--fg); }
-.os .os-main > section:nth-of-type(even) .o-stats-h .x-hl { color: var(--accent); text-decoration: none; }
-/* The first of the three steps keeps its accent edge on either band. */
-.os .os-main .o-steps li:first-child { border-color: rgba(137, 207, 240, 0.5); }
+/* The first card of a set keeps its accent edge on either band. */
+.os .os-main :is(.o-steps li, .x-mini > div, .t-boxes > li):first-child { border-color: rgba(137, 207, 240, 0.5); }
 
-/* The comparison table turns into cards on phones: solid dark cards, and the
+/* The comparison table turns into cards on phones: solid navy cards, and the
    group labels between them sit on the band itself. */
 @media (max-width: 860px) {
-  .os .os-main .o-cmp tbody tr:not(.o-cmp-group) { background: linear-gradient(180deg, #0E2236 0%, #0A1928 100%); }
-  .os .os-main > section:nth-of-type(odd):not(:first-of-type) .o-cmp .o-cmp-group th { color: #081420; }
-  .os .os-main > section:nth-of-type(even) .o-cmp .o-cmp-group th { color: #89CFF0; }
+  .os .os-main .o-cmp tbody tr:not(.o-cmp-group) { background: var(--band-b-card); }
+  .os .os-main .o-cmp .o-cmp-group th { color: #89CFF0; }
 }

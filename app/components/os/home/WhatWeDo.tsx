@@ -125,7 +125,7 @@ export default function WhatWeDo() {
           </div>
           <ol ref={list} className="w-stack" aria-label="Four steps">
             {STEPS.map((s, i) => (
-              <li key={s.n} className={`w-card2${i % 2 ? " w-card2--blue" : ""}`} style={{ "--w-i": i } as React.CSSProperties}>
+              <li key={s.n} className={`w-card2${i % 2 ? " w-card2--alt" : ""}`} style={{ "--w-i": i } as React.CSSProperties}>
                 <div className="w-card-in">
                   <div className="w-card-top">
                     <span className="w-n" aria-hidden="true">{s.n}</span>

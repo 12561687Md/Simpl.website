@@ -514,9 +514,10 @@
 
 /* ── SECTION THEMES (round 7, Matt 2026-12-07) ─────────────────────────
    Neighboring sections never match: near-black, a deep navy panel with the
-   baby-blue light, a light panel, and one solid baby-blue band. Text on each
-   is AA: light #0B0F14 / #3A4450 on #F2F5F8 (18:1, 9:1), accent text there
-   is the deep blue #0A5C85 (6.8:1); ink #081420 on #89CFF0 (10:1). */
+   baby-blue light, and a light panel (the solid baby-blue band was removed
+   12-15; app/bands.css now sets every section). Text on each is AA: light
+   #0B0F14 / #3A4450 on #F2F5F8 (18:1, 9:1), accent text there is the deep
+   blue #0A5C85 (6.8:1). */
 .os .th-black { background: #05070A; }
 .os .th-navy {
   position: relative; isolation: isolate;
@@ -543,9 +544,3 @@
 .os .th-light .os-faq summary svg { color: #3A4450; }
 .os .th-light .os-faq details[open] summary svg { color: var(--accent-ink); }
 .os .th-light .os-btn--ghost { color: var(--fg); border-color: rgba(11, 15, 20, 0.3); }
-.os .th-blue {
-  --fg: #081420; --muted: #163246; --accent-line: rgba(8, 20, 32, 0.25);
-  color: var(--fg); background: radial-gradient(60% 80% at 100% 100%, rgba(255, 255, 255, 0.35), transparent 60%), #89CFF0;
-}
-.os .th-blue :is(.x-hl, .x-pill) { color: #081420; }
-.os .th-blue .x-hl { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
