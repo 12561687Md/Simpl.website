@@ -7,7 +7,7 @@ Simpl is built for B2B service companies that sell to commercial buildings and f
 ## The three offers
 
 - [Simpl Growth](https://www.simpl.pro/growth): a private call list for a sales team. It finds the buildings in the client's trade and territory with a dated reason to buy (failed inspections, funded projects, contracts ending, new construction, buildings changing hands) and shows which buildings to call, the dated reason, the proof behind it, and who to ask for.
-- [Simpl Operations](https://www.simpl.pro/operations): back-office automation. Field reports drafted on the client's letterhead for a person to approve, an answered after-hours line that turns calls into numbered tickets (built and tested, in pilot), a morning brief for the owner, and deadlines and renewals.
+- [Simpl Operations](https://www.simpl.pro/operations): back-office automation. Field reports drafted on the client's letterhead for a person to approve, a 24/7 support line that answers every call, walks the caller through the fix and turns it into a numbered ticket in the client's own system (live for clients since December 15, 2026), a morning brief for the owner, and deadlines and renewals.
 - [Simpl for elevator companies](https://www.simpl.pro/industries/elevator): Simpl Growth for elevator service, repair and modernization companies in Ohio, Iowa, New Jersey, Maryland and Prince William County, Virginia: buildings with failed inspections, elevators sealed or out of service, certificates past due, contracts ending, and who services each elevator today, ranked into a daily call list.
 - [Simpl Enterprise](https://www.simpl.pro/enterprise): Growth and Operations together in one custom-branded portal: the client's logo, colors and own web address. Growth and Operations bought separately run in the Simpl-branded portal.
 
@@ -17,7 +17,9 @@ Every reason to call must pass four rules before it reaches a client's team: it 
 
 ## Case study
 
-- [Noovis](https://www.simpl.pro/success-stories): a network infrastructure and smart-building integrator in Hanover, Maryland, and a Simpl client since August 2026. Simpl built and runs a private portal under the Noovis brand that refreshes every hour across Maryland, Delaware, DC, Virginia, Pennsylvania and West Virginia. The system holds 5,045 organizations and tracks 55,000+ permits; 17,509 scored accounts were re-checked against the proof behind each score, and 352 facts on the top 50 accounts were re-checked against the live originals with zero mismatches. No sales results are published.
+- [Noovis](https://www.simpl.pro/success-stories/noovis): a network infrastructure and smart-building integrator in Hanover, Maryland, and a Simpl client since August 2026. Simpl built and runs a private portal under the Noovis brand that refreshes every hour across Maryland, Delaware, DC, Virginia, Pennsylvania and West Virginia. The system holds 5,045 organizations and tracks 55,000+ permits; 17,509 scored accounts were re-checked against the proof behind each score, and 352 facts on the top 50 accounts were re-checked against the live originals with zero mismatches. No sales results are published.
+
+- [24/7 support line for a managed network provider](https://www.simpl.pro/success-stories/support-line): after-hours guest calls for the campgrounds this client serves are now answered, walked through the fix, and turned into tickets in the client's own system. Set up on one video call; live since December 15, 2026.
 
 ## How it works
 
@@ -29,22 +31,71 @@ Every reason to call must pass four rules before it reaches a client's team: it 
 
 ## Key pages
 
-- [Home](https://www.simpl.pro/)
-- [How it works](https://www.simpl.pro/how-it-works)
-- [Why Simpl](https://www.simpl.pro/why-simpl)
-- [FAQ, grouped by topic](https://www.simpl.pro/faq)
-- [Blog](https://www.simpl.pro/blog)
-- [Simpl for elevator companies](https://www.simpl.pro/industries/elevator)
-- [Your reps need a reason to call](https://www.simpl.pro/resources/your-reps-need-a-reason-to-call)
-- [Free market report](https://www.simpl.pro/report): one short form, then the report opens on screen: the reasons buildings in your trade and state are ready to buy, a read of your website and Google listing, a positioning audit of your homepage, and three first moves
-- [Get started](https://www.simpl.pro/get-started): one short form for the free efficiency audit or a call
+### Services
 
-## Facts
+- [Simpl Enterprise: One Custom-Branded System for Your Company](https://www.simpl.pro/enterprise): Simpl Enterprise is Simpl Growth and Simpl Operations together in one custom-branded portal: your logo, your colors, your web address, with more logins, more of your systems connected, and a new website plus a year of SEO included.
+- [Simpl Growth: Find Buyers First for Building Services](https://www.simpl.pro/growth): Simpl Growth finds the commercial buildings about to buy before your competitors hear about it, then runs the call lists and follow-up for your sales team.
+- [Account Expansion: Every Building an Owner Runs](https://www.simpl.pro/growth/account-expansion): See every building an owner, operator or manager runs in your territory, so one won account becomes the next list of calls. Built and run by Simpl.
+- [Buying Signals for Building Service Sales Teams](https://www.simpl.pro/growth/buying-signals): Dated reasons a building is about to buy: failed inspections, funded projects, permits, contracts ending. Scored and ranked for your team by Simpl.
+- [Daily Call Lists and Account Briefs for Sales Teams](https://www.simpl.pro/growth/call-lists): A short, ranked call list every morning with a one-page brief per account: why now, what the building has, and who runs it. Built and run by Simpl.
+- [CRM Follow-Up Automation for Building Service Companies](https://www.simpl.pro/growth/crm-follow-up): We connect your call list to your CRM: accounts, notes and next steps flow in on their own and follow-ups are set for your reps. Built for you by Simpl.
+- [Market Intelligence for Commercial Building Services](https://www.simpl.pro/growth/market-intelligence): Every building in your territory that fits the work you sell, built for your trade and state, kept current and run for you by Simpl.
+- [Elevator Service and Modernization Sales Leads](https://www.simpl.pro/industries/elevator): Know who's buying first. Simpl shows elevator companies in Ohio, Iowa, Maryland, New Jersey and Virginia which buildings have a reason to call them now, ranked.
+- [Simpl Operations: Back-Office Automation for Service Companies](https://www.simpl.pro/operations): Simpl Operations takes field reports, after-hours calls, morning numbers and renewal dates off your team, one workflow at a time, inside the tools you already use.
+- [Field Report Automation for Service Crews](https://www.simpl.pro/operations/field-reports): Crews send photos and notes; a numbered, branded report in Word and PDF is drafted for a person to approve. Field report automation built by Simpl.
+- [Morning Briefs for Owners and Managers](https://www.simpl.pro/operations/morning-briefs): One short email every morning with what moved yesterday, what is due today and what needs a decision, built from your own systems by Simpl.
+- [Contract and Renewal Calendars for Service Companies](https://www.simpl.pro/operations/renewal-calendars): Every contract, inspection and certificate date in one calendar, with reminders early enough to renew. Built for building service companies by Simpl.
+- [24/7 Support Line and Call-to-Ticket for Service Companies](https://www.simpl.pro/operations/support-line): A 24/7 support line that answers every customer call and turns it into a numbered ticket for your team. Built and run by Simpl.
 
-- Company: Simpl, simpl.pro, serving the United States. Contact: team@simpl.pro
-- Pricing is not published. The free audit ends with a one-page plan and a flat quote. No per-seat credits, no lookup caps.
-- Terms: three months, then month to month. A one-year prepay is available.
-- Simpl does not sell territory exclusivity. A client's own accounts, notes and lists are private to that client and never sold.
-- Each client's data is kept in its own service and its own database. Sign-in is by emailed one-time code.
-- Software drafts reports and first notes for our team; a person checks anything that goes to a customer, and nothing is shown without proof.
-- Simpl also publishes older guides for single-location local businesses at /blog/. That work is not the company's current focus.
+### Proof
+
+- [Success Stories: Systems We Built for Clients](https://www.simpl.pro/success-stories): What our team built for clients who sell to commercial buildings, what each system reads, and how their teams use it every week.
+- [Noovis Case Study: Sales Intelligence for a Network Integrator](https://www.simpl.pro/success-stories/noovis): How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: what it tracks and what the team uses.
+- [Case Study: A 24/7 Support Line Live in About Two Hours](https://www.simpl.pro/success-stories/support-line): How Simpl put a 24/7 support line on a managed network provider's guest hotline: live in about two hours on one call, every call turned into a ticket in their own system.
+
+### Guides
+
+- [15 questions that show where your company's week goes](https://www.simpl.pro/resources/15-questions-that-show-where-your-week-goes): The fifteen questions we ask every B2B service company on the first call, published in full, and how to use them on your own team.
+- [How answer engines choose building service companies: GEO and AEO for commercial contractors](https://www.simpl.pro/resources/answer-engines-geo-aeo-building-service-companies): What generative engine optimization and answer engine optimization mean for elevator, fire, low-voltage and facility service companies, and the practical steps that make your company the one an answer engine names.
+- [Copper and POTS line retirement: a timely sales reason for alarm, elevator and network companies](https://www.simpl.pro/resources/copper-pots-line-retirement-sales-reason): Why carrier copper retirements and POTS line changes affect fire alarm communicators, elevator emergency phones and other building lines, and how service companies turn a retirement date into a call.
+- [Elevator inspections and certificate expiry dates as a sales signal for service companies](https://www.simpl.pro/resources/elevator-inspection-certificate-expiry-sales-signal): How elevator service companies use annual inspections, periodic tests and certificate dates to time their calls, and what those dates can and cannot tell you.
+- [Local SEO for commercial building service companies: how B2B contractors get found by facilities buyers](https://www.simpl.pro/resources/local-seo-commercial-building-service-companies): A practical local SEO plan for elevator, fire protection, low-voltage and facility service companies that sell to property managers, owners and facilities directors, not homeowners.
+- [NFPA 72 and NFPA 25 inspection cycles: what they mean for fire contractors' sales and scheduling](https://www.simpl.pro/resources/nfpa-72-nfpa-25-inspection-cycles-fire-contractors): A plain guide to the recurring inspection, testing and maintenance cycles in NFPA 72 and NFPA 25, and how fire contractors turn them into a predictable calendar of work.
+- [Account expansion for building service companies: find every building an owner or manager runs](https://www.simpl.pro/resources/property-owner-portfolios-account-expansion): How to turn one won building into a list of the next ones, by seeing every building the same owner, operator or property manager runs.
+- [Service contract renewal calendars: how building service companies stop losing renewals](https://www.simpl.pro/resources/service-contract-renewal-calendar): Why renewals slip, which dates to track for every customer, and how to set reminders early enough to renew, re-price or re-bid on your terms.
+- [What a market intelligence partner does for a commercial building service company](https://www.simpl.pro/resources/what-a-market-intelligence-partner-does): A plain explanation of market intelligence for building service companies: what it watches for, what your team gets every morning, how it connects to your CRM, and what it does not do.
+- [Your reps don't need more leads. They need a reason to call.](https://www.simpl.pro/resources/your-reps-need-a-reason-to-call): Why a short call list with a reason on every line beats a long lead list, and what a usable reason looks like.
+
+### Blog
+
+- [Simpl Blog: Selling to Buildings and Running Lean](https://www.simpl.pro/blog): Every Simpl article in one place: finding buildings about to buy, timing the call, follow-up that runs itself, and winning more work online.
+- [Automated Lead Follow-Up for Service Businesses](https://www.simpl.pro/blog/automated-lead-follow-up-for-service-businesses): A practical guide to automating lead follow-up: missed-call text-back, instant form replies, and reminder sequences that keep leads warm while you're on the job.
+- [Google Ads for Remodelers](https://www.simpl.pro/blog/google-ads-for-remodelers): A remodeling contractor's guide to Google Ads: high-intent keywords, why landing pages matter more than the ad, tracking real jobs not clicks, and defending your brand.
+- [How to Get More Google Reviews](https://www.simpl.pro/blog/how-do-i-get-more-google-reviews): More reviews mean more trust and better local ranking. Here's how to earn them steadily without violating Google's policies.
+- [How Long Does Local SEO Take to Work?](https://www.simpl.pro/blog/how-long-does-local-seo-take): Some fixes move your visibility in days, others compound for months. An honest breakdown of what happens when in local SEO, and what to measure while you wait.
+- [How Much Should a Service Business Spend on Marketing?](https://www.simpl.pro/blog/how-much-should-a-service-business-spend-on-marketing): A practical guide to setting a marketing budget for a local service business: the percentage-of-revenue rule of thumb, what to prioritize first, and how to measure return.
+- [How to Get More HVAC Leads](https://www.simpl.pro/blog/how-to-get-more-hvac-leads): An HVAC contractor's guide to generating leads: Local Services Ads for emergency calls, local SEO, maintenance-plan marketing, and fast follow-up that beats the competition.
+- [How to Get More Plumbing Leads](https://www.simpl.pro/blog/how-to-get-more-plumbing-leads): A plumber's guide to generating your own leads online: local SEO, Google's Local Services Ads, reviews, and answering the phone so emergency calls become booked jobs.
+- [How to Get More Roofing Leads](https://www.simpl.pro/blog/how-to-get-more-roofing-leads): A roofer's guide to generating quality leads: local SEO, Local Services Ads, storm-season readiness, reviews and trust, and following up before the competition does.
+- [How to Get Recommended by ChatGPT & AI Search](https://www.simpl.pro/blog/how-to-get-your-business-recommended-by-ai): AI assistants now answer "who should I call" questions directly. Here's what decides which local businesses they recommend, and how to become one of them.
+- [How to Market a Car Detailing Business](https://www.simpl.pro/blog/how-to-market-a-car-detailing-business): A detailer's marketing guide: winning local search, using before/after photos and short video, getting reviews, and turning one-time washes into recurring plans.
+- [How to Rank Higher on Google Maps](https://www.simpl.pro/blog/how-to-rank-higher-on-google-maps): A plain-English guide to ranking in Google's local 3-pack: what actually moves the needle for a local service business, and what's a waste of time.
+- [Local SEO for Auto Body Shops](https://www.simpl.pro/blog/local-seo-for-auto-body-shops): An auto body shop's guide to local SEO: ranking for collision and repair searches, managing reviews and insurance trust signals, and building service and location pages.
+- [Local Services Ads vs Google Ads](https://www.simpl.pro/blog/local-services-ads-vs-google-ads): A plain-English comparison of Google's Local Services Ads and standard Google Ads for local service businesses: how each is priced, who should use which, and why most use both.
+- [Marketing for Electricians](https://www.simpl.pro/blog/marketing-for-electricians): An electrician's marketing guide: local SEO, Local Services Ads, reviews and licensing trust, residential vs commercial targeting, and fast follow-up on service calls.
+- [SEO for Landscapers](https://www.simpl.pro/blog/seo-for-landscapers): A landscaper's guide to ranking on Google: service pages for lawn care, hardscaping, and design, a strong Google Business Profile, seasonal content, and before/after proof.
+- [Website Checklist for Service Businesses](https://www.simpl.pro/blog/website-checklist-for-service-businesses): A practical website checklist for local service businesses: the pages, trust signals, speed, mobile, schema, and conversion elements that turn visitors into booked jobs.
+- [What a Missed Call Costs a Service Business](https://www.simpl.pro/blog/what-happens-when-you-miss-a-customer-call): When a customer's call goes unanswered, they don't leave a voicemail, they call the next company on the list. What the research says about speed, and how to stop the leak.
+- [Why Isn't My Website on Google?](https://www.simpl.pro/blog/why-is-my-website-not-showing-up-on-google): If you can't find your own business on Google, one of a handful of things is usually wrong. Here's how to diagnose it, in order.
+
+### Company
+
+- [Simpl: The #1 Growth & Automation Partner for Commercial Services](https://www.simpl.pro): Know who's buying first. Simpl finds the commercial buildings about to buy before your competitors do, then runs the follow-through: call lists, CRM follow-up and a 24/7 support line.
+- [Simpl FAQ: Sales Intelligence for Building Services, Answered](https://www.simpl.pro/faq): Straight answers about Simpl: what it does, where the data comes from and how it is checked, setup and your CRM, contract terms, support, cost and data security.
+- [How Simpl Works: From Free Audit to a Working System](https://www.simpl.pro/how-it-works): How Simpl works in five steps: a free audit, a build around the tools you already use, a short launch, a release every week, and a monthly review.
+- [Privacy Policy](https://www.simpl.pro/privacy): What Simpl collects on its website, client portals, support phone line and business research, who helps us handle it, how long we keep it, and your choices. We never sell your data.
+- [Free Market Report for Building Service Companies](https://www.simpl.pro/report): See the reasons buildings in your state are ready to buy, what your website tells a buyer, and three first moves. Opens instantly, free.
+- [Terms of Service](https://www.simpl.pro/terms): Terms for using Simpl: the website, free scan, paid services and private client portals. North Carolina law applies.
+- [About Us: Built and Run for Building Service Companies](https://www.simpl.pro/why-simpl): Why owners pick Simpl: we build and run the system for elevator, fire, low-voltage, security, HVAC and concrete scanning companies, every reason to call is backed by proof, and the terms are plain.
+
+Full text of every page: https://www.simpl.pro/llms-full.txt
