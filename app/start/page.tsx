@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   // In reserve since 2026-07-23: pricing moved to the sales-call conversation.
   // Page stays live for direct links but is hidden from nav, search, and the
   // sitemap. Remove the robots block (and the sitemap exclusion in
-  // next-sitemap.config.js) to bring it back.
+  // app/sitemap.ts) to bring it back.
   robots: { index: false, follow: true },
   openGraph: {
     images: OG_IMAGE,

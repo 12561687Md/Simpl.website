@@ -13,12 +13,12 @@ Archived 2026-12-01. The free market report at `/report` replaced it as the site
 | API routes | `app/api/places/*`, `app/api/scan/authorize`, `app/api/capture-email` | Not moved: the archived pages call them |
 | Backend | `POST /scan/quick`, `/scan/full`, `/scan/serp-board` on the production API | Unchanged. The new report also calls `/scan/full` |
 
-Redirects (`next.config.ts`, temporary 307): `/scan` and `/results` open `/report`. `/scan?url=...` links in older emails land on `/report` too. Both archive paths are left out of the sitemap (`next-sitemap.config.js`).
+Redirects (`next.config.ts`, temporary 307): `/scan` and `/results` open `/report`. `/scan?url=...` links in older emails land on `/report` too. Both archive paths are left out of the sitemap (`app/sitemap.ts` never lists them).
 
 ## How to bring it back
 
 1. Move `app/archive/scan` back to `app/scan` and `app/archive/results` back to `app/results`, and change their imports from `../../` back to `../`.
-2. Delete the `/scan` and `/results` redirects in `next.config.ts` and the `/archive/*` exclude in `next-sitemap.config.js`.
+2. Delete the `/scan` and `/results` redirects in `next.config.ts` and add the pages to CORE in `app/sitemap.ts`.
 3. Point the `/archive/scan` links back to `/scan`: `app/components/ScanTool.tsx` (the `/archive/results` link), `app/api/capture-email/route.ts`, `app/lib/emails/contact-confirmation.ts`, and the "Scan before you reply" link in `app/api/contact/route.ts`.
 4. Set the page metadata back to indexable if it should rank again, and add it to the sitemap.
 5. Link it from wherever it should appear. `REPORT.href` in `app/lib/os/site.ts` controls every "Get my market report" button; leave it on `/report` unless the report is being retired too.
