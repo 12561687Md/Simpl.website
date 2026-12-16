@@ -99,7 +99,7 @@ export default function BlogIndex() {
         <section className="x-sec--tight x-tone-ink b-list" aria-label="All articles">
           <div className="os-wrap">
             <Link href={lead.href} className="b-lead">
-              <div className="b-lead-photo"><Image src={lead.image} alt={lead.alt} width={lead.w} height={lead.h} sizes="(max-width: 900px) 100vw, 55vw" priority /></div>
+              <div className="b-lead-photo"><Image src={lead.image} alt={lead.alt} width={lead.w} height={lead.h} sizes="(max-width: 900px) calc(100vw - 40px), 55vw" priority fetchPriority="high" /></div>
               <div className="b-lead-body">
                 <span className="b-meta">{fmt(lead.date)} · {lead.minutes} min read</span>
                 <h2>{lead.title}</h2>
