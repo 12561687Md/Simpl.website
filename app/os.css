@@ -663,3 +663,15 @@ a.os-article-card:hover { border-color: var(--muted); transform: translateY(-2px
 .os-video-ambient { cursor: pointer; }
 .os-video-play.os-video-play--corner { left: auto; top: auto; right: 16px; bottom: 16px; transform: none; }
 .os .os-video-play.os-video-play--corner:hover, .os .os-video-play.os-video-play--corner:active { transform: none; }
+
+/* 12-16 (Matt: "just leave a play button in the middle of the video, no teal caption box"): a plain round play button,
+   centered over the loop. */
+.os-video-playicon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(6, 7, 8, 0.45); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background-color 0.2s ease; }
+.os-video-playicon svg { margin-left: 4px; fill: #fff; }
+.os-video-playicon:hover { background: rgba(6, 7, 8, 0.65); transform: translate(-50%, -50%) scale(1.06); }
+.os-video-playicon:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .os-video-playicon, .os-video-playicon:hover { transition: none; transform: translate(-50%, -50%); } }

@@ -7,6 +7,7 @@ import { MotionConfig, motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { IMG, type ImgKey } from "../../lib/os/images";
 import { CONSULT } from "../../lib/os/site";
+import { BgPhoto } from "./x";
 import { STATUS_LABEL, moduleHref, type Module } from "../../lib/os/modules";
 
 /**
@@ -96,44 +97,19 @@ export function OfferHero({
   forWho?: string;
   proof?: Proof;
 }) {
-  const b = IMG[bg];
-  const c = IMG[card];
+  // 12-16 (Matt): every inner page uses the About page hero. A fast background photo, the crumbs, one H1 that says
+  // what the page is, who it is for and why, and an H2 that follows it up. No buttons, card or proof line here.
+  void card; void ghost; void primary; void forWho; void proof;
   return (
-    <MotionConfig reducedMotion="user">
-      <section className="o-hero">
-        <motion.div className="o-hero-bg" initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.2, ease: EASE }}>
-          <Image src={b.src} alt="" width={b.w} height={b.h} sizes="100vw" priority style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        </motion.div>
-        <div className="o-hero-shade" aria-hidden="true" />
-        <div className="os-wrap o-hero-grid">
-          <motion.div className="o-hero-copy" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-            {crumbs}
-            <h1 className="o-h1">{title}</h1>
-            {/* Kopp pass: no eyebrow above the H1. The brand label, where a page
-                carries one, reads as the line under it. */}
-            {label ? <p className="o-label">{label}</p> : null}
-            <p className="o-lede">{lede}</p>
-            <div className="o-ctas">
-              <Link href={primary.href} className="os-btn">
-                {primary.label}
-                <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
-              </Link>
-              <a href={ghost.href} className="os-btn os-btn--ghost os-btn--plain">{ghost.label}</a>
-            </div>
-            {forWho ? <p className="o-for">{forWho}</p> : null}
-            {proof ? <ProofLine p={proof} /> : null}
-          </motion.div>
-          <motion.figure
-            className="o-hero-card"
-            initial={{ opacity: 0, x: 60, rotate: 6 }}
-            animate={{ opacity: 1, x: 0, rotate: 2.5 }}
-            transition={{ duration: 0.5, ease: EASE, delay: 0.15 }}
-          >
-            <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 900px) 0px, 30vw" priority style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          </motion.figure>
-        </div>
-      </section>
-    </MotionConfig>
+    <section className="x-hero x-hero--page">
+      <div className="x-hero-media"><BgPhoto k={bg} priority /></div>
+      <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
+        {crumbs}
+        <h1 className="os-h1" style={{ maxWidth: 980 }}>{title}</h1>
+        {label ? <p className="o-label">{label}</p> : null}
+        <h2 className="x-lede x-hero-sub">{lede}</h2>
+      </div>
+    </section>
   );
 }
 
@@ -150,7 +126,7 @@ export function ModuleHero({ m, crumbs, offerName, forWho, proof }: { m: Module;
             <h1 className="o-h1 o-h1--module">{m.name}</h1>
             <p className="o-lede">{m.promise}</p>
             <div className="o-pills" aria-label={`${offerName} module status`}>
-              <span className={`o-status o-status--${m.status}`}>{STATUS_LABEL[m.status]}</span>
+              {m.status !== "live" ? <span className={`o-status o-status--${m.status}`}>{STATUS_LABEL[m.status]}</span> : null}
             </div>
             <div className="o-ctas">
               <Link href={CONSULT.href} className="os-btn">
@@ -197,7 +173,7 @@ export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; 
                   <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
                 </span>
                 <span className="o-mod-body">
-                  <span className={`o-status o-status--${m.status}`}>{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span>
+                  {m.status !== "live" ? <span className={`o-status o-status--${m.status}`}>{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span> : null}
                   <span className="o-mod-name">{m.name}</span>
                   <span className="o-mod-text">{m.promise}</span>
                   <span className="o-mod-go">Learn more <ArrowRight size={15} aria-hidden="true" /></span>

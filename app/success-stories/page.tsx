@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd } from "../components/os/ui";
 import CountUp from "../components/os/CountUp";
-import { Crumbs } from "../components/os/x";
+import { BgPhoto, Crumbs } from "../components/os/x";
 import { BRAND, OFFERS, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOME } from "../lib/os/casestudy";
 import { IMG, imgUrl } from "../lib/os/images";
@@ -93,12 +93,12 @@ export default function SuccessStoriesHub() {
           ]}
         />
 
-        <section className="ss-hero" aria-labelledby="ss-h">
-          <div className="ss-hero-bg" aria-hidden="true" />
-          <div className="os-wrap ss-hero-in">
+        <section className="x-hero x-hero--page" aria-labelledby="ss-h">
+          <div className="x-hero-media"><BgPhoto k="teamTable" priority /></div>
+          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
             <Crumbs items={crumbs} />
-            <h1 id="ss-h" className="ss-h1">What we built, and <span className="x-hl">how our clients use it</span>.</h1>
-            <p className="ss-lede">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</p>
+            <h1 id="ss-h" className="os-h1" style={{ maxWidth: 980 }}>Success stories: how building-service companies <span className="x-hl">win more work with Simpl</span>.</h1>
+            <h2 className="x-lede x-hero-sub">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</h2>
             <ul className="ss-stats" aria-label="From the Noovis story">
               {STORY_FACTS.map((f, i) => (
                 <li key={f.label}>

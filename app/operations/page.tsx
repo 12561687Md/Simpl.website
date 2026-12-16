@@ -60,17 +60,27 @@ export default function OperationsPage() {
         />
 
         <OfferHero
-          bg="opsFieldTech"
+          bg="svcOperations"
           card="workerHardHat"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.operations.name}
-          title={<>Run your business <span className="x-hl">more efficiently</span>.</>}
-          lede="Give your people their evenings back. We take the reports, calls, morning numbers and renewal dates off your team, one workflow at a time."
+          title={<>Back-office automation for service companies: <span className="x-hl">reports, calls and renewals, handled</span>.</>}
+          lede="We take the morning numbers, the after-hours calls and the renewal dates off your team, one workflow at a time, so your people get their evenings back."
           forWho={FOR_WHO.operations}
           proof={PROOF_OPERATIONS}
         />
 
-        <section className="o-sec">
+        <section id="modules" className="o-sec" aria-labelledby="mods-h">
+          <div className="os-wrap">
+            <Arrive from="right" className="o-head">
+              <h2 id="mods-h" className="os-h2">What we take <span className="x-hl">off your team</span>.</h2>
+              <p>Anything we build for you during setup, or that runs in pilot today, is marked on its card.</p>
+            </Arrive>
+            <ModuleGrid modules={MODS} />
+          </div>
+        </section>
+
+        <section className="o-sec o-sec--deep">
           <div className="os-wrap">
             <Arrive from="scale">
               <div className="x-answer">
@@ -81,16 +91,6 @@ export default function OperationsPage() {
                 </div>
               </div>
             </Arrive>
-          </div>
-        </section>
-
-        <section id="modules" className="o-sec o-sec--deep" aria-labelledby="mods-h">
-          <div className="os-wrap">
-            <Arrive from="right" className="o-head">
-              <h2 id="mods-h" className="os-h2">What we take <span className="x-hl">off your team</span>.</h2>
-              <p>Each piece says plainly whether it runs today or is something we build for you during setup.</p>
-            </Arrive>
-            <ModuleGrid modules={MODS} />
           </div>
         </section>
 

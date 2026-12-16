@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd } from "../components/os/ui";
-import { Crumbs } from "../components/os/x";
+import { BgPhoto, Crumbs } from "../components/os/x";
 import { BRAND, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { BLOG_POSTS } from "../lib/blog";
 import { ARTICLES, articleMeta } from "../lib/os/articles";
@@ -81,19 +81,18 @@ export default function BlogIndex() {
           ]}
         />
 
-        <section className="x-phero x-panel b-hero">
-          <div className="os-wrap">
-            <div className="x-phero-copy" style={{ maxWidth: 860 }}>
-              <Crumbs items={crumbs} />
+        <section className="x-hero x-hero--page">
+          <div className="x-hero-media"><BgPhoto k="blueprints" priority /></div>
+          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
+            <Crumbs items={crumbs} />
               <h1 className="os-h1">The {BRAND} blog: <span className="x-hl">win more work and run leaner</span>.</h1>
-              <p className="x-lede">{cards.length} plain articles from our team on finding buildings about to buy, follow-up that runs itself, and getting found online.</p>
+              <h2 className="x-lede x-hero-sub">{cards.length} plain articles from our team on finding buildings about to buy, follow-up that runs itself, and getting found online.</h2>
               <nav className="b-trades" aria-label="Start with your trade">
                 <span className="b-trades-h">Start with your trade</span>
                 <ul>
                   {TRADE_STARTS.map((t) => <li key={t.href}><Link href={t.href}>{t.label}</Link></li>)}
                 </ul>
               </nav>
-            </div>
           </div>
         </section>
 
