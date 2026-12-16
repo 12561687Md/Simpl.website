@@ -62,11 +62,16 @@ export default function WhatWeDo() {
     let stacking = false;
     let ticking = false;
     let current = 0;
+    // Speed pass 12-16: the scroll math runs only while the deck is near the
+    // screen, and a card's style is written only when its value changes.
+    let near = true;
+    const last: string[] = [];
 
     // Every card gets the height of the tallest, so a card always covers the
     // one under it completely. Read once per resize, never while scrolling.
     const measure = () => {
       ol.style.removeProperty("--w-eq");
+      last.length = 0;
       stacking = !reduce.matches && getComputedStyle(cards[0]).position === "sticky";
       if (stacking) {
         const tallest = Math.max(...inners.map((el) => el.offsetHeight));
@@ -90,19 +95,27 @@ export default function WhatWeDo() {
         if (cover[i] > 0.5) front = i;
         let depth = 0;
         for (let j = i + 1; j < cards.length; j++) depth += cover[j];
-        inners[i].style.setProperty("--w-s", (1 - depth * 0.035).toFixed(4));
-        inners[i].style.setProperty("--w-d", Math.min(0.5, depth * 0.22).toFixed(3));
+        const ws = (1 - depth * 0.035).toFixed(4);
+        const wd = Math.min(0.5, depth * 0.22).toFixed(3);
+        if (last[i] !== ws + wd) {
+          last[i] = ws + wd;
+          inners[i].style.setProperty("--w-s", ws);
+          inners[i].style.setProperty("--w-d", wd);
+        }
       }
       if (front !== current) { current = front; setActive(front); }
     };
 
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    const onScroll = () => { if (near && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (near) onScroll(); }, { rootMargin: "50% 0px" });
+    io.observe(ol);
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure, { passive: true });
     reduce.addEventListener("change", measure);
     document.fonts?.ready.then(measure).catch(() => {});
     return () => {
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
       reduce.removeEventListener("change", measure);
