@@ -20,7 +20,7 @@ Matt sent two videos by the designer Kopp: "10 steps to unslop a hero" and "a $2
 | S1 | Section transitions | Sections stacked edge to edge | Each section rises over the last with rounded top corners and a light edge, widening to full bleed as it enters |
 | S2 | Page transitions | None | A panel lifts off each new page (`app/template.tsx`); first load skips it |
 | S3 | Subtle parallax | Hero only | Hero media and copy, plus story, closing and split photos sitewide |
-| S4 | Scroll animations | CSS scroll timelines (Chrome only) | IntersectionObserver reveals in every browser, directional per section |
+| S4 | Scroll animations | CSS scroll timelines (Chrome only) | IntersectionObserver reveals in every browser, directional per section. Homepage steps section (`WhatWeDo.tsx`, `.w-*` in `app/home.css`) rebuilt to Kopp's reference: a sticky photo panel on the left carrying the section heading (its photo cross-fades to the step in front), and on the right four sticky stacking cards (01 to 04, navy and baby blue alternating) that slide up over each other, the covered ones shrinking, dimming and peeking 14px at the top like a deck. Native page scroll, no pin; section is about 2.5 screens tall. Phones: panel on top (not sticky), cards still stack, each with its photo as a thumbnail. Reduced motion and short screens: plain list |
 | S5 | Cursor interactions | Hero lean only | A trailing ring that swells over links and media; magnetic buttons; hero scene leans from the pointer |
 | S6 | Media showcase | None | Photos below the fold open from a smaller rounded window while the picture settles from a zoom |
 | S7 | Micro-interactions | Card hovers existed | Buttons glow, lift their arrow and press in; cards press in; header links roll |
