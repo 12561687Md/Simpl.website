@@ -18,10 +18,10 @@
  * To refresh: recount, change the value, move the date above.
  */
 export const COUNTS = [
-  { value: "121,035", label: "elevators across five states" },
-  { value: "615,814", label: "inspection citations tracked" },
-  { value: "99,908", label: "building permits tracked" },
-  { value: "29,133", label: "senior living communities with 16 or more beds" },
+  { value: "121,035+", label: "elevators across five states" },
+  { value: "615,814+", label: "inspection citations tracked" },
+  { value: "99,908+", label: "building permits tracked" },
+  { value: "29,133+", label: "senior living communities with 16 or more beds" },
 ] as const;
 
 /**
@@ -36,8 +36,8 @@ export const COUNTS = [
  * The "5 of 5" tile was removed for good (Matt, 2026-12-15).
  */
 export const PROOF = [
-  { value: "5,045", label: "organizations found for one network integrator across its six-state market" },
-  { value: "17,509", label: "scored accounts re-checked, line by line, against the proof behind each score" },
+  { value: "5,045+", label: "organizations found for one network integrator across its six-state market" },
+  { value: "17,509+", label: "scored accounts re-checked, line by line, against the proof behind each score" },
   { value: "352", label: "facts on a client's top 50 accounts checked against the originals, with zero mismatches" },
 ] as const;
 
@@ -49,10 +49,10 @@ export const PROOF = [
  * to seven words. Change a value here only together with its source above.
  */
 export const HOME_STATS = [
-  { value: "121,035", label: "Elevators tracked in five states" },
-  { value: "615,814", label: "Inspection citations tracked" },
-  { value: "99,908", label: "Building permits tracked" },
-  { value: "5,045", label: "Organizations found for one client" },
+  { value: "121,035+", label: "Elevators tracked in five states" },
+  { value: "615,814+", label: "Inspection citations tracked" },
+  { value: "99,908+", label: "Building permits tracked" },
+  { value: "5,045+", label: "Organizations found for one client" },
 ] as const;
 
 export const ELEVATOR_STATES = [
