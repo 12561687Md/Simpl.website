@@ -8,7 +8,7 @@ import { PROOF_OPERATIONS } from "../lib/os/pageproof";
 import { faqLd, faqsById } from "../lib/os/faq";
 import "../offer.css";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { Boxes, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
+import { BgPhoto, Boxes, Crumbs, Photo, ReportCtas, THead } from "../components/os/x";
 import { BRAND, CTA, ORG_REF, SITE_URL, breadcrumb, webPageLd } from "../lib/os/site";
 import { IMG, imgUrl } from "../lib/os/images";
 
@@ -67,15 +67,13 @@ export default function HowItWorksPage() {
           ]}
         />
 
-        <section className="x-phero x-panel">
-          <div className="os-wrap x-phero-grid">
-            <div className="x-phero-copy">
-              <Crumbs items={crumbs} />
+        <section className="x-hero x-hero--page">
+          <div className="x-hero-media"><BgPhoto k="techAtPanel" priority /></div>
+          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
+            <Crumbs items={crumbs} />
               <h1 className="os-h1">How {BRAND} works: from a free audit to <span className="x-hl">a system your team uses every day</span>.</h1>
-              <p className="x-lede">Five steps. You answer questions and review what we build; we do the rest, and we keep it right after it is live.</p>
+              <h2 className="x-lede x-hero-sub">Five steps. You answer questions and review what we build; we do the rest, and we keep it right after it is live.</h2>
               <ReportCtas secondary={CTA.audit} />
-            </div>
-            <Photo k="techAtPanel" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 

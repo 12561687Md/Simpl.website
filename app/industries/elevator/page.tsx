@@ -128,13 +128,13 @@ export default function ElevatorIndustryPage() {
         <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), service, breadcrumb(crumbs), faqLd(FAQ, PATH), ...screensLd(SHOTS)]} />
 
         <OfferHero
-          bg="elevShaftRig"
+          bg="tradeElevatorAtrium"
           card="elevPanel"
           crumbs={<Crumbs items={crumbs} />}
           label={LABEL}
           pill="For elevator service and modernization companies"
-          title={<>Know who&apos;s <span className="x-hl">buying first</span>.</>}
-          lede="Failed inspections, elevators out of service, certificates past due, contracts ending. Our team finds the buildings in your territory with a reason to call you and puts them in front of your sales team, ranked, every morning."
+          title={<>Elevator service and modernization leads: <span className="x-hl">know which buildings are buying first</span>.</>}
+          lede="Failed inspections, elevators out of service, certificates past due, contracts ending. We rank the buildings in your territory with a reason to call and put them in front of your sales team every morning."
           primary={TERRITORY}
           ghost={{ label: "See the screens", href: "#screens" }}
           forWho="Built for owners, VP Sales and branch sales managers at independent and regional elevator service, repair and modernization companies."

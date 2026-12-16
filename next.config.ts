@@ -74,6 +74,26 @@ const nextConfig: NextConfig = {
   // Photos and product screens are served as AVIF where the browser takes it,
   // WebP otherwise, resized to the slot by next/image.
   images: { formats: ["image/avif", "image/webp"] },
+  // Lighthouse 12-16: the three CSS files were render-blocking (~600 ms on slow 4G). Inlining them in the HTML lets
+  // the first paint happen without waiting on a second round trip.
+  experimental: { inlineCss: true },
+  // Lighthouse 12-16 (Best Practices, trust and safety): strong HSTS, frame control, origin isolation. A full
+  // script CSP / Trusted Types is not here on purpose: Google Analytics and Next's inline scripts would need nonces.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return MOVED.map(([source, destination]) => ({ source, destination, statusCode: 301 as const }));
   },
