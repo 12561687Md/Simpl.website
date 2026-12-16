@@ -54,17 +54,27 @@ export default function GrowthPage() {
         />
 
         <OfferHero
-          bg="rebarWorker"
+          bg="svcGrowth"
           card="fireHorn"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.growth.name}
-          title={<>Generate and capture <span className="x-hl">more revenue</span>.</>}
-          lede="We find the buildings about to buy before your competitors hear about it, then hand your team a short call list every morning with the reason and who to ask for."
+          title={<>Sales leads for building-service companies: <span className="x-hl">the buildings ready to buy</span>, before your competitors know.</>}
+          lede="Our team finds them in your territory and hands your reps a short call list every morning, with the reason to call and who to ask for."
           forWho={FOR_WHO.growth}
           proof={PROOF_GROWTH}
         />
 
-        <section className="o-sec">
+        <section id="modules" className="o-sec" aria-labelledby="mods-h">
+          <div className="os-wrap">
+            <Arrive from="left" className="o-head">
+              <h2 id="mods-h" className="os-h2">What we build <span className="x-hl">for your sales team</span>.</h2>
+              <p>Anything we build for you during setup, or that runs in pilot today, is marked on its card.</p>
+            </Arrive>
+            <ModuleGrid modules={MODS} />
+          </div>
+        </section>
+
+        <section className="o-sec o-sec--deep">
           <div className="os-wrap">
             <Arrive from="scale">
               <div className="x-answer">
@@ -75,16 +85,6 @@ export default function GrowthPage() {
                 </div>
               </div>
             </Arrive>
-          </div>
-        </section>
-
-        <section id="modules" className="o-sec o-sec--deep" aria-labelledby="mods-h">
-          <div className="os-wrap">
-            <Arrive from="left" className="o-head">
-              <h2 id="mods-h" className="os-h2">What we build <span className="x-hl">for your sales team</span>.</h2>
-              <p>Each piece says plainly whether it runs for clients today or is something we build for you during setup.</p>
-            </Arrive>
-            <ModuleGrid modules={MODS} />
           </div>
         </section>
 

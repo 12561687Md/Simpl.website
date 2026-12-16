@@ -59,16 +59,26 @@ export default function EnterprisePage() {
         />
 
         <OfferHero
-          bg="elevCabins"
+          bg="svcEnterprise"
           card="seniorCampus"
           crumbs={<Crumbs items={crumbs} />}
           pill={OFFERS.enterprise.name}
-          title={<>Run and grow the whole company <span className="x-hl">from one system</span>.</>}
-          lede="Growth and Operations together in one custom-branded portal: your logo, your colors, your web address. Plus a new website and your first year of SEO, included."
+          title={<>One custom-branded system to <span className="x-hl">run and grow your service company</span>.</>}
+          lede="Growth and Operations in one portal with your logo, colors and web address, plus a new website and your first year of SEO."
           ghost={{ label: "See what is inside", href: "#modules" }}
           forWho={FOR_WHO.enterprise}
           proof={PROOF_ENTERPRISE}
         />
+
+        <section id="modules" className="o-sec o-sec--deep" aria-labelledby="mods-h">
+          <div className="os-wrap">
+            <Arrive from="right" className="o-head">
+              <h2 id="mods-h" className="os-h2">Everything in Growth and Operations, <span className="x-hl">in one portal</span>.</h2>
+              <p>Anything we build for you during setup, or that runs in pilot today, is marked on its card.</p>
+            </Arrive>
+            <ModuleGrid modules={MODULES} showOffer />
+          </div>
+        </section>
 
         <section className="o-sec">
           <div className="os-wrap">
@@ -90,16 +100,6 @@ export default function EnterprisePage() {
               <h2 id="diff-h" className="os-h2">What changes when the portal is <span className="x-hl">custom-branded to you</span>.</h2>
             </Arrive>
             <Pairs items={DIFFERENT} />
-          </div>
-        </section>
-
-        <section id="modules" className="o-sec" aria-labelledby="mods-h">
-          <div className="os-wrap">
-            <Arrive from="right" className="o-head">
-              <h2 id="mods-h" className="os-h2">Everything in Growth and Operations, <span className="x-hl">in one portal</span>.</h2>
-              <p>Each piece says plainly whether it runs for clients today or is something we build for you.</p>
-            </Arrive>
-            <ModuleGrid modules={MODULES} showOffer />
           </div>
         </section>
 

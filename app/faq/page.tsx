@@ -3,7 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { FaqList } from "../components/os/Sections";
 import { JsonLd } from "../components/os/ui";
-import { Crumbs, Photo } from "../components/os/x";
+import { BgPhoto, Crumbs, Photo } from "../components/os/x";
 import { ContactOptions } from "../components/os/Persuade";
 import "../offer.css";
 import { BRAND, SITE_URL, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF, breadcrumb, webPageLd } from "../lib/os/site";
@@ -32,17 +32,15 @@ export default function FaqPage() {
         {/* The same list renders the answers and the FAQPage schema. */}
         <JsonLd data={[webPageLd(PATH, TITLE, DESCRIPTION), faqLd(FAQS, PATH), breadcrumb(crumbs)]} />
 
-        <section className="x-phero x-panel">
-          <div className="os-wrap x-phero-grid">
-            <div className="x-phero-copy">
-              <Crumbs items={crumbs} />
+        <section className="x-hero x-hero--page">
+          <div className="x-hero-media"><BgPhoto k="accessFingerprint" priority /></div>
+          <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
+            <Crumbs items={crumbs} />
               <h1 className="os-h1">{BRAND} FAQ: <span className="x-hl">straight answers</span> before the first call.</h1>
-              <p className="x-lede">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence, grouped by topic. Still stuck? Email <a href={`mailto:${TEAM_EMAIL}`} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_EMAIL}</a> or call <a href={TEAM_PHONE_HREF} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_PHONE_DISPLAY}</a>.</p>
+              <h2 className="x-lede x-hero-sub">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence, grouped by topic. Still stuck? Email <a href={`mailto:${TEAM_EMAIL}`} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_EMAIL}</a> or call <a href={TEAM_PHONE_HREF} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_PHONE_DISPLAY}</a>.</h2>
               <nav aria-label="FAQ topics" style={{ display: "flex", flexWrap: "wrap", gap: "10px 22px" }}>
                 {FAQ_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="os-textlink">{g.title}</a>)}
               </nav>
-            </div>
-            <Photo k="accessFingerprint" offset className="x-phero-photo" priority sizes="(max-width: 960px) 100vw, 46vw" />
           </div>
         </section>
 

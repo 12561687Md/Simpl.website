@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd, TextLink } from "../components/os/ui";
-import { BgPhoto, Crumbs } from "../components/os/x";
+import { BgPhoto, Crumbs, Photo } from "../components/os/x";
 import { BRAND, ORG_REF, POSITIONING, SITE_URL, breadcrumb } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
 import { ContactOptions, TradeGrid } from "../components/os/Persuade";
@@ -54,11 +54,22 @@ export default function WhySimplPage() {
           </div>
         </section>
 
-        <section className="x-sec x-tone-graphite" aria-labelledby="why-h">
+        <section className="x-sec x-tone-graphite" aria-labelledby="who-h">
+          <div className="os-wrap">
+            <div className="x-head os-reveal">
+              <h2 id="who-h" className="os-h2">Who we build for.</h2>
+              <p className="x-lede">Companies that sell a service to commercial buildings. Each trade buys on a different record, so each gets its own system.</p>
+            </div>
+            <TradeGrid />
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-ink" aria-labelledby="why-h">
           <div className="os-wrap x-check">
-            <div className="os-reveal" style={{ display: "grid", gap: 20, alignContent: "start" }}>
+            <div className="os-reveal x-check-side" style={{ display: "grid", gap: 20, alignContent: "start" }}>
               <h2 id="why-h" className="os-h2">Six things we hold ourselves to.</h2>
               <p className="x-lede">{BRAND} is a market intelligence partner for companies that sell to commercial buildings. We find the buildings in your trade and territory with a dated reason to buy, and run the follow-through with your team.</p>
+              <Photo k="stepRun" sizes="(max-width: 900px) 100vw, 40vw" offset />
             </div>
             <ul className="x-steps os-reveal" style={{ alignContent: "start" }}>
               {REASONS.map((r, i) => (
@@ -71,26 +82,19 @@ export default function WhySimplPage() {
           </div>
         </section>
 
-        <section className="x-sec x-tone-ink" aria-labelledby="who-h">
-          <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="who-h" className="os-h2">Who we build for.</h2>
-              <p className="x-lede">Companies that sell a service to commercial buildings. Each trade buys on a different record, so each gets its own system.</p>
-            </div>
-            <TradeGrid />
-          </div>
-        </section>
-
         <section className="x-sec x-tone-navy" aria-labelledby="proof-h">
           <div className="os-wrap">
-            <div className="x-row-copy os-reveal" style={{ maxWidth: 760 }}>
-              <h2 id="proof-h" className="os-h2">Proof, not promises: a system running for a real client.</h2>
-              <p>A Mid-Atlantic network integrator runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
-              <TextLink href="/success-stories/noovis">Read the success story</TextLink>
+            <div className="x-check">
+              <div className="x-row-copy os-reveal">
+                <h2 id="proof-h" className="os-h2">Proof, not promises: a system running for a real client.</h2>
+                <p>A Mid-Atlantic network integrator runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
+                <TextLink href="/success-stories/noovis">Read the success story</TextLink>
+              </div>
+              <Photo k="stepCall" sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
           </div>
           <div className="os-wrap" style={{ marginTop: 56 }}>
-            <h2 className="os-h2" style={{ fontSize: "var(--fs-2)", marginBottom: 20 }}>Talk to the people who build your system.</h2>
+            <h2 className="os-h2" style={{ fontSize: "var(--fs-2)", marginBottom: 20 }}>See the buildings in <span className="x-hl">your territory</span> before you sign anything.</h2>
             <ContactOptions />
           </div>
         </section>

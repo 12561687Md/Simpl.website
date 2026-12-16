@@ -161,9 +161,8 @@ export default function BrandVideo() {
               />
             ) : null}
             {mode !== "full" ? (
-              <button type="button" className={`os-btn os-video-play${moving ? " os-video-play--corner" : ""}`} onClick={startFull}>
-                <span className="os-btn-arrow" aria-hidden="true"><Play size={16} strokeWidth={1.75} /></span>
-                {fullLabel}
+              <button type="button" className="os-video-playicon" onClick={startFull} aria-label={fullLabel}>
+                <Play size={30} strokeWidth={1.75} aria-hidden="true" />
               </button>
             ) : null}
           </>
