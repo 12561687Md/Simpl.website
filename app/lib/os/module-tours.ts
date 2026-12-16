@@ -73,7 +73,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "Your whole territory, built for your trade and your state, with the owner behind every building. We build it, keep it current and run it for you.",
     },
     tourTitle: "From a blank territory to", tourHl: "your whole market",
-    tourLede: "Click through how we build it. Every screen is a sample.",
+    tourLede: "How we build it, in four steps.",
     steps: [
       { label: "Your trade", title: "We start with your trade and your state", text: "On the first call we agree which moments move sales in your trade and your state.", screen: { icon: "notes", title: "Your setup", rows: [["Trade", "Elevator service"], ["State", "Your state"], ["Signals", "Inspections, permits, contracts"]] } },
       { label: "Every building", title: "We load every building that fits", text: "Every building that fits your trade, by county and ZIP code, with the owner or operator behind it.", screen: { icon: "map", title: "Your market", rows: [["View", "By county and ZIP code"], ["Each pin", "A building that fits your trade"], ["Behind it", "The owner or operator"]] } },
@@ -97,7 +97,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "A failed inspection, a funded project, a permit, a contract ending or a new owner. We find the dated reason and put the most ready buildings at the top of your list.",
     },
     tourTitle: "One signal, from the building to", tourHl: "your rep's first line",
-    tourLede: "Step through one buying signal. The screens are samples.",
+    tourLede: "One buying signal, from first sign to the call.",
     steps: [
       { label: "The event", title: "Something changes at a building", text: "A failed inspection, a funded project, a permit, a contract ending or a new owner. Each one starts a buying cycle.", screen: { icon: "building", title: "New event", tag: "New", rows: [["Building", "Sample office tower"], ["Event", "Failed inspection"], ["Date", "Dated, never guessed"]] } },
       { label: "The proof", title: "The reason is written out", text: "Each building carries the reason in plain words with the proof attached, so nobody has to take it on faith.", screen: { icon: "file", title: "Reason to call", rows: [["Reason", "One plain sentence"], ["Proof", "Attached to the account"], ["Checked", "By our team"]] } },
@@ -122,7 +122,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "Ranked by how ready each account is, with a one-page brief on every building: why now, what it has and who runs it.",
     },
     tourTitle: "One rep's morning,", tourHl: "call by call",
-    tourLede: "Click through a rep's morning. The screens are samples.",
+    tourLede: "A rep's morning, start to finish.",
     steps: [
       { label: "First thing", title: "The list is waiting", text: "Short enough to work through before lunch, ranked by how ready each account is.", screen: { icon: "list", title: "Today's calls", rows: [["Length", "Short enough to finish"], ["Order", "Most ready first"], ["Territory", "Your branch only"]] } },
       { label: "The brief", title: "One page per account", text: "Why now, what is in the building and who runs it, on one page your rep can read in a minute.", screen: { icon: "file", title: "Account brief", rows: [["Why now", "The dated reason"], ["The building", "What it has"], ["Who decides", "Who runs it"]] } },
@@ -147,7 +147,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "We connect your call list to the CRM you already use, so accounts, notes and follow-ups land on their own and no account goes quiet.",
     },
     tourTitle: "What it looks like", tourHl: "once we build it",
-    tourLede: "Step through one account after a call. The screens are samples.",
+    tourLede: "One account, from the call to the next step.",
     steps: [
       { label: "After the call", title: "The account is already there", text: "New accounts and their reasons land in your CRM with the proof attached.", screen: { icon: "building", title: "New account", rows: [["Source", "Your call list"], ["Reason", "Attached"], ["Typed in by hand", "No"]] } },
       { label: "Next step", title: "The follow-up sets itself", text: "After a call, the next step goes on the rep's calendar with a due date.", screen: { icon: "calendar", title: "Follow-up", tag: "Scheduled", rows: [["Task", "Call back with a quote"], ["Owner", "The rep who called"], ["Due", "A set date"]] } },
@@ -171,7 +171,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "Every building an owner, operator or manager runs in your territory, on one screen, so one won account becomes your next list of calls.",
     },
     tourTitle: "From one win to", tourHl: "the next list of calls",
-    tourLede: "Click through one account opening up. The screens are samples.",
+    tourLede: "One account opening up, step by step.",
     steps: [
       { label: "The win", title: "You win a building", text: "A new service contract, a repair, a first job. One building, one customer.", screen: { icon: "check", title: "New customer", tag: "Won", rows: [["Building", "Sample medical office"], ["Work", "Service contract"], ["Owner", "Sample property group"]] } },
       { label: "The owner", title: "We show who owns and runs it", text: "Buildings are tied to the companies that own and run them.", screen: { icon: "users", title: "Owner", rows: [["Company", "Sample property group"], ["Runs", "Buildings across your territory"], ["Linked", "By our team"]] } },
@@ -197,7 +197,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "One short email each morning with what moved yesterday, what is due today and what needs a decision, pulled from the tools you already use.",
     },
     tourTitle: "Your morning,", tourHl: "once it is built",
-    tourLede: "Open the sample brief and step through it.",
+    tourLede: "What lands in your inbox, and what happens next.",
     steps: [
       { label: "Before 7", title: "One email lands", text: "Yesterday's numbers, today's due dates and anything stuck, in plain words.", screen: { icon: "mail", title: "Your morning brief", tag: "New", rows: [["From", "Your own systems"], ["Length", "One short read"], ["Built by hand", "Never"]] } },
       { label: "Yesterday", title: "What moved", text: "Jobs closed, calls taken and money in, pulled from the tools you already use.", screen: { icon: "check", title: "Yesterday", rows: [["Jobs", "Closed and opened"], ["Calls", "Taken and missed"], ["Money", "In and owed"]] } },
@@ -223,7 +223,7 @@ export const TOURS: Record<string, ModuleTour> = {
     },
     photo: "techTablet",
     tourTitle: "One job, from the site to", tourHl: "a signed report",
-    tourLede: "Step through one report. The screens are samples.",
+    tourLede: "One report, from the site to your customer.",
     steps: [
       { label: "On site", title: "The crew sends what they have", text: "Photos, scans and notes from the job, sent the way they already do.", screen: { icon: "camera", title: "From the field", rows: [["Photos", "From the crew's phone"], ["Notes", "Typed or spoken"], ["New app to learn", "None"]] } },
       { label: "Drafted", title: "A numbered report is drafted", text: "Numbered the way you number them, in your template and your colors, in Word and PDF.", screen: { icon: "file", title: "Draft report", tag: "Draft", rows: [["Number", "Your numbering"], ["Template", "Yours"], ["Formats", "Word and PDF"]] } },
@@ -247,7 +247,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "Nights, weekends and holidays, your customers reach a calm, clear voice under your company's name, and your team starts the day with numbered tickets instead of voicemail.",
     },
     tourTitle: "A call at 2 a.m.,", tourHl: "start to finish",
-    tourLede: "Click through one after-hours call. The ticket and the building are samples.",
+    tourLede: "One after-hours call, from the first ring to fixed.",
     steps: [
       { label: "2:07 a.m.", title: "A customer calls after hours", text: "Your office is dark. The line picks up under your company's name, in a calm, clear voice.", screen: { icon: "phone", title: "Incoming call", tag: "Answered", rows: [["Line", "Your company, after hours"], ["Caller", "A building manager"], ["Wait", "No hold music"]] } },
       { label: "2:08 a.m.", title: "The line takes it down", text: "Who is calling, which building, what is wrong and how to reach them, written out while they talk.", screen: { icon: "notes", title: "Call notes", rows: [["Caller", "Sample property manager"], ["Building", "Sample office tower"], ["Problem", "Elevator stopped between floors"], ["Callback", "Number confirmed"]] } },
@@ -272,7 +272,7 @@ export const TOURS: Record<string, ModuleTour> = {
       lede: "Every contract end date, inspection and certificate your company and your customers depend on, in one calendar, with reminders early enough to act.",
     },
     tourTitle: "One contract, from signed to", tourHl: "renewed on time",
-    tourLede: "Step through one renewal. The screens are samples.",
+    tourLede: "One renewal, from the first reminder to signed.",
     steps: [
       { label: "Gathered", title: "Every date in one place", text: "Contracts, inspections, certificates and warranties, by customer and by building.", screen: { icon: "calendar", title: "Your calendar", rows: [["Contracts", "End dates"], ["Inspections", "Due dates"], ["Certificates", "Expiry dates"]] } },
       { label: "Your rules", title: "You decide who hears and when", text: "Who gets reminded, how early, and what happens next.", screen: { icon: "users", title: "Reminder rules", rows: [["Who", "The account owner"], ["When", "Early enough to act"], ["Then", "Renew, re-bid or schedule"]] } },
