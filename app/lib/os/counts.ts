@@ -24,6 +24,25 @@ export const COUNTS = [
   { value: "29,133", label: "senior living communities with 16 or more beds" },
 ] as const;
 
+/**
+ * PROOF the systems work for a client (Matt, 2026-12-15: "better stats... that
+ * prove we can help companies and not just pull records"). All four are
+ * already published on /success-stories/noovis (casestudy.ts STORY_FACTS and
+ * STORY_HOW), each from Simpl's own project files (paths in Simpl.master):
+ *  - 5,045: clients/noovis/NOOVIS_PLAYBOOK.md:61
+ *  - 17,509: clients/noovis/RELEASE_2026-10-16.md:34
+ *  - 352 with zero mismatches: clients/noovis/outbound/DEMO_2026-10-09.md:41-42
+ *  - 5 of 5: clients/noovis/RELEASE_2026-10-16.md:9-13 (all five requests in
+ *    one round shipped in the October 16 release)
+ * No sales or revenue result is claimed: none is documented yet.
+ */
+export const PROOF = [
+  { value: "5,045", label: "organizations found for one network integrator across its six-state market" },
+  { value: "17,509", label: "scored accounts re-checked, line by line, against the proof behind each score" },
+  { value: "352", label: "facts on a client's top 50 accounts checked against the originals, with zero mismatches" },
+  { value: "5 of 5", label: "changes a client asked for in one round, all shipped in the next weekly release" },
+] as const;
+
 export const ELEVATOR_STATES = [
   { st: "New Jersey", n: "43,298" },
   { st: "Ohio", n: "38,520" },

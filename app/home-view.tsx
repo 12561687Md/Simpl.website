@@ -20,7 +20,9 @@ import { brandVideoLd } from "./lib/os/video";
 import { IMG, imgUrl, type ImgKey } from "./lib/os/images";
 import { NICHES } from "./lib/os/niches";
 import { modulesFor, moduleHref } from "./lib/os/modules";
-import { COUNTS, ELEVATOR_STATES } from "./lib/os/counts";
+import { COUNTS, PROOF } from "./lib/os/counts";
+import CountUp from "./components/os/CountUp";
+import MorningList from "./components/os/home/MorningList";
 
 // The category line is the title tag (Matt, 2026-11-30). It reads from the same
 // constants as the H1, so the claim slot changes both at once.
@@ -84,7 +86,7 @@ export default function HomeView() {
         <Hero />
 
         {/* 2. Who we build for, right after the hero. */}
-        <section className="x-sec h-trades-sec th-navy" aria-labelledby="trades-h">
+        <section className="x-sec h-trades-sec" aria-labelledby="trades-h">
           <div className="os-wrap">
             <THead id="trades-h" title={<>Built for companies that sell to <span className="x-hl">commercial buildings</span>.</>} lede="Every trade buys on a different signal. We build your system around the ones that move your sales, in your state." />
           </div>
@@ -93,7 +95,7 @@ export default function HomeView() {
         </section>
 
         {/* 3. Services: the three offers and what is inside each. */}
-        <section id="services" className="x-sec h-svc-sec th-light" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
+        <section id="services" className="x-sec h-svc-sec" aria-labelledby="offers-h" style={{ scrollMarginTop: "var(--os-header-h)" }}>
           <div className="os-wrap">
             <THead id="offers-h" center title={<>What {BRAND} <span className="x-hl">does for you</span>.</>} lede="Three ways to work with us. Most companies start with the one that pays back fastest, then add the next." />
             <div className="h-svcs">
@@ -117,24 +119,24 @@ export default function HomeView() {
         {/* 4. What we do for you, step by step (replaces "Follow one record"). */}
         <WhatWeDo />
 
-        {/* 5. The numbers behind the systems we run. */}
-        <section className="h-stats th-blue" aria-labelledby="stats-h">
-          <div className="h-stats-bg" aria-hidden="true" />
+        {/* 5. The numbers: proof the system works for a client first (Matt
+            12-15), then what our systems track. Each number climbs once. */}
+        <section className="h-stats" aria-labelledby="stats-h">
           <div className="os-wrap">
             <div className="h-stats-head os-reveal">
               <h2 id="stats-h" className="os-h2">The systems we run, <span className="x-hl">by the numbers</span>.</h2>
             </div>
             <ul className="h-stats-grid">
-              {COUNTS.map((s, i) => (
+              {PROOF.map((s, i) => (
                 <li key={s.value} className="os-reveal" style={{ ["--i" as string]: i }}>
-                  <span className="h-stats-num">{s.value}</span>
+                  <span className="h-stats-num"><CountUp value={s.value} /></span>
                   <span className="h-stats-label">{s.label}</span>
                 </li>
               ))}
             </ul>
             <div className="h-states os-reveal">
-              <span className="h-states-label">Elevators in our database, by state</span>
-              <ul>{ELEVATOR_STATES.map((e) => <li key={e.st}><strong>{e.n}</strong><span>{e.st}</span></li>)}</ul>
+              <span className="h-states-label">Tracked across our systems</span>
+              <ul>{COUNTS.map((c) => <li key={c.value}><strong><CountUp value={c.value} /></strong><span>{c.label}</span></li>)}</ul>
             </div>
           </div>
         </section>
@@ -150,9 +152,9 @@ export default function HomeView() {
         </section>
 
         {/* 8. Success stories teaser (no client named on the homepage). */}
-        <section className="x-sec h-story-sec th-navy th-dots" aria-labelledby="story-h">
+        <section className="x-sec h-story-sec" aria-labelledby="story-h">
           <div className="os-wrap h-story">
-            <div className="h-story-photo os-reveal"><BgPhoto k="workSixState" sizes="(max-width: 900px) 100vw, 45vw" /></div>
+            <div className="h-story-visual os-reveal"><MorningList /></div>
             <div className="h-story-copy os-reveal">
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
               <p className="x-lede">A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.</p>
@@ -162,7 +164,7 @@ export default function HomeView() {
         </section>
 
         {/* 9. FAQ. */}
-        <section className="x-sec th-light" aria-labelledby="faq-h">
+        <section className="x-sec h-faq-sec" aria-labelledby="faq-h">
           <div className="os-wrap x-faq-split">
             <div className="os-reveal">
               <h2 id="faq-h" className="os-h2">Questions owners ask <span className="x-hl">before the first call</span>.</h2>
