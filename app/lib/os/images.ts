@@ -29,7 +29,7 @@ export const IMG = {
   stepRun: { src: "/img/step-follow.webp", w: 1400, h: 933, alt: "Three colleagues in suits reviewing accounts together on a pair of desk monitors" },
   /* The three offer cards on the homepage (2026-12-15): the outcome of each offer. Pexels License. */
   svcGrowth: { src: "/img/svc-growth.webp", w: 1600, h: 1000, alt: "Two men shaking hands by a tall office window with commercial buildings on the street below" },
-  svcOperations: { src: "/img/svc-operations.webp", w: 1600, h: 1000, alt: "A coordinator with a tablet checking in with two colleagues in headsets at their screens" },
+  svcOperations: { src: "/img/ops-field-tech.jpg", w: 1600, h: 1067, alt: "A technician kneeling to inspect stainless steel equipment in a large plant room" }, // Matt 12-16: real field work, not a stock call-center shot
   svcEnterprise: { src: "/img/svc-enterprise-boardroom.webp", w: 1600, h: 1000, alt: "A leadership team in a meeting around a boardroom table by tall office windows" },
   accentGlass: { src: "/img/accent-glass-corner.jpg", w: 1400, h: 1050, alt: "The corner of a glass building against a teal sky" },
   /* Real screens of the Simpl system built for Noovis (the one client that may

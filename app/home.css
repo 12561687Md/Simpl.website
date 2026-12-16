@@ -198,6 +198,13 @@
   .h-side { justify-items: stretch; }
   .h-lede strong { display: block; margin-bottom: 4px; }
   .h-ctas .os-btn { width: 100%; }
+  /* Matt 12-16: less clutter on phones. The two lines under the H1 go (the
+     headline and the button say it), and the hero runs the full screen height
+     (lvh: down under iOS Safari's floating bar) so the next section does not
+     peek in. */
+  .h-lede { display: none; }
+  .h-hero, .h-grid { min-height: 100lvh; }
+  .h-grid { padding-bottom: 72px; }
 }
 @media (max-width: 359px) { .h-rot-i { white-space: normal; } }
 
