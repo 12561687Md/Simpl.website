@@ -104,21 +104,16 @@ export function Walkthrough({ steps }: { steps: TourStep[] }) {
   );
 }
 
-/** "Today" against "With Simpl": the same three cards, flipped by one switch. */
+/** "Today" next to "With Simpl" (Matt 12-16): a plain side-by-side chart, every row an X on the left and a check on
+ *  the right. Nothing to click. */
 export function BeforeAfter({ before, after }: { before: { title: string; text: string }[]; after: { title: string; text: string }[] }) {
-  const [on, setOn] = useState(true);
-  const list = on ? after : before;
-  return (
-    <div className={`mk-ba${on ? " is-after" : " is-before"}`}>
-      <div className="mk-switch" role="group" aria-label="Compare">
-        <button type="button" aria-pressed={!on} onClick={() => setOn(false)}>Today</button>
-        <button type="button" aria-pressed={on} onClick={() => setOn(true)}>With Simpl</button>
-        <span className="mk-switch-thumb" aria-hidden="true" />
-      </div>
-      <ul className="mk-ba-list" aria-live="polite">
-        {list.map((g, n) => (
-          <li key={`${on ? "a" : "b"}-${g.title}`} style={{ "--d": `${n * 60}ms` } as React.CSSProperties}>
-            <span className="mk-ba-mark" aria-hidden="true">{on ? <CheckCircle2 size={20} strokeWidth={1.75} /> : <span className="mk-x">&times;</span>}</span>
+  const col = (name: string, rows: { title: string; text: string }[], good: boolean) => (
+    <div className={`mk-cmp-col${good ? " is-good" : ""}`}>
+      <p className="mk-cmp-h">{name}</p>
+      <ul>
+        {rows.map((g) => (
+          <li key={g.title}>
+            <span className="mk-ba-mark" aria-hidden="true">{good ? <CheckCircle2 size={20} strokeWidth={1.75} /> : <span className="mk-x">&times;</span>}</span>
             <div>
               <h3>{g.title}</h3>
               <p>{g.text}</p>
@@ -126,6 +121,12 @@ export function BeforeAfter({ before, after }: { before: { title: string; text: 
           </li>
         ))}
       </ul>
+    </div>
+  );
+  return (
+    <div className="mk-cmp os-reveal">
+      {col("Today", before, false)}
+      {col("With Simpl", after, true)}
     </div>
   );
 }

@@ -133,13 +133,13 @@ export default function ModuleView({ m }: { m: Module }) {
           </section>
         ) : null}
 
-        {/* What you get, against today: one switch. Then button 2. */}
+        {/* What you get, next to today: a side-by-side chart. Then button 2. */}
         <section id="get" className={`o-sec${tone(support ? 3 : 2)} mv-get`} aria-labelledby="get-h">
           <div className="os-wrap">
             <div className="mv-get-grid">
               <div className="o-head os-reveal">
                 <h2 id="get-h" className="os-h2">What <span className="x-hl">you get</span>, next to what you have now.</h2>
-                <p>Flip the switch to compare your week today with your week once we {live ? "run" : "build"} it for you.</p>
+                <p>Your week today, next to your week once we {live ? "run" : "build"} it for you.</p>
               </div>
               <BeforeAfter before={t.before} after={m.gets} />
             </div>
