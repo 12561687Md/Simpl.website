@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, RESOURCES_MENU } from "../lib/os/site";
+import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS } from "../lib/os/site";
 import { modulesFor, moduleHref } from "../lib/os/modules";
 
 /**
@@ -37,18 +37,10 @@ const LINKS = [
   { href: NAV_LINKS.about.href, label: "About" },
 ] as const;
 
-/** The phone menu: everything the old menus reached, as one list. */
-const MOBILE_LINKS = [
-  { href: OFFERS.growth.href, label: OFFERS.growth.name },
-  { href: OFFERS.operations.href, label: OFFERS.operations.name },
-  { href: OFFERS.enterprise.href, label: OFFERS.enterprise.name },
-  ...modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name })),
-  ...modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name })),
-  ...INDUSTRIES.map((i) => ({ href: i.href, label: i.short })),
-  ...RESOURCES_MENU.map((r) => ({ href: r.href, label: r.label })),
-  { href: NAV_LINKS.about.href, label: NAV_LINKS.about.label },
-  { href: NAV_LINKS.login.href, label: NAV_LINKS.login.label },
-];
+/** The phone menu (Matt 12-16): same shape as the desktop bar. Services opens to the three
+ *  offers with their pages under each; then Stories, Blog, About; Log in last. Resources
+ *  (FAQ) waits in the footer until there is more content to give it its own tab. */
+const MOBILE_LINKS = [...LINKS];
 
 /** A label that rolls up to a copy of itself on hover. */
 function Roll({ children }: { children: string }) {
@@ -66,12 +58,13 @@ export default function Header() {
   const [solid, setSolid] = React.useState(false);
   const [hidden, setHidden] = React.useState(false);
   const [svc, setSvc] = React.useState(false);
+  const [msvc, setMsvc] = React.useState(false);
   const svcRef = React.useRef<HTMLDivElement>(null);
 
   // Close the phone menu when the page changes (adjusted during render, the
   // React-recommended way, instead of an effect).
   const [path, setPath] = React.useState(pathname);
-  if (path !== pathname) { setPath(pathname); setOpen(false); setSvc(false); }
+  if (path !== pathname) { setPath(pathname); setOpen(false); setSvc(false); setMsvc(false); }
 
   // Services menu: Escape or a click outside closes it.
   React.useEffect(() => {
@@ -200,12 +193,45 @@ export default function Header() {
           >
             <nav aria-label="Main, mobile">
               <ul>
+                <li style={{ "--k-mi": 0 } as React.CSSProperties}>
+                  <button
+                    type="button"
+                    className="k-m-acc"
+                    aria-expanded={msvc}
+                    aria-controls="k-m-services"
+                    onClick={() => setMsvc((v) => !v)}
+                  >
+                    Services
+                    <ChevronDown size={26} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                  <div className={`k-m-panel${msvc ? " is-open" : ""}`} id="k-m-services">
+                    <div className="k-m-panel-in">
+                      {SERVICE_COLS.map((c) => (
+                        <div key={c.offer.href} className="k-m-group">
+                          <Link href={c.offer.href} className="k-m-offer" aria-current={current(c.offer.href)}>
+                            {c.offer.name}
+                            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                          </Link>
+                          {"heading" in c ? <p className="k-m-h">{c.heading}</p> : null}
+                          <ul>
+                            {c.items.map((it) => (
+                              <li key={it.href}><Link href={it.href} aria-current={current(it.href)}>{it.label}</Link></li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </li>
                 {MOBILE_LINKS.map((l, i) => (
-                  <li key={l.href} style={{ "--k-mi": i } as React.CSSProperties}>
+                  <li key={l.href} style={{ "--k-mi": i + 1 } as React.CSSProperties}>
                     <Link href={l.href} aria-current={current(l.href)}>{l.label}</Link>
                   </li>
                 ))}
               </ul>
+              <Link href={NAV_LINKS.login.href} className="k-m-login" aria-current={current(NAV_LINKS.login.href)}>
+                {NAV_LINKS.login.label}
+              </Link>
               <Link href={CONSULT.href} className="os-btn k-mobile-cta">
                 {CONSULT.label}
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>
