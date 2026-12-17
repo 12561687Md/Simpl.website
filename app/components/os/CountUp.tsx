@@ -26,8 +26,15 @@ export default function CountUp({ value, ms = 2800, delay = 0 }: { value: string
     if (!el || !Number.isFinite(target) || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: show it as is
-    setN(0);
+    // The real number stays in the page until the counter is about to scroll into view, so
+    // anything reading the page without scrolling (search, AI readers, screenshots) sees
+    // 121,035+, never 0+. It drops to 0 just below the fold, then climbs once on screen.
     let raf = 0;
+    const prime = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      prime.disconnect();
+      setN(0);
+    }, { rootMargin: "0px 0px 35% 0px" });
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
@@ -40,8 +47,9 @@ export default function CountUp({ value, ms = 2800, delay = 0 }: { value: string
       };
       raf = requestAnimationFrame(tick);
     }, { threshold: 0.4 });
+    prime.observe(el);
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { prime.disconnect(); io.disconnect(); cancelAnimationFrame(raf); };
   }, [target, ms, delay]);
 
   if (!m) return <>{value}</>;
