@@ -105,7 +105,7 @@ export const FAQS: Faq[] = [
     id: "change-crm",
     group: "working-with-simpl",
     q: "Do we have to change our CRM or other software?",
-    a: "No. Simpl connects to the tools you already run and does not replace them. Accounts, reasons and call notes can go into your CRM, and reports come out as Word and PDF on your letterhead. If you have no CRM, we set one up inside your system. Each connection is built during setup, and we tell you plainly which ones exist today.",
+    a: "No. Simpl works with the tools you already run, such as Salesforce, HubSpot, GoHighLevel, Google Ads, Google Business Profile, Meta, Microsoft 365 and QuickBooks, and does not replace them. Accounts, reasons and call notes go into your CRM, and reports come out as Word and PDF on your letterhead. If you have no CRM, we set one up inside your system. Each connection is set up for your company during onboarding.",
     links: [{ href: "/how-it-works", label: "What we connect to" }],
   },
   {

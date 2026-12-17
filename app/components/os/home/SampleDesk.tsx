@@ -1,6 +1,7 @@
 import { CalendarClock, Database, Link2, MapPin } from "lucide-react";
 import { Btn } from "../ui";
 import { CONSULT } from "../../../lib/os/site";
+import { TOOLS } from "../../../lib/os/integrations";
 
 /**
  * WHAT LANDS ON YOUR DESK (Matt 12-16, from an outside review of the homepage):
@@ -44,7 +45,7 @@ const STEPS = [
 
 const FACTS = [
   { Icon: MapPin, t: "Coverage", d: "Any US state. Elevator data is live today in New Jersey, Ohio, Maryland, Iowa and Virginia, senior living nationwide. Other trades and states are built during setup, and we tell you which before you sign." },
-  { Icon: Link2, t: "Your CRM", d: "Accounts, reasons and call notes go into the CRM you already run. No CRM? We set one up inside your system." },
+  { Icon: Link2, t: "Your CRM", d: "Accounts, reasons and call notes go into the CRM you already run: Salesforce, HubSpot, GoHighLevel and more. No CRM? We set one up inside your system." },
   { Icon: Database, t: "Your data", d: "Your own service and your own database, never mixed with another company's. Sign-in by emailed one-time code. We never sell your information." },
 ] as const;
 
@@ -101,6 +102,25 @@ export default function SampleDesk() {
             </li>
           ))}
         </ul>
+
+        {/* Works with (Matt 12-16). */}
+        <div className="sd-tools os-reveal">
+          <p className="sd-tools-h">Works with the tools your team already runs</p>
+          <ul className="sd-tools-list">
+            {TOOLS.map((t) => (
+              <li key={t.name}>
+                <span className="sd-logo" style={{ color: t.color }} aria-hidden="true">
+                  {t.path ? (
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d={t.path} /></svg>
+                  ) : (
+                    <b>{t.mono}</b>
+                  )}
+                </span>
+                {t.name}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
