@@ -184,19 +184,6 @@
   .os-main > section ~ :is(section, .lf) { margin-top: -24px; border-radius: 24px 24px 0 0; clip-path: inset(0 0 0 0 round 24px 24px 0 0); }
 }
 
-/* ── CURSOR: a soft baby-blue glow behind the pointer (Matt 12-15: no ring).
-   MotionLayer adds it on mouse and trackpad only, never on touch. No blend
-   mode, so it never turns red or brown over the blue band. ────────────── */
-.k-cursor {
-  position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
-  width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(137, 207, 240, 0.22) 0%, rgba(137, 207, 240, 0.1) 38%, rgba(137, 207, 240, 0) 70%);
-  opacity: 0;
-  transition: opacity 250ms ease, width 400ms cubic-bezier(0.16, 1, 0.3, 1), height 400ms cubic-bezier(0.16, 1, 0.3, 1), margin 400ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.k-cursor.is-on { opacity: 1; }
-.k-cursor.is-hot, .k-cursor.is-media { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
-.k-cursor.is-down { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
 
 /* ── MICRO-INTERACTIONS: buttons and cards react to hover and press ─────── */
 .os-btn {
@@ -222,7 +209,6 @@
   .k-pending, .k-pending.is-in { opacity: 1; translate: none; scale: none; transition: none; }
   .k-media, .k-media.is-in { clip-path: none; transition: none; }
   .k-media :is(img, video), .k-par img { scale: none; translate: none; transition: none; }
-  .k-cursor { display: none; }
   .os-btn:active, .k-cta:active { scale: none; }
 }
 
