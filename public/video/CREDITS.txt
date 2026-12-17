@@ -19,4 +19,4 @@ Numbers in the type: all from Simpl.website app/lib/os/records.ts (checked Novem
 
 Outro (48 to 54.4 s): Simpl's own wordmark (Simpl.website components/ui/simpl-brand.tsx) on black, drawn in code. No footage.
 
-Music (whole film): an original instrumental synthesized for this film in code (Simpl repo tools/brand_reveal/music_v35.py: oscillators, filtered noise and a generated reverb, seeded). No samples, no stock or licensed music, no voice, no paid or AI generation. Owned by Simpl.
+Music (whole film, from 2026-12-16): "Dynamic First Impression" by joyinsound, Pixabay (pixabay.com, track 386027), under the Pixabay Content License (https://pixabay.com/service/license-summary/ : free for commercial use, attribution not required; do not sell or redistribute the track on its own). Edited to the cut: intro 0-9 s, first drop 9.2 s, riser over the floor indicator, second drop on the skyline at 19.0 s, the track's own ending over the wordmark. Picked by Matt. Replaces the earlier synthesized score (tools/brand_reveal/music_v35.py).
