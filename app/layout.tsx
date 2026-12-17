@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { OG_IMAGE } from "./lib/og";
 import { Archivo, Schibsted_Grotesk, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -114,11 +115,11 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Simpl",
     url: "https://www.simpl.pro",
-    images: [{ url: "/brand/simpl-cover-1200x675.png", width: 1200, height: 675, alt: "Simpl, Business Automation and Intelligence" }],
+    images: OG_IMAGE,
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/brand/simpl-cover-1200x675.png"],
+    images: [OG_IMAGE[0].url],
   },
   // Installable-app identity. app/manifest.ts auto-injects the manifest link;
   // these give iOS/Safari its home-screen icon and standalone behavior.
