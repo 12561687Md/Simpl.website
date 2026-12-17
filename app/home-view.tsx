@@ -7,6 +7,7 @@ import FloatingCTA from "./components/FloatingCTA";
 import BrandVideo from "./components/os/BrandVideo";
 import Hero from "./components/os/home/Hero";
 import WhatWeDo from "./components/os/home/WhatWeDo";
+import SampleDesk from "./components/os/home/SampleDesk";
 import "./home.css";
 import "./home-sections.css";
 import NicheStrip from "./components/os/home/NicheStrip";
@@ -164,12 +165,13 @@ export default function HomeView() {
                 </li>
               ))}
             </ul>
-            {/* Mid-page CTA 2. */}
-            <div className="h-mid-cta h-mid-cta--center os-reveal">
-              <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
-            </div>
+            {/* Mid-page CTA 2 now sits in SampleDesk, next to what the call covers. */}
           </div>
         </section>
+
+        {/* 7. What lands on your desk: a sample call list, the 30 minute call, coverage,
+            CRM and data (Matt 12-16). */}
+        <SampleDesk />
 
         {/* 8. Success stories teaser (no client named on the homepage). */}
         <section className="x-sec h-story-sec" aria-labelledby="story-h">

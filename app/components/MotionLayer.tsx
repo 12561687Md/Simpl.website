@@ -30,7 +30,6 @@ const MEDIA = [
 ].join(", ");
 const PARALLAX = "main [data-parallax], main .h-story-photo, main .x-close-media, main .x-photo, main .h-svc-photo";
 const MAGNETIC = ".os-btn, .k-cta, [data-magnetic]";
-const HOT = "a, button, [role='button'], summary, label, input, select, textarea";
 
 let pages = 0;
 
@@ -117,62 +116,33 @@ export default function MotionLayer() {
     };
   }, [pathname]);
 
-  // Cursor glow and magnetic buttons (fine pointers, motion allowed).
+  // Magnetic buttons (fine pointers, motion allowed). The cursor glow is gone (Matt 12-16).
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduce) return;
 
-    const ring = document.createElement("div");
-    ring.className = "k-cursor";
-    ring.setAttribute("aria-hidden", "true");
-    document.body.appendChild(ring);
-
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0, shown = false;
     let mag: HTMLElement | null = null;
-
-    const frame = () => {
-      rx += (x - rx) * 0.2;
-      ry += (y - ry) * 0.2;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.5 ? requestAnimationFrame(frame) : 0;
-    };
-    const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      x = e.clientX; y = e.clientY;
-      if (!shown) { shown = true; rx = x; ry = y; ring.classList.add("is-on"); }
-      wake();
       const t = e.target as Element | null;
-      ring.classList.toggle("is-hot", !!t?.closest?.(HOT));
-      ring.classList.toggle("is-media", !t?.closest?.(HOT) && !!t?.closest?.(MEDIA));
-
       const m = (t?.closest?.(MAGNETIC) as HTMLElement | null) ?? null;
       if (mag && mag !== m) { mag.style.translate = ""; mag = null; }
       if (m) {
         const r = m.getBoundingClientRect();
-        const dx = (x - (r.left + r.width / 2)) / (r.width / 2);
-        const dy = (y - (r.top + r.height / 2)) / (r.height / 2);
+        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
         m.style.translate = `${(dx * 6).toFixed(1)}px ${(dy * 4).toFixed(1)}px`;
         mag = m;
       }
     };
-    const onLeave = () => { ring.classList.remove("is-on"); shown = false; if (mag) { mag.style.translate = ""; mag = null; } };
-    const onDown = () => ring.classList.add("is-down");
-    const onUp = () => ring.classList.remove("is-down");
+    const onLeave = () => { if (mag) { mag.style.translate = ""; mag = null; } };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
-    window.addEventListener("pointerdown", onDown, { passive: true });
-    window.addEventListener("pointerup", onUp, { passive: true });
     return () => {
-      cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
-      window.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
-      ring.remove();
     };
   }, []);
 
