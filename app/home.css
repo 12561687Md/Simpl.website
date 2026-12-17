@@ -447,7 +447,7 @@
 .sd-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
 .sd-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(137, 207, 240, 0.45); color: var(--accent); font-weight: 600; font-size: 14px; }
 .sd-steps strong { display: block; color: #fff; font-weight: 600; line-height: 1.35; }
-.sd-steps span { display: block; margin-top: 4px; color: #A9B4BF; font-size: 15px; line-height: 1.45; }
+.sd-steps div > span { display: block; margin-top: 4px; color: #A9B4BF; font-size: 15px; line-height: 1.45; }
 .sd-facts { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 900px) { .sd-facts { grid-template-columns: repeat(3, 1fr); } }
 .sd-facts li { padding: 20px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); }
