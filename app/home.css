@@ -455,3 +455,10 @@
 .sd-facts h3 { margin: 12px 0 6px; font-size: 1.05rem; font-weight: 600; color: #fff; }
 .sd-facts p { margin: 0; font-size: 15px; line-height: 1.5; color: #A9B4BF; }
 @media (max-width: 520px) { .sd-title { font-size: 12px; } .sd-row { grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 12px; } .sd-score { width: 38px; height: 38px; font-size: 14px; } }
+.sd-tools { margin-top: clamp(32px, 5vw, 56px); padding-top: clamp(24px, 3vw, 32px); border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.sd-tools-h { margin: 0 0 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #7F8B96; }
+.sd-tools-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.sd-tools-list li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.025); font-size: 14.5px; color: #DCE3EA; }
+.sd-logo { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #fff; }
+.sd-logo b { font-size: 12px; font-weight: 800; letter-spacing: -.02em; }
+@media (max-width: 520px) { .sd-tools-list { grid-template-columns: 1fr 1fr; } .sd-tools-list li { font-size: 13px; padding: 8px 10px; } }
