@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { IMG } from "../lib/os/images";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
@@ -26,9 +28,9 @@ import { modulesFor, moduleHref } from "../lib/os/modules";
  * so crawlers follow every link from every page.
  */
 const SERVICE_COLS = [
-  { offer: OFFERS.growth, items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name })) },
-  { offer: OFFERS.operations, items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name })) },
-  { offer: OFFERS.enterprise, items: INDUSTRIES.map((i) => ({ href: i.href, label: i.short })), heading: "Industries" },
+  { offer: OFFERS.growth, photo: "svcGrowth", items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name })) },
+  { offer: OFFERS.operations, photo: "svcOperations", items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name })) },
+  { offer: OFFERS.enterprise, photo: "svcEnterprise", items: INDUSTRIES.map((i) => ({ href: i.href, label: i.short })), heading: "Industries" },
 ] as const;
 
 const LINKS = [
@@ -148,6 +150,8 @@ export default function Header() {
                 {SERVICE_COLS.map((c) => (
                   <div key={c.offer.href} className="k-dd-col">
                     <Link href={c.offer.href} className="k-dd-offer" aria-current={current(c.offer.href)}>
+                      {/* Matt 12-16: each offer card is its photo, not a black box. */}
+                      <Image className="k-dd-ph" src={IMG[c.photo].src} alt="" width={IMG[c.photo].w} height={IMG[c.photo].h} sizes="280px" />
                       <strong>{c.offer.name}</strong>
                       <span>{c.offer.promise}</span>
                     </Link>

@@ -99,7 +99,7 @@ export function LeadFormCard({ idPrefix = "lf" }: { idPrefix?: string }) {
         </div>
         <div className="lf-row">
           <label className="lf-f"><span>What does your company sell?</span>
-            <input name="sells" placeholder="Elevator service, fire alarms" maxLength={80} />
+            <input name="sells" placeholder="For example: elevator service" maxLength={80} />
           </label>
           <label className="lf-f"><span>What can we help with?</span>
             <select name="interest" defaultValue={INTERESTS[0]}>
