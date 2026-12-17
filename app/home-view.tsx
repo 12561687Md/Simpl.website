@@ -137,7 +137,7 @@ export default function HomeView() {
                 <li><Check size={18} aria-hidden="true" />Every reason to call backed by proof we checked</li>
                 <li><Check size={18} aria-hidden="true" />Three months, then month to month</li>
               </ul>
-              <p className="h-about-note">The film shows how we find the work and take the busywork, in 66 seconds.</p>
+              <p className="h-about-note">The film shows how we find the work and take the busywork, in 54 seconds.</p>
               {/* Mid-page CTA 1 (Matt 12-16: one or two spread through the page). */}
               <div className="h-mid-cta">
                 <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
