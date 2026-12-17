@@ -462,3 +462,5 @@
 .sd-logo { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: #fff; }
 .sd-logo b { font-size: 12px; font-weight: 800; letter-spacing: -.02em; }
 @media (max-width: 520px) { .sd-tools-list { grid-template-columns: 1fr 1fr; } .sd-tools-list li { font-size: 13px; padding: 8px 10px; } }
+@media (min-width: 1100px) { .sd-tools-list { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 700px) and (max-width: 1099px) { .sd-tools-list { grid-template-columns: repeat(4, 1fr); } }
