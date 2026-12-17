@@ -1006,7 +1006,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "Fix the free foundation before you spend a dollar",
         paragraphs: [
           "The most expensive mistake is buying traffic before your basics work. If your [website is leaking leads](/blog/why-is-my-website-not-showing-up-on-google) or your [Google Business Profile](/blog/how-to-rank-higher-on-google-maps) is half-finished, ad spend just pays to expose the problem.",
-          "The free and near-free work, claiming and completing your profile, gathering [reviews](/blog/how-do-i-get-more-google-reviews), fixing site speed and forms, usually delivers the highest return of anything on your list. Do it first. Our free scan exists precisely to show you which of these is costing you the most.",
+          "The free and near-free work, claiming and completing your profile, gathering [reviews](/blog/how-do-i-get-more-google-reviews), fixing site speed and forms, usually delivers the highest return of anything on your list. Do it first.",
         ],
       },
       {

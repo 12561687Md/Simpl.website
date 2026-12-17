@@ -14,7 +14,7 @@ export interface ArticleExtra {
 }
 
 const ELEVATOR = { href: "/industries/elevator", label: "Simpl for elevator companies" };
-const A17 = { label: "ASME A17.1 / CSA B44, Safety Code for Elevators and Escalators (overview)", href: "https://en.wikipedia.org/wiki/ASME_A17.1" };
+const A17 = { label: "ASME A17.1 / CSA B44, Safety Code for Elevators and Escalators", href: "https://www.asme.org/codes-standards/find-codes-standards/a17-1-csa-b44-safety-code-elevators-escalators" };
 const NFPA72 = { label: "NFPA 72, National Fire Alarm and Signaling Code", href: "https://www.nfpa.org/codes-and-standards/nfpa-72-standard-development/72" };
 const NFPA25 = { label: "NFPA 25, Inspection, Testing, and Maintenance of Water-Based Fire Protection Systems", href: "https://www.nfpa.org/codes-and-standards/nfpa-25-standard-development/25" };
 
