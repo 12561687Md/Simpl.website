@@ -1,0 +1,52 @@
+/* About page, Owner-style layout (Matt 12-18): big mission statements, a trade
+   photo strip, a stat band, the founder story, and a closing band with the real
+   product breaking out of it. Every number is from lib/os/counts.ts. */
+
+.w-kicker { margin: 0 0 18px; font-size: var(--fs-1); font-weight: 500; color: var(--accent); letter-spacing: 0; max-width: 820px; }
+.w-statement { margin: 0; max-width: 1040px; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 500; color: var(--fg); }
+.w-dim { color: var(--muted); }
+
+.w-strip { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0 clamp(16px, 3vw, 32px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.w-strip li { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); }
+.w-strip li:nth-child(even) { transform: translateY(28px); }
+.w-strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) contrast(1.05); }
+@media (max-width: 900px) {
+  .w-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .w-strip li:nth-child(even) { transform: none; }
+  .w-strip li:nth-child(5) { display: none; }
+}
+
+.w-stats { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.w-stats li { display: grid; gap: 10px; align-content: start; padding: 28px 24px 8px 0; }
+.w-stats li + li { padding-left: 24px; border-left: 1px solid var(--rule); }
+.w-stat-n { font-size: clamp(28px, 3.3vw, 46px); white-space: nowrap; line-height: 1; letter-spacing: -0.03em; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
+.w-stat-l { font-size: 15px; line-height: 1.45; color: var(--muted); max-width: 220px; }
+@media (max-width: 900px) {
+  .w-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .w-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .w-stats li:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+}
+
+.w-story { display: grid; gap: 16px; align-content: center; }
+.w-story p { margin: 0; font-size: var(--fs-1); line-height: 1.55; color: var(--muted); max-width: 560px; }
+.w-story p:first-of-type { color: var(--fg); }
+
+/* Closing band: a rounded accent block, headline and two buttons on the left,
+   the real call list screen on the right breaking out over the top edge. */
+.w-close { padding: clamp(150px, 16vw, 210px) 0 clamp(56px, 7vw, 96px); overflow-x: clip; }
+.w-close-band { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 32px; border-radius: 28px; padding: clamp(36px, 5vw, 64px); background: linear-gradient(135deg, #1d6f97 0%, #2a8fbf 55%, #89CFF0 140%); box-shadow: 0 40px 100px -50px rgba(137, 207, 240, 0.55); }
+.w-close-copy { display: grid; gap: 26px; position: relative; z-index: 1; }
+.w-close-copy .os-h2 { color: #fff; max-width: 520px; }
+.w-close-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.w-close-btns .os-btn:not(.os-btn--ghost) { background: #fff; color: #0b1620; }
+.w-close-btns .os-btn--ghost { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+.w-close-shot { position: relative; margin: 0; align-self: start; margin-top: calc(-1 * clamp(110px, 12vw, 170px)); margin-right: calc(-1 * clamp(8px, 2vw, 32px)); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); transform: rotate(-2.5deg); }
+.w-close-shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .w-close { padding-top: 64px; }
+  .w-close-band { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; }
+  .w-close-copy, .w-close-btns { min-width: 0; }
+  .w-close-shot { margin-top: 8px; margin-right: 0; transform: none; }
+  .w-close-btns { display: grid; }
+  .w-close-btns .os-btn { width: 100%; min-width: 0; white-space: normal; justify-content: space-between; box-sizing: border-box; }
+}
