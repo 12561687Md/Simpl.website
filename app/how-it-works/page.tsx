@@ -42,12 +42,17 @@ const FAQ = faqsById("what-does-team-do", "how-long", "change-crm", "improvement
 /* The four steps of the product (Matt 12-18, after owner.com/how-owner-works):
    each one an outcome, one line, a real screen, and its module page. All four
    modules are live (lib/os/modules.ts status "live"). */
-const PILLARS: { n: string; title: string; text: string; href: string; k: ImgKey }[] = [
-  { n: "01", title: "See every building in your market", text: "Your whole territory on one map, with inspections, permits and contracts in layers, kept current for you.", href: "/growth/market-intelligence", k: "shotMap" },
-  { n: "02", title: "Know who is about to buy, and why", text: "Every building with a dated reason to call you, and the proof behind it, in one plain sentence.", href: "/growth/buying-signals", k: "shotRecord" },
-  { n: "03", title: "Start every morning with the right calls", text: "A ranked call list with the strongest reason first, so your team spends the day on the buildings most likely to sign.", href: "/growth/call-lists", k: "shotCall" },
-  { n: "04", title: "Win more from the buildings you already serve", text: "See which of your current customers have more work coming, before a competitor gets there first.", href: "/growth/account-expansion", k: "shotHome" },
+type Pillar = { n: string; title: string; text: string; href: string; bg: ImgKey; k: ImgKey; pos?: string; legend?: boolean; phone?: { title: string; rows: [string, string, string][] } };
+/* Matt 12-18: owner.com style, a real photo behind, the product window inside it, a phone on top. */
+const PILLARS: Pillar[] = [
+  { n: "01", title: "See every opportunity in your market, lit up", text: "Every building on one heatmap, glowing where the work packs together, and every dot colored by its reason: a failed inspection, an expired certificate, one coming due, a new owner.", href: "/growth/market-intelligence", bg: "towersUp", k: "shotHeat", pos: "35% 40%", legend: true,
+    phone: { title: "Near Baltimore today", rows: [["Hotel", "Failed inspection", "f"], ["Condominium", "Certificate due in 90 days", "d"], ["Office building", "Certificate expired", "e"]] } },
+  { n: "02", title: "Know who is about to buy, and why", text: "Every building with a dated reason to call you, and the proof behind it, in one plain sentence.", href: "/growth/buying-signals", bg: "opsReportReview", k: "shotRecord", pos: "left top" },
+  { n: "03", title: "Start every morning with the right calls", text: "A ranked call list with the strongest reason first, so your team spends the day on the buildings most likely to sign.", href: "/growth/call-lists", bg: "closeOfficeNight", k: "shotCall", pos: "left top",
+    phone: { title: "Today's calls", rows: [["Senior living", "Failed inspection", "f"], ["Office building", "Building just sold", "s"], ["Apartments", "Certificate due in 90 days", "d"]] } },
+  { n: "04", title: "Win more from the buildings you already serve", text: "See which of your current customers have more work coming, before a competitor gets there first.", href: "/growth/account-expansion", bg: "heroFacade", k: "shotHome", pos: "left top" },
 ];
+const LEGEND: [string, string][] = [["f", "Failed inspection"], ["e", "Certificate expired"], ["d", "Due in 90 days"], ["s", "Building just sold"]];
 
 export default function HowItWorksPage() {
   const crumbs = [{ name: "How it works", path: PATH }];
@@ -93,8 +98,27 @@ export default function HowItWorksPage() {
                     <p>{p.text}</p>
                     <TextLink href={p.href}>Learn more</TextLink>
                   </div>
-                  <figure className="h-pillar-shot">
-                    <Image src={IMG[p.k].src} alt={IMG[p.k].alt} width={IMG[p.k].w} height={IMG[p.k].h} sizes="(max-width: 900px) 100vw, 55vw" loading="lazy" />
+                  <figure className="h-stage">
+                    <div className="h-stage-bg" aria-hidden="true"><BgPhoto k={p.bg} sizes="(max-width: 900px) 100vw, 55vw" /></div>
+                    <div className="h-win">
+                      <div className="h-win-bar" aria-hidden="true"><i /><i /><i /></div>
+                      <div className="h-win-shot"><Image src={IMG[p.k].src} alt={IMG[p.k].alt} width={IMG[p.k].w} height={IMG[p.k].h} sizes="(max-width: 900px) 92vw, 48vw" loading="lazy" style={{ objectPosition: p.pos ?? "center" }} /></div>
+                    </div>
+                    {p.legend && (
+                      <ul className="h-legend" aria-label="What each color means">
+                        {LEGEND.map(([c, t]) => <li key={c}><span className={`h-dot h-dot--${c}`} aria-hidden="true" />{t}</li>)}
+                      </ul>
+                    )}
+                    {p.phone && (
+                      <div className="h-phone" aria-hidden="true">
+                        <div className="h-phone-in">
+                          <b>{p.phone.title}</b>
+                          {p.phone.rows.map(([b, r, c]) => (
+                            <span key={b} className="h-phone-row"><span className={`h-dot h-dot--${c}`} /><span><em>{b}</em>{r}</span></span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </figure>
                 </li>
               ))}
