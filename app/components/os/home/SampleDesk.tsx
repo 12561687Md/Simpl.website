@@ -1,4 +1,5 @@
-import { CalendarClock, Database, Link2, MapPin } from "lucide-react";
+import { Database, Link2, MapPin } from "lucide-react";
+import SampleCallList from "./SampleCallList";
 import { Btn } from "../ui";
 import { CONSULT } from "../../../lib/os/site";
 import { TOOLS } from "../../../lib/os/integrations";
@@ -10,33 +11,11 @@ import { TOOLS } from "../../../lib/os/integrations";
  *
  * The call list is a SAMPLE and says so on screen: the buildings are made up
  * for this page. Never swap in a client's real rows (client lists are private).
+ * Since 12-18 it is a small clickable demo (trade tabs, account briefs, call
+ * outcomes) in SampleCallList.tsx, the only client code in this section.
  * Coverage and data lines repeat what the FAQ already states (which-states,
  * change-crm, data-safe); change them together.
  */
-const ROWS = [
-  {
-    building: "Harbor Point Medical Office",
-    meta: "6 floors · 3 passenger elevators",
-    why: "Failed its annual elevator inspection on Nov 18. Re-inspection due within 30 days.",
-    who: "Facilities director, regional health system",
-    score: 94,
-  },
-  {
-    building: "Riverside Senior Apartments",
-    meta: "11 floors · 2 elevators, installed 1994",
-    why: "Next year's county budget funds two elevator modernizations here.",
-    who: "Property manager, nonprofit housing operator",
-    score: 88,
-  },
-  {
-    building: "400 Commerce Street",
-    meta: "Office tower · 8 elevators",
-    why: "Elevator service contract ends March 31. Bid notice expected in January.",
-    who: "Chief engineer, commercial property owner",
-    score: 81,
-  },
-] as const;
-
 const STEPS = [
   { t: "You tell us your trade, your states and who you sell to.", d: "Ten minutes. No forms to fill in first." },
   { t: "We open your market live.", d: "The buildings in your territory with a dated reason to buy, and who runs them." },
@@ -59,25 +38,9 @@ export default function SampleDesk() {
         </div>
 
         <div className="sd-grid">
-          <figure className="sd-card os-reveal">
-            <div className="sd-bar">
-              <span className="sd-dots" aria-hidden="true"><i /><i /><i /></span>
-              <span className="sd-title"><CalendarClock size={15} aria-hidden="true" /> Morning call list · Elevator service · Maryland</span>
-            </div>
-            <ol className="sd-rows">
-              {ROWS.map((r) => (
-                <li key={r.building} className="sd-row">
-                  <div className="sd-score" aria-label={`Fit score ${r.score} of 100`}>{r.score}</div>
-                  <div className="sd-body">
-                    <p className="sd-b">{r.building}<span>{r.meta}</span></p>
-                    <p className="sd-why"><strong>Why now:</strong> {r.why}</p>
-                    <p className="sd-who"><strong>Who runs it:</strong> {r.who}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <figcaption className="sd-note">Sample. These buildings are made up for this page; your list uses real ones in your territory.</figcaption>
-          </figure>
+          <div className="os-reveal">
+            <SampleCallList />
+          </div>
 
           <div className="sd-side os-reveal">
             <h3 className="sd-h3">What happens on the 30 minute call</h3>
