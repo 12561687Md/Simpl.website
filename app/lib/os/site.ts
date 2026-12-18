@@ -165,12 +165,12 @@ export const FOOTER_OFFERS = [
 export const FOOTER_LEARN = [
   { href: "/blog", label: "Blog" },
   { href: "/success-stories", label: "Success stories" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/faq", label: "Help center" },
   { href: "/how-it-works", label: "How it works" },
 ];
 
 export const FOOTER_COMPANY = [
-  { href: "/why-simpl", label: "Why Simpl" },
+  { href: "/why-simpl", label: "Our story" },
   { href: CONSULT.href, label: CONSULT.label },
 ];
 

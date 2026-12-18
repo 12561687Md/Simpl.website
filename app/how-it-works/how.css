@@ -1,0 +1,39 @@
+/* How it works, the four product steps (Matt 12-18, after owner.com): number,
+   outcome headline, one line, Learn more, and the real screen; rows alternate. */
+.h-pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(64px, 9vw, 120px); }
+.h-pillar { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.h-pillar:nth-child(even) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.h-pillar:nth-child(even) .h-pillar-copy { order: 2; }
+.h-pillar-copy { display: grid; gap: 16px; align-content: center; }
+.h-pillar-n { font-size: clamp(40px, 5vw, 64px); line-height: 1; font-weight: 600; color: var(--accent); letter-spacing: -0.03em; }
+.h-pillar-copy p { margin: 0; font-size: var(--fs-1); line-height: 1.55; color: var(--muted); max-width: 460px; }
+/* The stage (owner.com): a photo fills a rounded box, the product window sits inside it
+   with room on every side, and a phone or legend overlaps one corner, all inside the box. */
+.h-stage { position: relative; margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 5 / 4; isolation: isolate; }
+.h-stage-bg { position: absolute; inset: 0; z-index: -1; }
+.h-stage-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 10, 18, 0.15), rgba(6, 10, 18, 0.55)); }
+.h-win { position: absolute; left: 6%; right: 6%; top: 6%; bottom: 16%; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: #0a0f18; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85); }
+.h-win-bar { flex: none; display: flex; gap: 6px; padding: 9px 12px; background: #111826; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.h-win-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.h-win-shot { position: relative; flex: 1; min-height: 0; }
+.h-win-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.h-legend { position: absolute; left: 4%; bottom: 4%; margin: 0; padding: 12px 14px; list-style: none; display: grid; gap: 6px; border-radius: 12px; background: rgba(10, 15, 24, 0.86); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; color: #e6eef6; }
+.h-legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.h-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(8, 12, 20, 0.9); }
+.h-dot--f { background: #ff705c; } .h-dot--e { background: #ffba52; } .h-dot--d { background: #ffffff; } .h-dot--s { background: #be96ff; }
+.h-phone { position: absolute; right: 4%; bottom: 4%; width: 27%; max-width: 200px; aspect-ratio: 9 / 15; padding: 7px; border-radius: 26px; background: #05080d; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9); }
+.h-phone-in { height: 100%; border-radius: 20px; background: #0d1420; padding: 22px 12px 12px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+.h-phone-in b { font-size: 13px; color: #fff; margin-bottom: 2px; }
+.h-phone-row { display: flex; gap: 8px; align-items: flex-start; padding: 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); font-size: 11px; line-height: 1.35; color: #b9c6d4; }
+.h-phone-row .h-dot { margin-top: 3px; width: 8px; height: 8px; }
+.h-phone-row em { display: block; font-style: normal; font-weight: 600; color: #fff; font-size: 12px; }
+@media (max-width: 900px) {
+  .h-pillar, .h-pillar:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .h-pillar:nth-child(even) .h-pillar-copy { order: 0; }
+  .h-stage { aspect-ratio: 4 / 4.2; }
+  .h-win { left: 5%; right: 5%; top: 6%; bottom: 30%; }
+  .h-phone { width: 46%; aspect-ratio: 9 / 13; }
+  .h-phone-row { font-size: 10px; padding: 7px; }
+  .h-phone-row em { font-size: 11px; }
+  .h-legend { font-size: 12px; padding: 10px 12px; }
+}
