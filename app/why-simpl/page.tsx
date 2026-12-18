@@ -149,7 +149,7 @@ export default function WhySimplPage() {
           <div className="os-wrap">
             <div className="w-close-band">
               <div className="w-close-copy">
-                <h2 id="close-h" className="os-h2">See the buildings in your territory before you sign anything.</h2>
+                <h2 id="close-h" className="os-h2">The easiest way to scale your business.</h2>
                 <div className="w-close-btns">
                   <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
                   <Btn href="/how-it-works" variant="ghost" arrow={false}>See how it works</Btn>
