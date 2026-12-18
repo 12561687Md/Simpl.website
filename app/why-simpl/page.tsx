@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Image from "next/image";
-import { Btn, JsonLd, TextLink } from "../components/os/ui";
+import { JsonLd, TextLink } from "../components/os/ui";
 import { BgPhoto, Crumbs, Photo } from "../components/os/x";
 import { FounderCard } from "../components/os/Founder";
+import { ScaleBand } from "../components/os/ScaleBand";
 import { HOME_STATS } from "../lib/os/counts";
 import { IMG, type ImgKey } from "../lib/os/images";
-import { BRAND, CONSULT, ORG_REF, SITE_URL, breadcrumb } from "../lib/os/site";
+import { BRAND, ORG_REF, SITE_URL, breadcrumb } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
 import "./why.css";
 import "../offer.css";
@@ -39,7 +40,7 @@ const REASONS = [
 const STRIP: ImgKey[] = ["elevMachine", "techAtPanel", "fireRiser", "hvacRoofWorker", "techInCables"];
 
 export default function WhySimplPage() {
-  const crumbs = [{ name: "About Us", path: PATH }];
+  const crumbs = [{ name: "Our story", path: PATH }];
   return (
     <div className="os">
       <Header />
@@ -145,22 +146,7 @@ export default function WhySimplPage() {
           </div>
         </section>
 
-        <section className="w-close" aria-labelledby="close-h">
-          <div className="os-wrap">
-            <div className="w-close-band">
-              <div className="w-close-copy">
-                <h2 id="close-h" className="os-h2">The easiest way to scale your business.</h2>
-                <div className="w-close-btns">
-                  <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
-                  <Btn href="/how-it-works" variant="ghost" arrow={false}>See how it works</Btn>
-                </div>
-              </div>
-              <figure className="w-close-shot">
-                <Image src={IMG.shotCall.src} alt={IMG.shotCall.alt} width={IMG.shotCall.w} height={IMG.shotCall.h} sizes="(max-width: 900px) 90vw, 560px" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-        </section>
+        <ScaleBand />
       </main>
       <Footer />
     </div>

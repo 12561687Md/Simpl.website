@@ -1,0 +1,19 @@
+/* Closing band: a rounded accent block, headline and two buttons on the left,
+   the real call list screen on the right breaking out over the top edge. */
+.w-close { padding: clamp(150px, 16vw, 210px) 0 clamp(56px, 7vw, 96px); overflow-x: clip; }
+.w-close-band { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: 32px; border-radius: 28px; padding: clamp(36px, 5vw, 64px); background: linear-gradient(135deg, #1d6f97 0%, #2a8fbf 55%, #89CFF0 140%); box-shadow: 0 40px 100px -50px rgba(137, 207, 240, 0.55); }
+.w-close-copy { display: grid; gap: 26px; position: relative; z-index: 1; }
+.w-close-copy .os-h2 { color: #fff; max-width: 520px; }
+.w-close-btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.w-close-btns .os-btn:not(.os-btn--ghost) { background: #fff; color: #0b1620; }
+.w-close-btns .os-btn--ghost { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+.w-close-shot { position: relative; margin: 0; align-self: start; margin-top: calc(-1 * clamp(110px, 12vw, 170px)); margin-right: calc(-1 * clamp(8px, 2vw, 32px)); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); transform: rotate(-2.5deg); }
+.w-close-shot img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .w-close { padding-top: 64px; }
+  .w-close-band { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; }
+  .w-close-copy, .w-close-btns { min-width: 0; }
+  .w-close-shot { margin-top: 8px; margin-right: 0; transform: none; }
+  .w-close-btns { display: grid; }
+  .w-close-btns .os-btn { width: 100%; min-width: 0; white-space: normal; justify-content: space-between; box-sizing: border-box; }
+}
