@@ -58,18 +58,17 @@ export function FounderSection() {
         <div className="x-row-copy os-reveal" style={{ display: "grid", gap: 18 }}>
           <h2 id="founder-h" className="os-h2">Meet the founder.</h2>
           <p>
-            I&apos;m Matt DuBois. I started Simpl because I kept seeing the same thing: the companies that keep
-            elevators running, fire systems tested and buildings wired do great work, and still lose jobs to whoever
-            happened to call first. The work was never the problem. Knowing where it was, and when, was.
+            I&apos;m Matt DuBois, and I was born into this. My dad ran a home health delivery company, so I grew up
+            watching what it really takes to keep a service business going: the long hours, the stress, the phone that
+            never stops, and the work that only gets done because someone stays late to do it.
           </p>
           <p>
-            These are the people nobody thinks about until something stops working, and they deserve better tools than
-            a spreadsheet and a hunch. So that is what our team builds: a system shaped around each company&apos;s trade,
-            territory and crew, and kept right every week.
+            I started Simpl to change that. Most of what eats an owner&apos;s week can be handled by a good system:
+            finding the next job, following up, keeping track of who needs what and when. Our team builds that system
+            around the way your company already works, so running it gets easier, not harder.
           </p>
           <p>
-            The best part of this job is hearing that a client won a building they never would have known about. If you
-            want to talk through your market, you will usually get me on the first call.
+            If you want to talk through how your company runs today, you will usually get me on the first call.
           </p>
         </div>
       </div>
