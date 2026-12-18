@@ -6,6 +6,7 @@ import { BgPhoto, Crumbs, Photo } from "../components/os/x";
 import { BRAND, ORG_REF, POSITIONING, SITE_URL, breadcrumb } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
 import { ContactOptions, TradeGrid } from "../components/os/Persuade";
+import { FounderSection } from "../components/os/Founder";
 import "../offer.css";
 
 const PATH = "/why-simpl";
@@ -42,6 +43,7 @@ export default function WhySimplPage() {
           data={[
             breadcrumb(crumbs),
             { "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}${PATH}#webpage`, name: TITLE, url: `${SITE_URL}${PATH}`, description: DESCRIPTION, about: ORG_REF, mainEntity: ORG_REF, isPartOf: { "@id": `${SITE_URL}/#website` } },
+            { "@context": "https://schema.org", "@type": "Person", "@id": `${SITE_URL}${PATH}#founder`, name: "Matt DuBois", jobTitle: "Founder & CEO", image: `${SITE_URL}/team/matt-dubois.png`, worksFor: ORG_REF, url: `${SITE_URL}${PATH}` },
           ]}
         />
 
@@ -63,6 +65,8 @@ export default function WhySimplPage() {
             <TradeGrid />
           </div>
         </section>
+
+        <FounderSection />
 
         <section className="x-sec x-tone-ink" aria-labelledby="why-h">
           <div className="os-wrap x-check">
