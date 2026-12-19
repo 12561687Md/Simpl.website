@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { IMG } from "../../lib/os/images";
 import { MODULES, moduleHref } from "../../lib/os/modules";
-import { BEST_SELLERS, VALUE } from "../../lib/os/bestsellers";
+import { BEST_SELLERS, TIER, VALUE } from "../../lib/os/bestsellers";
 import "../../bestsellers.css";
 
 /** The best-sellers band. Sits above the contact form at the end of every page. */
@@ -16,27 +16,29 @@ export default function BestSellers({ exclude }: { exclude?: string }) {
     <section className="os bs" aria-labelledby="bs-h">
       <div className="os-wrap">
         <div className="bs-head">
-          <h2 id="bs-h" className="os-h2">Our <span className="x-hl">best sellers</span>.</h2>
-          <p>What our clients get the most from, fastest. See everything that comes with each.</p>
+          <h2 id="bs-h" className="os-h2">Pick where to <span className="x-hl">start</span>.</h2>
+          <p>Our three best sellers, from the quickest win to the full system. See everything that comes with each.</p>
         </div>
         <ul className={`bs-grid bs-grid--${mods.length}`}>
           {mods.map((m) => {
             const img = IMG[m.k];
             const v = VALUE[m.slug as keyof typeof VALUE];
+            const t = TIER[m.slug as keyof typeof TIER];
             return (
               <li key={m.slug}>
-                <Link href={moduleHref(m)} className="bs-card">
+                <Link href={moduleHref(m)} className={`bs-card${t.pick ? " bs-card--pick" : ""}`}>
+                  {t.pick ? <span className="bs-pick">Most popular</span> : null}
                   <span className="bs-photo">
                     <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 900px) 100vw, 33vw" />
-                    <span className="bs-tag">Best seller</span>
+                    <span className="bs-tag">{t.tier}</span>
                   </span>
                   <span className="bs-body">
                     <span className="bs-name">{m.name}</span>
-                    <span className="bs-promise">{m.promise}</span>
+                    <span className="bs-promise">{t.line}</span>
                     <span className="bs-list">
                       {v.items.slice(0, 3).map((it) => <span key={it.title}>{it.title}</span>)}
                     </span>
-                    <span className="bs-go">See everything you get <ArrowRight size={15} aria-hidden="true" /></span>
+                    <span className={t.pick ? "bs-go bs-go--btn" : "bs-go"}>See everything you get <ArrowRight size={15} aria-hidden="true" /></span>
                   </span>
                 </Link>
               </li>
