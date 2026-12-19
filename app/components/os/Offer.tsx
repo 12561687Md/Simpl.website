@@ -113,9 +113,9 @@ export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; 
               <Link href={moduleHref(m)} className="o-mod" aria-label={`${m.name}: ${m.promise}`}>
                 <span className="o-mod-photo">
                   <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                  {m.status === "build" ? <span className="o-mod-tag">{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span> : null}
                 </span>
                 <span className="o-mod-body">
-                  {m.status === "build" ? <span className={`o-status o-status--${m.status}`}>{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span> : null}
                   <span className="o-mod-name">{m.name}</span>
                   <span className="o-mod-text">{m.promise}</span>
                   <span className="o-mod-go">Learn more <ArrowRight size={15} aria-hidden="true" /></span>
