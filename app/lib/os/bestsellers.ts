@@ -4,7 +4,14 @@
  * carries a full "everything you get" stack. Numbers here are the same counts
  * already shown on the live product screenshots: never add one we can't show.
  */
-export const BEST_SELLERS = ["market-intelligence", "call-lists", "field-reports"] as const;
+export const BEST_SELLERS = ["field-reports", "call-lists", "market-intelligence"] as const;
+
+/** Good, better, best (Matt, 12-18). The middle one is the one we steer to. */
+export const TIER: Record<(typeof BEST_SELLERS)[number], { tier: string; line: string; pick?: boolean }> = {
+  "field-reports": { tier: "Good", line: "One workflow off your crew's plate, fastest to start." },
+  "call-lists": { tier: "Better", line: "Your reps know who to call, why and what to say, every morning.", pick: true },
+  "market-intelligence": { tier: "Best", line: "The full system: your whole market, every reason to call, run for you." },
+};
 
 export type ValueStack = {
   head: string;
