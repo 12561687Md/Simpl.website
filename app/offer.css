@@ -84,7 +84,9 @@
 .o-mod-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1); transition: transform 280ms var(--os-ease); }
 .o-mod:hover .o-mod-photo img { transform: scale(1.05); }
 .o-mod-body { display: grid; gap: 10px; padding: 20px 22px 22px; align-content: start; flex: 1; }
-.o-mod-name { font-size: var(--fs-1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.o-mod-name { font-family: inherit; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; color: var(--fg); }
+.o-mod-tag { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 24px); padding: 5px 10px; border-radius: 999px; background: rgba(6, 12, 20, 0.78); border: 1px solid var(--accent-line); backdrop-filter: blur(6px); color: var(--accent); font-family: var(--font-jetbrains-mono), ui-monospace, monospace; font-size: 0.72rem; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.o-mod-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .o-mod-text { font-size: var(--fs-1); line-height: 1.5; color: var(--muted); }
 .o-mod-go { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-top: auto; font-size: var(--fs-1); font-weight: 600; color: var(--accent); }
 
