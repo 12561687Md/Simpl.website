@@ -164,8 +164,17 @@
 .h-w { display: inline-block; vertical-align: top; padding: 0.04em 0.04em 0.1em 0; margin: -0.04em 0 -0.1em 0; }
 .h-w > span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-  .h-w > span { animation: h-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + var(--i) * 70ms); }
-  .h-rise { animation: h-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + var(--i) * 70ms); }
+  /* The puzzle (Matt 12-18): one word every 360ms in ORDER (Hero.tsx), each a slow 1.8s fade
+     from its own side, so the line assembles over ~4.7s. Starts at 0.05 opacity, never 0:
+     still painted on the first frame, so the largest-paint timer above is not re-armed. */
+  .h-w > span { animation: h-piece 1800ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--pre) + var(--o, 0) * 360ms); }
+  /* the supporting line, buttons and strip follow once the headline has come together */
+  .h-rise { animation: h-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--pre) + 3300ms + (var(--i) - 9) * 260ms); }
+}
+@keyframes h-piece {
+  from { opacity: 0.05; transform: translate(var(--dx, 0), var(--dy, 0.4em)) rotate(calc(var(--dx, 0) * 6deg)); filter: blur(14px); }
+  60% { filter: blur(1px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes h-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 

@@ -55,16 +55,27 @@ function Preloader() {
   );
 }
 
-/** Splits a string into word masks for the staggered reveal. */
+/* The puzzle (Matt 12-18): the H1's words arrive out of order, slowly, each from its own side,
+   and lock into place over about three seconds. ORDER[i] = when word i lands (0 = first);
+   DRIFT[i] = where it comes from, in em. Fixed, so every visit tells the same story:
+   the two accent words land last. */
+const ORDER = [3, 1, 5, 0, 4, 2, 6, 7, 8];
+const DRIFT: [number, number][] = [[-0.6, 0.3], [0, -0.7], [0.7, 0.2], [-0.3, -0.5], [-0.8, 0.4], [0.6, -0.4], [0, 0.6], [-0.5, 0.5], [0.7, 0.4]];
+
+/** Splits a string into words for the puzzle reveal. */
 function Words({ text, from = 0, accent = false }: { text: string; from?: number; accent?: boolean }) {
   return (
     <>
-      {text.split(" ").map((w, i) => [
-        i ? " " : null,
-        <span key={i} className={accent ? "h-w h-w--hl" : "h-w"}>
-          <span style={{ ["--i" as string]: from + i }}>{w}</span>
-        </span>,
-      ])}
+      {text.split(" ").map((w, i) => {
+        const n = from + i;
+        const [dx, dy] = DRIFT[n % DRIFT.length];
+        return [
+          i ? " " : null,
+          <span key={i} className={accent ? "h-w h-w--hl" : "h-w"}>
+            <span style={{ ["--o" as string]: ORDER[n] ?? n, ["--dx" as string]: `${dx}em`, ["--dy" as string]: `${dy}em` }}>{w}</span>
+          </span>,
+        ];
+      })}
     </>
   );
 }
