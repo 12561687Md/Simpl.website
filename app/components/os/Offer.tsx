@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { IMG, type ImgKey } from "../../lib/os/images";
 import { CONSULT } from "../../lib/os/site";
 import { BgPhoto } from "./x";
-import { STATUS_LABEL, moduleHref, type Module } from "../../lib/os/modules";
+import { moduleHref, type Module } from "../../lib/os/modules";
 
 /**
  * The offer and module pages (round 3, 2026-12-07).
@@ -113,7 +113,7 @@ export function ModuleGrid({ modules, showOffer = false }: { modules: Module[]; 
               <Link href={moduleHref(m)} className="o-mod" aria-label={`${m.name}: ${m.promise}`}>
                 <span className="o-mod-photo">
                   <Image src={img.src} alt="" width={img.w} height={img.h} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
-                  {m.status === "build" ? <span className="o-mod-tag">{showOffer ? `${m.offer === "growth" ? "Growth" : "Operations"} · ` : ""}{STATUS_LABEL[m.status]}</span> : null}
+                  {m.best ? <span className="o-mod-tag">Best seller</span> : null}
                 </span>
                 <span className="o-mod-body">
                   <span className="o-mod-name">{m.name}</span>
