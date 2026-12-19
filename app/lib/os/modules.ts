@@ -158,7 +158,7 @@ export const MODULES: Module[] = [
     description: "One short email every morning with what moved yesterday, what is due today and what needs a decision, built from your own systems by Simpl.",
   },
   {
-    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "techTablet",
+    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "blueprints",
     name: "Field reports",
     promise: "Photos and notes in, a finished report out, ready for a person to approve.",
     answer: "Field reports are what we build for crews in the field: they send photos, scans and notes from the job, and a numbered, branded report in Word and PDF is drafted for a person to check and send.",
