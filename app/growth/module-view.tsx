@@ -5,6 +5,7 @@ import { Btn, JsonLd, TextLink } from "../components/os/ui";
 import { BgPhoto, Crumbs, Photo } from "../components/os/x";
 import { ModuleGrid, ProofLine, Steps } from "../components/os/Offer";
 import { BeforeAfter, UrgentRules } from "../components/os/ModuleKit";
+import { ValueStackSection } from "../components/os/BestSellers";
 import { CONSULT, CTA, OFFERS, SITE_URL, breadcrumb, serviceLd, webPageLd } from "../lib/os/site";
 import { IMG } from "../lib/os/images";
 import { modulesFor, moduleHref, type Module } from "../lib/os/modules";
@@ -109,6 +110,8 @@ export default function ModuleView({ m }: { m: Module }) {
           </div>
         </section>
 
+        {m.best ? <ValueStackSection slug={m.slug} cta={cta} /> : null}
+
         {support ? (
           <section className="o-sec mv-rules" aria-labelledby="rules-h">
             <div className="os-wrap mv-rules-grid">
@@ -189,7 +192,7 @@ export default function ModuleView({ m }: { m: Module }) {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer bestExclude={m.best ? m.slug : undefined} />
     </div>
   );
 }
