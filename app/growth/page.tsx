@@ -68,7 +68,7 @@ export default function GrowthPage() {
           <div className="os-wrap">
             <Arrive from="left" className="o-head">
               <h2 id="mods-h" className="os-h2">What we build <span className="x-hl">for your sales team</span>.</h2>
-              <p>Anything we build for you during setup is marked on its card.</p>
+              <p>Our best sellers are marked on their cards.</p>
             </Arrive>
             <ModuleGrid modules={MODS} />
           </div>

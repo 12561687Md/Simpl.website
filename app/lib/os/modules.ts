@@ -27,6 +27,8 @@ export interface Module {
   /** One line under the name, outcome first. */
   promise: string;
   status: ModuleStatus;
+  /** Marked "Best seller" on its card. */
+  best?: boolean;
   k: ImgKey;
   /** The plain answer at the top of the page (answer-first, for search and AI answers). */
   answer: string;
@@ -48,7 +50,7 @@ export const STATUS_LABEL: Record<ModuleStatus, string> = {
 export const MODULES: Module[] = [
   /* ── GROWTH ─────────────────────────────────────────────────────────── */
   {
-    slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", k: "elevPanel",
+    slug: "market-intelligence", offer: "growth", ref: "G1", status: "live", best: true, k: "elevPanel",
     name: "Market intelligence",
     promise: "Every building in your territory that could buy from you, in one place.",
     answer: "Market intelligence is a private map and list of every building in your territory that fits the work you sell, built for your trade and your state. We build it, keep it current and run it for you.",
@@ -84,7 +86,7 @@ export const MODULES: Module[] = [
     description: "Dated reasons a building is about to buy: failed inspections, funded projects, permits, contracts ending. Scored and ranked for your team by Simpl.",
   },
   {
-    slug: "call-lists", offer: "growth", ref: "G6", status: "live", k: "cardReader",
+    slug: "call-lists", offer: "growth", ref: "G6", status: "live", best: true, k: "cardReader",
     name: "Call lists and account briefs",
     promise: "A short list every morning, with what to say on each call.",
     answer: "A call list is a short, ranked list of the buildings your reps should call today, each with a one-page brief: why now, what the building has, and who runs it. Briefs print or export to Word, branded for your company.",
@@ -158,7 +160,7 @@ export const MODULES: Module[] = [
     description: "One short email every morning with what moved yesterday, what is due today and what needs a decision, built from your own systems by Simpl.",
   },
   {
-    slug: "field-reports", offer: "operations", ref: "O4", status: "build", k: "blueprints",
+    slug: "field-reports", offer: "operations", ref: "O4", status: "build", best: true, k: "blueprints",
     name: "Field reports",
     promise: "Photos and notes in, a finished report out, ready for a person to approve.",
     answer: "Field reports are what we build for crews in the field: they send photos, scans and notes from the job, and a numbered, branded report in Word and PDF is drafted for a person to check and send.",
