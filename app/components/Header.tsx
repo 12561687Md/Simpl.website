@@ -7,7 +7,7 @@ import { IMG } from "../lib/os/images";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Map, Radar, PhoneCall, RefreshCcw, TrendingUp, Sunrise, ClipboardList, Headset, CalendarClock, Building2, ArrowUpDown, type LucideIcon } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
-import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS } from "../lib/os/site";
+import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, navLabel } from "../lib/os/site";
 import { modulesFor, moduleHref } from "../lib/os/modules";
 
 /**
@@ -28,17 +28,16 @@ import { modulesFor, moduleHref } from "../lib/os/modules";
  * so crawlers follow every link from every page.
  */
 const SERVICE_COLS = [
-  { offer: OFFERS.growth, photo: "svcGrowth", items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name })) },
-  { offer: OFFERS.operations, photo: "svcOperations", items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name })) },
-  { offer: OFFERS.enterprise, photo: "svcEnterprise", items: INDUSTRIES.map((i) => ({ href: i.href, label: i.short })), heading: "Industries" },
+  { offer: OFFERS.growth, photo: "svcGrowth", items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: navLabel(m.name) })) },
+  { offer: OFFERS.operations, photo: "svcOperations", items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: navLabel(m.name) })) },
+  { offer: OFFERS.enterprise, photo: "svcEnterprise", items: INDUSTRIES.map((i) => ({ href: i.href, label: navLabel(i.short) })), heading: "Industries" },
 ] as const;
 
 /** Resources menu (Matt 12-18, after owner.com): the learning pages in one tab. */
 const RESOURCES = [
-  { href: "/how-it-works", label: "How Simpl works", text: "The four steps, from your market to signed work." },
-  { href: "/success-stories", label: "Success stories", text: "What we built and run for real clients." },
+  { href: "/how-it-works", label: "How Simpl Works", text: "The four steps, from your market to signed work." },
+  { href: "/success-stories", label: "Success Stories", text: "What we built and run for real clients." },
   { href: "/blog", label: "Blog", text: "Plain answers on finding and winning work." },
-  { href: "/faq", label: "Help center", text: "Every question owners ask us, answered." },
 ] as const;
 
 /* Services menu, Owner-style (Matt 12-18): grey group headings, an icon on
@@ -49,9 +48,9 @@ const ICONS: Record<string, LucideIcon> = {
   "support-line": Headset, "renewal-calendars": CalendarClock,
 };
 const MENU_GROUPS = [
-  { offer: OFFERS.growth, items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name, Icon: ICONS[m.slug] || Map })) },
-  { offer: OFFERS.operations, items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name, Icon: ICONS[m.slug] || Map })) },
-  { offer: OFFERS.enterprise, items: [{ href: OFFERS.enterprise.href, label: `${OFFERS.enterprise.name} overview`, Icon: Building2 }, ...INDUSTRIES.map((i) => ({ href: i.href, label: i.short, Icon: ArrowUpDown }))] },
+  { offer: OFFERS.growth, items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: navLabel(m.name), Icon: ICONS[m.slug] || Map })) },
+  { offer: OFFERS.operations, items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: navLabel(m.name), Icon: ICONS[m.slug] || Map })) },
+  { offer: OFFERS.enterprise, items: [{ href: OFFERS.enterprise.href, label: `${OFFERS.enterprise.name} overview`, Icon: Building2 }, ...INDUSTRIES.map((i) => ({ href: i.href, label: navLabel(i.short), Icon: ArrowUpDown }))] },
 ];
 const MENU_STORIES = [
   { href: "/success-stories/noovis", k: "workSixState", title: "How a Maryland network integrator works a six-state market from one portal" },
@@ -59,7 +58,8 @@ const MENU_STORIES = [
 ] as const;
 
 const LINKS = [
-  { href: NAV_LINKS.about.href, label: "Our story" },
+  { href: "/faq", label: "FAQ" },
+  { href: NAV_LINKS.about.href, label: "Our Story" },
 ] as const;
 
 /** The phone menu (Matt 12-16): same shape as the desktop bar. Services opens to the three

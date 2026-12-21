@@ -145,7 +145,7 @@ export const RESOURCES_MENU = [
 /** The header, left to right (Matt, round 5, 2026-12-07). */
 export const NAV_LINKS = {
   about: { href: "/why-simpl", label: "About Us" },
-  login: { href: "/login", label: "Log in" },
+  login: { href: "/login", label: "Log In" },
 } as const;
 
 /** Kept for older imports: the plain links that used to sit in the header. */
@@ -159,18 +159,18 @@ export const FOOTER_OFFERS = [
   { href: "/growth", label: "Simpl Growth" },
   { href: "/operations", label: "Simpl Operations" },
   { href: "/enterprise", label: "Simpl Enterprise" },
-  { href: CTA.audit.href, label: "Free efficiency audit" },
+  { href: CTA.audit.href, label: "Free Efficiency Audit" },
 ];
 
 export const FOOTER_LEARN = [
   { href: "/blog", label: "Blog" },
-  { href: "/success-stories", label: "Success stories" },
-  { href: "/faq", label: "Help center" },
-  { href: "/how-it-works", label: "How it works" },
+  { href: "/success-stories", label: "Success Stories" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/how-it-works", label: "How It Works" },
 ];
 
 export const FOOTER_COMPANY = [
-  { href: "/why-simpl", label: "Our story" },
+  { href: "/why-simpl", label: "Our Story" },
   { href: CONSULT.href, label: CONSULT.label },
 ];
 
@@ -305,4 +305,11 @@ export function webPageLd(path: string, name: string, description: string, type 
     about: ORG_REF,
     inLanguage: "en-US",
   };
+}
+
+/** Menu and footer labels in title case (Matt 12-20: "like any other website"). Small words stay lower. */
+const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "in", "of", "on", "or", "the", "to", "vs"]);
+export function navLabel(s: string): string {
+  const cap = (w: string) => w.split("-").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("-");
+  return s.split(" ").map((w, i) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : cap(w))).join(" ");
 }
