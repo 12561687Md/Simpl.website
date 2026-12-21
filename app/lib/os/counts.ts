@@ -47,9 +47,11 @@ export const PROOF = [
  * track (COUNTS above, same recount), one is what that turned into for a
  * client (PROOF above, clients/noovis/NOOVIS_PLAYBOOK.md:61). Labels are three
  * to seven words. Change a value here only together with its source above.
+ * 2026-12-20 (Matt): elevator tile swapped for something more general,
+ * 21,227 organizations scored (the round 5 "on record, not shown" count above).
  */
 export const HOME_STATS = [
-  { value: "121,035+", label: "Elevators tracked in five states" },
+  { value: "21,227+", label: "Organizations scored" },
   { value: "615,814+", label: "Inspection citations tracked" },
   { value: "99,908+", label: "Building permits tracked" },
   { value: "5,045+", label: "Organizations found for one client" },
