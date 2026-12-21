@@ -11,9 +11,9 @@ import { FAQS, FAQ_GROUPS, faqLd, faqsIn } from "../lib/os/faq";
 import { imgUrl } from "../lib/os/images";
 
 const PATH = "/faq";
-const TITLE = "Simpl FAQ: Sales Intelligence for Building Services, Answered";
+const TITLE = "FAQ: How Commercial Service Companies Find and Win Work | Simpl";
 const DESCRIPTION =
-  "Straight answers about Simpl: what it does, where the data comes from and how it is checked, setup and your CRM, contract terms, support, cost and data security.";
+  "Straight answers on how commercial building services companies find work before the bid, use buying signals, sell to property managers and automate operations, plus how Simpl works, costs and keeps data safe.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -37,7 +37,7 @@ export default function FaqPage() {
           <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
             <Crumbs items={crumbs} />
               <h1 className="os-h1">{BRAND} FAQ: <span className="x-hl">straight answers</span> before the first call.</h1>
-              <h2 className="x-lede x-hero-sub">{FAQS.length} questions owners and sales leads ask us, answered in the first sentence, grouped by topic. Still stuck? Email <a href={`mailto:${TEAM_EMAIL}`} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_EMAIL}</a> or call <a href={TEAM_PHONE_HREF} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_PHONE_DISPLAY}</a>.</h2>
+              <h2 className="x-lede x-hero-sub">{FAQS.length} questions owners and sales leads ask about finding and winning commercial work, and about us, answered in the first sentence, grouped by topic. Still stuck? Email <a href={`mailto:${TEAM_EMAIL}`} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_EMAIL}</a> or call <a href={TEAM_PHONE_HREF} style={{ color: "var(--accent)", textUnderlineOffset: 4 }}>{TEAM_PHONE_DISPLAY}</a>.</h2>
               <nav aria-label="FAQ topics" style={{ display: "flex", flexWrap: "wrap", gap: "10px 22px" }}>
                 {FAQ_GROUPS.map((g) => <a key={g.id} href={`#${g.id}`} className="os-textlink">{g.title}</a>)}
               </nav>
