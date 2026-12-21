@@ -40,6 +40,11 @@ export const FAQ_GROUPS = [
   { id: "enterprise", title: "Simpl Enterprise", desc: "Growth and Operations in your own custom-branded portal." },
   { id: "contracts-and-support", title: "Contracts and support", desc: "Terms, quotes and how we help when something breaks." },
   { id: "terms-and-security", title: "Security and data handling", desc: "Who sees your data and how it is kept private." },
+  { id: "finding-work", title: "Finding commercial work before the bid", desc: "Where commercial work comes from and how to get there first." },
+  { id: "signals-and-records", title: "Buying signals and public records", desc: "Permits, inspections and the events that start a project." },
+  { id: "sales-and-outreach", title: "Sales and outreach for building services", desc: "Calls, emails and decision makers in commercial buildings." },
+  { id: "field-operations", title: "Operations and automation for field service", desc: "Reports, after-hours calls, renewals and what to automate." },
+  { id: "by-trade", title: "Questions by trade", desc: "Elevator, fire, low-voltage, HVAC, roofing, scanning and senior living." },
 ] as const;
 
 export type FaqGroupId = (typeof FAQ_GROUPS)[number]["id"];
