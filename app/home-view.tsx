@@ -17,6 +17,7 @@ import { BgPhoto, THead } from "./components/os/x";
 import { BRAND, CATEGORY_LINE, CONSULT, LABEL_TAIL, OFFERS, SITE_URL, webPageLd } from "./lib/os/site";
 import { FAQS, FAQ_TOP, faqLd } from "./lib/os/faq";
 import { brandVideoLd } from "./lib/os/video";
+import { OG_IMAGE } from "./lib/og";
 import { IMG, imgUrl, type ImgKey } from "./lib/os/images";
 import { NICHES } from "./lib/os/niches";
 import { modulesFor, moduleHref } from "./lib/os/modules";
@@ -32,8 +33,8 @@ const DESCRIPTION =
 export const HOME_METADATA: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: [{ url: imgUrl("techControlPanel"), width: 1600, height: 1000, alt: IMG.techControlPanel.alt }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [imgUrl("techControlPanel")] },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: SITE_URL, images: OG_IMAGE },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE[0].url] },
   alternates: { canonical: SITE_URL },
 };
 

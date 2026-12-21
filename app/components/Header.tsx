@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { IMG } from "../lib/os/images";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Map, Radar, PhoneCall, RefreshCcw, TrendingUp, Sunrise, ClipboardList, Headset, CalendarClock, Building2, ArrowUpDown, type LucideIcon } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS } from "../lib/os/site";
 import { modulesFor, moduleHref } from "../lib/os/modules";
@@ -33,10 +33,33 @@ const SERVICE_COLS = [
   { offer: OFFERS.enterprise, photo: "svcEnterprise", items: INDUSTRIES.map((i) => ({ href: i.href, label: i.short })), heading: "Industries" },
 ] as const;
 
+/** Resources menu (Matt 12-18, after owner.com): the learning pages in one tab. */
+const RESOURCES = [
+  { href: "/how-it-works", label: "How Simpl works", text: "The four steps, from your market to signed work." },
+  { href: "/success-stories", label: "Success stories", text: "What we built and run for real clients." },
+  { href: "/blog", label: "Blog", text: "Plain answers on finding and winning work." },
+  { href: "/faq", label: "Help center", text: "Every question owners ask us, answered." },
+] as const;
+
+/* Services menu, Owner-style (Matt 12-18): grey group headings, an icon on
+   every link, and two real success stories as photo cards on the right. */
+const ICONS: Record<string, LucideIcon> = {
+  "market-intelligence": Map, "buying-signals": Radar, "call-lists": PhoneCall, "crm-follow-up": RefreshCcw,
+  "account-expansion": TrendingUp, "morning-briefs": Sunrise, "field-reports": ClipboardList,
+  "support-line": Headset, "renewal-calendars": CalendarClock,
+};
+const MENU_GROUPS = [
+  { offer: OFFERS.growth, items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: m.name, Icon: ICONS[m.slug] || Map })) },
+  { offer: OFFERS.operations, items: modulesFor("operations").map((m) => ({ href: moduleHref(m), label: m.name, Icon: ICONS[m.slug] || Map })) },
+  { offer: OFFERS.enterprise, items: [{ href: OFFERS.enterprise.href, label: `${OFFERS.enterprise.name} overview`, Icon: Building2 }, ...INDUSTRIES.map((i) => ({ href: i.href, label: i.short, Icon: ArrowUpDown }))] },
+];
+const MENU_STORIES = [
+  { href: "/success-stories/noovis", k: "workSixState", title: "How a Maryland network integrator works a six-state market from one portal" },
+  { href: "/success-stories/support-line", k: "opsAfterHours", title: "How a 24/7 support line went live in about two hours" },
+] as const;
+
 const LINKS = [
-  { href: "/success-stories", label: "Stories" },
-  { href: "/blog", label: "Blog" },
-  { href: NAV_LINKS.about.href, label: "About" },
+  { href: NAV_LINKS.about.href, label: "Our story" },
 ] as const;
 
 /** The phone menu (Matt 12-16): same shape as the desktop bar. Services opens to the three
@@ -61,6 +84,9 @@ export default function Header() {
   const [hidden, setHidden] = React.useState(false);
   const [svc, setSvc] = React.useState(false);
   const [msvc, setMsvc] = React.useState(false);
+  const [res, setRes] = React.useState(false);
+  const [mres, setMres] = React.useState(false);
+  const resRef = React.useRef<HTMLDivElement>(null);
   // Phone sticky CTA waits until a quarter of the way down, so it never doubles the hero's own button.
   const [deep, setDeep] = React.useState(false);
   const svcRef = React.useRef<HTMLDivElement>(null);
@@ -68,7 +94,7 @@ export default function Header() {
   // Close the phone menu when the page changes (adjusted during render, the
   // React-recommended way, instead of an effect).
   const [path, setPath] = React.useState(pathname);
-  if (path !== pathname) { setPath(pathname); setOpen(false); setSvc(false); setMsvc(false); }
+  if (path !== pathname) { setPath(pathname); setOpen(false); setSvc(false); setMsvc(false); setRes(false); setMres(false); }
 
   // Services menu: Escape or a click outside closes it.
   React.useEffect(() => {
@@ -79,6 +105,16 @@ export default function Header() {
     document.addEventListener("pointerdown", onDown);
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
   }, [svc]);
+
+  // Resources menu: same rules.
+  React.useEffect(() => {
+    if (!res) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setRes(false); };
+    const onDown = (e: PointerEvent) => { if (!resRef.current?.contains(e.target as Node)) setRes(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [res]);
 
   // Solid after 24px; hide while scrolling down past the first screen.
   React.useEffect(() => {
@@ -146,23 +182,62 @@ export default function Header() {
                 <Roll>Services</Roll>
                 <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
               </button>
-              <div className="k-dd-panel" id="k-services">
-                {SERVICE_COLS.map((c) => (
-                  <div key={c.offer.href} className="k-dd-col">
-                    <Link href={c.offer.href} className="k-dd-offer" aria-current={current(c.offer.href)}>
-                      {/* Matt 12-16: each offer card is its photo, not a black box. */}
-                      <Image className="k-dd-ph" src={IMG[c.photo].src} alt="" width={IMG[c.photo].w} height={IMG[c.photo].h} sizes="280px" />
-                      <strong>{c.offer.name}</strong>
-                      <span>{c.offer.promise}</span>
+              <div className="k-dd-panel k-dd-panel--mega" id="k-services">
+                <div className="k-mega-groups">
+                  {MENU_GROUPS.map((g) => (
+                    <div key={g.offer.href} className="k-mega-group">
+                      <Link href={g.offer.href} className="k-mega-h" aria-current={current(g.offer.href)}>{g.offer.name}</Link>
+                      <ul>
+                        {g.items.map((it) => (
+                          <li key={it.href}>
+                            <Link href={it.href} aria-current={current(it.href)}>
+                              <it.Icon size={18} strokeWidth={1.6} aria-hidden="true" />
+                              <span>{it.label}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="k-mega-stories">
+                  {MENU_STORIES.map((st) => (
+                    <Link key={st.href} href={st.href} className="k-mega-story">
+                      <Image src={IMG[st.k].src} alt="" width={IMG[st.k].w} height={IMG[st.k].h} sizes="260px" />
+                      <strong>{st.title}</strong>
                     </Link>
-                    {"heading" in c ? <p className="k-dd-h">{c.heading}</p> : null}
-                    <ul>
-                      {c.items.map((it) => (
-                        <li key={it.href}><Link href={it.href} aria-current={current(it.href)}>{it.label}</Link></li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div
+              ref={resRef}
+              className={`k-dd${res ? " is-open" : ""}`}
+              onMouseEnter={() => setRes(true)}
+              onMouseLeave={() => setRes(false)}
+              onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setRes(false); }}
+            >
+              <button
+                type="button"
+                className="k-link k-dd-btn"
+                aria-expanded={res}
+                aria-controls="k-resources"
+                onClick={() => setRes((v) => !v)}
+              >
+                <Roll>Resources</Roll>
+                <ChevronDown size={14} strokeWidth={2} aria-hidden="true" />
+              </button>
+              <div className="k-dd-panel k-dd-panel--list" id="k-resources">
+                <ul className="k-dd-list">
+                  {RESOURCES.map((r) => (
+                    <li key={r.href}>
+                      <Link href={r.href} aria-current={current(r.href)}>
+                        <strong>{r.label}</strong>
+                        <span>{r.text}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
             {LINKS.map((l) => (
@@ -231,8 +306,31 @@ export default function Header() {
                     </div>
                   </div>
                 </li>
+                <li style={{ "--k-mi": 1 } as React.CSSProperties}>
+                  <button
+                    type="button"
+                    className="k-m-acc"
+                    aria-expanded={mres}
+                    aria-controls="k-m-resources"
+                    onClick={() => setMres((v) => !v)}
+                  >
+                    Resources
+                    <ChevronDown size={26} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                  <div className={`k-m-panel${mres ? " is-open" : ""}`} id="k-m-resources">
+                    <div className="k-m-panel-in">
+                      <div className="k-m-group">
+                        <ul>
+                          {RESOURCES.map((r) => (
+                            <li key={r.href}><Link href={r.href} aria-current={current(r.href)}>{r.label}</Link></li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
                 {MOBILE_LINKS.map((l, i) => (
-                  <li key={l.href} style={{ "--k-mi": i + 1 } as React.CSSProperties}>
+                  <li key={l.href} style={{ "--k-mi": i + 2 } as React.CSSProperties}>
                     <Link href={l.href} aria-current={current(l.href)}>{l.label}</Link>
                   </li>
                 ))}

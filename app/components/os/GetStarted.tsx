@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clock, ShieldCheck, UserRound } from "lucide-react";
 import { z } from "zod";
 import EfficiencyAudit from "./EfficiencyAudit";
 import { track } from "../../lib/analytics";
@@ -198,26 +198,32 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
         <p className="os-lead">
           One short form. Tick what you want: the free efficiency audit, a call, or both. A real person replies by the next business day.
         </p>
+        <ul className="gs-trust" aria-label="What to expect">
+          <li><Clock size={16} strokeWidth={1.75} aria-hidden="true" />About a minute</li>
+          <li><UserRound size={16} strokeWidth={1.75} aria-hidden="true" />A real person replies</li>
+          <li><ShieldCheck size={16} strokeWidth={1.75} aria-hidden="true" />Never sold or shared</li>
+        </ul>
       </div>
       <div className="os-shell">
         <div className="os-panel">
+          <div className="gs-step" aria-hidden="true"><span>Step 1 of 2</span><span>Your details</span><i><b /></i></div>
           <form className="os-form os-start-form" onSubmit={onSubmit} noValidate>
             <div className="os-form-2">
               <div className="os-field">
                 <label htmlFor={`${uid}-name`}>Your name</label>
-                <input id={`${uid}-name`} type="text" autoComplete="name" value={values.name} onChange={set("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-err` : undefined} />
+                <input id={`${uid}-name`} type="text" autoComplete="name" placeholder="Jane Smith" value={values.name} onChange={set("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${uid}-name-err` : undefined} />
                 {err("name")}
               </div>
               <div className="os-field">
                 <label htmlFor={`${uid}-company`}>Company</label>
-                <input id={`${uid}-company`} type="text" autoComplete="organization" value={values.company} onChange={set("company")} aria-invalid={!!errors.company} aria-describedby={errors.company ? `${uid}-company-err` : undefined} />
+                <input id={`${uid}-company`} type="text" autoComplete="organization" placeholder="Your company" value={values.company} onChange={set("company")} aria-invalid={!!errors.company} aria-describedby={errors.company ? `${uid}-company-err` : undefined} />
                 {err("company")}
               </div>
             </div>
             <div className="os-form-2">
               <div className="os-field">
                 <label htmlFor={`${uid}-email`}>Work email</label>
-                <input id={`${uid}-email`} type="email" inputMode="email" autoComplete="email" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-err` : undefined} />
+                <input id={`${uid}-email`} type="email" inputMode="email" autoComplete="email" placeholder="jane@company.com" value={values.email} onChange={set("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-err` : undefined} />
                 {err("email")}
               </div>
               <div className="os-field">
@@ -262,7 +268,7 @@ export default function GetStarted({ bookingUrl }: { bookingUrl: string | null }
               </div>
             ) : null}
 
-            <div>
+            <div className="gs-submit">
               <button type="submit" className="os-btn" disabled={busy}>
                 {busy ? "Sending..." : "Get started"}
                 <span className="os-btn-arrow" aria-hidden="true"><ArrowRight size={18} strokeWidth={1.75} /></span>

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import Image from "next/image";
 import { JsonLd, TextLink } from "../components/os/ui";
 import { BgPhoto, Crumbs, Photo } from "../components/os/x";
-import { BRAND, ORG_REF, POSITIONING, SITE_URL, breadcrumb } from "../lib/os/site";
+import { FounderCard } from "../components/os/Founder";
+import { ScaleBand } from "../components/os/ScaleBand";
+import { HOME_STATS } from "../lib/os/counts";
+import { IMG, type ImgKey } from "../lib/os/images";
+import { BRAND, ORG_REF, SITE_URL, breadcrumb } from "../lib/os/site";
 import { imgUrl } from "../lib/os/images";
-import { ContactOptions, TradeGrid } from "../components/os/Persuade";
+import "./why.css";
 import "../offer.css";
 
 const PATH = "/why-simpl";
@@ -32,8 +37,10 @@ const REASONS = [
   { title: "We never sell your information.", text: "Your accounts, notes and lists are private to your company. Only market facts anyone could find, and referrals you approve, are ever shared." },
 ];
 
+const STRIP: ImgKey[] = ["elevMachine", "techAtPanel", "fireRiser", "hvacRoofWorker", "techInCables"];
+
 export default function WhySimplPage() {
-  const crumbs = [{ name: "About Us", path: PATH }];
+  const crumbs = [{ name: "Our story", path: PATH }];
   return (
     <div className="os">
       <Header />
@@ -42,6 +49,7 @@ export default function WhySimplPage() {
           data={[
             breadcrumb(crumbs),
             { "@context": "https://schema.org", "@type": "AboutPage", "@id": `${SITE_URL}${PATH}#webpage`, name: TITLE, url: `${SITE_URL}${PATH}`, description: DESCRIPTION, about: ORG_REF, mainEntity: ORG_REF, isPartOf: { "@id": `${SITE_URL}/#website` } },
+            { "@context": "https://schema.org", "@type": "Person", "@id": `${SITE_URL}${PATH}#founder`, name: "Matt DuBois", jobTitle: "Founder & CEO", image: `${SITE_URL}/team/matt-dubois.png`, worksFor: ORG_REF, url: `${SITE_URL}${PATH}` },
           ]}
         />
 
@@ -49,18 +57,62 @@ export default function WhySimplPage() {
           <div className="x-hero-media"><BgPhoto k="cablesRack" priority /></div>
           <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
             <Crumbs items={crumbs} />
-            <h1 className="os-h1" style={{ maxWidth: 980 }}>Why {BRAND}: built for building-service companies that have run the same way for twenty years, and <span className="x-hl">want it to run better</span>.</h1>
-            <p className="x-lede">{POSITIONING}. Nobody tells you a building in your territory just failed its inspection. That is why we built {BRAND}.</p>
+            <h1 className="os-h1" style={{ maxWidth: 980 }}>Helping the companies that keep buildings running <span className="x-hl">win more work</span>.</h1>
+            <p className="x-lede">How we got here, what keeps us going, and why this is personal for us.</p>
           </div>
         </section>
 
-        <section className="x-sec x-tone-graphite" aria-labelledby="who-h">
+        <section className="x-sec x-tone-graphite" aria-labelledby="heroes-h">
           <div className="os-wrap">
-            <div className="x-head os-reveal">
-              <h2 id="who-h" className="os-h2">Who we build for.</h2>
-              <p className="x-lede">Companies that sell a service to commercial buildings. Each trade buys on a different record, so each gets its own system.</p>
+            <h2 id="heroes-h" className="w-kicker os-reveal">The people who keep buildings running are heroes to us.</h2>
+            <p className="w-statement os-reveal">
+              They answer the call at night, keep the elevators moving and the alarms working, and most of them built their company one customer at a time.{" "}
+              <span className="w-dim">But the work of winning the next customer still runs on spreadsheets, cold calls and memory.</span>
+            </p>
+          </div>
+          <ul className="w-strip os-reveal" aria-label="The trades we build for">
+            {STRIP.map((k) => (
+              <li key={k}>
+                <Image src={IMG[k].src} alt={IMG[k].alt} width={IMG[k].w} height={IMG[k].h} sizes="(max-width: 900px) 45vw, 20vw" loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="x-sec x-tone-ink" aria-labelledby="system-h">
+          <div className="os-wrap">
+            <h2 id="system-h" className="w-kicker os-reveal">So we build the system for them.</h2>
+            <p className="w-statement os-reveal">
+              We find the buildings in your trade and territory with a dated reason to buy, put them on one list, and run the follow-through with your team.{" "}
+              <span className="w-dim">The busywork gets automated. The owner gets their time back.</span>
+            </p>
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-navy" aria-labelledby="stats-h">
+          <div className="os-wrap">
+            <h2 id="stats-h" className="os-h2 os-reveal" style={{ maxWidth: 760 }}>Owners need tools that work for them. Here is what our systems track today.</h2>
+            <ul className="w-stats os-reveal">
+              {HOME_STATS.map((st) => (
+                <li key={st.label}>
+                  <span className="w-stat-n">{st.value}</span>
+                  <span className="w-stat-l">{st.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="x-sec x-tone-graphite" aria-labelledby="started-h">
+          <div className="os-wrap x-check" style={{ alignItems: "center" }}>
+            <FounderCard />
+            <div className="w-story os-reveal">
+              <h2 id="started-h" className="os-h2">How it started</h2>
+              <p>Matt DuBois grew up in his dad&apos;s home health delivery business.</p>
+              <p>He saw what it took to run it: long days, late nights, and a lot of work done by hand.</p>
+              <p>Most of that work did not need a person. It needed a better system.</p>
+              <p>So he started {BRAND} to build one. Today our team builds and runs it for companies that sell to commercial buildings.</p>
             </div>
-            <TradeGrid />
           </div>
         </section>
 
@@ -68,7 +120,6 @@ export default function WhySimplPage() {
           <div className="os-wrap x-check">
             <div className="os-reveal x-check-side" style={{ display: "grid", gap: 20, alignContent: "start" }}>
               <h2 id="why-h" className="os-h2">Six things we hold ourselves to.</h2>
-              <p className="x-lede">{BRAND} is a market intelligence partner for companies that sell to commercial buildings. We find the buildings in your trade and territory with a dated reason to buy, and run the follow-through with your team.</p>
               <Photo k="stepRun" sizes="(max-width: 900px) 100vw, 40vw" offset />
             </div>
             <ul className="x-steps os-reveal" style={{ alignContent: "start" }}>
@@ -93,11 +144,9 @@ export default function WhySimplPage() {
               <Photo k="stepCall" sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
           </div>
-          <div className="os-wrap" style={{ marginTop: 56 }}>
-            <h2 className="os-h2" style={{ fontSize: "var(--fs-2)", marginBottom: 20 }}>See the buildings in <span className="x-hl">your territory</span> before you sign anything.</h2>
-            <ContactOptions />
-          </div>
         </section>
+
+        <ScaleBand />
       </main>
       <Footer />
     </div>

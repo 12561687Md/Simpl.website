@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import LeadForm from "./os/LeadForm";
+import BestSellers from "./os/BestSellers";
 import { BRAND, FOOTER_COMPANY, INDUSTRIES, FOOTER_LEARN, FOOTER_OFFERS, LABEL, TEAM_EMAIL, TEAM_PHONE_DISPLAY, TEAM_PHONE_HREF } from "../lib/os/site";
 
 /**
@@ -16,14 +17,18 @@ import { BRAND, FOOTER_COMPANY, INDUSTRIES, FOOTER_LEARN, FOOTER_OFFERS, LABEL, 
  */
 export default function Footer({
   showLeadForm = true,
+  bestExclude,
   close: _close,
 }: {
   showLeadForm?: boolean;
+  /** A best-seller page passes its own slug so the band shows the other two. */
+  bestExclude?: string;
   sourcePage?: string;
   close?: { title?: string; text?: string };
 }) {
   return (
     <>
+      {showLeadForm && <BestSellers exclude={bestExclude} />}
       {showLeadForm && <LeadForm />}
       <footer className="os os-footer">
         <div className="os-wrap">

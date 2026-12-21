@@ -216,12 +216,12 @@ export const TOURS: Record<string, ModuleTour> = {
   "field-reports": {
     verb: "draft", team: "field team",
     hero: {
-      k: "surveyorLevel", pos: "center 40%", align: "left", shade: "bottom", size: "lg", motion: "drift",
+      k: "siteFormwork", pos: "center 45%", align: "left", shade: "bottom", size: "lg", motion: "drift",
       h1: "Field report automation for service crews:",
       hl: "photos and notes in, a finished report out.",
       lede: "Crews send photos, scans and notes the way they already do. A numbered report in your template is drafted in Word and PDF, ready for a person to approve.",
     },
-    photo: "techTablet",
+    photo: "blueprints",
     tourTitle: "One job, from the site to", tourHl: "a signed report",
     tourLede: "One report, from the site to your customer.",
     steps: [

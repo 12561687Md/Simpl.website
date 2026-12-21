@@ -8,6 +8,7 @@ import GetStarted from "../components/os/GetStarted";
 import { JsonLd } from "../components/os/ui";
 import { ContactOptions } from "../components/os/Persuade";
 import "../offer.css";
+import "./gs.css";
 import { BRAND, ORG_REF, SITE_URL, breadcrumb } from "../lib/os/site";
 import { bookingUrl } from "../lib/os/booking";
 
@@ -45,7 +46,7 @@ export default async function GetStartedPage({ searchParams }: { searchParams: P
 
         {/* The heading lives inside the form component, so it can change to
             "here is what happens next" once the form is sent. */}
-        <section className="x-phero x-panel" style={{ padding: "clamp(32px, 5vw, 72px) 0 clamp(56px, 7vw, 96px)" }}>
+        <section className="x-phero x-panel gs" style={{ padding: "clamp(32px, 5vw, 72px) 0 clamp(56px, 7vw, 96px)" }}>
           <div className="os-wrap t-contact">
             <div className="t-contact-form">
               <GetStarted bookingUrl={bookingUrl()} />

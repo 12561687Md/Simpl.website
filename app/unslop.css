@@ -1,0 +1,32 @@
+/* UNSLOP LAYER (12-20, docs/standards/SLOP_CHECK.md in the Simpl repo).
+   One reversible file, loaded last. Each rule names the tell it removes.
+   Delete the import in layout.tsx to see the site exactly as it was. */
+
+
+/* Tell 19: content fading up as it scrolls in. Everything renders where it is.
+   (Media frames keep their entrance; that is one moving thing, not every block.) */
+.k-pending, .k-pending.is-in { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+
+/* Tell 9: giant 01-04 step numbers. The headings carry the order. */
+.w-n, .o-step-n, .t-box-n { display: none !important; }
+
+/* Tell 15 / research 2d-8: Good, Better, Best and "Most popular" pills on the plan cards,
+   "Recommended" on the service card. */
+.bs-tag, .bs-pick, .h-svc-badge { display: none !important; }
+
+/* Research 2d-7: small spaced all-caps label. */
+.sd-tools-h { text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; color: #A9B4BF !important; }
+
+/* Tell 7: every FAQ question in its own box. One hairline list. */
+.os .os-main > section :is(.x-faq-split, .x-faq-boxed) .os-faq details,
+.os-faq details {
+  background: none !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+.os-faq details > summary { padding-left: 0 !important; padding-right: 0 !important; }
+
+
+/* With the 01-04 numbers gone the step cards were tall empty boxes. Size them to their words;
+   the sticky deck still stacks. */
+.w-card-top { display: none !important; }
+.w-card-in { min-height: 0 !important; grid-template-rows: auto !important; }
