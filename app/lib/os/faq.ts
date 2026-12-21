@@ -486,7 +486,7 @@ export const FAQS: Faq[] = [
     id: "low-voltage-projects",
     group: "by-trade",
     q: "How do low-voltage and structured cabling contractors find commercial projects?",
-    a: "Low-voltage contractors find projects by watching tenant improvements, renovations and new construction, because cabling, access control and cameras are bought during those jobs. Schools and libraries also fund network upgrades through the federal E-Rate program, which requires them to post requests for bids. Reaching the general contractor or IT director before the low-voltage package is awarded is what wins the work.",
+    a: "Low-voltage contractors find projects by watching tenant improvements, renovations and new construction, because cabling, access control and cameras are bought during those jobs. Reaching the general contractor or IT director before the low-voltage package is awarded is what wins the work.",
   },
   {
     id: "hvac-maintenance-contracts",
