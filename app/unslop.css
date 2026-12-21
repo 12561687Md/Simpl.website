@@ -2,8 +2,6 @@
    One reversible file, loaded last. Each rule names the tell it removes.
    Delete the import in layout.tsx to see the site exactly as it was. */
 
-/* Tell 1: an arrow on every button and text link. The label already says where it goes. */
-.os-btn-arrow, .os-textlink > svg { display: none !important; }
 
 /* Tell 19: content fading up as it scrolls in. Everything renders where it is.
    (Media frames keep their entrance; that is one moving thing, not every block.) */
@@ -27,8 +25,6 @@
 }
 .os-faq details > summary { padding-left: 0 !important; padding-right: 0 !important; }
 
-/* Tell 1, the rest: lucide arrows inside every link and button (service cards, plan cards, header CTA). */
-a svg.lucide-arrow-right, button svg.lucide-arrow-right, a svg.lucide-arrow-up-right { display: none !important; }
 
 /* With the 01-04 numbers gone the step cards were tall empty boxes. Size them to their words;
    the sticky deck still stacks. */
