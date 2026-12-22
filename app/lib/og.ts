@@ -17,9 +17,11 @@
  */
 export const OG_IMAGE = [
   {
-    url: "/brand/simpl-og-hero-1200x630.jpg",
+    // 12-21 (Matt): the hero tower as the background, but the card still says what Simpl is.
+    // New filename so link previews that cached the plain photo pick this one up.
+    url: "/brand/simpl-og-tower-1200x630.jpg",
     width: 1200,
     height: 630,
-    alt: "The blue glass tower from the Simpl homepage hero",
+    alt: "Know who's buying first. The #1 Growth & Automation Partner for Commercial Services. simpl.pro",
   },
 ];
