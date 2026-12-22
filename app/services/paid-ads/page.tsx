@@ -48,7 +48,7 @@ const DATA: ServiceData = {
   faqs: [
     {
       q: "How much should I budget for Google Ads?",
-      a: "It depends on your industry and market, and we'll give you a straight number for yours on a free call before anything launches. Simpl helps you avoid wasted spend from day one by building campaigns around the keywords that actually convert, not just the ones with the most volume. You own the ad account either way, and every dollar of spend goes to the platform, not to us.",
+      a: "It depends on your industry and market, and we'll give you a straight number for yours on a free call before anything launches. Simpl cuts wasted spend by building campaigns around the keywords that actually convert, not just the ones with the most volume. You own the ad account either way, and every dollar of spend goes to the platform, not to us.",
     },
     {
       q: "How quickly will I see results from paid ads?",
