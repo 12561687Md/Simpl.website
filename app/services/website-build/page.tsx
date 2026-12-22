@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const INCLUDES = [
   "Every page your business actually needs, not a five-page template",
   "Mobile-first, built to load fast on a jobsite connection",
-  "Schema markup and technical SEO from day one, not bolted on later",
+  "Schema markup and technical SEO built in at launch, not bolted on later",
   "Click-to-call, quote forms, and booking wired in from the start",
   "Your reviews and real photos, not stock imagery",
   "Built to be found: sitemap, indexing, and crawlability handled",

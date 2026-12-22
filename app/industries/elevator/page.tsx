@@ -207,7 +207,7 @@ export default function ElevatorIndustryPage() {
           <div className="os-wrap">
             <Arrive from="left" className="o-head">
               <h2 id="st-h" className="os-h2">Five states <span className="x-hl">covered today</span>.</h2>
-              <p>Every number below is a real count from the elevator system we run, with the day we counted it.</p>
+              <p>Counts from the elevator system we run, each with the date it was taken.</p>
             </Arrive>
             <ul className="ind-states">
               {STATES.map((s) => (
