@@ -17,9 +17,9 @@
  */
 export const OG_IMAGE = [
   {
-    url: "/brand/simpl-og-1200x630.png",
+    url: "/brand/simpl-og-hero-1200x630.jpg",
     width: 1200,
     height: 630,
-    alt: "Simpl: know who's buying first. The #1 Growth & Automation Partner for Commercial Services.",
+    alt: "The blue glass tower from the Simpl homepage hero",
   },
 ];
