@@ -140,43 +140,12 @@ export const MODULES: Module[] = [
     description: "See every building an owner, operator or manager runs in your territory, so one won account becomes the next list of calls. Built and run by Simpl.",
   },
 
-  /* ── OPERATIONS ─────────────────────────────────────────────────────── */
-  {
-    slug: "morning-briefs", offer: "operations", ref: "O1", status: "build", k: "hvacDuctFacade",
-    name: "Morning briefs",
-    promise: "What happened yesterday and what needs you today, in one email before 7.",
-    answer: "A morning brief is what we build for owners and managers: one short email each morning with what moved yesterday, what is due today and what needs a decision.",
-    gets: [
-      { title: "One email, before the day starts", text: "Yesterday's numbers, today's due dates and anything stuck, in plain words." },
-      { title: "From your own systems", text: "Pulled from the tools you already use, so nobody builds a report by hand." },
-      { title: "For each manager", text: "Each branch or department can get its own version." },
-    ],
-    steps: [
-      { title: "We pick what matters", text: "On one call we agree the five or six things you want to know every morning." },
-      { title: "We connect your tools", text: "Your CRM, scheduling and accounting tools, read only." },
-      { title: "It lands every morning", text: "We tune it with you for the first few weeks." },
-    ],
-    title: "Morning Briefs for Owners and Managers | Simpl",
-    description: "One short email every morning with what moved yesterday, what is due today and what needs a decision, built from your own systems by Simpl.",
-  },
-  {
-    slug: "field-reports", offer: "operations", ref: "O4", status: "build", best: true, k: "blueprints",
-    name: "Field reports",
-    promise: "Photos and notes in, a finished report out, ready for a person to approve.",
-    answer: "Field reports are what we build for crews in the field: they send photos, scans and notes from the job, and a numbered, branded report in Word and PDF is drafted for a person to check and send.",
-    gets: [
-      { title: "Evenings back", text: "No more typing reports after the job. The draft is waiting when the crew gets back." },
-      { title: "Your format, your brand", text: "Numbered the way you number them, in your template and your colors." },
-      { title: "A person approves", text: "Nothing goes to a customer until someone on your team signs off." },
-    ],
-    steps: [
-      { title: "We learn your report", text: "Send us a few real reports and we match the format." },
-      { title: "We set up capture", text: "Crews send photos and notes the way they already do." },
-      { title: "Drafts arrive", text: "Each job produces a draft for approval, and we improve it every week." },
-    ],
-    title: "Field Report Automation for Service Crews | Simpl",
-    description: "Crews send photos and notes; a numbered, branded report in Word and PDF is drafted for a person to approve. Field report automation built by Simpl.",
-  },
+  /* ── OPERATIONS ───────────────────────────────────────────────────────
+   * 12-31: morning briefs, field reports and renewal calendars were taken
+   * down. None of them was live ("build"), so none of them had proof, and
+   * the field report page described work being built for one client. The
+   * support line is the only Operations module that stays: it is in pilot
+   * on a real line and its case study names no one.                      */
   {
     slug: "support-line", offer: "operations", ref: "O3, O5", status: "pilot", k: "domeCamera",
     name: "24/7 support line",
@@ -194,24 +163,6 @@ export const MODULES: Module[] = [
     ],
     title: "24/7 Support Line and Call-to-Ticket for Service Companies | Simpl",
     description: "A 24/7 support line that answers every customer call and turns it into a numbered ticket for your team. Built and run by Simpl.",
-  },
-  {
-    slug: "renewal-calendars", offer: "operations", ref: "O7", status: "build", k: "fireRiser",
-    name: "Renewal calendars",
-    promise: "Every contract, inspection and certificate date, with a reminder before it lapses.",
-    answer: "A renewal calendar is what we build to track every contract end date, inspection and certificate your company and your customers depend on, with reminders early enough to act.",
-    gets: [
-      { title: "Every date in one place", text: "Contracts, inspections, certificates and warranties, by customer and by building." },
-      { title: "Reminders that are early", text: "Far enough ahead to renew, re-bid or schedule, not the day it lapses." },
-      { title: "Revenue you keep", text: "Renewals that used to slip get handled on time." },
-    ],
-    steps: [
-      { title: "We gather the dates", text: "From your contracts and your systems, in one place." },
-      { title: "We set the rules", text: "Who gets reminded, how early, and what happens next." },
-      { title: "It runs quietly", text: "Reminders go out on their own, and we keep the dates current." },
-    ],
-    title: "Contract and Renewal Calendars for Service Companies | Simpl",
-    description: "Every contract, inspection and certificate date in one calendar, with reminders early enough to renew. Built for building service companies by Simpl.",
   },
 ];
 

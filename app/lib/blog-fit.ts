@@ -53,8 +53,6 @@ const REF = {
   helpDesk: { label: "Wikipedia: Help desk", href: "https://en.wikipedia.org/wiki/Help_desk" },
   ticket: { label: "Wikipedia: Support ticket", href: "https://en.wikipedia.org/wiki/Support_ticket" },
   sla: { label: "Wikipedia: Service-level agreement", href: "https://en.wikipedia.org/wiki/Service-level_agreement" },
-  gpr: { label: "Wikipedia: Ground-penetrating radar", href: "https://en.wikipedia.org/wiki/Ground-penetrating_radar" },
-  prestressed: { label: "Wikipedia: Prestressed concrete", href: "https://en.wikipedia.org/wiki/Prestressed_concrete" },
 };
 
 const ENT_SEARCH = "Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up.";
@@ -86,7 +84,6 @@ export const BLOG_FIT: Record<string, BlogFit> = {
   "commercial-hvac-maintenance-agreements-property-managers": { offer: "growth", line: "Simpl Growth maps the commercial buildings in your territory that fit HVAC and mechanical work, flags the ones with a dated reason to buy, and shows every other building an owner or manager runs, so one won agreement points to the next call.", read: { href: "/resources/property-owner-portfolios-account-expansion", label: "Account expansion: every building an owner or manager runs" }, story: NOOVIS, refs: [REF.hvac, REF.boiler, REF.energyStar] },
   "low-voltage-integrators-public-contracts-rebid": { offer: "growth", line: "Simpl Growth tracks the public contracts for network, cabling, access control and camera work in your territory and when each one ends, so your team starts the rebid months ahead with the reason to call and who to ask for.", read: { href: "/resources/what-a-market-intelligence-partner-does", label: "What a market intelligence partner does" }, story: NOOVIS, refs: [REF.govProcurement, REF.rfp, REF.cabling] },
   "24-7-support-line-for-multi-site-network-providers": { offer: "operations", line: "Simpl Operations sets up a 24/7 support line that answers every call under your name, turns it into a numbered ticket in your system and pages the right on-call tech when it is urgent under your rules.", read: WEEK_READ, story: SUPPORT_LINE, refs: [REF.helpDesk, REF.ticket, REF.sla] },
-  "gpr-concrete-scanning-field-reports-same-day": { offer: "operations", line: "Simpl Operations builds field reports for scanning crews: photos, scan images and notes go in, and a numbered, branded report in Word and PDF is drafted in your format for a person on your team to approve and send.", read: WEEK_READ, refs: [REF.gpr, REF.prestressed] },
 };
 
 export function blogFit(slug: string): BlogFit {

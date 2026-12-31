@@ -1,0 +1,41 @@
+# Content guard: a client's trade, or a client's name with no written approval
+# on file, must never reach simpl.pro.
+#
+# Separate from check.yml on purpose. check.yml runs npm, tsc and a browser and
+# takes minutes; it only watches one branch and pull requests to main, and it
+# gets cancelled when a newer commit lands. This one is pure Python, finishes in
+# seconds, and runs on EVERY push and EVERY pull request, so there is no branch
+# and no hurry that gets past it.
+#
+# Added 2026-12-31. Until this existed, nothing in this repo checked content.
+name: Content guard
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # This repo is public, so tools/client_knowledge.txt names only the
+      # clients already named on the live site. The rest come in from the
+      # CLIENT_NAMES secret, so CI checks the full list without publishing it.
+      # A pull request from a fork gets no secret: that run checks the public
+      # rules only, and the run on the branch after merge checks everything.
+      #
+      # --ci fails on anything NEW, and on any baseline line that is already
+      # clean, so tools/content_guard_baseline.txt can only shrink.
+      - name: Every published file
+        env:
+          CLIENT_NAMES: ${{ secrets.CLIENT_NAMES }}
+        run: python tools/content_guard.py --ci

@@ -216,13 +216,6 @@ export const FAQS: Faq[] = [
     a: "The line answers your customers' calls at any hour, takes down the caller, the building and the problem, and turns every call into a numbered ticket your team sees in the morning. You decide what counts as urgent and who gets woken up. We set it up on your number or a new one, with your rules for what is urgent.",
     links: [{ href: "/operations/support-line", label: "24/7 support line" }],
   },
-  {
-    id: "field-reports",
-    group: "operations",
-    q: "Can you automate our field reports?",
-    a: "Yes, it is something we build for you. Crews send photos, scans and notes the way they already do, and a numbered report in your template and brand is drafted in Word and PDF. Nothing goes to a customer until someone on your team approves it.",
-    links: [{ href: "/operations/field-reports", label: "Field reports" }],
-  },
 
   /* ── Simpl Enterprise ────────────────────────────────────────────────── */
   {
@@ -422,7 +415,7 @@ export const FAQS: Faq[] = [
     group: "field-operations",
     q: "How can field service companies cut the time spent on paperwork?",
     a: "Start with the paperwork that repeats every day: field and inspection reports, service tickets, quotes and renewal reminders. Capture information once in the field, with photos and notes on a phone, and let software turn it into the finished document for a person to approve. The biggest gain usually comes from automating one report type fully before moving to the next.",
-    links: [{ href: "/operations/field-reports", label: "Field reports" }],
+    links: [{ href: "/operations/support-line", label: "24/7 support line" }],
   },
   {
     id: "after-hours-calls",

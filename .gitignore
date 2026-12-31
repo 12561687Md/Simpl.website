@@ -16,3 +16,7 @@ Thumbs.db
 
 .vercel
 .env*
+
+# The private client-name list for tools/content_guard.py. This repo is public:
+# never commit it. Its copy lives in the CLIENT_NAMES repository secret.
+tools/client_names.local.txt

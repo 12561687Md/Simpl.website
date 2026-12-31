@@ -56,10 +56,7 @@ export const MODULE_FAQ: Record<string, string[]> = {
   "call-lists": ["call-list-each-morning", "right-contact", "lead-list-vs-simpl"],
   "crm-follow-up": ["change-crm", "automation-people", "data-safe"],
   "account-expansion": ["client-lists", "who-sees-data", "how-current"],
-  "morning-briefs": ["what-operations-automates", "change-crm", "how-long"],
-  "field-reports": ["field-reports", "automation-people", "how-long"],
   "support-line": ["support-line", "automation-people", "support"],
-  "renewal-calendars": ["what-operations-automates", "change-crm", "improvements"],
 };
 
 /** The same "built for" line, as a schema.org audience (no "Built for"). */

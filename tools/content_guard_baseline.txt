@@ -1,0 +1,47 @@
+# What was already wrong when the content guard was written, 2026-12-31.
+#
+# Every line is one finding the guard forgives, so that CI can fail on anything
+# NEW from the first day instead of failing on all of it and being switched off.
+# This file may only shrink. CI fails if a line here is already fixed: clean one
+# up, delete its line, push. When the file is empty, delete it and the guard is
+# simply on.
+#
+# One line per finding: <path> TAB knowledge|client TAB <pattern or slug>
+app/api/places/autocomplete/route.ts	client	stone-creek
+app/components/BusinessSearch.tsx	client	stone-creek
+app/components/Header.tsx	client	noovis
+app/components/ScanReport.tsx	client	noovis
+app/growth/page.tsx	client	noovis
+app/home-view.tsx	client	noovis
+app/home.css	client	noovis
+app/layout.tsx	client	noovis
+app/lib/blog-fit.ts	client	noovis
+app/lib/os/articles-b2b-1.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/articles-b2b-2.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/articles-b2b-2.ts	knowledge	\bpost[\s-]?tension(?:ed|ing)?\b
+app/lib/os/bestsellers.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/casestudy.ts	client	noovis
+app/lib/os/counts.ts	client	noovis
+app/lib/os/faq.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/faq.ts	knowledge	\bresident\s+safety\b
+app/lib/os/images.ts	client	noovis
+app/lib/os/modules.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/pageproof.ts	client	noovis
+app/lib/os/picks.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/report-catalog.ts	knowledge	\bnurse[\s-]?calls?\b
+app/lib/os/report-catalog.ts	knowledge	\bresident\s+safety\b
+app/lib/os/site.ts	knowledge	\bfield\s+reports?\b
+app/operations/page.tsx	knowledge	\bfield\s+reports?\b
+app/resources/[slug]/page.tsx	client	noovis
+app/sitemap.ts	client	noovis
+app/success-stories/noovis/page.tsx	client	noovis
+app/success-stories/page.tsx	client	noovis
+app/success-stories/page.tsx	knowledge	\bfield\s+reports?\b
+app/why-simpl/page.tsx	client	noovis
+public/img/CREDITS.json	client	noovis
+public/llms-full.txt	client	noovis
+public/llms-full.txt	knowledge	\b(?:unmarked\s+)?tendons?\b
+public/llms-full.txt	knowledge	\bfield\s+reports?\b
+public/llms-full.txt	knowledge	\bpost[\s-]?tension(?:ed|ing)?\b
+public/llms.txt	client	noovis
+public/llms.txt	knowledge	\bfield\s+reports?\b

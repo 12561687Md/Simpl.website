@@ -1,0 +1,80 @@
+# What belongs to a client, and what we may say about them in public.
+#
+# Read by tools/content_guard.py on every commit (.githooks/pre-commit) and on
+# every push and pull request (.github/workflows/content-guard.yml).
+#
+# Written 2026-12-31 after a client's own workflow went live on simpl.pro.
+# They read it as us packaging their build to sell to their competitors. Nothing
+# in this repo stopped it, because the commit guard only ever ran in the backend
+# repo. This file is the rule now.
+#
+# Three line types, fields split by " :: ":
+#
+#   knowledge :: <regex> :: <who it belongs to and why it is not ours>
+#       Trade knowledge we only know because a client taught us. It must not
+#       appear anywhere in public content. No exceptions, no proof file.
+#
+#   client :: <slug> :: <regex>
+#       A client's name. It may appear in public content ONLY when proof/<slug>.yml
+#       exists and allows the use. See proof/README.md.
+#
+#   allow :: <glob>
+#       A path the guard does not read (its own files, tests, this file).
+#
+# Regexes are case-insensitive and MUST use \b word boundaries. A short first
+# name without them matches inside ordinary words such as "generic" and
+# "numeric"; that false positive has already cost a morning once.
+
+
+# ---------------------------------------------------------------- trade knowledge
+
+# THE LINE IS THE PRODUCT, NOT THE TRADE.
+#
+# Simpl sells to concrete scanning, senior living, elevator and fire companies
+# and always has, so the names of those trades and markets are ours to say and
+# are deliberately NOT listed here. Naming a trade is not what went wrong.
+#
+# What went wrong was publishing the WORKFLOW built for one client: a product
+# page, its tour and a blog post walking through that client's own job, which
+# read to them as their build packaged for their competitors. So the rules
+# below deny the workflow and the specifics only one client's job taught us.
+knowledge :: \bpost[\s-]?tension(?:ed|ing)?\b :: A client's method, learned on their job.
+knowledge :: \bPT\s+cable\b :: A client's method, learned on their job.
+knowledge :: \b(?:unmarked\s+)?tendons?\b :: A client's method, learned on their job.
+knowledge :: \bslab\s+scan(?:ning)?\b :: A client's method, learned on their job.
+knowledge :: \bcore\s+drill(?:ing)?\b :: A client's method, learned on their job.
+knowledge :: \bfield\s+reports?\b :: A client's product. These pages came down 2026-12-31; do not rebuild them.
+knowledge :: \bnurse[\s-]?calls?\b :: A client's product, from their own spec.
+knowledge :: \bwander\s+management\b :: A client's product, from their own spec.
+knowledge :: \bresident\s+safety\b :: A client's product, from their own spec.
+
+# Elevator stays allowed on purpose: the elevator service page stays up and
+# the Maryland elevator data is ours to share. Do not add it here.
+
+
+# ---------------------------------------------------------------- client names
+
+# THIS REPO IS PUBLIC. Only clients already named on the live site belong in
+# this file; listing the rest here would publish the client list to anyone who
+# clones us. Every other client is a `client ::` line in the private list:
+#
+#   locally   tools/client_names.local.txt   (gitignored)
+#   in CI     the CLIENT_NAMES repository secret, read from $CLIENT_NAMES
+#
+# Same three line types, same format. Keep the two lists in step: when a new
+# client goes public on the site, move their line here.
+
+client :: noovis :: \bNoovis\b
+client :: stone-creek :: \bStone\s+Creek\b
+
+
+# ---------------------------------------------------------------- not read
+
+allow :: tools/
+allow :: proof/
+allow :: .github/
+allow :: node_modules/
+allow :: .next/
+allow :: package-lock.json
+allow :: AGENTS.md
+allow :: CLAUDE.md

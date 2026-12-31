@@ -43,8 +43,8 @@ const STEPS: Step[] = [
   },
   {
     n: "04", title: "We run the follow-through",
-    text: "CRM follow-up, renewal calendars, field reports and a 24/7 support line, built around how your team already works.",
-    k: "stepRun", chips: ["CRM follow-up", "Renewal calendars", "24/7 support line"],
+    text: "CRM follow-up and a 24/7 support line that turns every call into a numbered ticket, built around how your team already works.",
+    k: "stepRun", chips: ["CRM follow-up", "Numbered tickets", "24/7 support line"],
   },
 ];
 

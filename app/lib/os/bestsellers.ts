@@ -1,16 +1,17 @@
 /**
- * Best sellers (Matt, 2026-12-18): the three services we push hardest. Every
+ * Best sellers (Matt, 2026-12-18): the services we push hardest. Every
  * page ends on a band of these, then the contact form; each best-seller page
  * carries a full "everything you get" stack. Numbers here are the same counts
  * already shown on the live product screenshots: never add one we can't show.
  */
-export const BEST_SELLERS = ["field-reports", "call-lists", "market-intelligence"] as const;
+/* 12-31: field reports was removed from the band with its page. Only the two
+ * live Growth modules are listed, because only those two have proof. */
+export const BEST_SELLERS = ["call-lists", "market-intelligence"] as const;
 
-/** Good, better, best (Matt, 12-18). The middle one is the one we steer to. */
+/** Where to start, and where it goes. The first one is the one we steer to. */
 export const TIER: Record<(typeof BEST_SELLERS)[number], { tier: string; line: string; pick?: boolean }> = {
-  "field-reports": { tier: "Good", line: "One workflow off your crew's plate, fastest to start." },
-  "call-lists": { tier: "Better", line: "Your reps know who to call, why and what to say, every morning.", pick: true },
-  "market-intelligence": { tier: "Best", line: "The full system: your whole market, every reason to call, run for you." },
+  "call-lists": { tier: "Start here", line: "Your reps know who to call, why and what to say, every morning.", pick: true },
+  "market-intelligence": { tier: "The full system", line: "Your whole market, every reason to call, run for you." },
 };
 
 export type ValueStack = {
@@ -59,19 +60,6 @@ export const VALUE: Record<(typeof BEST_SELLERS)[number], ValueStack> = {
       { title: "How to open the call", text: "A first line built from the reason, so the call starts with something they care about." },
       { title: "The next move", text: "What to send, when to follow up and what the account could be worth." },
       { title: "Built around your CRM", text: "Calls and follow-ups land where your team already works." },
-    ],
-  },
-  "field-reports": {
-    head: "Everything you get with",
-    hl: "field reports",
-    lede: "Your crews stop typing reports at night. Your customers get them the same day.",
-    items: [
-      { title: "Capture the way crews already work", text: "Photos, scans and notes from their phone. No new app to learn." },
-      { title: "Your template, matched", text: "We start from a few of your real reports and match the layout, wording and order." },
-      { title: "Numbered your way", text: "Report numbers that follow your system, so nothing gets lost or duplicated." },
-      { title: "Word and PDF, branded", text: "Your logo, your colors, ready to send or edit." },
-      { title: "A person approves every report", text: "Nothing goes to a customer until someone on your team signs off. Unsure items are flagged." },
-      { title: "Better every week", text: "Your edits teach the drafts, so they need less fixing over time." },
     ],
   },
 };

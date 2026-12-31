@@ -1,0 +1,18 @@
+#!/bin/sh
+# Simpl content guard: blocks a client's trade knowledge, and a client's name
+# with no written approval on file, from anything this site publishes.
+#
+# Turn it on once per clone:  git config core.hooksPath .githooks
+# Never bypass with --no-verify. See tools/content_guard.py and proof/README.md.
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+G="$ROOT/tools/content_guard.py"
+[ -f "$G" ] || G="$(cd "$(dirname "$0")/.." && pwd)/tools/content_guard.py"
+PY=""
+for c in python python3 py; do
+  if command -v "$c" >/dev/null 2>&1; then PY="$c"; break; fi
+done
+if [ -z "$PY" ] || [ ! -f "$G" ]; then
+  echo "Simpl content guard cannot run (python or $G missing). Commit blocked." >&2
+  exit 1
+fi
+exec "$PY" "$G" --staged
