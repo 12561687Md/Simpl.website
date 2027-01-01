@@ -32,10 +32,11 @@ export const IMG = {
   svcOperations: { src: "/img/ops-field-tech.jpg", w: 1600, h: 1067, alt: "A technician kneeling to inspect stainless steel equipment in a large plant room" }, // Matt 12-16: real field work, not a stock call-center shot
   svcEnterprise: { src: "/img/svc-enterprise-boardroom.webp", w: 1600, h: 1000, alt: "A leadership team in a meeting around a boardroom table by tall office windows" },
   accentGlass: { src: "/img/accent-glass-corner.jpg", w: 1400, h: 1050, alt: "The corner of a glass building against a teal sky" },
-  /* Real screens of the Simpl system built for Noovis (the one client that may
-     be named). Cropped so no person, prospect or client site shows. */
-  workMapLayers: { src: "/img/work-noovis-map-layers.jpg", w: 1366, h: 596, alt: "The map screen of a client portal Simpl built: ZIP-code bubbles over Baltimore with layers for security, water damage, power outages, phone lines, Wi-Fi complaints, permits and contracts" },
-  workSixState: { src: "/img/work-noovis-six-state.jpg", w: 1536, h: 700, alt: "A client portal map zoomed out to its six-state market, from Pennsylvania to Virginia, with each new reason to call as a green dot" },
+  /* Real screens of a client portal Simpl built. The client is not named
+     (Matt, 2026-12-31), including in these file names. Cropped so no person,
+     prospect or client site shows. */
+  workMapLayers: { src: "/img/work-integrator-map-layers.jpg", w: 1366, h: 596, alt: "The map screen of a client portal Simpl built: ZIP-code bubbles over Baltimore with layers for security, water damage, power outages, phone lines, Wi-Fi complaints, permits and contracts" },
+  workSixState: { src: "/img/work-integrator-six-state.jpg", w: 1536, h: 700, alt: "A client portal map zoomed out to its six-state market, from Pennsylvania to Virginia, with each new reason to call as a green dot" },
   /* Real captures of the elevator system Simpl built on Maryland's public
      inspection records (the same privacy-checked frames the launch film uses,
      cropped to the screen itself). Looked at one by one on 2026-12-01: no

@@ -8,12 +8,18 @@ One file per client, `proof/<slug>.yml`. The slug is the one in
 `app/`, `content/` or `public/`, and the commit is blocked.
 
 ```yml
-client: Noovis
+client: The name as they write it
 approved_by: Name, their title at the client
 approved_on: 2026-12-31
 evidence: Email "Re: case study" from them, 2026-12-31, in Gmail
 allows: name, logo
 ```
+
+**There is no proof file today, and that is deliberate.** No client is named
+anywhere on this site. The one case study, `/success-stories/network-integrator`,
+describes its client by trade and region only. A story does not need a name to
+be true, and an anonymous one cannot be read by another client as us selling
+their build to their competitors.
 
 ## The fields
 

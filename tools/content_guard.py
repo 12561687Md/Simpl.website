@@ -37,7 +37,7 @@ Modes:
 Exit 1 and name the file, the line and the term when anything is blocked.
 
 The baseline. On the day this was written the site already had 103 findings,
-all of them the GPR, field-report and Noovis content coming down. A guard that
+all of them content that was coming down in the same change. A guard that
 fails every build on day one gets switched off in a week, so the known debt is
 frozen in tools/content_guard_baseline.txt instead. CI fails the moment
 anything NEW appears, and fails again when the baseline lists something that is

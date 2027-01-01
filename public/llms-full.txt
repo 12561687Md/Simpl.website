@@ -563,7 +563,7 @@ One bundle of improvements a week, with plain notes. Fixes ship the day we find 
 #### Monthly review
 What your team did with the system, what it is worth to you, and what we build next.
 05
-Every client system gets a release each week. In one October round Noovis' team asked for five changes, and all five shipped that week.
+Every client system gets a release each week. In one October round a client's team asked for five changes, and all five shipped that week.
 Read the success story
 ### What runs under the hood of every Simpl system.
 #### Your market, kept current
@@ -683,8 +683,8 @@ Home/Success Stories
 - 17,509+17,509+scored accounts re-checked, line by line, against the proof behind each score
 - 352352facts on the top 50 accounts re-checked against the live originals, with zero mismatches
 - Simpl Growth: market intelligence
-### How Noovis, a Maryland network integrator, works a six-state market with a private Simpl system
-Noovis is a fiber, network and low-voltage integrator based in Hanover, Maryland. Since August 2026 their team has used a private Simpl portal, under their own brand, to decide which buildings and practices to call next across a six-state market.
+### How a Maryland network integrator works a six-state market with a private Simpl system
+The client is a fiber, network and low-voltage integrator based in Maryland. Since August 2026 their team has used a private Simpl portal, under their own brand, to decide which buildings and practices to call next across a six-state market.
 Built
 A private portal under their own brand, refreshed every hour.
 Running
@@ -706,15 +706,15 @@ Updated December 15, 2026Read the story
 
 ---
 
-# Noovis Case Study: Sales Intelligence for a Network Integrator | Simpl
+# Network Integrator Case Study: Sales Intelligence for a Six-State Market | Simpl
 
-URL: https://www.simpl.pro/success-stories/noovis
+URL: https://www.simpl.pro/success-stories/network-integrator
 
-Home/Success Stories/Noovis
-## How Noovis, a Maryland network integrator, works a six-state market with a private Simpl system.
-Noovis sells network, security and smart-building work on six to eighteen month sales cycles. Simpl built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.
+Home/Success Stories/Network integrator
+## How a Maryland network integrator works a six-state market with a private Simpl system.
+They sell network, security and smart-building work on six to eighteen month sales cycles. Simpl built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.
 Client
-Noovis, LLC
+Not named, at their discretion
 Territory
 Six states, from Maryland
 Client since
@@ -726,14 +726,14 @@ Published December 1, 2026. Written by the Simpl team.
 - 55,000+commercial and electrical permits tracked
 - 17,509+scored accounts re-checked, line by line, against the proof behind each score
 - 352facts on the top 50 accounts re-checked against the live originals, with zero mismatches
-Counts from the system we built and run for Noovis, and checks we ran on it. They describe the work, not Noovis' sales.
+Counts from the system we built and run for this client, and checks we ran on it. They describe the work, not their sales.
 ### The short version
-The setting: sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. What we built: a branded portal that refreshes every hour, scores every account, and backs each reason with its proof. Where it stands: live for the Noovis team, improved every week.
+The setting: sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. What we built: a branded portal that refreshes every hour, scores every account, and backs each reason with its proof. Where it stands: live for their team, improved every week.
 ### The setting: a long sales cycle and a wide map.
-Who they are. A network infrastructure and smart-building technology integrator based in Hanover, Maryland. What they sell. Fiber and GPON networks, structured cabling and low-voltage work, physical security and surveillance, Wi-Fi, access control, networked building systems, and the operations team that runs them after handover.
+Who they are. A network infrastructure and smart-building technology integrator based in Maryland. What they sell. Fiber and GPON networks, structured cabling and low-voltage work, physical security and surveillance, Wi-Fi, access control, networked building systems, and the operations team that runs them after handover.
 How they sell. Through relationships, referrals and public bids, on sales cycles of six to eighteen months. Where. Maryland, Delaware and DC first, with Virginia, Pennsylvania and West Virginia as the second ring. That is thousands of buildings, and a sales team that can only call a few of them each day. The question was the one every building-service company has: which ones, and why now?
 ### What we built: one private portal that knows the market.
-A private portal under Noovis' own brand, on its own address. It tracks the market below, matches it to one account per organization, scores each account by market, and backs every claim with its proof:
+A private portal under the client's own brand, on its own address. It tracks the market below, matches it to one account per organization, scores each account by market, and backs every claim with its proof:
 - Nursing and senior care facilities, with their inspection citations
 - Apartment and senior housing properties
 - Licensed assisted living communities
@@ -743,7 +743,7 @@ A private portal under Noovis' own brand, on its own address. It tracks the mark
 - What each company says about itself
 Every hour, on the hour, it refreshes, picks up new construction and filings, re-scores everything and posts what changed. A building that files a permit in the morning can be on the team's screen that afternoon.
 The mapA real capture of the portal: each bubble is a ZIP code, with layers for security, water damage, outages, phone lines, Wi-Fi complaints, permits and contracts.
-### What the Noovis team uses every day.
+### What their team uses every day.
 #### A call list with a reason on every row
 Every account carries a dated reason to call and the proof behind it, so a rep opens with a fact, not a pitch.
 #### An account page built for the call
@@ -764,13 +764,13 @@ What guests and residents say in public about Wi-Fi, TV, security and elevators,
 #### Requests become releases
 When the team asks for something, it goes into the next weekly release. In one October round the team asked for five changes to the app and its printouts, and all five shipped in the October 16 release: among them, the app opens on the dashboard, the call list folds closed until it is wanted, and printed briefs lead with the summary.
 #### Their brand, not ours
-Printed account briefs carry Noovis' logo, colors and section order, copied from a page the team marked up themselves.
+Printed account briefs carry the client's logo, colors and section order, copied from a page the team marked up themselves.
 #### Nothing to take on faith
 The full scoring guide downloads as a Word file from inside the system: what it tracks, how often it refreshes, and how a score is built.
 ### What is not live yet, said plainly.
 - Copying calls into the company's CRM automatically is built and still in preview on our side.
-- An answered support line that turns calls into numbered tickets has been built and tested, and is not yet live for Noovis' customers.
-We do not publish sales results for Noovis here. Their deals are theirs, and building-service sales take months to close. What this page describes is the system they use and how it is kept honest.
+- An answered support line that turns calls into numbered tickets has been built and tested, and is not yet live for the client's customers.
+We do not publish sales results here. Their deals are theirs, and building-service sales take months to close. What this page describes is the system they use and how it is kept honest.
 ### What the same system would read for your trade.
 The engine is built per trade and per state. For an elevator company it tracks failed inspections, elevators out of service and funded modernizations; for a concrete scanning company it tracks new construction before coring starts. See it for elevator companies, or see who's buying in your market.
 See who's buying in your market How it works
@@ -1266,7 +1266,7 @@ Home/Simpl Growth/Market intelligence
 Market intelligence is a private map and list of every building in your territory that fits the work you sell, built for your trade and your state. We build it, keep it current and run it for you.
 We set it up for your trade and your territory, and run it for you every week.
 Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-Noovis, a Maryland network integrator, sees its whole six-state market on one map, with permits, contracts and outages in layers.
+A Maryland network integrator sees its whole six-state market on one map, with permits, contracts and outages in layers.
 Read the success story
 See who's buying in your market A 30 minute call with our team. No slides, no pressure.
 ### From a blank territory to your whole market.
@@ -1338,7 +1338,7 @@ Home/Simpl Growth/Buying signals
 Buying signals are dated reasons a building is likely to buy soon: a failed inspection, a funded project, a permit, a contract ending or a new owner. We find them and score every building from 0 to 100 on how ready it is.
 We set it up for your trade and your territory, and run it for you every week.
 Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-At Noovis, a Maryland network integrator, every account on the call list carries a dated reason and the proof behind it.
+At a Maryland network integrator, every account on the call list carries a dated reason and the proof behind it.
 Read the success story
 See who's buying in your market A 30 minute call with our team. No slides, no pressure.
 ### One signal, from the building to your rep's first line.
@@ -1411,7 +1411,7 @@ Home/Simpl Growth/Call lists and account briefs
 A call list is a short, ranked list of the buildings your reps should call today, each with a one-page brief: why now, what the building has, and who runs it. Briefs print or export to Word, branded for your company.
 We set it up for your trade and your territory, and run it for you every week.
 Built for owners and sales leads at elevator, fire and life safety, low-voltage, security, HVAC, concrete scanning and senior living supply companies.
-Reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.
+Reps at a Maryland network integrator prep each call from one printable page: who decides, how to open, and the next move.
 Read the success story
 See who's buying in your market A 30 minute call with our team. No slides, no pressure.
 ### One rep's morning, call by call.
@@ -2464,7 +2464,7 @@ You can appear without one, but a fast, relevant website is a major prominence a
 #### Does paying for Google Ads help my Maps ranking?
 No. Paid ads and organic Maps ranking are separate systems. Ads can put you at the very top as a sponsored result, but they don't improve where you rank organically in the 3-pack.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Business Profile Help: Tips to improve your local ranking on Google
 - Google Search Central: Local business structured data
@@ -2513,7 +2513,7 @@ Maps and web search are related but separate. Your Google Business Profile can r
 #### Can I pay Google to index my site faster?
 No. Indexing is free and can't be bought. You can request indexing through Search Console, but you cannot pay to skip the line.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Search Central: In-depth guide to how Google Search works
 - Google Search Central: Creating helpful, reliable, people-first content
@@ -2559,7 +2559,7 @@ There's no magic number. What matters is having more than your local competitors
 #### Should I reply to every review?
 Yes. Replying to reviews, positive and negative, signals an active business to both customers and Google, and it's one of the easiest trust signals to control.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Maps user contributed content policy: Prohibited and restricted content
 - Google Business Profile Help: Tips to improve your local ranking on Google
@@ -2611,7 +2611,7 @@ It's a plain-text file on your website that summarizes your business for AI syst
 #### How do I know if AI can even see my website?
 Check whether your robots.txt blocks AI crawlers, whether your pages have structured data, and whether your key information exists as text rather than only images. A presence scan surfaces all three in one pass.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with How answer engines choose building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with How answer engines choose building service companies.
 #### References
 - Google Search Central: AI features and your website
 - Google Search Central: Creating helpful, reliable, people-first content
@@ -2660,7 +2660,7 @@ No. Google says directly that nobody can guarantee a #1 ranking, and treats the 
 #### What should I measure in the first 90 days?
 Profile completeness, review count and recency, Search Console impressions, and calls. Those four move in that order. Revenue from SEO usually lags the work by a quarter, the leading indicators tell you it's coming.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Business Profile Help: Tips to improve your local ranking on Google
 - Google Search Central: In-depth guide to how Google Search works
@@ -2755,7 +2755,7 @@ Text every customer your Google review link the moment the job is done and the w
 #### Do I still need a website if I have a Google Business Profile?
 Yes. Your profile gets you found, but your website is where you convert the click, show your service area and pricing approach, and rank for service pages like water heater or drain cleaning. A profile without a fast, findable site leaves the higher-intent searches to competitors.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Your reps don't need more leads. They need a reason to call..
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Your reps don't need more leads. They need a reason to call..
 #### References
 - Local Services Help: Getting started with Local Services Ads
 - Google Business Profile Help: Tips to improve your local ranking on Google
@@ -2804,7 +2804,7 @@ It depends on your margins, but recurring-revenue services like lawn care and fe
 #### Do landscapers need Google Ads or just SEO?
 SEO builds compounding, lower-cost leads over months; ads turn demand on instantly. Most landscapers benefit from SEO as the long-term foundation and seasonal ads to capture spring and fall spikes. The two feed each other: ad data shows which services to build content around.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Business Profile Help: Tips to improve your local ranking on Google
 - Google Search Central: Local business structured data
@@ -2853,7 +2853,7 @@ Both, in sequence. Ads book jobs now while your SEO is still maturing, and the a
 #### Why are my remodeling ads getting clicks but no calls?
 Almost always the landing page or the follow-up. If ads point at your homepage instead of a specific service page, or if form leads aren't contacted within minutes, you'll get traffic that never converts. Fix the page and the speed-to-lead before increasing budget.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Your reps don't need more leads. They need a reason to call..
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Your reps don't need more leads. They need a reason to call..
 #### References
 - Google Ads Help: Your guide to Google Ads
 - Local Services Help: Getting started with Local Services Ads
@@ -2902,7 +2902,7 @@ Sell maintenance plans and stay in touch. Package recurring upkeep into a monthl
 #### Do mobile detailers need a website?
 Yes. Even if most bookings start on Google or Instagram, a fast site with your service area, packages, and an easy booking form converts higher and helps you rank for local searches your profile alone can't reach.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Business Profile Help: Tips to improve your local ranking on Google
 - Google Maps user contributed content policy: Prohibited and restricted content
@@ -2951,7 +2951,7 @@ Owning your own local search presence is almost always cheaper and higher-qualit
 #### Does my shop need separate pages for each service?
 Yes. Google ranks individual pages, so a dedicated collision-repair page and a dedicated auto-painting page can each rank for their own searches, while one combined services page ranks weakly for all of them.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Google Business Profile Help: Tips to improve your local ranking on Google
 - Google Search Central: Local business structured data
@@ -3000,7 +3000,7 @@ Maintenance plans and your existing customer list. Market tune-up agreements bef
 #### Why am I getting HVAC leads but not booking them?
 Usually speed and follow-up. During busy periods leads go cold in minutes, so if calls hit voicemail or form leads wait hours for a reply, they book a competitor. Automated instant response and easy scheduling fix most of this.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Your reps don't need more leads. They need a reason to call..
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Your reps don't need more leads. They need a reason to call..
 #### References
 - Local Services Help: Getting started with Local Services Ads
 - Google Business Profile Help: Tips to improve your local ranking on Google
@@ -3049,7 +3049,7 @@ Prepare before the storm. Keep your rankings, reviews, and ad campaigns strong y
 #### What matters most on a roofing website?
 Trust and clarity. Prominent license and insurance details, real project photos, warranty information, recent reviews, and one obvious way to request a quote. A five-figure purchase means homeowners scrutinize your credibility before they ever call.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Your reps don't need more leads. They need a reason to call..
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Your reps don't need more leads. They need a reason to call..
 #### References
 - Local Services Help: Getting started with Local Services Ads
 - Google Business Profile Help: Tips to improve your local ranking on Google
@@ -3098,7 +3098,7 @@ For residential service calls, yes. The per-lead pricing, Google Guaranteed badg
 #### What's the fastest way for an electrician to get more customers?
 Fix and optimize your Google Business Profile, start collecting reviews on every job, and turn on Local Services Ads. Those three move the needle fastest, while the website and content work compound over the following months.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Your reps don't need more leads. They need a reason to call..
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Your reps don't need more leads. They need a reason to call..
 #### References
 - Google Business Profile Help: Tips to improve your local ranking on Google
 - Local Services Help: Getting started with Local Services Ads
@@ -3147,7 +3147,7 @@ Fix the free foundation first (profile, reviews, a working website), then use ad
 #### How do I know if my marketing is working?
 Measure cost per lead and cost per booked job by channel, not clicks or impressions. If you can't tie spend to booked revenue, you can't tell a good channel from a bad one. Set up conversion tracking before scaling any budget.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Your reps don't need more leads. They need a reason to call..
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Your reps don't need more leads. They need a reason to call..
 #### References
 - U.S. Small Business Administration: Marketing and sales
 ### Want our team to look at your market?
@@ -3195,7 +3195,7 @@ Yes. LSAs require license and insurance verification plus a background check for
 #### Can I run Local Services Ads and Google Ads at the same time?
 Yes, and most local service businesses do. LSAs capture the top-of-page per-lead demand while standard Search Ads cover additional keywords, specific landing pages, and branded-search defense. Together they own more of the results page than either alone.
 ### Where Simpl Growth fits
-Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Growth finds the commercial buildings in your trade and territory with a dated reason to buy and hands your team a short call list every morning, with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - Local Services Help: Getting started with Local Services Ads
 - Google Ads Help: Your guide to Google Ads
@@ -3290,7 +3290,7 @@ Aim for under about three seconds on mobile. Beyond that you lose a large share 
 #### Do I need a custom website or is a template fine?
 A template can work if it's fast, mobile-first, and built around conversion. Many aren't, they're slow, generic, and hard to rank. The deciding factor isn't custom vs template, it's whether the site loads fast, proves your credibility, and makes contacting you effortless on every page.
 ### Where Simpl Enterprise fits
-Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the Noovis success story, or go deeper with Local SEO for commercial building service companies.
+Simpl Enterprise includes a new website and your first year of SEO, so the buildings your team calls find a company that looks like the leader when they look you up. See Simpl Enterprise, read the network integrator success story, or go deeper with Local SEO for commercial building service companies.
 #### References
 - web.dev: Core Web Vitals
 - W3C: Web Content Accessibility Guidelines (WCAG) overview
@@ -3357,7 +3357,7 @@ A full maintenance contract typically covers examinations, lubrication, adjustme
 #### How far ahead should we start talking to a building before its elevator contract renews?
 Start before the cancellation notice window opens, not before the anniversary. If a contract needs 90 days of notice, the owner has to decide well before that, so a first conversation six to nine months before the anniversary gives you time to build trust and quote properly.
 ### Where Simpl Growth fits
-Simpl Growth tracks the elevator buildings in your territory with their inspection, certificate and out-of-service dates, scores how ready each one is, and puts the buildings to call this week on your team's list every morning with the reason and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with Elevator inspections and certificate expiry dates as a sales signal.
+Simpl Growth tracks the elevator buildings in your territory with their inspection, certificate and out-of-service dates, scores how ready each one is, and puts the buildings to call this week on your team's list every morning with the reason and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with Elevator inspections and certificate expiry dates as a sales signal.
 #### References
 - Wikipedia: Elevator
 - Wikipedia: Request for proposal
@@ -3423,7 +3423,7 @@ By knowing when buildings will be deciding: multi-year tasks coming due, open de
 #### Is a deficiency on a fire inspection a good reason to call a building?
 Yes, if you lead with the fix. The owner needs a quote, a repair and a retest on a deadline, and a contractor who moves quickly is useful. A deficiency is a finding on a date, not proof the current contractor did poor work, so never open with criticism.
 ### Where Simpl Growth fits
-Simpl Growth tracks the buildings in your territory with a dated reason to need fire and life safety work, like new owners, new buildings and inspection findings, and hands your team a ranked call list every morning with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with NFPA 72 and NFPA 25 inspection cycles for fire contractors.
+Simpl Growth tracks the buildings in your territory with a dated reason to need fire and life safety work, like new owners, new buildings and inspection findings, and hands your team a ranked call list every morning with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with NFPA 72 and NFPA 25 inspection cycles for fire contractors.
 #### References
 - NFPA: NFPA 25, inspection, testing and maintenance of water-based fire protection systems
 - NFPA: NFPA 72, National Fire Alarm and Signaling Code
@@ -3489,7 +3489,7 @@ In many states, yes. Boilers and pressure vessels commonly need periodic inspect
 #### How do HVAC contractors get more commercial property management clients?
 Win one building with a clear, well-run agreement, then map every other building that manager and owner run in your territory and ask for the next one with your visit reports in hand. Property managers often run many buildings, so one good relationship can open a whole portfolio.
 ### Where Simpl Growth fits
-Simpl Growth maps the commercial buildings in your territory that fit HVAC and mechanical work, flags the ones with a dated reason to buy, and shows every other building an owner or manager runs, so one won agreement points to the next call. See Simpl Growth, read the Noovis success story, or go deeper with Account expansion: every building an owner or manager runs.
+Simpl Growth maps the commercial buildings in your territory that fit HVAC and mechanical work, flags the ones with a dated reason to buy, and shows every other building an owner or manager runs, so one won agreement points to the next call. See Simpl Growth, read the network integrator success story, or go deeper with Account expansion: every building an owner or manager runs.
 #### References
 - Wikipedia: Heating, ventilation, and air conditioning
 - Wikipedia: Boiler
@@ -3555,7 +3555,7 @@ Generally yes, before a solicitation is open, through normal channels like indus
 #### Why do integrators lose public bids they were qualified for?
 Often for preventable reasons: missing a signed addendum or required form, skipping the site walk, not answering each evaluation criterion clearly, or learning too late that the incumbent's platform needs a certification they do not have. Preparing before the solicitation is posted fixes most of these.
 ### Where Simpl Growth fits
-Simpl Growth tracks the public contracts for network, cabling, access control and camera work in your territory and when each one ends, so your team starts the rebid months ahead with the reason to call and who to ask for. See Simpl Growth, read the Noovis success story, or go deeper with What a market intelligence partner does.
+Simpl Growth tracks the public contracts for network, cabling, access control and camera work in your territory and when each one ends, so your team starts the rebid months ahead with the reason to call and who to ask for. See Simpl Growth, read the network integrator success story, or go deeper with What a market intelligence partner does.
 #### References
 - Wikipedia: Government procurement in the United States
 - Wikipedia: Request for proposal

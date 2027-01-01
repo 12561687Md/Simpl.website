@@ -63,9 +63,10 @@ knowledge :: \bresident\s+safety\b :: A client's product, from their own spec.
 #
 # Same three line types, same format. Keep the two lists in step: when a new
 # client goes public on the site, move their line here.
-
-client :: noovis :: \bNoovis\b
-client :: stone-creek :: \bStone\s+Creek\b
+#
+# There are no lines here, and that is the intended state (Matt, 2026-12-31):
+# no client is named anywhere on simpl.pro. The one case study describes its
+# client by trade and region. Every client name lives in the private list.
 
 
 # ---------------------------------------------------------------- not read

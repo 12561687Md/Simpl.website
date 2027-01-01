@@ -35,7 +35,23 @@ const PAGES = [
   ["old-privacy", "/privacy"],
 ];
 const NEW = new Set(["home", "growth", "operations", "enterprise", "how-it-works", "why-simpl", "success-stories", "resources", "article", "article-records", "article-reps", "article-15q", "faq", "get-started", "report"]);
-const BANNED = ["SIMPL ", "Discord", "Sentrics", "Action Elevator", "Stone Creek"];
+// Names that must never render on the live site. The fixed two are ours.
+// Every client name comes from the CLIENT_NAMES secret, the same private list
+// tools/content_guard.py reads, because THIS REPO IS PUBLIC and a banned-name
+// list written here would publish the client list it is meant to protect.
+// Each entry is a regular expression source, case as written.
+// Without the secret (a fork, or a local run) no client name is checked, the
+// same documented gap the content guard has. The run says so below.
+const BANNED_OURS = ["SIMPL\\s", "Discord"];
+const CLIENT_PATTERNS = (process.env.CLIENT_NAMES || "")
+  .split("\n")
+  .map((l) => l.trim())
+  .filter((l) => l !== "" && !l.startsWith("#"))
+  .map((l) => l.split(" :: "))
+  .filter((b) => b[0] === "client" && b.length === 3)
+  .map((b) => b[2]);
+const BANNED = [...BANNED_OURS, ...CLIENT_PATTERNS];
+if (CLIENT_PATTERNS.length === 0) console.log("NOTE  CLIENT_NAMES is not set: client names are not checked in this run.");
 
 const report = { pages: [], checks: [] };
 const flat = (s) => String(s).replace(/\s+/g, " ").trim();
@@ -90,7 +106,7 @@ function inspect(banned) {
     ogImage: meta('meta[property="og:image"]'),
     noAlt: [...document.querySelectorAll("main img")].filter((i) => !i.hasAttribute("alt")).length,
     dashes: (body.match(/[—–]/g) || []).length,
-    banned: banned.filter((w) => body.includes(w)),
+    banned: banned.filter((w) => new RegExp(w).test(body)),
   };
 }
 
@@ -324,12 +340,20 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
     check("faq: every link under an answer resolves", hrefs.length >= 8 && bad.length === 0, `${hrefs.length} links ${bad.join(" ")}`);
   });
 
-  await step("success story: real, named, indexable, with Article schema", async () => {
-    await page.goto(BASE + "/success-stories", { waitUntil: "networkidle" });
+  // 2026-12-31: the story went anonymous. The check that used to require the
+  // client's name now requires the opposite: a real, indexable story that names
+  // nobody.
+  await step("success story: real, anonymous, indexable, with Article schema", async () => {
+    await page.goto(BASE + "/success-stories/network-integrator", { waitUntil: "networkidle" });
     const robots = await page.locator('meta[name="robots"]').first().getAttribute("content");
     const ld = await page.locator('script[type="application/ld+json"]').evaluateAll((ss) => ss.map((s) => s.textContent).join(" "));
     const body = await page.locator("main").innerText();
-    check("success story: names Noovis, is indexable, has Article schema, no sample label", body.includes("Noovis") && !String(robots).includes("noindex") && ld.includes('"Article"') && !body.includes("Sample scope"), String(robots));
+    const named = BANNED.filter((w) => new RegExp(w).test(body) || new RegExp(w).test(ld));
+    check(
+      "success story: is indexable, has Article schema, names no client, no sample label",
+      body.includes("Maryland network integrator") && !String(robots).includes("noindex") && ld.includes('"Article"') && named.length === 0 && !body.includes("Sample scope"),
+      `${robots} ${named.join(",")}`
+    );
   });
 
   await step("every internal link on the new pages answers", async () => {
@@ -551,7 +575,7 @@ for (const [w, h] of [[360, 780], [768, 1024], [1280, 800], [1366, 768], [1440, 
     check("report: Maryland elevator shows the verified records with their links", body.includes("$18,587,410") && (await page.locator("article.rp .x-records a[href^='https://']").count()) === 10);
     check("report: three moves", (await page.locator(".rp-moves > li").count()) === 3);
     check("report: findings come from this run (title quoted, alt count, no Google profile claimed)", body.includes('"Test Elevator Co | Elevator service"') && body.includes("1 of 2 images") && body.includes("did not match a Google Business Profile"));
-    check("report: no scores, no banned names, no dashes", !/\b\d{1,3}\/100\b|grade [A-F]\b/i.test(body) && !/[—–]/.test(body) && !["Sentrics", "Discord", "Stone Creek"].some((w) => body.includes(w)));
+    check("report: no scores, no banned names, no dashes", !/\b\d{1,3}\/100\b|grade [A-F]\b/i.test(body) && !/[—–]/.test(body) && !BANNED.some((w) => new RegExp(w).test(body)));
     check("report: print button and booking step", (await page.locator("article.rp button", { hasText: "Print or save as PDF" }).count()) === 1 && /Pick a time for my walkthrough|We will email you two times/.test(body));
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
     check("report: no sideways scroll", sideways);

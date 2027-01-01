@@ -48,8 +48,8 @@ export default function BusinessSearch({
   const wrapRef = useRef<HTMLDivElement>(null);
   const sessionToken = useRef<string>("");
   // Monotonic request id. Autocomplete responses can land out of order, and
-  // without this an older, slower response for "sto" can overwrite the results
-  // for "stone creek".
+  // without this an older, slower response for "acm" can overwrite the results
+  // for "acme paving".
   const reqSeq = useRef(0);
   const selectedRef = useRef(false);
 

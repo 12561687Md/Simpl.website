@@ -26,7 +26,7 @@ const CORE: { path: string; priority: number }[] = [
   { path: "/how-it-works", priority: 0.7 },
   { path: "/why-simpl", priority: 0.7 },
   { path: "/success-stories", priority: 0.7 },
-  { path: "/success-stories/noovis", priority: 0.7 },
+  { path: "/success-stories/network-integrator", priority: 0.7 },
   { path: "/success-stories/support-line", priority: 0.7 },
   { path: "/blog", priority: 0.7 },
   { path: "/faq", priority: 0.7 },

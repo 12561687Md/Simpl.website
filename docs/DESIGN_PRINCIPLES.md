@@ -147,9 +147,9 @@ Principles pulled from transcripts of 9 videos by recognized practitioners (watc
 
 | Principle | Applied where |
 |---|---|
-| Social proof above the fold (1.1) | Homepage proof strip straight under the hero: three linked public records plus the one named client, Noovis. |
+| Social proof above the fold (1.1) | Homepage proof strip straight under the hero: three linked public records plus the one client story. |
 | Real people, not abstractions (1.2) | Real photography of people at work in every major section; no illustrations. Where the product is shown, it is a real capture in a plain rounded frame (no drawn browser bar, no invented UI). |
-| Testimonials as visible outcomes with before/after numbers (1.3) | NOT APPLIED: there are no testimonials and no documented before-and-after (no day-0 baseline for Noovis). The case study shows verified system counts instead. |
+| Testimonials as visible outcomes with before/after numbers (1.3) | NOT APPLIED: there are no testimonials and no documented before-and-after (no day-0 baseline for the client story). The case study shows verified system counts instead. |
 | Handshake promises, bold promise plus plain context (1.4) | Plain promises with the condition said: 'a person sends the link by the next business day', 'three months, then month to month'. |
 | Write like a salesperson, cut cliché sentences (1.5) | Problem block in the owner's words ('the report gets written at nine tonight'); copy pass removed generic lines. |
 | One H1, FAQ schema only where FAQs are visible, working footer (1.6) | One H1 per page, checked by the browser pass; FAQPage schema only on pages that show those exact questions; footer links checked. |
@@ -188,7 +188,7 @@ Principles pulled from transcripts of 9 videos by recognized practitioners (watc
 | YouTube and Reddit presence for AI Overviews (7.4) | NOT ON SITE. |
 | Outcome-led case study title (8.1) | Case study title leads with what the client does with Simpl, not just the name. |
 | Challenge, work, result summary (8.2) | 'The short version' block: setting, what we built, where it stands. |
-| Client as hero, Simpl as guide (8.3) | Noovis and its team are the subject; Simpl's part is described as the system built for them. |
+| Client as hero, Simpl as guide (8.3) | The client and its team are the subject; Simpl's part is described as the system built for them. |
 | Process visuals in the case study (8.4) | Process shown as the weekly release round and the live feature list, plus one real capture of the portal's map; no mock screens. |
 | Capabilities deck from case studies (8.5) | NOT DONE. |
 | Remove AI design tells (9.1) | No purple gradients, no emoji, no colored left borders, Geist not Inter, no eyebrow over every heading. |

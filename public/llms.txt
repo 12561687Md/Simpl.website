@@ -17,7 +17,7 @@ Every reason to call must pass four rules before it reaches a client's team: it 
 
 ## Case study
 
-- [Noovis](https://www.simpl.pro/success-stories/noovis): a network infrastructure and smart-building integrator in Hanover, Maryland, and a Simpl client since August 2026. Simpl built and runs a private portal under the Noovis brand that refreshes every hour across Maryland, Delaware, DC, Virginia, Pennsylvania and West Virginia. The system holds 5,045 organizations and tracks 55,000+ permits; 17,509 scored accounts were re-checked against the proof behind each score, and 352 facts on the top 50 accounts were re-checked against the live originals with zero mismatches. No sales results are published.
+- [A Maryland network integrator](https://www.simpl.pro/success-stories/network-integrator): a network infrastructure and smart-building integrator based in Maryland, and a Simpl client since August 2026. The client is not named, at their discretion. Simpl built and runs a private portal under the client's own brand that refreshes every hour across Maryland, Delaware, DC, Virginia, Pennsylvania and West Virginia. The system holds 5,045 organizations and tracks 55,000+ permits; 17,509 scored accounts were re-checked against the proof behind each score, and 352 facts on the top 50 accounts were re-checked against the live originals with zero mismatches. No sales results are published.
 
 - [24/7 support line for a managed network provider](https://www.simpl.pro/success-stories/support-line): after-hours guest calls for the campgrounds this client serves are now answered, walked through the fix, and turned into tickets in the client's own system. Set up on one video call; live since December 15, 2026.
 
@@ -50,7 +50,7 @@ Every reason to call must pass four rules before it reaches a client's team: it 
 ### Proof
 
 - [Success Stories: Systems We Built for Clients](https://www.simpl.pro/success-stories): What our team built for clients who sell to commercial buildings, what each system reads, and how their teams use it every week.
-- [Noovis Case Study: Sales Intelligence for a Network Integrator](https://www.simpl.pro/success-stories/noovis): How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: what it tracks and what the team uses.
+- [Network Integrator Case Study: Sales Intelligence for a Six-State Market](https://www.simpl.pro/success-stories/network-integrator): How Simpl built and runs a private, branded sales intelligence portal for a Maryland network integrator: what it tracks and what the team uses.
 - [Case Study: A 24/7 Support Line Live in About Two Hours](https://www.simpl.pro/success-stories/support-line): How Simpl put a 24/7 support line on a managed network provider's guest hotline: live in about two hours on one call, every call turned into a ticket in their own system.
 
 ### Guides

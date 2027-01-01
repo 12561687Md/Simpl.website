@@ -80,6 +80,11 @@ const MOVED: [string, string][] = [
   ["/operations/field-reports", "/operations"],
   ["/operations/renewal-calendars", "/operations"],
   ["/blog/gpr-concrete-scanning-field-reports-same-day", "/blog"],
+  // The case study went anonymous 2026-12-31: no client is named on this site,
+  // so the story moved off the client's name, and so did its two screenshots.
+  ["/success-stories/noovis", "/success-stories/network-integrator"],
+  ["/img/work-noovis-map-layers.jpg", "/img/work-integrator-map-layers.jpg"],
+  ["/img/work-noovis-six-state.jpg", "/img/work-integrator-six-state.jpg"],
 ];
 
 const nextConfig: NextConfig = {

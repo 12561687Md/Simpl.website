@@ -12,21 +12,22 @@ import { STORY, STORY_FACTS, STORY_HEADLINE, STORY_HOW, STORY_LIVE, STORY_NOT_YE
 import { IMG, imgUrl } from "../../lib/os/images";
 
 /**
- * THE NOOVIS STORY (Matt, 2026-12-01: Noovis is the one client that may be
- * named). Replaces the five sample stories, which are gone entirely. Since
- * round 6 it lives at /success-stories/noovis, one card on the hub page.
+ * THE NETWORK INTEGRATOR STORY. Anonymous (Matt, 2026-12-31): the client is
+ * described by trade and region and is never named, here, in the URL, in the
+ * schema, in an image file name or anywhere else on the site. It used to live
+ * at a path built from the client's name; that path 301s here (next.config.ts).
  *
  * Every claim reads from app/lib/os/casestudy.ts, where each one carries the
  * project file it came from. No quotes, no fees, no customer names, no sales
  * results (none are documented), and no before-and-after (no baseline was
- * captured). The page is indexable now that it is real.
+ * captured).
  */
 
-const PATH = "/success-stories/noovis";
-const TITLE = "Noovis Case Study: Sales Intelligence for a Network Integrator | Simpl";
+const PATH = "/success-stories/network-integrator";
+const TITLE = "Network Integrator Case Study: Sales Intelligence for a Six-State Market | Simpl";
 const HEADLINE = STORY_HEADLINE;
 const DESCRIPTION =
-  "How Simpl built and runs a private, branded sales intelligence portal for Noovis, a Maryland network integrator: what it tracks and what the team uses.";
+  "How Simpl built and runs a private, branded sales intelligence portal for a Maryland network integrator: what it tracks and what the team uses.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function SuccessStoryPage() {
-  const crumbs = [{ name: "Success Stories", path: "/success-stories" }, { name: "Noovis", path: PATH }];
+  const crumbs = [{ name: "Success Stories", path: "/success-stories" }, { name: "Network integrator", path: PATH }];
   return (
     <div className="os">
       <Header />
@@ -59,10 +60,9 @@ export default function SuccessStoryPage() {
               mainEntityOfPage: `${SITE_URL}${PATH}`,
               author: ORG_REF,
               publisher: ORG_REF,
-              about: [
-                { "@type": "Organization", name: "Noovis, LLC", url: "https://noovis.com", address: { "@type": "PostalAddress", addressLocality: "Hanover", addressRegion: "MD", addressCountry: "US" } },
-                { "@type": "Service", name: OFFERS.growth.name, url: `${SITE_URL}${OFFERS.growth.href}` },
-              ],
+              // The client is not named here on purpose. Only the service this
+              // page is proof of is described.
+              about: [{ "@type": "Service", name: OFFERS.growth.name, url: `${SITE_URL}${OFFERS.growth.href}` }],
             },
           ]}
         />
@@ -72,12 +72,12 @@ export default function SuccessStoryPage() {
             <div className="x-hero-media"><BgPhoto k="techInCables" priority /></div>
             <div className="os-wrap x-hero-in" style={{ paddingTop: "calc(var(--os-header-h) + 48px)" }}>
               <Crumbs items={crumbs} />
-              <h1 className="os-h1" style={{ maxWidth: 980 }}>How <span className="x-hl">Noovis</span>, a Maryland network integrator, works a six-state market with a private {BRAND} system.</h1>
+              <h1 className="os-h1" style={{ maxWidth: 980 }}>How a <span className="x-hl">Maryland network integrator</span> works a six-state market with a private {BRAND} system.</h1>
               <p className="x-lede">
-                Noovis sells network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.
+                They sell network, security and smart-building work on six to eighteen month sales cycles. {BRAND} built them a private portal, under their own brand, that refreshes every hour and shows their team which buildings to call, why, and when.
               </p>
               <dl className="x-story-meta">
-                <div><dt>Client</dt><dd>Noovis, LLC</dd></div>
+                <div><dt>Client</dt><dd>Not named, at their discretion</dd></div>
                 <div><dt>Territory</dt><dd>Six states, from Maryland</dd></div>
                 <div><dt>Client since</dt><dd>{STORY.signedLabel}</dd></div>
                 <div><dt>Built on</dt><dd><Link href={OFFERS.growth.href}>{OFFERS.growth.name}</Link></dd></div>
@@ -89,7 +89,7 @@ export default function SuccessStoryPage() {
           {/* Results first, the way the references' case studies open: the
               biggest documented numbers, each one a count from the system we
               built or a check we ran on it (sources in casestudy.ts). */}
-          <section className="t-results" aria-label="The Noovis system in numbers">
+          <section className="t-results" aria-label="The system in numbers">
             <div className="os-wrap">
               <ul className="t-results-grid t-results-grid--4">
                 {STORY_FACTS.map((f) => (
@@ -99,7 +99,7 @@ export default function SuccessStoryPage() {
                   </li>
                 ))}
               </ul>
-              <p className="t-results-by">Counts from the system we built and run for Noovis, and checks we ran on it. They describe the work, not Noovis&apos; sales.</p>
+              <p className="t-results-by">Counts from the system we built and run for this client, and checks we ran on it. They describe the work, not their sales.</p>
             </div>
           </section>
 
@@ -110,7 +110,7 @@ export default function SuccessStoryPage() {
                 <h2>The short version</h2>
                 <div>
                   <p>
-                    <strong>The setting:</strong> sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. <strong>What we built:</strong> a branded portal that refreshes every hour, scores every account, and backs each reason with its proof. <strong>Where it stands:</strong> live for the Noovis team, improved every week.
+                    <strong>The setting:</strong> sales cycles of six to eighteen months across a six-state territory, with work won through relationships, referrals and public bids. <strong>What we built:</strong> a branded portal that refreshes every hour, scores every account, and backs each reason with its proof. <strong>Where it stands:</strong> live for their team, improved every week.
                   </p>
                 </div>
               </div>
@@ -125,6 +125,7 @@ export default function SuccessStoryPage() {
                   <h2 id="s-challenge">The setting: a long sales cycle and a wide map.</h2>
                   <p><strong>Who they are.</strong> {STORY.who} <strong>What they sell.</strong> {STORY.sells}</p>
                   <p><strong>How they sell.</strong> {STORY.howTheySell} <strong>Where.</strong> {STORY.territory} That is thousands of buildings, and a sales team that can only call a few of them each day. The question was the one every building-service company has: which ones, and why now?</p>
+                  <p className="os-fine">We do not name this client. The work is theirs, their market is competitive, and a case study is not worth handing a competitor a map. Everything below describes the system we built and the public records it reads.</p>
                 </section>
 
                 <section aria-labelledby="s-built">
@@ -140,7 +141,7 @@ export default function SuccessStoryPage() {
 
 
                 <section aria-labelledby="s-uses">
-                  <h2 id="s-uses">What the Noovis team uses every day.</h2>
+                  <h2 id="s-uses">What their team uses every day.</h2>
                   <div className="x-mini">
                     {STORY_LIVE.map((x) => <div key={x.title}><h3>{x.title}</h3><p>{x.text}</p></div>)}
                   </div>
@@ -161,7 +162,7 @@ export default function SuccessStoryPage() {
                   <ul>
                     {STORY_NOT_YET.map((s) => <li key={s}><Check size={16} aria-hidden="true" /><span>{s}</span></li>)}
                   </ul>
-                  <p>We do not publish sales results for Noovis here. Their deals are theirs, and building-service sales take months to close. What this page describes is the system they use and how it is kept honest.</p>
+                  <p>We do not publish sales results here. Their deals are theirs, and building-service sales take months to close. What this page describes is the system they use and how it is kept honest.</p>
                 </section>
 
                 <section aria-labelledby="s-you">

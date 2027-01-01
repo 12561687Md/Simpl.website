@@ -122,7 +122,7 @@ export default function GrowthPage() {
             <Compare />
             <div className="o-ctas o-cmp-cta">
               <Btn href={CONSULT.href}>{CONSULT.label}</Btn>
-              <TextLink href="/success-stories/noovis">See it running for a Maryland network integrator</TextLink>
+              <TextLink href="/success-stories/network-integrator">See it running for a Maryland network integrator</TextLink>
             </div>
           </div>
         </section>

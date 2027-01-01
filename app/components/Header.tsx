@@ -52,7 +52,7 @@ const MENU_GROUPS = [
   { offer: OFFERS.enterprise, items: [{ href: OFFERS.enterprise.href, label: `${OFFERS.enterprise.name} overview`, Icon: Building2 }, ...INDUSTRIES.map((i) => ({ href: i.href, label: navLabel(i.short), Icon: ArrowUpDown }))] },
 ];
 const MENU_STORIES = [
-  { href: "/success-stories/noovis", k: "workSixState", title: "How a Maryland network integrator works a six-state market from one portal" },
+  { href: "/success-stories/network-integrator", k: "workSixState", title: "How a Maryland network integrator works a six-state market from one portal" },
   { href: "/success-stories/support-line", k: "opsAfterHours", title: "How a 24/7 support line went live in about two hours" },
 ] as const;
 
