@@ -333,7 +333,6 @@ export const ARTICLES: Article[] = ALL_ARTICLES.filter((a) => !PULLED.has(a.slug
 
 export const COMING: ComingArticle[] = [
   { title: "How elevator modernization deals are really won", angle: "The sales cycle: who decides, and when the window opens." },
-  { title: "The report that eats your evenings: field paperwork in 20 minutes", angle: "The field-report workflow for scanning, inspection and service crews." },
   { title: "After hours is when your customers decide if you're any good", angle: "The front desk, tickets, and on-call." },
   { title: "One new senior living community, four contracts", angle: "How one new building becomes four timed conversations." },
 ];

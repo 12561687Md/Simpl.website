@@ -59,7 +59,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 // The audit-report typeface trio (ScanReport.tsx only) — matches the
-// reference Noovis audit exactly rather than reusing the site's Inter/
+// reference audit document exactly rather than reusing the site's Inter/
 // JetBrains pairing, since the report is a distinct deliverable document,
 // not another marketing page.
 // Report-only trio (ScanReport). preload:false so they don't block first paint

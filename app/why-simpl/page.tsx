@@ -139,7 +139,7 @@ export default function WhySimplPage() {
               <div className="x-row-copy os-reveal">
                 <h2 id="proof-h" className="os-h2">Proof, not promises: a system running for a real client.</h2>
                 <p>A Mid-Atlantic network integrator runs its market on a private {BRAND} portal under its own brand. The story shows exactly what we built and what is not live yet.</p>
-                <TextLink href="/success-stories/noovis">Read the success story</TextLink>
+                <TextLink href="/success-stories/network-integrator">Read the success story</TextLink>
               </div>
               <Photo k="stepCall" sizes="(max-width: 900px) 100vw, 50vw" />
             </div>

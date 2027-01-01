@@ -182,10 +182,10 @@ export async function GET(req: Request) {
     if (parsed.data.token) body.sessionToken = parsed.data.token;
 
     // Location bias. Without this, a well-established local business can lose
-    // to a same-named business in another state entirely — verified live:
-    // "stone creek landscaping apex nc" (the real client's registered name +
-    // city) surfaced a same-named business in Doylestown, PA before a real
-    // 4.7-star, 84-review Apex, NC listing. Autocomplete has no location
+    // to a same-named business in another state entirely. Verified live: a
+    // query of "<business name> <city> <state>" for a real North Carolina
+    // landscaping company surfaced a same-named business in Pennsylvania
+    // before the real 4.7-star, 84-review NC listing. Autocomplete has no location
     // context by default; Vercel supplies the visitor's approximate location
     // as request headers on every production request, no extra API call or
     // permission prompt needed. Absent locally (no `x-vercel-ip-*` headers

@@ -5,8 +5,8 @@ import { SimplWordmark } from "@/components/ui/simpl-brand";
 import type { Finding, PlaceDetails, ScanResult, SerpBoard, SerpSnapshot, KeywordOpportunity } from "../lib/scan-types";
 
 /**
- * Document-style audit report, rebuilt to match the Noovis Digital Presence
- * Audit reference (docs/... the artifact Matt built by hand) section for
+ * Document-style audit report, rebuilt to match the Digital Presence Audit
+ * reference (the artifact Matt built by hand) section for
  * section: masthead, then nine numbered sections ending in a scope/next-step
  * callout, each with a "how to fix / why it matters" dropdown at the close.
  *

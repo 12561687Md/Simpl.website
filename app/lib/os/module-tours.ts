@@ -188,56 +188,6 @@ export const TOURS: Record<string, ModuleTour> = {
   },
 
   /* ── OPERATIONS ─────────────────────────────────────────────────────── */
-  "morning-briefs": {
-    verb: "write", team: "management team",
-    hero: {
-      k: "growthRepCall", pos: "center 30%", align: "left", shade: "left", size: "lg", motion: "pan",
-      h1: "Morning briefs for owners and managers:",
-      hl: "yesterday, today and what needs you, before 7.",
-      lede: "One short email each morning with what moved yesterday, what is due today and what needs a decision, pulled from the tools you already use.",
-    },
-    tourTitle: "Your morning,", tourHl: "once it is built",
-    tourLede: "What lands in your inbox, and what happens next.",
-    steps: [
-      { label: "Before 7", title: "One email lands", text: "Yesterday's numbers, today's due dates and anything stuck, in plain words.", screen: { icon: "mail", title: "Your morning brief", tag: "New", rows: [["From", "Your own systems"], ["Length", "One short read"], ["Built by hand", "Never"]] } },
-      { label: "Yesterday", title: "What moved", text: "Jobs closed, calls taken and money in, pulled from the tools you already use.", screen: { icon: "check", title: "Yesterday", rows: [["Jobs", "Closed and opened"], ["Calls", "Taken and missed"], ["Money", "In and owed"]] } },
-      { label: "Today", title: "What is due", text: "Today's due dates and appointments, so nothing surprises you at noon.", screen: { icon: "calendar", title: "Due today", rows: [["Visits", "Scheduled"], ["Deadlines", "Coming due"], ["Follow-ups", "Owed to customers"]] } },
-      { label: "Decide", title: "What needs you", text: "Anything stuck or waiting on a decision, at the top where you cannot miss it.", screen: { icon: "bell", title: "Needs a decision", tag: "Waiting on you", rows: [["Stuck", "A job on hold"], ["Approve", "A quote to send"], ["Call back", "A customer waiting"]] } },
-      { label: "Per manager", title: "Each branch gets its own", text: "Each branch or department can get its own version, with only what that manager runs.", screen: { icon: "users", title: "Who gets what", rows: [["Owner", "The whole company"], ["Branch manager", "Their branch"], ["Service lead", "Their desk"]] } },
-    ],
-    before: [
-      { title: "Building the report yourself", text: "Four logins before coffee to piece the day together." },
-      { title: "Surprises at noon", text: "The stuck job or the overdue invoice shows up after it is already a problem." },
-      { title: "One report for everyone", text: "Every manager gets the same report, or none at all." },
-    ],
-    close: { title: "What would you want to know before 7 every morning?", text: "Answer six questions and we send back a one-page plan for your brief." },
-  },
-
-  "field-reports": {
-    verb: "draft", team: "field team",
-    hero: {
-      k: "siteFormwork", pos: "center 45%", align: "left", shade: "bottom", size: "lg", motion: "drift",
-      h1: "Field report automation for service crews:",
-      hl: "photos and notes in, a finished report out.",
-      lede: "Crews send photos, scans and notes the way they already do. A numbered report in your template is drafted in Word and PDF, ready for a person to approve.",
-    },
-    photo: "blueprints",
-    tourTitle: "One job, from the site to", tourHl: "a signed report",
-    tourLede: "One report, from the site to your customer.",
-    steps: [
-      { label: "On site", title: "The crew sends what they have", text: "Photos, scans and notes from the job, sent the way they already do.", screen: { icon: "camera", title: "From the field", rows: [["Photos", "From the crew's phone"], ["Notes", "Typed or spoken"], ["New app to learn", "None"]] } },
-      { label: "Drafted", title: "A numbered report is drafted", text: "Numbered the way you number them, in your template and your colors, in Word and PDF.", screen: { icon: "file", title: "Draft report", tag: "Draft", rows: [["Number", "Your numbering"], ["Template", "Yours"], ["Formats", "Word and PDF"]] } },
-      { label: "Review", title: "A person approves", text: "Nothing goes to a customer until someone on your team signs off. Anything unsure is flagged, not guessed.", screen: { icon: "check", title: "Approval", tag: "Needs sign-off", rows: [["Reviewer", "Someone on your team"], ["Unsure items", "Flagged"], ["Sent without approval", "Never"]] } },
-      { label: "Sent", title: "The customer gets it", text: "The approved report goes out under your brand, and the crew already has its evening back.", screen: { icon: "mail", title: "Report sent", rows: [["To", "Your customer"], ["Branding", "Yours"], ["Typed after hours", "None"]] } },
-    ],
-    before: [
-      { title: "Reports typed at night", text: "Crews finish the job, then lose the evening to the write-up." },
-      { title: "Every report looks different", text: "Formats drift by tech, and the numbering falls apart." },
-      { title: "Customers kept waiting", text: "The report sits on a laptop until someone has time." },
-    ],
-    close: { title: "How many evenings does your crew spend on reports each week?", text: "Answer six questions and we send back a one-page plan for your reports." },
-  },
-
   "support-line": {
     verb: "answer", team: "service team",
     hero: {
@@ -263,29 +213,6 @@ export const TOURS: Record<string, ModuleTour> = {
     close: { title: "What would your customers hear if they called tonight?", text: "Answer six questions and we send back a one-page plan for your line: your common calls, your urgent rules and your number." },
   },
 
-  "renewal-calendars": {
-    verb: "track", team: "office team",
-    hero: {
-      k: "firePumpPanel", pos: "center 45%", align: "left", shade: "left", size: "lg", motion: "zoom",
-      h1: "Renewal calendars for service companies:",
-      hl: "every contract and inspection date, with a reminder in time.",
-      lede: "Every contract end date, inspection and certificate your company and your customers depend on, in one calendar, with reminders early enough to act.",
-    },
-    tourTitle: "One contract, from signed to", tourHl: "renewed on time",
-    tourLede: "One renewal, from the first reminder to signed.",
-    steps: [
-      { label: "Gathered", title: "Every date in one place", text: "Contracts, inspections, certificates and warranties, by customer and by building.", screen: { icon: "calendar", title: "Your calendar", rows: [["Contracts", "End dates"], ["Inspections", "Due dates"], ["Certificates", "Expiry dates"]] } },
-      { label: "Your rules", title: "You decide who hears and when", text: "Who gets reminded, how early, and what happens next.", screen: { icon: "users", title: "Reminder rules", rows: [["Who", "The account owner"], ["When", "Early enough to act"], ["Then", "Renew, re-bid or schedule"]] } },
-      { label: "The reminder", title: "The reminder comes early", text: "Far enough ahead to renew, re-bid or schedule, not the day it lapses.", screen: { icon: "bell", title: "Coming up", tag: "Reminder", rows: [["Contract", "Sample service agreement"], ["Customer", "Sample property group"], ["Next step", "Send the renewal"]] } },
-      { label: "Renewed", title: "The revenue stays", text: "Renewals that used to slip get handled on time, and we keep the dates current.", screen: { icon: "check", title: "Renewed", tag: "Done", rows: [["Contract", "Renewed on time"], ["Next date", "Already on the calendar"], ["Slipped", "None"]] } },
-    ],
-    before: [
-      { title: "Dates in five places", text: "Contracts in a drawer, inspections in a spreadsheet, certificates in an inbox." },
-      { title: "Finding out late", text: "The reminder is the customer asking why something lapsed." },
-      { title: "Renewals that slip", text: "Contracts roll off quietly while a competitor re-bids them." },
-    ],
-    close: { title: "Which contracts of yours come up for renewal this year?", text: "Answer six questions and we send back a one-page plan for your calendar." },
-  },
 };
 
 /** Example after-hours calls for the support line's rule builder. Examples only: the client sets its own. */

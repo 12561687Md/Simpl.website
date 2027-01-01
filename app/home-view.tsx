@@ -181,7 +181,7 @@ export default function HomeView() {
             <div className="h-story-copy os-reveal">
               <h2 id="story-h" className="os-h2">How a network integrator <span className="x-hl">finds its next accounts every morning</span>.</h2>
               <p className="x-lede">A Mid-Atlantic network integrator signs in to the system we built for them every morning: which buildings and practices to call, why now, and who runs them. A new release lands every week.</p>
-              <Btn href="/success-stories/noovis">Read the success story</Btn>
+              <Btn href="/success-stories/network-integrator">Read the success story</Btn>
             </div>
           </div>
         </section>

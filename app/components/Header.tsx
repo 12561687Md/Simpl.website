@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { IMG } from "../lib/os/images";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Map, Radar, PhoneCall, RefreshCcw, TrendingUp, Sunrise, ClipboardList, Headset, CalendarClock, Building2, ArrowUpDown, type LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, Map, Radar, PhoneCall, RefreshCcw, TrendingUp, Headset, Building2, ArrowUpDown, type LucideIcon } from "lucide-react";
 import { SimplWordmark } from "@/components/ui/simpl-brand";
 import { BRAND, CATEGORY, CONSULT, INDUSTRIES, NAV_LINKS, OFFERS, navLabel } from "../lib/os/site";
 import { modulesFor, moduleHref } from "../lib/os/modules";
@@ -44,8 +44,7 @@ const RESOURCES = [
    every link, and two real success stories as photo cards on the right. */
 const ICONS: Record<string, LucideIcon> = {
   "market-intelligence": Map, "buying-signals": Radar, "call-lists": PhoneCall, "crm-follow-up": RefreshCcw,
-  "account-expansion": TrendingUp, "morning-briefs": Sunrise, "field-reports": ClipboardList,
-  "support-line": Headset, "renewal-calendars": CalendarClock,
+  "account-expansion": TrendingUp, "support-line": Headset,
 };
 const MENU_GROUPS = [
   { offer: OFFERS.growth, items: modulesFor("growth").map((m) => ({ href: moduleHref(m), label: navLabel(m.name), Icon: ICONS[m.slug] || Map })) },
@@ -53,7 +52,7 @@ const MENU_GROUPS = [
   { offer: OFFERS.enterprise, items: [{ href: OFFERS.enterprise.href, label: `${OFFERS.enterprise.name} overview`, Icon: Building2 }, ...INDUSTRIES.map((i) => ({ href: i.href, label: navLabel(i.short), Icon: ArrowUpDown }))] },
 ];
 const MENU_STORIES = [
-  { href: "/success-stories/noovis", k: "workSixState", title: "How a Maryland network integrator works a six-state market from one portal" },
+  { href: "/success-stories/network-integrator", k: "workSixState", title: "How a Maryland network integrator works a six-state market from one portal" },
   { href: "/success-stories/support-line", k: "opsAfterHours", title: "How a 24/7 support line went live in about two hours" },
 ] as const;
 

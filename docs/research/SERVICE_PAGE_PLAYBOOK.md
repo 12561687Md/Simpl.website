@@ -64,7 +64,7 @@ Round 8, researched 2026-12-08. Every technique below was read on the source pag
 
 Our hard rules override any technique:
 - No invented numbers, clients, quotes or results.
-- Noovis (Matt, 12-08): named at most once per service page, in the proof line; every other reference stays generic ("a Maryland network integrator").
+- The client story (Matt, 2026-12-31): the client is never named on this site. Every reference, in a proof line or anywhere else, stays generic ("a Maryland network integrator").
 - No prices.
 - No pills.
 - No "AI" or "agents" in our voice.

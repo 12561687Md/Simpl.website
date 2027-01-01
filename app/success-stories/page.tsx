@@ -15,7 +15,7 @@ import "./stories.css";
 
 /**
  * SUCCESS STORIES HUB (round 6, 2026-12-07). Laid out like the blog index:
- * one card per story. Noovis is the only story today; add the next one to
+ * one card per story. The network integrator is the only story today; add the next one to
  * STORIES and it takes the lead slot or joins the grid. The "your company"
  * card is an invitation, not a story, so it stays out of the ItemList schema.
  *
@@ -36,7 +36,7 @@ type Story = { href: string; title: string; description: string; img: keyof type
 
 const STORIES: Story[] = [
   {
-    href: "/success-stories/noovis",
+    href: "/success-stories/network-integrator",
     title: STORY_HEADLINE,
     description: `${STORY_HOME.who} ${STORY_HOME.uses}`,
     img: "tradeLowVoltage",
@@ -99,7 +99,7 @@ export default function SuccessStoriesHub() {
             <Crumbs items={crumbs} />
             <h1 id="ss-h" className="os-h1" style={{ maxWidth: 980 }}>Success stories: how building-service companies <span className="x-hl">win more work with Simpl</span>.</h1>
             <h2 className="x-lede x-hero-sub">Each story covers one client: what they sell, what their system tracks, and what their team does with it every week.</h2>
-            <ul className="ss-stats" aria-label="From the Noovis story">
+            <ul className="ss-stats" aria-label="From the network integrator story">
               {STORY_FACTS.map((f, i) => (
                 <li key={f.label}>
                   <span className="ss-num"><CountUp value={f.value} delay={i * 160} /></span>

@@ -30,7 +30,7 @@ Rendered in a real browser (Playwright, 1440 and 390 wide) on 2026-12-01: home p
 2. **Proof band** straight under the hero: three big numbers with labels split by thin rules (Shop), or a logo strip (Haydn). **Ours:** three public-record numbers, each linked to its record, plus a strip naming the public sources we read. These are sources, not partners.
 3. **About split:** photo with an offset frame, then a label, a two-tone heading, a paragraph and two buttons. (Haydn.) **Ours:** the problem block beside the record photo.
 4. **Video:** a framed video with an accent border under a centered heading and a ghost word. (Haydn.) **Ours:** the brand film.
-5. **Results:** cards with big numbers. (Shop.) **Ours:** the Noovis story band with its verified system counts. We have no client revenue results and invent none.
+5. **Results:** cards with big numbers. (Shop.) **Ours:** the client story band with its verified system counts. We have no client revenue results and invent none.
 6. **Pains:** two columns of short pain lines with + markers. (Shop.)
 7. **Method:** three numbered steps in bordered boxes. (Both.) **Ours:** the Simpl Record Check, numbered.
 8. **Services:** a grid of bordered cards, each with an image or icon, a title, a line and a button. (Both.) **Ours:** Growth, Operations, Enterprise.
@@ -47,7 +47,7 @@ Rendered in a real browser (Playwright, 1440 and 390 wide) on 2026-12-01: home p
 4. **Benefits grid** of icon cards, with one accent-filled card. (Both.)
 5. **Why us:** list cards plus one big photo card. (Haydn.)
 6. **Process:** four numbered boxes. (Haydn.)
-7. **Proof:** case cards (Shop) or recent work (Haydn). **Ours:** the Noovis story and real records.
+7. **Proof:** case cards (Shop) or recent work (Haydn). **Ours:** the client story and real records.
 8. **FAQ split:** heading, line and button on the left; bordered accordion on the right with the open item accent-headed. (Haydn.) Shop uses a stacked FAQ.
 9. **Closing form.**
 
@@ -57,7 +57,7 @@ Rendered in a real browser (Playwright, 1440 and 390 wide) on 2026-12-01: home p
 
 ### Reviews or case study page
 - **Reviews (both):** H1, then a review widget grid.
-- **Ours:** the Noovis case study, laid out as a hero split, a stats band, an at-a-glance side panel and a body. We have no review widget and fake none.
+- **Ours:** the anonymous client case study, laid out as a hero split, a stats band, an at-a-glance side panel and a body. We have no review widget and fake none.
 
 ### Contact and quote
 - **Shop:** "Let's build your plan" heading, copy and the form beside it.
@@ -72,7 +72,7 @@ Rendered in a real browser (Playwright, 1440 and 390 wide) on 2026-12-01: home p
 | Template section | What we put there |
 |---|---|
 | Client logo strip (Haydn) | A strip naming the public sources we read |
-| Result cards with revenue numbers (Shop) | The Noovis system counts (5,045 organizations, 55,000+ permits, 17,509 re-checked, 352 checked with zero mismatches) |
+| Result cards with revenue numbers (Shop) | The client system counts (5,045 organizations, 55,000+ permits, 17,509 re-checked, 352 checked with zero mismatches) |
 | Google review widget and "5.0 client ratings" (Haydn) | Left out; the honesty block and the Record Check stand in |
 | Video testimonial from a client (Shop) | Our brand film |
 | Founder or team photo (both) | Left out; no real team photo is approved for the site |

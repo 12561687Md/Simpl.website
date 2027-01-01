@@ -17,7 +17,7 @@ export default function BestSellers({ exclude }: { exclude?: string }) {
       <div className="os-wrap">
         <div className="bs-head">
           <h2 id="bs-h" className="os-h2">Pick where to <span className="x-hl">start</span>.</h2>
-          <p>Our three best sellers, from the quickest win to the full system. See everything that comes with each.</p>
+          <p>Where our clients start, and where it goes. See everything that comes with each.</p>
         </div>
         <ul className={`bs-grid bs-grid--${mods.length}`}>
           {mods.map((m) => {

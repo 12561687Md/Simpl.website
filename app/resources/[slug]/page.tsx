@@ -137,7 +137,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                       : "Simpl Operations takes the repeat work this article describes off your team, one workflow at a time, inside the tools you already use."}{" "}
                     <Link href={offer.href}>See {offer.name}</Link>
                     {ex.industry ? <>, see <Link href={ex.industry.href}>{ex.industry.label}</Link></> : null}
-                    , or read <Link href="/success-stories/noovis">our success story</Link>.
+                    , or read <Link href="/success-stories/network-integrator">our success story</Link>.
                   </p>
                 </div>
 

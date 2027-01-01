@@ -1,14 +1,14 @@
 /**
  * Proof lines and "built for" lines for the service pages (round 8, 2026-12-08,
  * docs/research/SERVICE_PAGE_PLAYBOOK.md A1, B3, D1). Every proof line is taken
- * from lib/os/casestudy.ts, which carries the source of each fact. Matt (12-08):
- * name Noovis "a little bit", so each page names it once, here in the proof
- * line, and every other reference on the page stays generic.
+ * from lib/os/casestudy.ts, which carries the source of each fact. The client
+ * is never named (Matt, 2026-12-31): each proof line describes them by trade
+ * and region only.
  */
 import { STORY_FACTS } from "./casestudy";
 import type { Proof } from "../../components/os/Offer";
 
-const STORY = "/success-stories/noovis";
+const STORY = "/success-stories/network-integrator";
 const READ = "Read the success story";
 
 const fact = (v: string) => {
@@ -18,29 +18,29 @@ const fact = (v: string) => {
 };
 
 export const PROOF_GROWTH: Proof = {
-  text: "Noovis, a Maryland network integrator, works a six-state market from a private portal we built and run.",
+  text: "A Maryland network integrator works a six-state market from a private portal we built and run.",
   facts: [fact("5,045"), fact("352")],
   href: STORY,
   label: READ,
 };
 
 export const PROOF_OPERATIONS: Proof = {
-  text: "Every client system gets a release each week. In one October round Noovis' team asked for five changes, and all five shipped that week.",
+  text: "Every client system gets a release each week. In one October round a client's team asked for five changes, and all five shipped that week.",
   href: STORY,
   label: READ,
 };
 
 export const PROOF_ENTERPRISE: Proof = {
-  text: "Noovis, a Maryland network integrator, works from a private portal under its own brand, at its own address, with printed briefs in its own colors.",
+  text: "A Maryland network integrator works from a private portal under its own brand, at its own address, with printed briefs in its own colors.",
   href: STORY,
   label: READ,
 };
 
 /** Live modules only: what the client system does (casestudy STORY_LIVE). */
 export const PROOF_MODULE: Record<string, Proof> = {
-  "market-intelligence": { text: "Noovis, a Maryland network integrator, sees its whole six-state market on one map, with permits, contracts and outages in layers.", href: STORY, label: READ },
-  "buying-signals": { text: "At Noovis, a Maryland network integrator, every account on the call list carries a dated reason and the proof behind it.", href: STORY, label: READ },
-  "call-lists": { text: "Reps at Noovis, a Maryland network integrator, prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
+  "market-intelligence": { text: "A Maryland network integrator sees its whole six-state market on one map, with permits, contracts and outages in layers.", href: STORY, label: READ },
+  "buying-signals": { text: "At a Maryland network integrator, every account on the call list carries a dated reason and the proof behind it.", href: STORY, label: READ },
+  "call-lists": { text: "Reps at a Maryland network integrator prep each call from one printable page: who decides, how to open, and the next move.", href: STORY, label: READ },
 };
 
 export const FOR_WHO = {
@@ -56,10 +56,7 @@ export const MODULE_FAQ: Record<string, string[]> = {
   "call-lists": ["call-list-each-morning", "right-contact", "lead-list-vs-simpl"],
   "crm-follow-up": ["change-crm", "automation-people", "data-safe"],
   "account-expansion": ["client-lists", "who-sees-data", "how-current"],
-  "morning-briefs": ["what-operations-automates", "change-crm", "how-long"],
-  "field-reports": ["field-reports", "automation-people", "how-long"],
   "support-line": ["support-line", "automation-people", "support"],
-  "renewal-calendars": ["what-operations-automates", "change-crm", "improvements"],
 };
 
 /** The same "built for" line, as a schema.org audience (no "Built for"). */

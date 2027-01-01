@@ -1,0 +1,26 @@
+# What was already wrong when the content guard was written, 2026-12-31.
+#
+# Every line is one finding the guard forgives, so that CI can fail on anything
+# NEW from the first day instead of failing on all of it and being switched off.
+# This file may only shrink. CI fails if a line here is already fixed: clean one
+# up, delete its line, push. When the file is empty, delete it and the guard is
+# simply on.
+#
+# One line per finding: <path> TAB knowledge|client TAB <pattern or slug>
+app/lib/os/articles-b2b-1.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/articles-b2b-2.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/articles-b2b-2.ts	knowledge	\bpost[\s-]?tension(?:ed|ing)?\b
+app/lib/os/bestsellers.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/faq.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/faq.ts	knowledge	\bresident\s+safety\b
+app/lib/os/modules.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/picks.ts	knowledge	\bfield\s+reports?\b
+app/lib/os/report-catalog.ts	knowledge	\bnurse[\s-]?calls?\b
+app/lib/os/report-catalog.ts	knowledge	\bresident\s+safety\b
+app/lib/os/site.ts	knowledge	\bfield\s+reports?\b
+app/operations/page.tsx	knowledge	\bfield\s+reports?\b
+app/success-stories/page.tsx	knowledge	\bfield\s+reports?\b
+public/llms-full.txt	knowledge	\b(?:unmarked\s+)?tendons?\b
+public/llms-full.txt	knowledge	\bfield\s+reports?\b
+public/llms-full.txt	knowledge	\bpost[\s-]?tension(?:ed|ing)?\b
+public/llms.txt	knowledge	\bfield\s+reports?\b
